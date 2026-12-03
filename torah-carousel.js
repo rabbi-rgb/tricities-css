@@ -77,7 +77,7 @@
     });
     var label = (index + 1) + (last > index ? '–' + (last + 1) : '') + ' / ' + items.length;
     if (position.textContent !== label) position.textContent = label;
-    previous.disabled = track.scrollLeft <= 2;
+    previous.disabled = index === 0;
     next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
   }
   function go(direction) {
