@@ -1,7 +1,7 @@
 (function () {
   'use strict';
   function start() {
-    if (document.getElementById('torah-v2') && !document.getElementById('torah-schedule-polish')) {
+    if ((document.getElementById('torah-v2') || /\/(?:aid\/)?6736121(?:\/|$)/.test(window.location.pathname)) && !document.getElementById('torah-schedule-polish')) {
       var torahStyle = document.createElement('link');
       torahStyle.id = 'torah-schedule-polish';
       torahStyle.rel = 'stylesheet';
