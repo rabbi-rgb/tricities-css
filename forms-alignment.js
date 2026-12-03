@@ -1,6 +1,13 @@
 (function () {
   'use strict';
   function start() {
+    if (document.getElementById('torah-v2') && !document.getElementById('torah-schedule-polish')) {
+      var torahStyle = document.createElement('link');
+      torahStyle.id = 'torah-schedule-polish';
+      torahStyle.rel = 'stylesheet';
+      torahStyle.href = 'https://rabbi-rgb.github.io/tricities-css/torah-schedule-polish-20261203.css';
+      document.head.appendChild(torahStyle);
+    }
     var content = document.querySelector('#co_content_container');
     var form = content && content.querySelector('form[name="subscribe"], form[name="feedback"]');
     if (form && !form.dataset.tcAligned) {
