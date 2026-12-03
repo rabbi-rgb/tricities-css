@@ -46,7 +46,7 @@ test('light text on burgundy panels overrides shared important paragraph colors'
       ['body #torah-v2 .next-copy time', '#f0e1d9'],
       ['body #torah-v2 .next-copy h2', '#fffdf9'],
       ['body #torah-v2 .next-copy .next-description', '#f2e7e2'],
-      ['body #torah-v2 .facts .kicker', '#e5caa9']
+      ['body #torah-v2 .facts .kicker', '#60303b']
     ]);
     for (const [selector, color] of expected) {
       const rule = rules.find(item => item.selectorText === selector);
