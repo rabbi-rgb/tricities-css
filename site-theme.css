@@ -5849,8 +5849,8 @@ body #torah-v2 .next-copy .next-description {
   margin-bottom: 0;
 }
 body #torah-v2 .facts {
-  background: var(--torah-wine);
-  color: #fffdf9;
+  background: #f0eae1;
+  color: #332c29;
   border: 0;
   border-radius: 8px;
   padding: 23px 26px;
@@ -5860,10 +5860,10 @@ body #torah-v2 .facts {
 }
 body #torah-v2 .facts > div {
   min-width: 0;
-  border-right-color: rgba(255, 253, 249, .2);
+  border-right-color: #d7cabd;
 }
 body #torah-v2 .facts .kicker {
-  color: #e5caa9 !important;
+  color: #60303b !important;
   margin-bottom: 7px;
 }
 body #torah-v2 .section-heading {
@@ -5995,7 +5995,7 @@ body #torah-v2 summary:focus-visible {
     padding: 15px 0;
   }
   body #torah-v2 .facts > div + div {
-    border-top: 1px solid rgba(255, 253, 249, .2);
+    border-top: 1px solid #d7cabd;
   }
   body #torah-v2 .facts .kicker {
     margin-bottom: 4px;
@@ -6018,3 +6018,11 @@ body #torah-v2 summary:focus-visible {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Compact unannounced dates and soften the transition into the schedule. */
+body #torah-v2 .facts { border-top: 1px solid #d7cabd; border-bottom: 1px solid #d7cabd; border-radius: 0; }
+body #torah-v2 .next-class { box-shadow: none; }
+body #torah-v2 .next-copy { padding-block: 20px 22px; }
+body #torah-v2 .class-card:not(:has(.class-subtitle)) { padding-block: 15px; }
+body #torah-v2 .class-card:not(:has(.class-subtitle)) h3 { font-size: 22px !important; margin-bottom: 5px !important; }
+body #torah-v2 .class-card:not(:has(.class-subtitle)) .class-meta { margin-bottom: 5px; }
