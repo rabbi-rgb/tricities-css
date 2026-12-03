@@ -1,0 +1,36 @@
+/* Weekly Torah Class: swipeable lesson index and aligned registration. */
+body #torah-v2 #registration-view { width: 100%; max-width: none; margin-inline: 0; padding-inline: 0; }
+body #torah-v2 #torah-native-form { width: 100%; }
+body #torah-v2 .lesson-carousel { margin-block: 4px 26px; min-width: 0; }
+body #torah-v2 .carousel-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+body #torah-v2 .carousel-hint { margin: 0; color: #71645c; font: 13px/1.5 Arial, sans-serif; }
+body #torah-v2 .carousel-controls { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+body #torah-v2 .carousel-position { min-width: 48px; text-align: center; font: 12px/1.5 Arial, sans-serif; color: #71645c; }
+body #torah-v2 .carousel-arrow { width: 44px; height: 44px; padding: 0; border: 1px solid #d8c9bc; border-radius: 50%; background: #fffdf9; color: #60303b; font: 24px/1 Arial, sans-serif; cursor: pointer; }
+body #torah-v2 .carousel-arrow:disabled { opacity: .35; cursor: default; }
+body #torah-v2 .lesson-track { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 20px) / 2); align-items: stretch; gap: 20px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding: 2px 0 14px; scrollbar-width: thin; scrollbar-color: #c5afa3 #eee7dd; }
+body #torah-v2 .lesson-track .class-card { display: flex; flex-direction: column; gap: 0; padding: 0; min-width: 0; margin: 0; scroll-snap-align: start; border: 1px solid #ded4c8; border-radius: 8px; overflow: hidden; }
+body #torah-v2 .lesson-track .class-card.is-featured-lesson { border: 1px solid #9d7982; }
+body #torah-v2 .lesson-track .class-card:has(.class-thumb) .class-thumb { display: block; width: 100%; height: auto; aspect-ratio: 2.5; border-radius: 0; flex-shrink: 0; }
+body #torah-v2 .lesson-track .class-copy { display: block; width: 100%; flex: 1; padding: 21px 23px 24px; }
+body #torah-v2 .lesson-track .class-card:not(:has(.class-thumb)) .class-copy { min-height: 240px; display: flex; flex-direction: column; justify-content: center; background: #f4eee5; height: 100%; }
+body #torah-v2 .lesson-track .class-copy .class-meta { margin: 0 0 12px !important; }
+body #torah-v2 .lesson-track .class-copy .class-meta time { background: transparent; border: 0; padding: 0; font-size: 11px; letter-spacing: .8px; color: #60303b; }
+body #torah-v2 .lesson-track .class-copy h3 { font-size: 27px !important; margin: 0 0 11px !important; line-height: 1.2 !important; }
+body #torah-v2 .lesson-track .class-copy .class-subtitle { font-size: 15px; line-height: 1.55; margin: 0 0 8px; }
+body #torah-v2 .lesson-track .featured-lesson-label { display: none; }
+body #torah-v2 .lesson-track:focus-visible, body #torah-v2 .carousel-arrow:focus-visible { outline: 2px solid #60303b; outline-offset: 3px; }
+body #torah-v2 #season > .schedule-break { margin-bottom: 20px; font-size: 14px; }
+@media (max-width: 650px) {
+  body #torah-v2 .lesson-track { grid-auto-columns: 90%; gap: 14px; }
+  body #torah-v2 .lesson-track .class-copy { padding: 18px; }
+  body #torah-v2 .lesson-track .class-copy h3 { font-size: 24px !important; }
+  body #torah-v2 .lesson-track .class-copy .class-subtitle { font-size: 14px; }
+  body #torah-v2 .carousel-toolbar { gap: 10px; }
+  body #torah-v2 .carousel-hint { font-size: 12px; }
+  body #torah-v2 .carousel-controls { gap: 5px; }
+  body #torah-v2 .carousel-position { min-width: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body #torah-v2 .lesson-track { scroll-behavior: auto; }
+}
