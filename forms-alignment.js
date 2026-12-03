@@ -5,7 +5,7 @@
       var torahStyle = document.createElement('link');
       torahStyle.id = 'torah-schedule-polish';
       torahStyle.rel = 'stylesheet';
-      torahStyle.href = 'https://rabbi-rgb.github.io/tricities-css/torah-schedule-polish-20261203.css';
+      torahStyle.href = 'https://rabbi-rgb.github.io/tricities-css/torah-schedule-polish-20261203.css?v=mobile-20261203-2';
       document.head.appendChild(torahStyle);
     }
     var content = document.querySelector('#co_content_container');
