@@ -1,0 +1,60 @@
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const { JSDOM, VirtualConsole } = require('jsdom');
+
+function refinementRules() {
+  const css = fs.readFileSync('site-theme.css', 'utf8');
+  const marker = '/* Weekly Torah Class — illustrated page refinement, December 2026.';
+  const start = css.indexOf(marker);
+  assert.notEqual(start, -1, 'the page refinement exists');
+  const errors = [];
+  const virtualConsole = new VirtualConsole();
+  virtualConsole.on('jsdomError', error => errors.push(error.message));
+  const dom = new JSDOM('<!doctype html><style></style>', { virtualConsole });
+  const style = dom.window.document.querySelector('style');
+  style.textContent = css.slice(start);
+  assert.ok(style.sheet, 'the refinement stylesheet parses');
+  assert.deepEqual(errors, []);
+  return { dom, rules: Array.from(style.sheet.cssRules) };
+}
+
+test('Weekly Torah Class refinement stays scoped inside its page root', () => {
+  const { dom, rules } = refinementRules();
+  try {
+    function checkRules(items) {
+      for (const rule of items) {
+        if (rule.selectorText) {
+          for (const selector of rule.selectorText.split(',')) {
+            assert.match(selector.trim(), /^body #torah-v2(?:\s|$)/);
+          }
+        }
+        if (rule.cssRules) checkRules(Array.from(rule.cssRules));
+      }
+    }
+    checkRules(rules);
+  } finally {
+    dom.window.close();
+  }
+});
+
+test('light text on burgundy panels overrides shared important paragraph colors', () => {
+  const { dom, rules } = refinementRules();
+  try {
+    const expected = new Map([
+      ['body #torah-v2 .next-copy .kicker', '#e5caa9'],
+      ['body #torah-v2 .next-copy time', '#f0e1d9'],
+      ['body #torah-v2 .next-copy h2', '#fffdf9'],
+      ['body #torah-v2 .next-copy .next-description', '#f2e7e2'],
+      ['body #torah-v2 .facts .kicker', '#e5caa9']
+    ]);
+    for (const [selector, color] of expected) {
+      const rule = rules.find(item => item.selectorText === selector);
+      assert.ok(rule, selector);
+      assert.equal(rule.style.getPropertyValue('color'), color, selector);
+      assert.equal(rule.style.getPropertyPriority('color'), 'important', selector);
+    }
+  } finally {
+    dom.window.close();
+  }
+});
