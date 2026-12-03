@@ -5863,7 +5863,7 @@ body #torah-v2 .facts > div {
   border-right-color: rgba(255, 253, 249, .2);
 }
 body #torah-v2 .facts .kicker {
-  color: #e5caa9;
+  color: #e5caa9 !important;
   margin-bottom: 7px;
 }
 body #torah-v2 .section-heading {
