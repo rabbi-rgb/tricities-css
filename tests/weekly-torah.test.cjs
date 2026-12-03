@@ -19,6 +19,27 @@ function refinementRules() {
   return { dom, rules: Array.from(style.sheet.cssRules) };
 }
 
+test('phone simplification is confined to phones and overrides the dark card text', () => {
+  const css = fs.readFileSync('torah-schedule-polish-20261203.css', 'utf8');
+  const mobile = css.slice(css.indexOf('/* A quieter phone layout.'));
+  const dom = new JSDOM('<!doctype html><style></style>');
+  try {
+    const style = dom.window.document.querySelector('style');
+    style.textContent = mobile;
+    const rules = Array.from(style.sheet.cssRules);
+    assert.equal(rules.length, 1, 'no overrides escape the phone breakpoint');
+    assert.equal(rules[0].conditionText, '(max-width: 600px)');
+    const children = Array.from(rules[0].cssRules);
+    for (const rule of children) {
+      assert.match(rule.selectorText, /^body #torah-v2 /);
+    }
+    for (const selector of ['.next-copy .kicker', '.next-copy time', '.next-copy h2']) {
+      const rule = children.find(item => item.selectorText === 'body #torah-v2 ' + selector);
+      assert.equal(rule.style.getPropertyPriority('color'), 'important', 'light desktop colors must not survive on the ivory card');
+    }
+  } finally { dom.window.close(); }
+});
+
 test('Weekly Torah Class refinement stays scoped inside its page root', () => {
   const { dom, rules } = refinementRules();
   try {
