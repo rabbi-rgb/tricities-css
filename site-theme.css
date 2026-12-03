@@ -5831,10 +5831,10 @@ body #torah-v2 .next-copy {
   color: #fffdf9;
 }
 body #torah-v2 .next-copy .kicker {
-  color: #e5caa9;
+  color: #e5caa9 !important;
 }
 body #torah-v2 .next-copy time {
-  color: #f0e1d9;
+  color: #f0e1d9 !important;
   border-left-color: rgba(240, 225, 217, .35);
 }
 body #torah-v2 .next-copy h2 {
@@ -5843,7 +5843,7 @@ body #torah-v2 .next-copy h2 {
   margin-block: 10px 10px !important;
 }
 body #torah-v2 .next-copy .next-description {
-  color: #f2e7e2;
+  color: #f2e7e2 !important;
   font-size: 15px;
   line-height: 1.6;
   margin-bottom: 0;
