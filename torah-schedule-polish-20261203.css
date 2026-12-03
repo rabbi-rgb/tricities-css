@@ -1,0 +1,33 @@
+
+/* Clearer date hierarchy and more generous lesson artwork. */
+body #torah-v2 .class-copy .class-meta time {
+  display: inline-block;
+  padding: 4px 8px;
+  background: #f3eee6;
+  border: 1px solid #e7ddd0;
+  border-radius: 3px;
+  color: #5b2c3a;
+  font-size: 11px;
+  letter-spacing: .7px;
+  line-height: 1.5;
+}
+body #torah-v2 .class-card .class-meta { margin-bottom: 11px; }
+body #torah-v2 .class-card:not(:has(.class-subtitle)) .class-copy {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px 20px;
+}
+body #torah-v2 .class-card:not(:has(.class-subtitle)) .class-meta,
+body #torah-v2 .class-card:not(:has(.class-subtitle)) h3,
+body #torah-v2 .class-card:not(:has(.class-subtitle)) .class-copy > p:last-child { margin: 0 !important; }
+body #torah-v2 .class-card:not(:has(.class-subtitle)) .class-copy > p:last-child { color: #71645c; }
+@media (min-width: 900px) {
+  body #torah-v2 .class-card:has(.class-thumb):not(.is-featured-lesson) { grid-template-columns: 172px minmax(0, 1fr); gap: 27px; }
+  body #torah-v2 .class-card:has(.class-thumb):not(.is-featured-lesson) .class-thumb { width: 172px; height: 134px; }
+}
+@media (max-width: 770px) {
+  body #torah-v2 .class-card:not(:has(.class-subtitle)) .class-copy { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  body #torah-v2 .class-copy .class-meta time { font-size: 10px; padding: 3px 6px; }
+  body #torah-v2 .is-featured-lesson .featured-lesson-label { margin-left: 6px; }
+}
