@@ -1,0 +1,17 @@
+/* Restrained depth and motion for the Weekly Torah Class page. */
+body #torah-v2 .next-class { box-shadow: 0 8px 28px -22px rgba(60, 32, 38, .32); }
+body #torah-v2 .lesson-track { padding-top: 5px; padding-bottom: 17px; }
+body #torah-v2 .lesson-track .class-card { box-shadow: 0 5px 14px -11px rgba(60, 32, 38, .3); }
+body #torah-v2 .carousel-arrow:not(:disabled):hover { background: #60303b; color: #fffdf9; border-color: #60303b; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  body #torah-v2 .lesson-track .class-card { transition: transform .18s ease, box-shadow .18s ease; }
+  body #torah-v2 .lesson-track .class-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px -12px rgba(60, 32, 38, .32); }
+  body #torah-v2 .carousel-arrow { transition: background-color .18s ease, color .18s ease, border-color .18s ease; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  body #torah-v2 .next-class { animation: torah-card-arrive .45s ease-out; }
+}
+@keyframes torah-card-arrive {
+  from { opacity: .8; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
