@@ -1,0 +1,16 @@
+/* One introduction, one illustrated class index. */
+body #torah-v2 .hero { display: block; padding-block: 38px 30px; }
+body #torah-v2 .hero-copy { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: 48px; }
+body #torah-v2 .hero-followup { display: block; }
+body #torah-v2 .hero-copy h1 { margin-bottom: 0 !important; }
+body #torah-v2 .hero-followup > p { margin: 0 0 20px; }
+body #torah-v2 .section-heading { padding-top: 32px; }
+body #torah-v2 .lesson-track .is-featured-lesson .featured-lesson-label { display: inline-block; font-size: 9px; padding: 1px 6px; margin-left: 8px; vertical-align: 1px; }
+@media (max-width: 770px) {
+  body #torah-v2 .hero { padding-block: 28px 26px; }
+  body #torah-v2 .hero-copy { display: block; }
+  body #torah-v2 .hero-headline { margin-bottom: 18px; }
+  body #torah-v2 .hero-followup { display: block; }
+  body #torah-v2 .hero-followup > p { margin: 0 0 18px; }
+  body #torah-v2 .section-heading { padding-top: 26px; }
+}
