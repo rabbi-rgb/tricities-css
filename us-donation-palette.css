@@ -226,59 +226,88 @@ html:has(link[rel="canonical"][href*="/aid/6406028/"]) #BodyContainer form[id="6
   box-shadow: 0 2px 5px rgb(36 43 47 / 16%) !important;
 }
 
-/* Present the native recurring checkbox as a two-state frequency switch. */
-html:has(link[rel="canonical"][href*="/aid/6406028/"]) #BodyContainer form[id="6406028"] #id_15 .form-checkbox-item {
+
+/* Donation controls and checkout summary match the Canadian form. */
+html:has(link[rel="canonical"][href*="/aid/6406028/"]) #BodyContainer form[id="6406028"] { max-width: 1080px !important; }
+html:has(link[rel="canonical"][href*="/aid/6406028/"]) #BodyContainer form[id="6406028"] #id_15.tc-us-frequency-ready > :not(.tc-us-frequency) { display: none !important; }
+html:has(link[rel="canonical"][href*="/aid/6406028/"]) #BodyContainer form[id="6406028"] .tc-us-frequency {
   position: relative;
-  max-width: 320px;
-  margin-inline: auto !important;
-  padding: 0 !important;
-  background: #d6d1c8 !important;
-  overflow: hidden;
-}
-html:has(link[rel="canonical"][href*="/aid/6406028/"]) #BodyContainer form[id="6406028"] #id_15 #input_15 {
-  position: absolute !important;
-  width: 1px !important;
-  height: 1px !important;
-  min-width: 0 !important;
-  min-height: 0 !important;
-  opacity: 0;
-  margin: 0 !important;
-}
-html:has(link[rel="canonical"][href*="/aid/6406028/"]) #BodyContainer form[id="6406028"] #id_15 .form-checkbox-item:has(#input_15:focus-visible) {
-  outline: 2px solid #0e6e7b;
-  outline-offset: 3px;
-}
-html:has(link[rel="canonical"][href*="/aid/6406028/"]) #BodyContainer form[id="6406028"] #id_15 label[for="input_15"] {
-  display: grid !important;
+  isolation: isolate;
+  display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: stretch;
+  width: min(100%, 320px);
   min-height: 46px;
-  width: 100% !important;
-  padding: 0 !important;
-  margin: 0 !important;
-  font-size: 0 !important;
-  line-height: 0 !important;
-  cursor: pointer;
-  background: linear-gradient(white, white) left center / 50% 100% no-repeat !important;
-  transition: background-position 220ms ease-out;
+  margin-inline: auto;
+  border-radius: 10px;
+  background: #e6e3db;
+  box-shadow: 0 2px 5px rgb(36 43 47 / 16%);
 }
-html:has(link[rel="canonical"][href*="/aid/6406028/"]) #BodyContainer form[id="6406028"] #id_15 label[for="input_15"]::before,
-html:has(link[rel="canonical"][href*="/aid/6406028/"]) #BodyContainer form[id="6406028"] #id_15 label[for="input_15"]::after {
+html:has(link[rel="canonical"][href*="/aid/6406028/"]) #BodyContainer form[id="6406028"] .tc-us-frequency::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 auto 0 0;
+  width: 50%;
+  border-radius: 10px;
+  background: white;
+  transition: transform 220ms ease-out;
+}
+html:has(link[rel="canonical"][href*="/aid/6406028/"]) #BodyContainer form[id="6406028"] .tc-us-frequency[data-monthly="true"]::before { transform: translateX(100%); }
+html:has(link[rel="canonical"][href*="/aid/6406028/"]) #BodyContainer form[id="6406028"] .tc-us-frequency button {
+  appearance: none;
+  padding: 10px 8px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #405750;
+  font: 500 16px/1.2 Inter, Arial, sans-serif;
+  cursor: pointer;
+}
+html:has(link[rel="canonical"][href*="/aid/6406028/"]) #BodyContainer form[id="6406028"] .tc-us-frequency button[aria-pressed="true"] { color: #115966; font-weight: 700; }
+html:has(link[rel="canonical"][href*="/aid/6406028/"]) #BodyContainer form[id="6406028"] .tc-us-frequency button:focus-visible { outline: 2px solid #0e6e7b; outline-offset: 2px; }
+html:has(link[rel="canonical"][href*="/aid/6406028/"]) #BodyContainer form[id="6406028"] .tc-us-gift-row {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 12px;
+  max-width: 680px;
+  margin: 0 auto 14px;
+}
+html:has(link[rel="canonical"][href*="/aid/6406028/"]) #BodyContainer form[id="6406028"] .tc-us-gift-amount {
   display: grid;
   place-items: center;
-  font: 500 16px/1.1 Inter, Arial, sans-serif;
-  color: #405750;
+  min-height: 46px;
+  border-radius: 10px;
+  background: white;
+  color: #193f43;
+  box-shadow: 0 2px 5px rgb(36 43 47 / 16%);
 }
-html:has(link[rel="canonical"][href*="/aid/6406028/"]) #BodyContainer form[id="6406028"] #id_15 label[for="input_15"]::before { content: "One-time"; grid-area: 1 / 1; }
-html:has(link[rel="canonical"][href*="/aid/6406028/"]) #BodyContainer form[id="6406028"] #id_15 label[for="input_15"]::after { content: "Monthly"; grid-area: 1 / 2; }
-html:has(link[rel="canonical"][href*="/aid/6406028/"]) #BodyContainer form[id="6406028"] #id_15 .form-checkbox-item:has(#input_15:checked) label[for="input_15"] {
-  background-position: right center !important;
+html:has(link[rel="canonical"][href*="/aid/6406028/"]) #BodyContainer form[id="6406028"] .tc-us-gift-row .tc-us-frequency { width: 100%; }
+html:has(link[rel="canonical"][href*="/aid/6406028/"]) #BodyContainer form[id="6406028"][data-tc-us-step="2"] #text_12 p { display: none !important; }
+html:has(link[rel="canonical"][href*="/aid/6406028/"]) #BodyContainer form[id="6406028"][data-tc-us-step="2"] .form-section { max-width: 920px !important; position: relative; }
+html:has(link[rel="canonical"][href*="/aid/6406028/"]) #BodyContainer form[id="6406028"][data-tc-us-step="2"] .form-all { position: relative; isolation: isolate; }
+html:has(link[rel="canonical"][href*="/aid/6406028/"]) #BodyContainer form[id="6406028"] .form-section.tc-us-page-forward { animation: none !important; }
+html:has(link[rel="canonical"][href*="/aid/6406028/"]) #BodyContainer form[id="6406028"][data-tc-us-step="2"] .form-section.tc-us-page-forward > :is(#id_3,#id_4,#id_14,#id_7,#id_13,#id_2) {
+  animation: tc-us-checkout-arrive 440ms cubic-bezier(.22,.7,.25,1) both;
 }
-html:has(link[rel="canonical"][href*="/aid/6406028/"]) #BodyContainer form[id="6406028"] #id_15 .form-checkbox-item:has(#input_15:not(:checked)) label[for="input_15"]::before,
-html:has(link[rel="canonical"][href*="/aid/6406028/"]) #BodyContainer form[id="6406028"] #id_15 .form-checkbox-item:has(#input_15:checked) label[for="input_15"]::after {
-  color: #115966;
-  font-weight: 700;
+@keyframes tc-us-checkout-arrive {
+  from { transform: translateX(clamp(38px, 10vw, 144px)); }
+  to { transform: translateX(0); }
+}
+@media (min-width: 960px) {
+  html:has(link[rel="canonical"][href*="/aid/6406028/"]) #BodyContainer form[id="6406028"][data-tc-us-step="2"] .form-all::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: url("https://w2.chabad.org/media/images/1324/sOqZ13243323.jpg") center 40% / cover no-repeat;
+    opacity: .06;
+  }
+}
+@media (max-width: 600px) {
+  html:has(link[rel="canonical"][href*="/aid/6406028/"]) #BodyContainer form[id="6406028"] .tc-us-gift-row { grid-template-columns: minmax(0,1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
-  html:has(link[rel="canonical"][href*="/aid/6406028/"]) #BodyContainer form[id="6406028"] #id_15 label[for="input_15"] { transition: none; }
+  html:has(link[rel="canonical"][href*="/aid/6406028/"]) #BodyContainer form[id="6406028"] .tc-us-frequency::before { transition: none; }
+  html:has(link[rel="canonical"][href*="/aid/6406028/"]) #BodyContainer form[id="6406028"][data-tc-us-step="2"] .form-section.tc-us-page-forward > * { animation: none !important; }
 }
