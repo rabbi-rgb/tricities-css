@@ -311,3 +311,7 @@ html:has(link[rel="canonical"][href*="/aid/6406028/"]) #BodyContainer form[id="6
   html:has(link[rel="canonical"][href*="/aid/6406028/"]) #BodyContainer form[id="6406028"] .tc-us-frequency::before { transition: none; }
   html:has(link[rel="canonical"][href*="/aid/6406028/"]) #BodyContainer form[id="6406028"][data-tc-us-step="2"] .form-section.tc-us-page-forward > * { animation: none !important; }
 }
+
+/* Clicking the custom amount pill selects its native radio before enabling entry. */
+html:has(link[rel="canonical"][href*="/aid/6406028/"]) #BodyContainer form[id="6406028"] #id_8 .form-radio-item:has(#other_8) { cursor: text; }
+html:has(link[rel="canonical"][href*="/aid/6406028/"]) #BodyContainer form[id="6406028"] #input_8:disabled { pointer-events: none; }
