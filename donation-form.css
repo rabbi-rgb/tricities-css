@@ -6,12 +6,12 @@ html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #don
 html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate #js-donate-form :is(a,.currency-insert) {color:#095963!important}
 html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate #js-donate-form .frequency-toggle label {color:#20482f!important}
 html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate #js-donate-form .frequency-toggle label:has(input:checked) {color:#fff!important}
-html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate #js-donate-form :is(input[type=checkbox],input[type=radio]) {accent-color:#245739}
+html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate #js-donate-form :is(input[type=checkbox],input[type=radio]) {accent-color:#115966}
 html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate #js-donate-form .field-wrapper:not(.show-error) :is(input:not([type=checkbox],[type=radio]),select,textarea) {background-color:#fff!important;color:#293633!important}
 html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate #js-donate-form :is(.custom-amount-wrapper,.custom-amount) {background-color:#fff!important}
 html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate #js-donate-form .amounts button {transition:transform .15s ease!important}
-html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate #js-donate-form .donate-button {border-color:#245739!important}
-html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate #js-donate-form .donate-button[disabled].loading-disabled::after {background-color:#245739!important;color:white!important}
+html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate #js-donate-form .donate-button {border-color:#115966!important}
+html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate #js-donate-form .donate-button[disabled].loading-disabled::after {background-color:#115966!important;color:white!important}
 html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate {
   background:#fff!important;color:#293633!important;
   border-radius:20px!important;
@@ -22,10 +22,10 @@ html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #don
 html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate #js-donate-form[action="/templates/donate.asp"] .description {font:16px/1.55 Inter,Arial,sans-serif!important;color:#40584e!important;max-width:510px;margin:0 auto!important;text-wrap:balance}
 html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate #js-donate-form[action="/templates/donate.asp"] .amounts button, html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate #js-donate-form[action="/templates/donate.asp"] .frequency-toggle {box-shadow:inset 0 0 0 1.5px #52765f!important;background-color:#eef5ef!important}
 html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate #js-donate-form[action="/templates/donate.asp"] .amounts button {color:#20482f!important;font-weight:500!important;border-radius:36px!important;font-size:20px!important;min-height:48px!important}
-html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate #js-donate-form[action="/templates/donate.asp"] .amounts button:is(.selected,:hover), html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate #js-donate-form[action="/templates/donate.asp"] .amounts button:focus-visible, html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate #js-donate-form[action="/templates/donate.asp"] .donate-button {background:#245739!important;color:white!important;box-shadow:none!important}
+html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate #js-donate-form[action="/templates/donate.asp"] .amounts button:is(.selected,:hover), html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate #js-donate-form[action="/templates/donate.asp"] .amounts button:focus-visible, html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate #js-donate-form[action="/templates/donate.asp"] .donate-button {background:#115966!important;color:white!important;box-shadow:none!important}
 html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate #js-donate-form[action="/templates/donate.asp"] .donate-button {font-weight:700!important;min-width:min(100%,240px);border-radius:12px!important;font-size:20px!important}
-html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate #js-donate-form[action="/templates/donate.asp"] .donate-button:hover {background:#173f2c!important}
-html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate #js-donate-form[action="/templates/donate.asp"] .frequency-toggle:before {background-color:#245739!important}
+html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate #js-donate-form[action="/templates/donate.asp"] .donate-button:hover {background:#103f47!important}
+html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate #js-donate-form[action="/templates/donate.asp"] .frequency-toggle:before {background-color:#115966!important}
 html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate #js-donate-form[action="/templates/donate.asp"] .frequency-toggle__label {font-style:normal!important}
 html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate #js-donate-form[action="/templates/donate.asp"] .field-wrapper:not(.checkbox-wrapper,.show-error) :is(input:not([type=hidden],[type=checkbox],[type=radio]),select,textarea) {box-shadow:inset 0 0 0 1.5px #667c73!important;border-radius:10px!important}
 html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate #js-donate-form[action="/templates/donate.asp"] .custom-amount-wrapper {box-shadow:inset 0 0 0 1px #72877e!important;border-radius:10px!important}
@@ -38,7 +38,7 @@ html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #don
 html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate #js-donate-form[action="/templates/donate.asp"] .pay-with {flex-direction:column!important;align-items:stretch!important;height:auto!important;gap:10px}
 html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate #js-donate-form[action="/templates/donate.asp"] .payment-options {gap:6px;width:100%!important;margin:0!important;height:auto!important}
 html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate #js-donate-form[action="/templates/donate.asp"] .payment-options .icon-wrapper {flex:1 1 0!important;min-width:0!important;height:auto!important;min-height:48px!important;margin:0!important;padding:5px!important;box-sizing:border-box!important;align-items:center!important;justify-content:center!important;opacity:1!important;border:1px solid #667c73!important;border-radius:9px!important;background:#fff!important;color:#234134!important;cursor:pointer}
-html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate #js-donate-form[action="/templates/donate.asp"] .payment-options .icon-wrapper:has(input:checked) {background:#245739!important;color:white!important;border-color:#245739!important}
+html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate #js-donate-form[action="/templates/donate.asp"] .payment-options .icon-wrapper:has(input:checked) {background:#115966!important;color:white!important;border-color:#115966!important}
 html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate #js-donate-form[action="/templates/donate.asp"] .payment-options .icon-wrapper :is(i,svg) {display:none!important}
 html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate #js-donate-form[action="/templates/donate.asp"] .payment-options .icon-wrapper .title {position:static!important;visibility:visible!important;opacity:1!important;transform:none!important;background:none!important;color:inherit!important;white-space:normal!important;text-align:center!important;line-height:1.2!important;font-size:14px!important;font-weight:600!important;width:auto!important;height:auto!important;border:none!important;box-shadow:none!important;padding:0!important}
 html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate #js-donate-form[action="/templates/donate.asp"] .payment-options .title:before, html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate #js-donate-form[action="/templates/donate.asp"] .payment-options .title:after {display:none!important}
@@ -57,10 +57,10 @@ html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #don
 html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate.js-donate-section #js-donate-form h1 {font:700 26px/1.2 Inter,Arial,sans-serif!important;color:#115966!important;letter-spacing:-.02em!important;text-wrap:balance;margin:8px auto 18px!important}
 html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate.js-donate-section #js-donate-form .description {font-size:15px!important;line-height:1.45!important}
 html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate.js-donate-section #js-donate-form .monthly-note {color:#233d35!important}
-html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate.js-donate-section #js-donate-form .amounts button:not(:hover,:focus-visible,.selected) {background:#116e77!important;color:white!important;box-shadow:none!important;border:none!important;border-radius:40px!important}
-html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate.js-donate-section #js-donate-form .frequency-toggle {box-shadow:0 1px 5px #193c3233!important;background:#dce8e4!important}
+html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate.js-donate-section #js-donate-form .amounts button:not(:hover,:focus-visible,.selected) {background:#0e6e7b!important;color:white!important;box-shadow:none!important;border:none!important;border-radius:40px!important}
+html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate.js-donate-section #js-donate-form .frequency-toggle {box-shadow:0 1px 5px #193c3233!important;background:#e6e3db!important}
 html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate.js-donate-section #js-donate-form .frequency-toggle:before {background:#fff!important;box-shadow:0 1px 8px #183a3240!important}
-html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate.js-donate-section #js-donate-form .frequency-toggle label:has(input:checked) {color:#104935!important;font-weight:700!important}
+html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate.js-donate-section #js-donate-form .frequency-toggle label:has(input:checked) {color:#115966!important;font-weight:700!important}
 html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate.js-donate-section #js-donate-form .frequency-toggle label:not(:has(input:checked)) {color:#405750!important;font-style:italic!important}
 @media(min-width:960px){
  html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate.js-donate-section.screen-1 {padding-left:min(41%,464px)!important;position:relative!important;margin:32px auto!important}
@@ -170,19 +170,19 @@ html:has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate.j
   html:has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate.js-donate-section.screen-2 #js-donate-form > .screen-2 { animation: none !important; }
 }
 
-/* Use the sage panel to separate borderless controls from their surroundings. */
+/* Use the warm stone panel to separate borderless controls from their surroundings. */
 html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate.js-donate-section:is(.screen-1,.screen-2) {
-  background: #bdcec4 !important;
+  background: #e3dcd0 !important;
 }
 html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate.js-donate-section #js-donate-form[action="/templates/donate.asp"] .amounts button,
 html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate.js-donate-section #js-donate-form[action="/templates/donate.asp"] .payment-options .icon-wrapper {
   border: 0 !important;
-  box-shadow: 0 2px 5px rgb(28 57 45 / 16%) !important;
+  box-shadow: 0 2px 5px rgb(36 43 47 / 16%) !important;
 }
 html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate.js-donate-section #js-donate-form[action="/templates/donate.asp"] .custom-amount-wrapper,
 html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate.js-donate-section #js-donate-form[action="/templates/donate.asp"] .field-wrapper:not(.checkbox-wrapper,.show-error)
     :is(input:not([type=hidden],[type=checkbox],[type=radio]),select,textarea) {
   background: white !important;
   border: 0 !important;
-  box-shadow: 0 2px 5px rgb(28 57 45 / 16%) !important;
+  box-shadow: 0 2px 5px rgb(36 43 47 / 16%) !important;
 }
