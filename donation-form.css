@@ -171,16 +171,16 @@ html:has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate.j
 }
 
 /* Use the sage panel to separate borderless controls from their surroundings. */
-html:has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate.js-donate-section:is(.screen-1,.screen-2) {
+html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate.js-donate-section:is(.screen-1,.screen-2) {
   background: #bdcec4 !important;
 }
-html:has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate.js-donate-section #js-donate-form .amounts button,
-html:has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate.js-donate-section #js-donate-form .payment-options .icon-wrapper {
+html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate.js-donate-section #js-donate-form[action="/templates/donate.asp"] .amounts button,
+html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate.js-donate-section #js-donate-form[action="/templates/donate.asp"] .payment-options .icon-wrapper {
   border: 0 !important;
   box-shadow: 0 2px 5px rgb(28 57 45 / 16%) !important;
 }
-html:has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate.js-donate-section #js-donate-form .custom-amount-wrapper,
-html:has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate.js-donate-section #js-donate-form .field-wrapper:not(.checkbox-wrapper,.show-error)
+html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate.js-donate-section #js-donate-form[action="/templates/donate.asp"] .custom-amount-wrapper,
+html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate.js-donate-section #js-donate-form[action="/templates/donate.asp"] .field-wrapper:not(.checkbox-wrapper,.show-error)
     :is(input:not([type=hidden],[type=checkbox],[type=radio]),select,textarea) {
   background: white !important;
   border: 0 !important;
