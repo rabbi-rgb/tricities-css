@@ -183,7 +183,20 @@ html:has(link[rel="canonical"][href*="/aid/6406028/"]) #BodyContainer form[id="6
 html:has(link[rel="canonical"][href*="/aid/6406028/"]) #BodyContainer form[id="6406028"] #id_8 .form-radio-item:not(:has(#other_8)) :is(label,label span){color:white!important;-webkit-text-fill-color:white!important}
 html:has(link[rel="canonical"][href*="/aid/6406028/"]) #BodyContainer form[id="6406028"] #id_8 .form-radio-item:not(:has(#other_8)):is(:hover,:has(input:checked)){background:#245739!important;box-shadow:inset 0 0 0 2px #123723!important}
 html:has(link[rel="canonical"][href*="/aid/6406028/"]) #BodyContainer form[id="6406028"] #id_8 .form-radio-item:has(#other_8){border:1px solid #72877e!important}
-html:has(link[rel="canonical"][href*="/aid/6406028/"]) #BodyContainer form[id="6406028"] #id_15 {background:#fff!important;border:1px solid #a9bcb4!important}
+html:has(link[rel="canonical"][href*="/aid/6406028/"]) #BodyContainer form[id="6406028"] #id_15 {background:transparent!important;border:none!important}
+html:has(link[rel="canonical"][href*="/aid/6406028/"]) #BodyContainer form[id="6406028"] #id_15 .form-checkbox-item {border:1px solid #91a69e!important;border-radius:10px!important;padding:12px 14px!important}
+html:has(link[rel="canonical"][href*="/aid/6406028/"]) #BodyContainer form[id="6406028"] #id_15 input:not(:checked) {border-color:#59796b!important}
+html:has(link[rel="canonical"][href*="/aid/6406028/"]) #BodyContainer form[id="6406028"] #text_12>div {background:transparent!important}
+html:has(link[rel="canonical"][href*="/aid/6406028/"]) #BodyContainer form[id="6406028"] #id_8 #input_8::placeholder {color:#455d54!important;opacity:1!important;-webkit-text-fill-color:#455d54!important}
+html:has(link[rel="canonical"][href*="/aid/6406028/"]) #BodyContainer form[id="6406028"][data-tc-us-step="2"] :is(input[type=text],input[type=email],input[type=tel],select,textarea):not(:focus) {border-color:#799188!important}
+html:has(link[rel="canonical"][href*="/aid/6406028/"]) #BodyContainer #co_body_container {padding-top:12px!important}
+html:has(link[rel="canonical"][href*="/aid/6406028/"]) #BodyContainer form[id="6406028"] {margin:22px auto!important}
+@media(max-width:767px) {
+ html:has(link[rel="canonical"][href*="/aid/6406028/"]) #BodyContainer form[id="6406028"] #text_12 p {font-size:14px!important;line-height:1.38!important;margin-bottom:10px!important}
+ html:has(link[rel="canonical"][href*="/aid/6406028/"]) #BodyContainer form[id="6406028"] #id_15 label {font-size:14px!important;line-height:1.35!important}
+ html:has(link[rel="canonical"][href*="/aid/6406028/"]) #BodyContainer form[id="6406028"] #id_12 {margin-bottom:10px!important}
+ html:has(link[rel="canonical"][href*="/aid/6406028/"]) #BodyContainer form[id="6406028"] #id_8 .form-radio-item>label {font-size:clamp(12px,3.6vw,15px)!important}
+}
 html:has(link[rel="canonical"][href*="/aid/6406028/"]) #BodyContainer form[id="6406028"] .tc-us-flow-hint {color:#405750!important}
 html:has(link[rel="canonical"][href*="/aid/6406028/"]) #BodyContainer form[id="6406028"] .tc-us-next {background:#245739!important}
 @media(min-width:960px){
