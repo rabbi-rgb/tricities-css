@@ -93,3 +93,76 @@ html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #don
  }
 }
 html:has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate.screen-2 #js-donate-form .amount-wrapper .frequency-toggle label {white-space:nowrap!important}
+
+/* Keep the native giving and checkout steps visually connected. */
+html:has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate.js-donate-section {
+  --tc-donation-photo: url("https://w2.chabad.org/media/images/1324/sOqZ13243323.jpg");
+}
+html:has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate.js-donate-section #js-donate-form .frequency-toggle {
+  isolation: isolate;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  overflow: hidden;
+}
+html:has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate.js-donate-section #js-donate-form .frequency-toggle::before {
+  position: absolute !important;
+  inset: 0 auto 0 0 !important;
+  width: 50% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  transform: translateX(0);
+  transition: transform 220ms ease-out !important;
+  pointer-events: none;
+}
+html:has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate.js-donate-section #js-donate-form .frequency-toggle:has(.monthly input:checked)::before {
+  transform: translateX(100%);
+}
+html:has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate.js-donate-section #js-donate-form .frequency-toggle label {
+  position: relative;
+  z-index: 1;
+  white-space: nowrap;
+}
+html:has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate.js-donate-section.screen-2 {
+  background: #f9fbf9 !important;
+}
+html:has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate.js-donate-section.screen-2 #js-donate-form > .screen-2 {
+  animation: tc-donation-details-in 260ms ease-out both;
+}
+@keyframes tc-donation-details-in {
+  from { opacity: 0.35; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (min-width: 960px) {
+  html:has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate.js-donate-section.screen-2 {
+    max-width: 1080px !important;
+    margin: 32px auto !important;
+    position: relative;
+    isolation: isolate;
+    border-radius: 0 !important;
+  }
+  html:has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate.js-donate-section.screen-2::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--tc-donation-photo) center 40% / cover no-repeat;
+    opacity: .06;
+    animation: tc-donation-photo-recede 300ms ease-out both;
+  }
+}
+@keyframes tc-donation-photo-recede {
+  from { opacity: .15; }
+  to { opacity: .06; }
+}
+
+@media (max-width: 767px) {
+  html:has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate.js-donate-section.screen-2 #tc-us-donate-note { order: 3 !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate.js-donate-section #js-donate-form .frequency-toggle::before { transition: none !important; }
+  html:has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate.js-donate-section.screen-2::before,
+  html:has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate.js-donate-section.screen-2 #js-donate-form > .screen-2 { animation: none !important; }
+}
