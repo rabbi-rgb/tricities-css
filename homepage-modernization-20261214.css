@@ -204,7 +204,10 @@ html body.home #BodyContainer .tc-home-shabbat .tc-home-shabbat-link {
     background-position: 58% 50% !important;
   }
   html body.home #BodyContainer .hp-row-first .cycle-caption:has(.tc-home-welcome) {
-    width: calc(100% - 64px) !important;
+    left: 32px !important;
+    right: 32px !important;
+    transform: none !important;
+    width: auto !important;
   }
   html body.home #BodyContainer .hp-row-first .cycle-caption .tc-home-welcome-actions {
     gap: 4px 14px;
