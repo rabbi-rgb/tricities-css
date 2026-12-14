@@ -24,7 +24,7 @@
     }
   }
 
-  function moveShabbat(row, table) {
+  function moveShabbat(events, table) {
     var widget = table.querySelector('.hp-row.hp_content_wrapper > .g320 > .candlelighting');
     if (!widget || table.querySelector('.tc-home-shabbat')) return;
 
@@ -32,7 +32,7 @@
     var panel = document.createElement('section');
     panel.className = 'tc-home-shabbat';
     panel.setAttribute('aria-label', 'Shabbat and holidays');
-    row.after(panel);
+    events.before(panel);
     panel.append(widget);
     if (!column.children.length) column.remove();
 
@@ -43,11 +43,14 @@
     panel.append(next);
   }
 
-  function addEventsLink(table) {
-    function linkEvents() {
-      var heading = table.querySelector('#injected-upcoming-events-section .injected-featured-events-header');
-      var source = table.querySelector('#injected-upcoming-events-section a.view-all-card');
+  function enhanceEvents(table) {
+    function prepareEvents() {
+      var events = table.querySelector('#injected-upcoming-events-section');
+      if (!events || events.parentElement !== table) return false;
+      var heading = events.querySelector('.injected-featured-events-header');
+      var source = events.querySelector('a.view-all-card');
       if (!heading || !source) return false;
+      moveShabbat(events, table);
       if (!heading.querySelector('.tc-home-all-events')) {
         var link = document.createElement('a');
         link.className = 'tc-home-all-events';
@@ -58,9 +61,9 @@
       return true;
     }
 
-    if (linkEvents()) return;
+    if (prepareEvents()) return;
     var observer = new MutationObserver(function () {
-      if (linkEvents()) observer.disconnect();
+      if (prepareEvents()) observer.disconnect();
     });
     observer.observe(table, {childList: true, subtree: true});
     window.setTimeout(function () { observer.disconnect(); }, 10000);
@@ -73,8 +76,7 @@
 
     var table = row.parentElement;
     updateWelcome(row);
-    moveShabbat(row, table);
-    addEventsLink(table);
+    enhanceEvents(table);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, {once: true});
