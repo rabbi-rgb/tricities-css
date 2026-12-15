@@ -7,7 +7,7 @@ if (document.body?.classList.contains('home')) {
              * Fetches and parses a specific events page URL.
              */
             function fetchEventsHTML(url) {
-                return fetch(url)
+                return fetch(url, { signal: AbortSignal.timeout?.(7000) })
                     .then(response => {
                         if (!response.ok) {
                             throw new Error(`HTTP error! status: ${response.status}`);
@@ -81,7 +81,7 @@ if (document.body?.classList.contains('home')) {
                 const formatDateParam = (d) => encodeURIComponent(`${d.getMonth() + 1}/${d.getDate()}/${d.getFullYear()}`);
 
                 const urls = [
-                    'https://www.jewishtricities.com/templates/events.htm?t=' + new Date().getTime(),
+                    'https://www.jewishtricities.com/templates/events.htm',
                     `https://www.jewishtricities.com/templates/events.asp?tdate=${formatDateParam(nextMonth)}`,
                     `https://www.jewishtricities.com/templates/events.asp?tdate=${formatDateParam(monthAfter)}`
                 ];
@@ -285,6 +285,31 @@ if (document.body?.classList.contains('home')) {
                             }
                         });
 
+                        const mobileNav = document.createElement('div');
+                        mobileNav.className = 'tc-mobile-event-nav';
+
+                        const mobileButtons = [prevButton, nextButton].map((desktopButton, index) => {
+                            const button = desktopButton.cloneNode(true);
+                            button.removeAttribute('class');
+                            button.addEventListener('click', () => {
+                                const gap = parseFloat(getComputedStyle(carouselWrapper).columnGap) || 0;
+                                const step = carouselWrapper.firstElementChild.offsetWidth + gap;
+                                const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+                                carouselContainer.scrollBy({ left: (index === 0 ? -1 : 1) * step, behavior });
+                            });
+                            mobileNav.appendChild(button);
+                            return button;
+                        });
+
+                        const updateMobileButtons = () => {
+                            mobileButtons[0].disabled = carouselContainer.scrollLeft < 2;
+                            mobileButtons[1].disabled = carouselContainer.scrollLeft + carouselContainer.clientWidth >= carouselContainer.scrollWidth - 2;
+                        };
+
+                        carouselContainer.addEventListener('scroll', updateMobileButtons, { passive: true });
+                        window.addEventListener('resize', updateMobileButtons);
+                        eventsSection.appendChild(mobileNav);
+                        window.requestAnimationFrame(updateMobileButtons);
                         window.requestAnimationFrame(updateCarousel);
                         window.addEventListener('resize', updateCarousel);
                     }
@@ -513,6 +538,14 @@ if (document.body?.classList.contains('home')) {
                     .events-carousel-arrow.next { right: 0px; }
 
                     .mobile-swipe-hint { display: none; text-align: center; margin-top: 10px; font-family: 'Inter', sans-serif; color: var(--tc-muted); font-size: 13px; align-items: center; justify-content: center; gap: 8px; }
+
+                    .tc-mobile-event-nav { display: none; }
+
+                    @media (max-width: 600px) {
+                      .tc-mobile-event-nav { display: flex; justify-content: center; gap: 12px; margin-top: 12px; }
+                      .tc-mobile-event-nav button { width: 44px; height: 44px; border-radius: 50%; background: #fff; color: var(--tc-teal-dark); border: 1px solid var(--tc-border); font-size: 18px; }
+                      .tc-mobile-event-nav button:disabled { opacity: .4; }
+                    }
 
                     @media (max-width: 1250px) {
                       .events-carousel-arrow.prev { left: 10px; }
