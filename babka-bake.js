@@ -241,6 +241,9 @@
     else if (isReceiptPage()) enhanceReceipt();
   }
 
+  // Never watch DOM mutations on unrelated pages.
+  if (!isEventPage() && !isReceiptPage()) return;
+
   if (window.__tcBabkaEventV1) {
     window.__tcBabkaEventV1.run();
     return;
