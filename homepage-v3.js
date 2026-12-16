@@ -243,13 +243,16 @@
           const extra = item.querySelector('.more_info a')?.getAttribute('href');
           const url = extra ? new URL(extra, location.origin) : null;
           const safe = url && ['https:', 'http:'].includes(url.protocol);
+          const registrationId = item.querySelector('a[name=facebook]')?.getAttribute('href')
+            ?.match(/^(?:https:)?\/\/www\.facebook\.com\/events\/(\d{5})\/?(?:[?#]|$)/)?.[1];
+          const registration = registrationId ? '/tools/events/register_cdo/eventid/' + registrationId : null;
           const flyer = safe && /\.(png|jpe?g|webp|gif|avif)$/i.test(url.pathname) ? url.href : null;
           return [{
             title,
             date: [date, time].filter(Boolean).join(' · '),
             flyer,
             summary: item.querySelector('.event_info')?.textContent.trim(),
-            link: safe && !flyer ? url.href : knownRegistrationPages.get(title.toLowerCase()) || dayLink
+            link: safe && !flyer ? url.href : registration || knownRegistrationPages.get(title.toLowerCase()) || dayLink
           }];
         });
       }).slice(0, 5);
