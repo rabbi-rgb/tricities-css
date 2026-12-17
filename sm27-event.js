@@ -1,16 +1,12 @@
-/* SM27 — draft: native ChabadOne reservation form remains the source of truth. */
+/* SM27 event presentation and suggested contributions for the native reservation form. */
 (function () {
   'use strict';
   var id = '24537';
-  if (!/^\d+$/.test(id)) return;
   var path = location.pathname;
   var match = path.match(/^\/tools\/events\/register_cdo\/eventid\/(\d+)(?:\/|$)/i);
   var found = match ? match[1] : (/^\/tools\/events\/register\.asp$/i.test(path) ? new URLSearchParams(location.search).get('eventid') : '');
   if (found !== id) return;
-  var image;
-  try {
-    image = new URL('https://rabbi-rgb.github.io/tricities-css/sm27-flyer.webp');
-  } catch (_) { return; }
+  var flyer = 'https://rabbi-rgb.github.io/tricities-css/sm27-flyer.webp';
   function run() {
     var page = document.getElementById('RegisterSinglePage');
     var performances = document.getElementById('Performances');
@@ -19,11 +15,31 @@
     var section = document.createElement('section');
     section.id = 'tcSm27Intro';
     section.setAttribute('aria-labelledby', 'tcSm27Title');
-    section.innerHTML = '<div class="tc-sm27-hero"><div class="tc-sm27-copy"><p class="tc-sm27-kicker">The Chevra · Men’s Event</p><h1 id="tcSm27Title">Smoked Meat <em>Winter Social</em></h1><p class="tc-sm27-lede">Join us for an evening of smoked meat, Scotch and good company.</p><a class="tc-sm27-cta" href="#Performances">Reserve your place</a></div><div class="tc-sm27-media"><img alt="Smoked Meat Winter Social poster featuring smoked brisket and Scotch"></div></div><div class="tc-sm27-details"><div><span>When</span><strong>Thursday, January 7, 2027<br>7:00 PM</strong></div><div><span>Where</span><strong>Coquitlam</strong></div><div><span>Suggested donation</span><strong>$25 CAD<br>Choose your contribution</strong></div></div>';
-    section.querySelector('img').src = image.href;
+    section.innerHTML = '<div class="tc-sm27-hero"><div class="tc-sm27-copy"><p class="tc-sm27-kicker">The Chevra · Men’s Event</p><h1 id="tcSm27Title">Smoked Meat <em>Winter Social</em></h1><p class="tc-sm27-lede">Join us for an evening of smoked meat, Scotch and good company.</p><a class="tc-sm27-cta" href="#Performances">Reserve your place</a></div><div class="tc-sm27-media"><img alt="Sliced smoked brisket and a glass of Scotch"></div></div><div class="tc-sm27-details"><div><span>When</span><strong>Thursday, January 7, 2027<br>7:00 PM</strong></div><div><span>Where</span><strong>Coquitlam</strong><br><a class="tc-sm27-flyer" target="_blank" rel="noopener">View event flyer</a></div><div><span>Suggested donation</span><strong>$25 CAD per person<br>Choose your contribution</strong></div></div>';
+    section.querySelector('img').src = flyer;
+    section.querySelector('.tc-sm27-flyer').href = flyer;
+    var calendar = page.querySelector('#ICalDownload');
+    if (calendar) {
+      var date = section.querySelector('.tc-sm27-details > div');
+      calendar.textContent = 'Add to calendar';
+      date.append(document.createElement('br'), calendar);
+    }
     page.prepend(section);
     document.body.classList.add('tc-sm27-event');
-    // Do not hide native header, controls, donation or payment fields until live DOM review.
+    var title = performances.querySelector(':scope > .title > .bold');
+    var help = performances.querySelector(':scope > .regular');
+    if (title) title.textContent = 'Reserve your place';
+    if (help) help.textContent = 'Choose how many guests are coming.';
+    var category = page.querySelector('#performance_33226_priceCategory');
+    var quantity = page.querySelector('#performance_33226_quantityOfAttendees');
+    if (category) {
+      category.setAttribute('aria-label', 'Ticket type');
+      category.previousElementSibling.textContent = 'Ticket type';
+    }
+    if (quantity) {
+      quantity.setAttribute('aria-label', 'Number of guests');
+      quantity.previousElementSibling.textContent = 'Number of guests';
+    }
   }
   var selectedRate = null, lastValue = null, observedPage = null, observer = null, pending = false, didSetDefault = false, listenedPages = new WeakSet();
   function sameAmount(value, expected) { return expected !== null && value.trim() !== '' && Number(value) === Number(expected); }
