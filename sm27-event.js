@@ -1,143 +1,459 @@
-/* SM27 event presentation and suggested contributions for the native reservation form. */
+/* Presentation for ChabadOne event 24537. Native controls and validation own the booking. */
 (function () {
   'use strict';
-  var id = '24537';
-  var path = location.pathname;
-  var match = path.match(/^\/tools\/events\/register_cdo\/eventid\/(\d+)(?:\/|$)/i);
-  var found = match ? match[1] : (/^\/tools\/events\/register\.asp$/i.test(path) ? new URLSearchParams(location.search).get('eventid') : '');
-  if (found !== id) return;
-  var flyer = 'https://rabbi-rgb.github.io/tricities-css/sm27-flyer.webp';
-  function run() {
-    var page = document.getElementById('RegisterSinglePage');
-    var performances = document.getElementById('Performances');
-    if (!page || !performances || !page.contains(performances) || page.classList.contains('view_receipt')) return;
-    if (document.getElementById('tcSm27Intro')) return;
-    var section = document.createElement('section');
+
+  const route = location.pathname.match(/^\/tools\/events\/register_cdo\/eventid\/(\d+)(?:\/|$)/i);
+  const eventId = route ? route[1] : /^\/tools\/events\/register\.asp$/i.test(location.pathname)
+    ? new URLSearchParams(location.search).get('eventid') : null;
+  if (eventId !== '24537') return;
+
+  const flyer = 'https://rabbi-rgb.github.io/tricities-css/sm27-flyer.webp';
+  const guestField = 'input[id^="reservation_res"][id$="_firstName"]';
+  const donationField = '#TotalDonation[name="donation"]';
+  const states = new WeakMap();
+  const number = new Intl.NumberFormat('en-CA', { maximumFractionDigits: 2 });
+  const dollars = amount => '$' + number.format(amount);
+  const shown = el => el && !el.disabled && el.getClientRects().length > 0;
+
+  function text(el, value) {
+    if (el && el.textContent !== value) el.textContent = value;
+  }
+
+  function attribute(el, name, value) {
+    if (el && el.getAttribute(name) !== value) el.setAttribute(name, value);
+  }
+
+  function guests(page) {
+    return Array.from(page.querySelectorAll(guestField)).filter(shown);
+  }
+
+  function nativeRow(field) {
+    return field?.closest('.small_vertical_padding') || null;
+  }
+
+  function rowLabel(field, caption) {
+    if (!field) return;
+    const row = nativeRow(field);
+    const label = row?.querySelector(':scope > .label');
+    row?.classList.add('sm27-field-row');
+    if (caption) text(label, caption);
+    if (label && field.id) {
+      label.id = field.id + '-sm27-label';
+      attribute(field, 'aria-labelledby', label.id);
+    }
+    if (row?.classList.contains('required')) attribute(field, 'aria-required', 'true');
+  }
+
+  function hero(page, performances) {
+    if (page.querySelector('#tcSm27Intro')) return;
+    const section = document.createElement('section');
     section.id = 'tcSm27Intro';
     section.setAttribute('aria-labelledby', 'tcSm27Title');
-    section.innerHTML = '<div class="tc-sm27-hero"><div class="tc-sm27-copy"><p class="tc-sm27-kicker">The Chevra · Men’s Event</p><h1 id="tcSm27Title">Smoked Meat <em>Winter Social</em></h1><p class="tc-sm27-lede">Join us for an evening of smoked meat, Scotch and good company.</p><a class="tc-sm27-cta" href="#Performances">Reserve your place</a></div><div class="tc-sm27-media"><img alt="Sliced smoked brisket and a glass of Scotch"></div></div><div class="tc-sm27-details"><div><span>When</span><strong>Thursday, January 7, 2027<br>7:00 PM</strong></div><div><span>Where</span><strong>Coquitlam</strong><br><a class="tc-sm27-flyer" target="_blank" rel="noopener">View event flyer</a></div><div><span>Suggested donation</span><strong>$25 CAD per person<br>Choose your contribution</strong></div></div>';
+    section.innerHTML = `<div class="tc-sm27-hero">
+      <div class="tc-sm27-copy">
+        <p class="tc-sm27-kicker">The Chevra · Men’s Event</p>
+        <h1 id="tcSm27Title">Smoked Meat <em>Winter Social</em></h1>
+        <p class="sm27-when">Thursday, Jan 7 · 7 PM · Coquitlam</p>
+        <p class="sm27-suggested">Suggested contribution: $25 CAD per guest</p>
+        <a class="tc-sm27-cta" href="#Performances">Reserve your spot</a>
+        <p class="tc-sm27-lede">Join us for an evening of smoked meat, Scotch and good company.</p>
+      </div>
+      <div class="tc-sm27-media"><img alt="Sliced smoked brisket and a glass of Scotch"></div>
+    </div>`;
     section.querySelector('img').src = flyer;
-    section.querySelector('.tc-sm27-flyer').href = flyer;
-    var calendar = page.querySelector('#ICalDownload');
+    const calendar = page.querySelector('#ICalDownload');
     if (calendar) {
-      var date = section.querySelector('.tc-sm27-details > div');
-      calendar.textContent = 'Add to calendar';
-      date.append(document.createElement('br'), calendar);
+      text(calendar, 'Add to calendar');
+      section.querySelector('.tc-sm27-copy').append(calendar);
     }
+    performances.tabIndex = -1;
+    section.querySelector('.tc-sm27-cta').addEventListener('click', () => {
+      performances.focus({ preventScroll: true });
+    });
     page.prepend(section);
-    document.body.classList.add('tc-sm27-event');
-    var title = performances.querySelector(':scope > .title > .bold');
-    var help = performances.querySelector(':scope > .regular');
-    if (title) title.textContent = 'Reserve your place';
-    if (help) help.textContent = 'Choose how many guests are coming.';
-    var category = page.querySelector('#performance_33226_priceCategory');
-    var quantity = page.querySelector('#performance_33226_quantityOfAttendees');
-    if (category) {
-      category.setAttribute('aria-label', 'Ticket type');
-      category.previousElementSibling.textContent = 'Ticket type';
+    page.classList.add('sm27-cleanup');
+    document.body.classList.add('tc-sm27-event', 'sm27-cleanup-page');
+  }
+
+  function labelGuestField(field, caption) {
+    if (!field) return;
+    if (!field.previousElementSibling?.classList.contains('sm27-guest-label')) {
+      const label = document.createElement('label');
+      label.className = 'sm27-guest-label';
+      label.htmlFor = field.id;
+      label.textContent = caption;
+      field.before(label);
     }
+    field.parentElement.classList.add('sm27-guest-field');
+    attribute(field, 'aria-required', 'true');
+  }
+
+  function updateGuests(page, inputs) {
+    const section = page.querySelector('#Performances');
+    text(section.querySelector(':scope > .title > .bold'), 'Guests');
+    const help = section.querySelector(':scope > .regular');
+    if (help) help.classList.toggle('sm27-hidden', inputs.length > 0);
+    text(help, 'Choose the number of guests in your booking.');
+    const category = page.querySelector('#performance_33226_priceCategory');
+    const hasOneAdult = category && [...category.options].filter(option => !option.disabled && option.value).length === 1
+      && category.selectedOptions[0]?.textContent.trim() === 'Adult';
+    const reservationList = page.querySelector('#performance_33226_reservations');
+    if (reservationList) reservationList.classList.toggle('sm27-single-category', Boolean(hasOneAdult));
+
+    const quantity = page.querySelector('#performance_33226_quantityOfAttendees');
     if (quantity) {
-      quantity.setAttribute('aria-label', 'Number of guests');
-      quantity.previousElementSibling.textContent = 'Number of guests';
+      text(quantity.previousElementSibling, 'Number of guests');
+      attribute(quantity, 'aria-label', 'Number of guests');
     }
+    const addButton = page.querySelector('#performance_33226_addAttendeeButton');
+    text(addButton?.querySelector('span') || addButton, inputs.length ? 'Add guests' : 'Continue to guest details');
+    const more = page.querySelector('#performance_33226_additionalsToggle .toggle_message');
+    if (more && !more.classList.contains('sm27-more')) {
+      more.classList.add('sm27-more');
+      more.setAttribute('role', 'button');
+      more.tabIndex = 0;
+      more.replaceChildren('Add another guest');
+      more.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          more.click();
+        }
+      });
+    }
+
+    inputs.forEach((first, i) => {
+      const guest = first.closest('.reservation');
+      if (!guest) return;
+      const last = guest.querySelector('input[id$="_lastName"]');
+      const index = guest.querySelector('[id$="_index"]');
+      const remove = guest.querySelector('button.remove_reservation');
+      const details = first.parentElement.parentElement;
+      details.classList.add('sm27-guest-row');
+      if (index && !index.querySelector('.sm27-guest-prefix')) {
+        const prefix = document.createElement('span');
+        prefix.className = 'sm27-guest-prefix';
+        prefix.textContent = 'Guest ';
+        index.prepend(prefix);
+      }
+      if (index && !index.textContent.startsWith('Guest ')) text(index, 'Guest ' + (i + 1));
+      labelGuestField(first, 'First name');
+      labelGuestField(last, 'Last name');
+      if (remove) {
+        remove.parentElement.classList.add('sm27-remove-wrap');
+        attribute(remove, 'aria-label', 'Remove guest ' + (i + 1));
+        text(remove, 'Remove');
+      }
+    });
   }
-  var selectedRate = null, lastValue = null, observedPage = null, observer = null, pending = false, didSetDefault = false, listenedPages = new WeakSet();
-  function sameAmount(value, expected) { return expected !== null && value.trim() !== '' && Number(value) === Number(expected); }
-  function countGuests(page) {
-    return Math.max(1, Array.from(page.querySelectorAll('input[id^="reservation_res"][id$="_firstName"]')).filter(function (el) {
-      return !el.disabled && el.getClientRects().length > 0;
-    }).length);
+
+  function validAmount(value) {
+    return /^\d+(?:\.\d{0,2})?$|^\.\d{1,2}$/.test(value.trim()) && Number.isFinite(Number(value));
   }
-  function choose(input, amount) {
-    lastValue = String(amount);
-    input.value = lastValue;
-    input.dispatchEvent(new Event('input', {bubbles:true}));
+
+  function sameAmount(value, expected) {
+    return expected !== null && value.trim() !== '' && Number(value) === Number(expected);
   }
-  function updateGift() {
-    var page = document.getElementById('RegisterSinglePage');
-    if (!page) return;
-    var group = page.querySelector('#tcSm27GiftChoices');
-    var input = page.querySelector('#TotalDonation[name="donation"]');
-    if (page.classList.contains('view_receipt') || !input || input.disabled || !input.getClientRects().length) {
+
+  function choose(state, field, amount) {
+    state.last = String(amount);
+    field.value = state.last;
+    field.dispatchEvent(new Event('input', { bubbles: true }));
+  }
+
+  function updateGift(page, state, count) {
+    const field = page.querySelector(donationField);
+    let group = page.querySelector('#tcSm27GiftChoices');
+    if (!shown(field)) {
       if (group && !group.hidden) group.hidden = true;
       return;
     }
-    var row = input.parentElement.parentElement;
-    if (group && group.hidden) group.hidden = false;
-    if (!group) {
+
+    const row = field.parentElement.parentElement;
+    if (!group || group.nextElementSibling !== row) {
+      if (group) group.remove();
       group = document.createElement('div');
       group.id = 'tcSm27GiftChoices';
-      group.setAttribute('role','group');
-      group.setAttribute('aria-label','Choose your contribution');
-      group.innerHTML = '<p><strong>Choose your contribution</strong></p><p>Suggested donation: $25 per person. Any amount is welcome.</p><div class="tc-sm27-gift-buttons"><button type="button" data-rate="25" aria-pressed="false">$25 per person (suggested)</button><button type="button" data-rate="36" aria-pressed="false">$36 per person</button><button type="button" data-rate="50" aria-pressed="false">$50 per person</button><button type="button" data-rate="custom" aria-pressed="false">Own amount</button></div>';
+      group.setAttribute('role', 'group');
+      group.setAttribute('aria-labelledby', 'sm27ContribTitle');
+      group.innerHTML = `<h2 id="sm27ContribTitle">Your contribution (CAD)</h2>
+        <div class="tc-sm27-gift-buttons">
+          <button type="button" data-rate="25" aria-pressed="false">$25 / guest (suggested)</button>
+          <button type="button" data-rate="36" aria-pressed="false">$36 / guest</button>
+          <button type="button" data-rate="50" aria-pressed="false">$50 / guest</button>
+          <button type="button" data-rate="custom" aria-pressed="false">Custom amount</button>
+        </div>
+        <p class="sm27-amount-summary" aria-live="polite" aria-atomic="true"></p>`;
       row.before(group);
-      group.addEventListener('click', function (event) {
-        var btn = event.target.closest('button[data-rate]');
-        if (!btn) return;
-        var field = page.querySelector('#TotalDonation[name="donation"]');
-        if (!field || !field.getClientRects().length) return;
-        if (btn.dataset.rate === 'custom') {
-          selectedRate = null;
-          lastValue = null;
+      row.classList.add('sm27-donation-row');
+      const label = row.querySelector(':scope > .label');
+      if (label) {
+        label.id = 'sm27CustomTotalLabel';
+        text(label, 'Custom total (CAD)');
+        attribute(field, 'aria-labelledby', label.id);
+      } else {
+        attribute(field, 'aria-label', 'Custom total (CAD)');
+      }
+      for (const child of field.parentElement.children) {
+        if (child !== field && /thank you/i.test(child.textContent)) child.classList.add('sm27-hidden');
+      }
+    }
+    if (group.hidden) group.hidden = false;
+
+    if (!state.didDefault) {
+      state.didDefault = true;
+      if (field.value.trim() === '') {
+        state.rate = 25;
+        choose(state, field, 25 * count);
+      }
+    }
+    if (state.rate !== null && sameAmount(field.value, state.last)) {
+      const amount = state.rate * count;
+      if (String(amount) !== state.last) choose(state, field, amount);
+    } else if (!sameAmount(field.value, state.last)) {
+      state.rate = null;
+      state.last = null;
+    }
+
+    for (const button of group.querySelectorAll('button[data-rate]')) {
+      const active = state.rate === null ? button.dataset.rate === 'custom' : Number(button.dataset.rate) === state.rate;
+      attribute(button, 'aria-pressed', String(active));
+    }
+    const guestText = count + (count === 1 ? ' guest' : ' guests');
+    const total = validAmount(field.value) ? dollars(Number(field.value)) + ' CAD' : '';
+    const description = state.rate !== null
+      ? guestText + ' × ' + dollars(state.rate) + ' = ' + total
+      : total ? 'Custom total: ' + total : 'Enter a total for your booking.';
+    text(group.querySelector('.sm27-amount-summary'), description);
+  }
+
+  function updateContact(page) {
+    const contact = page.querySelector('#ReserversInformation');
+    if (!contact) return;
+    text(contact.querySelector('.title > .bold'), 'Booking contact');
+    const fields = {
+      ReserversFirstName: 'First name', ReserversLastName: 'Last name', ReserversEmailAddress: 'Email',
+      ReserversBillingAddress1: 'Billing address', ReserversBillingCity: 'City',
+      ReserversBillingState: 'Province or state', ReserversBillingPostCode: 'Postal code',
+      ReserversCountry: 'Country', ReserversPhone: 'Phone number'
+    };
+    if (contact.querySelector('#ReserversCountry')?.selectedOptions[0]?.textContent.trim() === 'Canada') {
+      fields.ReserversBillingState = 'Province';
+    }
+    for (const [id, label] of Object.entries(fields)) rowLabel(contact.querySelector('#' + id), label);
+    const titleRow = nativeRow(contact.querySelector('#ReserversTitle'));
+    if (titleRow && !titleRow.classList.contains('required') && !titleRow.querySelector('select').required) {
+      titleRow.classList.add('sm27-hidden');
+    }
+    const email = contact.querySelector('#ReserversEmailAddress');
+    const help = email?.parentElement.querySelector('.small .g240 > div');
+    if (help) {
+      help.id = 'sm27EmailHelp';
+      text(help, 'We’ll send your confirmation here.');
+      attribute(email, 'aria-describedby', help.id);
+    }
+    const optIn = contact.querySelector('#ReserversOptIn');
+    const optInRow = nativeRow(optIn);
+    if (optInRow && !optInRow.classList.contains('sm27-newsletter')) {
+      optInRow.classList.add('sm27-newsletter');
+      const title = document.createElement('p');
+      title.className = 'sm27-newsletter-title';
+      title.textContent = 'Newsletter (optional)';
+      optInRow.prepend(title);
+    }
+  }
+
+  function updatePayment(page) {
+    const payment = page.querySelector('#Payment');
+    const method = payment?.querySelector('#PaymentMethod');
+    if (!method) return;
+    text(payment.querySelector('.title > .bold'), 'Payment');
+    rowLabel(method, 'Payment method');
+    const bank = [...method.options].find(option => option.value === 'Bank Transfer');
+    if (bank) text(bank, 'E-transfer');
+    const nativeNote = payment.querySelector('.small_bottom_padding.regular');
+    let transfer = payment.querySelector('#sm27Transfer');
+    if (!transfer && nativeNote) {
+      const email = nativeNote.textContent.match(/E-Transfer\s+send\s+to\s+([\w.+-]+@[\w.-]+\.[a-z]{2,})/i)?.[1];
+      if (email) {
+        transfer = document.createElement('p');
+        transfer.id = 'sm27Transfer';
+        transfer.append('Send your e-transfer to ');
+        const link = document.createElement('a');
+        link.href = 'mailto:' + email;
+        link.textContent = email;
+        transfer.append(link, '.');
+        nativeRow(method)?.after(transfer);
+        nativeNote.classList.add('sm27-hidden');
+      }
+    }
+    if (transfer) transfer.hidden = method.value !== 'Bank Transfer';
+
+    const paymentLabels = {
+      PaymentCreditCardType: 'Credit card type', PaymentCreditCardNumber: 'Card number',
+      PaymentCardExpirationMonth: 'Expiration date', PaymentCardCode: 'Security code',
+      PaymentComments: 'Comments'
+    };
+    for (const [id, label] of Object.entries(paymentLabels)) rowLabel(payment.querySelector('#' + id), label);
+    attribute(payment.querySelector('#PaymentCardExpirationMonth'), 'aria-label', 'Expiration month');
+    attribute(payment.querySelector('#PaymentCardExpirationYear'), 'aria-label', 'Expiration year');
+    const month = payment.querySelector('#PaymentCardExpirationMonth');
+    if (month?.hasAttribute('aria-labelledby')) month.removeAttribute('aria-labelledby');
+  }
+
+  function updateOrder(page, guestCount) {
+    const button = page.querySelector('#SubmitButton');
+    if (!button) return;
+    text(button.querySelector('span') || button, 'Complete reservation');
+    const totals = page.querySelector('#Totals');
+    const subtotal = totals?.firstElementChild;
+    if (subtotal) {
+      const label = subtotal.querySelector('.float_left')?.textContent.trim();
+      const amount = subtotal.querySelector('.float_right')?.textContent.replace(/[^\d.]/g, '');
+      subtotal.classList.toggle('sm27-hidden', Boolean(label?.startsWith('Subtotal') && amount && Number(amount) === 0));
+    }
+    const total = totals?.lastElementChild?.querySelector('.float_right')?.textContent.trim();
+    const wrapper = page.querySelector('#SubmitButton_wrapper');
+    if (!wrapper || !total || !guestCount) return;
+    let summary = page.querySelector('#sm27OrderTotal');
+    if (!summary) {
+      summary = document.createElement('p');
+      summary.id = 'sm27OrderTotal';
+      wrapper.before(summary);
+    }
+    text(summary, guestCount + (guestCount === 1 ? ' guest · ' : ' guests · ') + total.replace(/\s+/g, '') + ' CAD');
+  }
+
+  function validation(page, inputs, state) {
+    const notice = page.querySelector('#ValidationNotice');
+    const message = shown(notice) ? notice.textContent : '';
+    const guest = message.match(/(first|last) name for reservation #\s*(\d+)/i);
+    let field, error;
+    if (guest) {
+      const index = Number(guest[2]);
+      field = inputs[index - 1];
+      const part = guest[1].toLowerCase();
+      if (part === 'last') field = field?.closest('.reservation')?.querySelector('input[id$="_lastName"]');
+      if (field && !field.value.trim()) error = 'Enter Guest ' + index + '’s ' + part + ' name.';
+    } else {
+      const contactErrors = [
+        [/please specify first name|enter your first name/i, '#ReserversFirstName', 'Enter the booking contact’s first name.'],
+        [/please specify last name|enter your last name/i, '#ReserversLastName', 'Enter the booking contact’s last name.'],
+        [/valid e.?mail|specify (?:an? )?e.?mail/i, '#ReserversEmailAddress', 'Enter a valid email address.']
+      ];
+      const match = contactErrors.find(([pattern]) => pattern.test(message));
+      if (match) {
+        field = page.querySelector(match[1]);
+        error = match[2];
+      }
+    }
+    const inlineId = 'sm27FieldError';
+    const prior = page.querySelector('#' + inlineId);
+    if (prior && (!error || prior.parentElement !== field?.parentElement)) {
+      const previousInput = prior.previousElementSibling;
+      if (previousInput) {
+        previousInput.removeAttribute('aria-invalid');
+        const ids = (previousInput.getAttribute('aria-describedby') || '').split(/\s+/).filter(id => id && id !== inlineId);
+        if (ids.length) previousInput.setAttribute('aria-describedby', ids.join(' '));
+        else previousInput.removeAttribute('aria-describedby');
+      }
+      prior.remove();
+    }
+    if (shown(field) && error && (state.attempted || state.touched.has(field))) {
+      let inline = page.querySelector('#' + inlineId);
+      if (!inline) {
+        inline = document.createElement('div');
+        inline.id = inlineId;
+        inline.className = 'sm27-error';
+        field.after(inline);
+      }
+      text(inline, error);
+      attribute(field, 'aria-invalid', 'true');
+      const descriptions = new Set((field.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean));
+      descriptions.add(inlineId);
+      attribute(field, 'aria-describedby', [...descriptions].join(' '));
+      if (state.focusInvalid) field.focus();
+    }
+    state.focusInvalid = false;
+  }
+
+  function refresh(page, state) {
+    if (page.classList.contains('view_receipt')) {
+      page.querySelector('#tcSm27Intro')?.remove();
+      page.classList.remove('sm27-cleanup');
+      document.body.classList.remove('tc-sm27-event', 'sm27-cleanup-page');
+      return;
+    }
+    const performances = page.querySelector('#Performances');
+    if (!performances) return;
+    hero(page, performances);
+    const inputs = guests(page);
+    updateGuests(page, inputs);
+    updateGift(page, state, Math.max(1, inputs.length));
+    updateContact(page);
+    updatePayment(page);
+    updateOrder(page, inputs.length);
+    validation(page, inputs, state);
+  }
+
+  function initialize() {
+    const page = document.getElementById('RegisterSinglePage');
+    if (!page || page.classList.contains('view_receipt') || !page.querySelector('#Performances') || states.has(page)) return;
+    const state = { rate: null, last: null, didDefault: false, scheduled: false, touched: new WeakSet() };
+    states.set(page, state);
+    const schedule = () => {
+      if (state.scheduled) return;
+      state.scheduled = true;
+      requestAnimationFrame(() => {
+        state.scheduled = false;
+        refresh(page, state);
+      });
+    };
+    page.addEventListener('click', event => {
+      const button = event.target.closest('#tcSm27GiftChoices button[data-rate]');
+      const field = page.querySelector(donationField);
+      if (button && shown(field)) {
+        if (button.dataset.rate === 'custom') {
+          state.rate = null;
+          state.last = null;
           field.focus();
         } else {
-          selectedRate = Number(btn.dataset.rate);
-          choose(field, selectedRate * countGuests(page));
+          state.rate = Number(button.dataset.rate);
+          choose(state, field, state.rate * Math.max(1, guests(page).length));
         }
-        paint(group);
-      });
-      if (!listenedPages.has(page)) {
-        listenedPages.add(page);
-        page.addEventListener('input', function (event) {
-          if (event.target.id === 'TotalDonation' && !sameAmount(event.target.value, lastValue)) {
-            selectedRate = null;
-            lastValue = null;
-            var liveGroup = page.querySelector('#tcSm27GiftChoices');
-            if (liveGroup) paint(liveGroup);
-          }
-        });
+        updateGift(page, state, Math.max(1, guests(page).length));
       }
-      // Do not replace a contribution restored by native navigation/autofill.
-      if (!didSetDefault) {
-        didSetDefault = true;
-        if (input.value.trim() === '') {
-          selectedRate = 25;
-          choose(input, 25 * countGuests(page));
-        }
+      if (event.target.closest('#SubmitButton')) {
+        state.attempted = true;
+        state.focusInvalid = true;
+        schedule();
       }
-    }
-    if (selectedRate !== null && sameAmount(input.value, lastValue)) {
-      var amount = selectedRate * countGuests(page);
-      if (String(amount) !== lastValue) choose(input, amount);
-    } else if (!sameAmount(input.value, lastValue)) {
-      selectedRate = null;
-      lastValue = null;
-    }
-    paint(group);
-  }
-  function paint(group) {
-    Array.from(group.querySelectorAll('button[data-rate]')).forEach(function (btn) {
-      var active = selectedRate === null ? btn.dataset.rate === 'custom' : Number(btn.dataset.rate) === selectedRate;
-      var value = active ? 'true' : 'false';
-      if (btn.getAttribute('aria-pressed') !== value) btn.setAttribute('aria-pressed', value);
+    }, true);
+    page.addEventListener('invalid', event => {
+      state.touched.add(event.target);
+      state.attempted = true;
+      state.focusInvalid = true;
+      schedule();
+    }, true);
+    page.addEventListener('focusout', event => {
+      if (event.target.matches('input,select')) state.touched.add(event.target);
+      schedule();
+    });
+    page.addEventListener('input', event => {
+      if (event.target.matches(donationField) && !sameAmount(event.target.value, state.last)) {
+        state.rate = null;
+        state.last = null;
+      }
+      schedule();
+    });
+    page.addEventListener('change', schedule);
+    refresh(page, state);
+    new MutationObserver(schedule).observe(page, {
+      subtree: true, childList: true, characterData: true, attributes: true,
+      attributeFilter: ['class', 'style', 'hidden', 'disabled']
     });
   }
-  function initialize() {
-    run();
-    var page = document.getElementById('RegisterSinglePage');
-    if (!page || page.classList.contains('view_receipt')) return;
-    updateGift();
-    if (page !== observedPage) {
-      if (observer) observer.disconnect();
-      observedPage = page;
-      observer = new MutationObserver(function () {
-        if (pending) return;
-        pending = true;
-        requestAnimationFrame(function () { pending = false; updateGift(); });
-      });
-      observer.observe(page, {subtree:true,childList:true,attributes:true,attributeFilter:['class','style','hidden','disabled']});
-    }
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initialize, {once:true}); else initialize();
-  window.addEventListener('load', initialize, {once:true});
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initialize, { once: true });
+  else initialize();
+  window.addEventListener('load', initialize, { once: true });
 })();
