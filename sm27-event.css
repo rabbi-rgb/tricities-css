@@ -121,6 +121,7 @@ body.tc-sm27-event #tcSm27Intro .tc-sm27-media img {
   bottom: 0;
   display: block;
   width: 191%;
+  transform: translateY(13%);
   max-width: none;
   height: auto;
 }
@@ -235,10 +236,6 @@ body.tc-sm27-event #performance_33226_additionalsToggle select {
 
 body.tc-sm27-event #performance_33226_additionalsToggle .toggle_options > .inline_block.large_left_padding {
   padding-left: 0;
-}
-
-body.tc-sm27-event #performance_33226_additionalsToggle .toggle_options > .inline_block.large_left_padding:has(#performance_33226_pricingNotes:empty) {
-  display: none;
 }
 
 body.tc-sm27-event #performance_33226_addAttendeeButton {
