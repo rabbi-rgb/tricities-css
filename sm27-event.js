@@ -58,7 +58,7 @@
         <p class="sm27-when">Thursday, Jan 7 · 7 PM · Coquitlam</p>
         <p class="sm27-suggested">Suggested contribution: $25 CAD per guest</p>
         <a class="tc-sm27-cta" href="#Performances">Reserve your spot</a>
-        <p class="tc-sm27-lede">Join us for an evening of smoked meat, Scotch and good company.</p>
+        <p class="tc-sm27-lede">Smoked meat, Scotch, and a seat at the table. Come hungry.</p>
       </div>
       <div class="tc-sm27-media"><img alt="Smoked brisket on a wooden cutting board"></div>
     </div>`;
@@ -102,10 +102,10 @@
 
   function updateGuests(page, inputs) {
     const section = page.querySelector('#Performances');
-    text(section.querySelector(':scope > .title > .bold'), 'Guests');
+    text(section.querySelector(':scope > .title > .bold'), 'Your info');
     const help = section.querySelector(':scope > .regular');
     if (help) help.classList.toggle('sm27-hidden', inputs.length > 0);
-    text(help, 'Choose the number of guests in your booking.');
+    text(help, 'Just you, or bringing someone along?');
     const category = page.querySelector('#performance_33226_priceCategory');
     const eligibleCategories = category ? [...category.options].filter(option => !option.disabled && option.value) : [];
     const hasOneAdult = category && !category.disabled && eligibleCategories.length === 1
@@ -156,13 +156,16 @@
       details.classList.toggle('sm27-guest-row', true);
       const price = details.querySelector('.price-display');
       if (price) price.classList.toggle('sm27-hidden', /^Free$/i.test(price.textContent.trim()));
-      if (index && !index.querySelector('.sm27-guest-prefix')) {
-        const prefix = document.createElement('span');
-        prefix.className = 'sm27-guest-prefix';
-        prefix.textContent = 'Guest ';
-        index.prepend(prefix);
+      if (index) {
+        let heading = details.querySelector('.sm27-guest-title');
+        if (!heading) {
+          heading = document.createElement('div');
+          heading.className = 'sm27-guest-title';
+          index.after(heading);
+        }
+        index.classList.toggle('sm27-hidden', true);
+        text(heading, i === 0 ? 'Your name' : 'Guest ' + (i + 1));
       }
-      if (index && !index.textContent.startsWith('Guest ')) text(index, 'Guest ' + (i + 1));
       labelGuestField(first, 'First name');
       labelGuestField(last, 'Last name');
       if (remove) {
@@ -258,7 +261,14 @@
   function updateContact(page) {
     const contact = page.querySelector('#ReserversInformation');
     if (!contact) return;
-    text(contact.querySelector('.title > .bold'), 'Your info');
+    const title = contact.querySelector('.title');
+    text(title?.querySelector('.bold'), 'Your info');
+    const contribution = page.querySelector('#Summary');
+    if (contribution && contribution.parentElement === contact.parentElement) {
+      if (!(contact.compareDocumentPosition(contribution) & Node.DOCUMENT_POSITION_FOLLOWING)) contribution.before(contact);
+      contact.classList.toggle('sm27-info-continuation', true);
+      title?.classList.toggle('sm27-hidden', true);
+    }
     const fields = {
       ReserversFirstName: 'First name', ReserversLastName: 'Last name', ReserversEmailAddress: 'Email',
       ReserversBillingAddress1: 'Billing address', ReserversBillingCity: 'City',
@@ -377,7 +387,7 @@
       field = inputs[index - 1];
       const part = guest[1].toLowerCase();
       if (part === 'last') field = field?.closest('.reservation')?.querySelector('input[id$="_lastName"]');
-      if (field && !field.value.trim()) error = 'Enter Guest ' + index + '’s ' + part + ' name.';
+      if (field && !field.value.trim()) error = index === 1 ? 'Enter your ' + part + ' name.' : 'Enter Guest ' + index + '’s ' + part + ' name.';
     } else {
       const contactErrors = [
         [/please specify first name|enter your first name/i, '#ReserversFirstName', 'Enter the booking contact’s first name.'],

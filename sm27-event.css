@@ -288,7 +288,7 @@ body.sm27-cleanup-page .sm27-cleanup .sm27-guest-row > * {
   padding: 0 !important;
 }
 
-body.sm27-cleanup-page .sm27-cleanup .sm27-guest-row > [id$="_index"] {
+body.sm27-cleanup-page .sm27-cleanup .sm27-guest-row > .sm27-guest-title {
   grid-column: 1 / -1;
   color: var(--sm-ink);
   font-weight: 700;
@@ -387,6 +387,8 @@ body.sm27-cleanup-page .sm27-cleanup .sm27-donation-row {
 }
 
 body.sm27-cleanup-page .sm27-cleanup .sm27-donation-row > .float_left {
+  display: flex;
+  align-items: center;
   position: relative;
   float: none !important;
   max-width: 220px;
@@ -594,4 +596,13 @@ body.sm27-cleanup-page .sm27-cleanup .toggle_options:has(.sm27-category-hidden) 
 
 body.sm27-cleanup-page .sm27-cleanup .sm27-contact-grid .sm27-field-row :is(input:not([type="checkbox"]), select) {
   width: 100% !important;
+}
+
+body.sm27-cleanup-page .sm27-cleanup #Performances:has(.sm27-guest-title) {
+  padding-bottom: 12px;
+}
+
+body.sm27-cleanup-page .sm27-cleanup #SecondaryFormItems > #ReserversInformation.sm27-info-continuation {
+  border-top: 0;
+  padding-top: 8px;
 }
