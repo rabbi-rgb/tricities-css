@@ -155,12 +155,11 @@
       const price = details.querySelector('.price-display');
       if (price) price.classList.toggle('sm27-hidden', /^Free$/i.test(price.textContent.trim()));
       if (index) {
-        let heading = details.querySelector('.sm27-guest-title');
-        if (!heading) {
-          heading = document.createElement('div');
-          heading.className = 'sm27-guest-title';
-          index.after(heading);
-        }
+        const [existing, ...duplicates] = guest.querySelectorAll('.sm27-guest-title');
+        const heading = existing || document.createElement('div');
+        if (!existing) heading.className = 'sm27-guest-title';
+        if (heading.parentElement !== details) details.prepend(heading);
+        for (const duplicate of duplicates) duplicate.remove();
         index.classList.toggle('sm27-hidden', true);
         text(heading, i === 0 ? 'Your name' : 'Guest ' + (i + 1));
       }
@@ -280,7 +279,7 @@
     for (const [id, label] of Object.entries(fields)) rowLabel(contact.querySelector('#' + id), label);
     const titleRow = nativeRow(contact.querySelector('#ReserversTitle'));
     if (titleRow && !titleRow.classList.contains('required') && !titleRow.querySelector('select').required) {
-      titleRow.classList.add('sm27-hidden');
+      titleRow.classList.toggle('sm27-hidden', true);
     }
     const email = contact.querySelector('#ReserversEmailAddress');
     const emailRow = nativeRow(email);
