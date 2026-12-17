@@ -7,9 +7,7 @@
     ? new URLSearchParams(location.search).get('eventid') : null;
   if (eventId !== '24537') return;
 
-  // Brisket photograph by Lex Guerra, used under the Unsplash License.
-  // https://unsplash.com/photos/F7N4cyIhzwo
-  const brisketPhoto = 'https://rabbi-rgb.github.io/tricities-css/sm27-brisket.jpg';
+  const brisketPhoto = 'https://rabbi-rgb.github.io/tricities-css/sm27-brisket-plate.jpg';
   const guestField = 'input[id^="reservation_res"][id$="_firstName"]';
   const donationField = '#TotalDonation[name="donation"]';
   const states = new WeakMap();
@@ -60,7 +58,7 @@
         <a class="tc-sm27-cta" href="#Performances">Reserve your spot</a>
         <p class="tc-sm27-lede">Smoked meat, Scotch, and a seat at the table. Come hungry.</p>
       </div>
-      <div class="tc-sm27-media"><img alt="Smoked brisket on a wooden cutting board"></div>
+      <div class="tc-sm27-media"><img alt="Sliced smoked brisket with pickles on a dark plate"></div>
     </div>`;
     section.querySelector('img').src = brisketPhoto;
     const calendar = page.querySelector('#ICalDownload');
@@ -272,7 +270,7 @@
     const fields = {
       ReserversFirstName: 'First name', ReserversLastName: 'Last name', ReserversEmailAddress: 'Email',
       ReserversBillingAddress1: 'Billing address', ReserversBillingCity: 'City',
-      ReserversBillingState: 'Province or state', ReserversBillingPostCode: 'Postal code',
+      ReserversBillingState: 'Province / state', ReserversBillingPostCode: 'Postal code',
       ReserversCountry: 'Country', ReserversPhone: 'Phone number'
     };
     nativeRow(contact.querySelector('#ReserversFirstName'))?.parentElement.classList.toggle('sm27-contact-grid', true);
@@ -285,6 +283,11 @@
       titleRow.classList.add('sm27-hidden');
     }
     const email = contact.querySelector('#ReserversEmailAddress');
+    const emailRow = nativeRow(email);
+    const phoneRow = nativeRow(contact.querySelector('#ReserversPhone'));
+    if (emailRow && phoneRow?.parentElement === emailRow.parentElement && emailRow.nextElementSibling !== phoneRow) {
+      emailRow.after(phoneRow);
+    }
     const help = email?.parentElement.querySelector('.small .g240 > div');
     if (help) {
       help.id = 'sm27EmailHelp';

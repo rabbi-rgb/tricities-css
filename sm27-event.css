@@ -154,7 +154,7 @@ body.tc-sm27-event #tcSm27Intro .tc-sm27-media img {
   max-width: none;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 70%;
+  object-position: 52% 53%;
 }
 
 body.sm27-cleanup-page .sm27-cleanup #RegisterBody {
@@ -507,7 +507,7 @@ body.sm27-cleanup-page :is(#tcSm27Intro a, .sm27-cleanup a, .sm27-cleanup input,
   }
 
   body.tc-sm27-event #tcSm27Intro .tc-sm27-media img {
-    object-position: 50% 73%;
+    object-position: 52% 57%;
   }
 
   body.sm27-cleanup-page .sm27-cleanup .sm27-guest-row {
@@ -551,8 +551,18 @@ body.sm27-cleanup-page .sm27-cleanup :is(.sm27-donation-row:not(.sm27-active-cus
 
 body.sm27-cleanup-page .sm27-cleanup .sm27-contact-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 8px 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px 12px;
+}
+
+body.sm27-cleanup-page .sm27-cleanup .sm27-contact-grid > :is(:not(.sm27-field-row), :has(#ReserversBillingAddress1)) {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 390px) {
+  body.sm27-cleanup-page .sm27-cleanup .sm27-contact-grid > :has(#ReserversEmailAddress, #ReserversPhone) {
+    grid-column: 1 / -1;
+  }
 }
 
 body.sm27-cleanup-page .sm27-cleanup :is(.sm27-contact-grid, #SecondaryFormItems) > .sm27-field-row {
@@ -568,13 +578,18 @@ body.sm27-cleanup-page .sm27-cleanup .sm27-newsletter {
   margin-top: 0;
 }
 
-@media (min-width: 550px) {
+@media (min-width: 740px) {
   body.sm27-cleanup-page .sm27-cleanup .sm27-contact-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 
-  body.sm27-cleanup-page .sm27-cleanup .sm27-contact-grid > :is(:not(.sm27-field-row), :has(#ReserversEmailAddress, #ReserversBillingAddress1)) {
-    grid-column: 1 / -1;
+  body.sm27-cleanup-page .sm27-cleanup .sm27-contact-grid > .sm27-field-row,
+  body.sm27-cleanup-page .sm27-cleanup .sm27-contact-grid > :has(#ReserversBillingAddress1) {
+    grid-column: span 3;
+  }
+
+  body.sm27-cleanup-page .sm27-cleanup .sm27-contact-grid > :has(#ReserversBillingState, #ReserversBillingPostCode, #ReserversCountry) {
+    grid-column: span 2;
   }
 }
 
