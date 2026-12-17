@@ -35,7 +35,7 @@
     if (!field) return;
     const row = nativeRow(field);
     const label = row?.querySelector(':scope > .label');
-    row?.classList.add('sm27-field-row');
+    row?.classList.toggle('sm27-field-row', true);
     if (caption) text(label, caption);
     if (label && field.id) {
       label.id = field.id + '-sm27-label';
@@ -64,6 +64,16 @@
     const calendar = page.querySelector('#ICalDownload');
     if (calendar) {
       text(calendar, 'Add to calendar');
+      if (!calendar.hasAttribute('href')) {
+        calendar.setAttribute('role', 'link');
+        calendar.tabIndex = 0;
+        calendar.addEventListener('keydown', event => {
+          if (event.key === 'Enter') {
+            event.preventDefault();
+            calendar.click();
+          }
+        });
+      }
       section.querySelector('.tc-sm27-copy').append(calendar);
     }
     performances.tabIndex = -1;
@@ -84,7 +94,7 @@
       label.textContent = caption;
       field.before(label);
     }
-    field.parentElement.classList.add('sm27-guest-field');
+    field.parentElement.classList.toggle('sm27-guest-field', true);
     attribute(field, 'aria-required', 'true');
   }
 
@@ -128,7 +138,9 @@
       const index = guest.querySelector('[id$="_index"]');
       const remove = guest.querySelector('button.remove_reservation');
       const details = first.parentElement.parentElement;
-      details.classList.add('sm27-guest-row');
+      details.classList.toggle('sm27-guest-row', true);
+      const price = details.querySelector('.price-display');
+      if (price) price.classList.toggle('sm27-hidden', /^Free$/i.test(price.textContent.trim()));
       if (index && !index.querySelector('.sm27-guest-prefix')) {
         const prefix = document.createElement('span');
         prefix.className = 'sm27-guest-prefix';
@@ -139,7 +151,7 @@
       labelGuestField(first, 'First name');
       labelGuestField(last, 'Last name');
       if (remove) {
-        remove.parentElement.classList.add('sm27-remove-wrap');
+        remove.parentElement.classList.toggle('sm27-remove-wrap', true);
         attribute(remove, 'aria-label', 'Remove guest ' + (i + 1));
         text(remove, 'Remove');
       }
@@ -286,7 +298,8 @@
         nativeNote.classList.add('sm27-hidden');
       }
     }
-    if (transfer) transfer.hidden = method.value !== 'Bank Transfer';
+    const hideTransfer = method.value !== 'Bank Transfer';
+    if (transfer && transfer.hidden !== hideTransfer) transfer.hidden = hideTransfer;
 
     const paymentLabels = {
       PaymentCreditCardType: 'Credit card type', PaymentCreditCardNumber: 'Card number',

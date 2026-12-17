@@ -283,7 +283,6 @@ body.sm27-cleanup-page .sm27-cleanup .sm27-guest-row > [id$="_index"] {
   font-weight: 700;
 }
 
-body.sm27-cleanup-page .sm27-cleanup .sm27-guest-row > [id$="_price"].price-display,
 body.sm27-cleanup-page .sm27-cleanup #performance_33226_reservations > .medium_top_margin > :is(.g120, .g140, .price-header, .g20),
 body.sm27-cleanup-page .sm27-cleanup .sm27-single-category :is(.sm27-guest-row > .g100, .medium_top_margin > .g100) {
   display: none;
@@ -416,6 +415,24 @@ body.sm27-cleanup-page .sm27-cleanup :is(#sm27Transfer, #sm27EmailHelp) {
 body.sm27-cleanup-page .sm27-cleanup #sm27Transfer a {
   color: var(--sm-teal);
   text-decoration: underline;
+}
+
+@media (min-width: 681px) {
+  body.sm27-cleanup-page .sm27-cleanup #Buttons > .large_top_padding:has(#sm27OrderTotal) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px 18px;
+    text-align: left;
+  }
+
+  body.sm27-cleanup-page .sm27-cleanup #Buttons > .large_top_padding > :not(#sm27OrderTotal, #SubmitButton_wrapper) {
+    grid-column: 1 / -1;
+  }
+
+  body.sm27-cleanup-page .sm27-cleanup #sm27OrderTotal {
+    margin: 0;
+  }
 }
 
 body.sm27-cleanup-page .sm27-cleanup #SubmitButton:disabled {
