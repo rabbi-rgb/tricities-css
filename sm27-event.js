@@ -25,7 +25,8 @@
     document.body.classList.add('tc-sm27-event');
     // Do not hide native header, controls, donation or payment fields until live DOM review.
   }
-  var selectedRate = null, lastValue = null, observedPage = null, observer = null, pending = false;
+  var selectedRate = null, lastValue = null, observedPage = null, observer = null, pending = false, didSetDefault = false, listenedPages = new WeakSet();
+  function sameAmount(value, expected) { return expected !== null && value.trim() !== '' && Number(value) === Number(expected); }
   function countGuests(page) {
     return Math.max(1, Array.from(page.querySelectorAll('input[id^="reservation_res"][id$="_firstName"]')).filter(function (el) {
       return !el.disabled && el.getClientRects().length > 0;
@@ -35,15 +36,18 @@
     lastValue = String(amount);
     input.value = lastValue;
     input.dispatchEvent(new Event('input', {bubbles:true}));
-    input.dispatchEvent(new Event('change', {bubbles:true}));
   }
   function updateGift() {
     var page = document.getElementById('RegisterSinglePage');
-    if (!page || page.classList.contains('view_receipt')) return;
-    var input = page.querySelector('#TotalDonation[name="donation"]');
-    if (!input || input.disabled || !input.getClientRects().length) return;
-    var row = input.parentElement.parentElement;
+    if (!page) return;
     var group = page.querySelector('#tcSm27GiftChoices');
+    var input = page.querySelector('#TotalDonation[name="donation"]');
+    if (page.classList.contains('view_receipt') || !input || input.disabled || !input.getClientRects().length) {
+      if (group && !group.hidden) group.hidden = true;
+      return;
+    }
+    var row = input.parentElement.parentElement;
+    if (group && group.hidden) group.hidden = false;
     if (!group) {
       group = document.createElement('div');
       group.id = 'tcSm27GiftChoices';
@@ -66,23 +70,30 @@
         }
         paint(group);
       });
-      page.addEventListener('input', function (event) {
-        if (event.target.id === 'TotalDonation' && event.target.value !== lastValue) {
-          selectedRate = null;
-          lastValue = null;
-          paint(group);
-        }
-      });
+      if (!listenedPages.has(page)) {
+        listenedPages.add(page);
+        page.addEventListener('input', function (event) {
+          if (event.target.id === 'TotalDonation' && !sameAmount(event.target.value, lastValue)) {
+            selectedRate = null;
+            lastValue = null;
+            var liveGroup = page.querySelector('#tcSm27GiftChoices');
+            if (liveGroup) paint(liveGroup);
+          }
+        });
+      }
       // Do not replace a contribution restored by native navigation/autofill.
-      if (input.value.trim() === '') {
-        selectedRate = 25;
-        choose(input, 25 * countGuests(page));
+      if (!didSetDefault) {
+        didSetDefault = true;
+        if (input.value.trim() === '') {
+          selectedRate = 25;
+          choose(input, 25 * countGuests(page));
+        }
       }
     }
-    if (selectedRate !== null && input.value === lastValue) {
+    if (selectedRate !== null && sameAmount(input.value, lastValue)) {
       var amount = selectedRate * countGuests(page);
       if (String(amount) !== lastValue) choose(input, amount);
-    } else if (input.value !== lastValue) {
+    } else if (!sameAmount(input.value, lastValue)) {
       selectedRate = null;
       lastValue = null;
     }
