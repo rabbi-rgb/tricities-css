@@ -29,7 +29,7 @@ body.tc-sm27-event #RegisterSinglePage {
   width: min(100% - 36px, 1040px) !important;
   max-width: none !important;
   float: none !important;
-  margin: 32px auto 48px !important;
+  margin: 23px auto 36px !important;
   padding: 0 !important;
   background: transparent !important;
   border: 0 !important;
@@ -55,7 +55,7 @@ body.tc-sm27-event .tc-sm27-hero {
 
 body.tc-sm27-event .tc-sm27-copy {
   min-width: 0;
-  padding: clamp(28px, 4vw, 52px);
+  padding: clamp(24px, 3vw, 37px);
   border-top: 5px solid var(--sm-ink);
 }
 
@@ -145,16 +145,16 @@ body.tc-sm27-event .tc-sm27-media {
   background: #e2cbb0;
 }
 
-/* Keep the existing flyer asset. Frame its food artwork beyond the printed teal title. */
 body.tc-sm27-event #tcSm27Intro .tc-sm27-media img {
   position: absolute;
   right: 0;
   bottom: 0;
   display: block;
-  width: 205%;
+  width: 100%;
   max-width: none;
-  height: auto;
-  transform: translateY(6%);
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 70%;
 }
 
 body.sm27-cleanup-page .sm27-cleanup #RegisterBody,
@@ -168,8 +168,8 @@ body.sm27-cleanup-page .sm27-cleanup #SecondaryFormItems {
 body.sm27-cleanup-page .sm27-cleanup :is(#Performances, #Summary, #ReserversInformation, #Payment, #Buttons) {
   box-sizing: border-box;
   max-width: 100%;
-  margin: 0 0 14px;
-  padding: clamp(16px, 3vw, 27px);
+  margin: 0 0 11px;
+  padding: clamp(13px, 2.2vw, 20px);
   background: var(--sm-cream);
   border: 1px solid var(--sm-border);
   border-radius: 14px;
@@ -183,7 +183,7 @@ body.sm27-cleanup-page .sm27-cleanup :is(#Performances > .title, #ReserversInfor
   margin: 0 0 10px !important;
   padding: 0 !important;
   color: var(--sm-ink) !important;
-  font: 700 34px/1.05 var(--sm-display) !important;
+  font: 700 30px/1.07 var(--sm-display) !important;
   text-align: left;
 }
 
@@ -372,7 +372,7 @@ body.sm27-cleanup-page .sm27-cleanup .sm27-amount-summary {
 }
 
 body.sm27-cleanup-page .sm27-cleanup .sm27-donation-row {
-  margin: 17px 0 !important;
+  margin: 11px 0 0 !important;
 }
 
 body.sm27-cleanup-page .sm27-cleanup .sm27-donation-row > .float_left {
@@ -467,7 +467,7 @@ body.sm27-cleanup-page :is(#tcSm27Intro a, .sm27-cleanup a, .sm27-cleanup input,
   }
 
   body.tc-sm27-event .tc-sm27-copy {
-    padding: 18px 19px 12px;
+    padding: 16px 18px 10px;
   }
 
   body.tc-sm27-event #tcSm27Intro .tc-sm27-kicker {
@@ -484,11 +484,11 @@ body.sm27-cleanup-page :is(#tcSm27Intro a, .sm27-cleanup a, .sm27-cleanup input,
   }
 
   body.tc-sm27-event .tc-sm27-media {
-    height: 138px;
+    height: 117px;
   }
 
   body.tc-sm27-event #tcSm27Intro .tc-sm27-media img {
-    transform: translateY(9%);
+    object-position: 50% 73%;
   }
 
   body.sm27-cleanup-page .sm27-cleanup .sm27-guest-row {
@@ -512,5 +512,67 @@ body.sm27-cleanup-page :is(#tcSm27Intro a, .sm27-cleanup a, .sm27-cleanup input,
 
   body.sm27-cleanup-page .sm27-cleanup #PaymentMethod {
     width: 100% !important;
+  }
+}
+
+body.sm27-cleanup-page .sm27-cleanup #Summary > .separator:empty {
+  display: none;
+}
+
+body.sm27-cleanup-page .sm27-cleanup :is(.sm27-donation-row:not(.sm27-active-custom), #Totals.sm27-duplicate-totals) {
+  position: absolute !important;
+  inline-size: 1px !important;
+  block-size: 1px !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  clip-path: inset(50%);
+  pointer-events: none;
+}
+
+body.sm27-cleanup-page .sm27-cleanup .sm27-contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px 12px;
+}
+
+body.sm27-cleanup-page .sm27-cleanup :is(.sm27-contact-grid, #SecondaryFormItems) > .sm27-field-row {
+  padding-block: 0 !important;
+}
+
+body.sm27-cleanup-page .sm27-cleanup .sm27-contact-grid::before,
+body.sm27-cleanup-page .sm27-cleanup .sm27-contact-grid::after {
+  content: none;
+}
+
+body.sm27-cleanup-page .sm27-cleanup .sm27-newsletter {
+  margin-top: 0;
+}
+
+@media (min-width: 550px) {
+  body.sm27-cleanup-page .sm27-cleanup .sm27-contact-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  body.sm27-cleanup-page .sm27-cleanup .sm27-contact-grid > :is(:not(.sm27-field-row), :has(#ReserversEmailAddress, #ReserversBillingAddress1)) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 850px) {
+  body.sm27-cleanup-page .sm27-cleanup #SecondaryFormItems:not([hidden], [style*="display: none"], [style*="display:none"]):has(> #ReserversInformation + #Payment) {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr);
+    align-items: start;
+    gap: 0 12px;
+  }
+
+  body.sm27-cleanup-page .sm27-cleanup #SecondaryFormItems > :not(#ReserversInformation, #Payment) {
+    grid-column: 1 / -1;
+  }
+
+  body.sm27-cleanup-page .sm27-cleanup #SecondaryFormItems::before,
+  body.sm27-cleanup-page .sm27-cleanup #SecondaryFormItems::after {
+    content: none;
   }
 }

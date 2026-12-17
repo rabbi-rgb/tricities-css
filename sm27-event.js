@@ -7,7 +7,9 @@
     ? new URLSearchParams(location.search).get('eventid') : null;
   if (eventId !== '24537') return;
 
-  const flyer = 'https://rabbi-rgb.github.io/tricities-css/sm27-flyer.webp';
+  // Brisket photograph by Lex Guerra, used under the Unsplash License.
+  // https://unsplash.com/photos/F7N4cyIhzwo
+  const brisketPhoto = 'https://rabbi-rgb.github.io/tricities-css/sm27-brisket.jpg';
   const guestField = 'input[id^="reservation_res"][id$="_firstName"]';
   const donationField = '#TotalDonation[name="donation"]';
   const states = new WeakMap();
@@ -58,9 +60,9 @@
         <a class="tc-sm27-cta" href="#Performances">Reserve your spot</a>
         <p class="tc-sm27-lede">Join us for an evening of smoked meat, Scotch and good company.</p>
       </div>
-      <div class="tc-sm27-media"><img alt="Sliced smoked brisket and a glass of Scotch"></div>
+      <div class="tc-sm27-media"><img alt="Smoked brisket on a wooden cutting board"></div>
     </div>`;
-    section.querySelector('img').src = flyer;
+    section.querySelector('img').src = brisketPhoto;
     const calendar = page.querySelector('#ICalDownload');
     if (calendar) {
       text(calendar, 'Add to calendar');
@@ -187,7 +189,7 @@
       group.id = 'tcSm27GiftChoices';
       group.setAttribute('role', 'group');
       group.setAttribute('aria-labelledby', 'sm27ContribTitle');
-      group.innerHTML = `<h2 id="sm27ContribTitle">Your contribution (CAD)</h2>
+      group.innerHTML = `<h2 id="sm27ContribTitle">Your contribution</h2>
         <div class="tc-sm27-gift-buttons">
           <button type="button" data-rate="25" aria-pressed="false">$25 / guest (suggested)</button>
           <button type="button" data-rate="36" aria-pressed="false">$36 / guest</button>
@@ -200,10 +202,10 @@
       const label = row.querySelector(':scope > .label');
       if (label) {
         label.id = 'sm27CustomTotalLabel';
-        text(label, 'Custom total (CAD)');
+        text(label, 'Total amount');
         attribute(field, 'aria-labelledby', label.id);
       } else {
-        attribute(field, 'aria-label', 'Custom total (CAD)');
+        attribute(field, 'aria-label', 'Total amount');
       }
       for (const child of field.parentElement.children) {
         if (child !== field && /thank you/i.test(child.textContent)) child.classList.add('sm27-hidden');
@@ -232,10 +234,12 @@
     }
     const guestText = count + (count === 1 ? ' guest' : ' guests');
     const total = validAmount(field.value) ? dollars(Number(field.value)) + ' CAD' : '';
-    const description = state.rate !== null
-      ? guestText + ' × ' + dollars(state.rate) + ' = ' + total
-      : total ? 'Custom total: ' + total : 'Enter a total for your booking.';
-    text(group.querySelector('.sm27-amount-summary'), description);
+    const usingCustom = state.rate === null;
+    const summary = group.querySelector('.sm27-amount-summary');
+    summary.toggleAttribute('hidden', usingCustom);
+    text(summary, usingCustom ? '' : guestText + ' × ' + dollars(state.rate) + ' = ' + total);
+    row.classList.toggle('sm27-active-custom', usingCustom);
+    row.toggleAttribute('inert', !usingCustom);
   }
 
   function updateContact(page) {
@@ -248,6 +252,7 @@
       ReserversBillingState: 'Province or state', ReserversBillingPostCode: 'Postal code',
       ReserversCountry: 'Country', ReserversPhone: 'Phone number'
     };
+    nativeRow(contact.querySelector('#ReserversFirstName'))?.parentElement.classList.toggle('sm27-contact-grid', true);
     if (contact.querySelector('#ReserversCountry')?.selectedOptions[0]?.textContent.trim() === 'Canada') {
       fields.ReserversBillingState = 'Province';
     }
@@ -317,6 +322,10 @@
     const button = page.querySelector('#SubmitButton');
     if (!button) return;
     text(button.querySelector('span') || button, 'Complete reservation');
+    const separator = page.querySelector('#Summary > .clearfix.separator');
+    if (separator && !separator.textContent.trim() && !separator.querySelector('a,button,input,select')) {
+      separator.classList.toggle('sm27-hidden', true);
+    }
     const totals = page.querySelector('#Totals');
     const subtotal = totals?.firstElementChild;
     if (subtotal) {
@@ -325,6 +334,15 @@
       subtotal.classList.toggle('sm27-hidden', Boolean(label?.startsWith('Subtotal') && amount && Number(amount) === 0));
     }
     const total = totals?.lastElementChild?.querySelector('.float_right')?.textContent.trim();
+    const contribution = page.querySelector(donationField);
+    if (totals) {
+      const displayed = total?.replace(/[^\d.]/g, '');
+      const matchesContribution = contribution && validAmount(contribution.value) && displayed
+        && Number(displayed) === Number(contribution.value) && subtotal?.classList.contains('sm27-hidden');
+      totals.classList.toggle('sm27-duplicate-totals', Boolean(matchesContribution));
+      if (matchesContribution) attribute(totals, 'aria-hidden', 'true');
+      else if (totals.hasAttribute('aria-hidden')) totals.removeAttribute('aria-hidden');
+    }
     const wrapper = page.querySelector('#SubmitButton_wrapper');
     if (!wrapper || !total || !guestCount) return;
     let summary = page.querySelector('#sm27OrderTotal');
@@ -428,12 +446,12 @@
         if (button.dataset.rate === 'custom') {
           state.rate = null;
           state.last = null;
-          field.focus();
         } else {
           state.rate = Number(button.dataset.rate);
           choose(state, field, state.rate * Math.max(1, guests(page).length));
         }
         updateGift(page, state, Math.max(1, guests(page).length));
+        if (state.rate === null) field.focus();
       }
       if (event.target.closest('#SubmitButton')) {
         state.attempted = true;
