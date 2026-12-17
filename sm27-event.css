@@ -19,3 +19,9 @@ body.tc-sm27-event #tcSm27Intro .tc-sm27-details span { display:block; font:700 
 body.tc-sm27-event #tcSm27Intro .tc-sm27-details strong { font:700 15px/1.45 Arial,sans-serif; color:var(--sm-ink); }
 body.tc-sm27-event #Performances { scroll-margin-top:24px; }
 @media(max-width:720px) { body.tc-sm27-event #tcSm27Intro .tc-sm27-hero { grid-template-columns:1fr; } body.tc-sm27-event #tcSm27Intro .tc-sm27-media img { max-width:460px; } body.tc-sm27-event #tcSm27Intro .tc-sm27-details { grid-template-columns:1fr; } body.tc-sm27-event #tcSm27Intro .tc-sm27-details > div { border-right:0; border-bottom:1px solid var(--sm-border); } }
+body.tc-sm27-event #tcSm27GiftChoices {margin:20px 0 8px;padding:18px 20px;background:var(--sm-cream);border:1px solid var(--sm-border);border-radius:10px;color:var(--sm-ink);}
+body.tc-sm27-event #tcSm27GiftChoices p {margin:0 0 8px;line-height:1.45;}
+body.tc-sm27-event #tcSm27GiftChoices .tc-sm27-gift-buttons {display:flex;flex-wrap:wrap;gap:8px;}
+body.tc-sm27-event #tcSm27GiftChoices button {font:700 14px/1.35 Arial,sans-serif;cursor:pointer;border:1px solid var(--sm-teal);background:white;color:var(--sm-teal);padding:10px 13px;border-radius:6px;white-space:normal;}
+body.tc-sm27-event #tcSm27GiftChoices button[aria-pressed="true"] {background:var(--sm-teal);color:white;}
+body.tc-sm27-event #tcSm27GiftChoices button:focus-visible {outline:2px solid var(--sm-copper);outline-offset:3px;}

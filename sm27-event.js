@@ -1,8 +1,7 @@
 /* SM27 — draft: native ChabadOne reservation form remains the source of truth. */
 (function () {
   'use strict';
-  var cfg = window.tcSm27Config || {};
-  var id = String(cfg.eventId || '');
+  var id = '24537';
   if (!/^\d+$/.test(id)) return;
   var path = location.pathname;
   var match = path.match(/^\/tools\/events\/register_cdo\/eventid\/(\d+)(?:\/|$)/i);
@@ -10,8 +9,7 @@
   if (found !== id) return;
   var image;
   try {
-    image = new URL(cfg.flyerUrl);
-    if (image.protocol !== 'https:' || !/^(www\.)?jewishtricities\.com$|^w2\.chabad\.org$/i.test(image.hostname)) return;
+    image = new URL('https://rabbi-rgb.github.io/tricities-css/sm27-flyer.webp');
   } catch (_) { return; }
   function run() {
     var page = document.getElementById('RegisterSinglePage');
@@ -27,6 +25,92 @@
     document.body.classList.add('tc-sm27-event');
     // Do not hide native header, controls, donation or payment fields until live DOM review.
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run, {once:true}); else run();
-  window.addEventListener('load', run, {once:true});
+  var selectedRate = null, lastValue = null, observedPage = null, observer = null, pending = false;
+  function countGuests(page) {
+    return Math.max(1, Array.from(page.querySelectorAll('input[id^="reservation_res"][id$="_firstName"]')).filter(function (el) {
+      return !el.disabled && el.getClientRects().length > 0;
+    }).length);
+  }
+  function choose(input, amount) {
+    lastValue = String(amount);
+    input.value = lastValue;
+    input.dispatchEvent(new Event('input', {bubbles:true}));
+    input.dispatchEvent(new Event('change', {bubbles:true}));
+  }
+  function updateGift() {
+    var page = document.getElementById('RegisterSinglePage');
+    if (!page || page.classList.contains('view_receipt')) return;
+    var input = page.querySelector('#TotalDonation[name="donation"]');
+    if (!input || input.disabled || !input.getClientRects().length) return;
+    var row = input.parentElement.parentElement;
+    var group = page.querySelector('#tcSm27GiftChoices');
+    if (!group) {
+      group = document.createElement('div');
+      group.id = 'tcSm27GiftChoices';
+      group.setAttribute('role','group');
+      group.setAttribute('aria-label','Choose your contribution');
+      group.innerHTML = '<p><strong>Choose your contribution</strong></p><p>Suggested donation: $25 per person. Any amount is welcome.</p><div class="tc-sm27-gift-buttons"><button type="button" data-rate="25" aria-pressed="false">$25 per person (suggested)</button><button type="button" data-rate="36" aria-pressed="false">$36 per person</button><button type="button" data-rate="50" aria-pressed="false">$50 per person</button><button type="button" data-rate="custom" aria-pressed="false">Own amount</button></div>';
+      row.before(group);
+      group.addEventListener('click', function (event) {
+        var btn = event.target.closest('button[data-rate]');
+        if (!btn) return;
+        var field = page.querySelector('#TotalDonation[name="donation"]');
+        if (!field || !field.getClientRects().length) return;
+        if (btn.dataset.rate === 'custom') {
+          selectedRate = null;
+          lastValue = null;
+          field.focus();
+        } else {
+          selectedRate = Number(btn.dataset.rate);
+          choose(field, selectedRate * countGuests(page));
+        }
+        paint(group);
+      });
+      page.addEventListener('input', function (event) {
+        if (event.target.id === 'TotalDonation' && event.target.value !== lastValue) {
+          selectedRate = null;
+          lastValue = null;
+          paint(group);
+        }
+      });
+      // Do not replace a contribution restored by native navigation/autofill.
+      if (input.value.trim() === '') {
+        selectedRate = 25;
+        choose(input, 25 * countGuests(page));
+      }
+    }
+    if (selectedRate !== null && input.value === lastValue) {
+      var amount = selectedRate * countGuests(page);
+      if (String(amount) !== lastValue) choose(input, amount);
+    } else if (input.value !== lastValue) {
+      selectedRate = null;
+      lastValue = null;
+    }
+    paint(group);
+  }
+  function paint(group) {
+    Array.from(group.querySelectorAll('button[data-rate]')).forEach(function (btn) {
+      var active = selectedRate === null ? btn.dataset.rate === 'custom' : Number(btn.dataset.rate) === selectedRate;
+      var value = active ? 'true' : 'false';
+      if (btn.getAttribute('aria-pressed') !== value) btn.setAttribute('aria-pressed', value);
+    });
+  }
+  function initialize() {
+    run();
+    var page = document.getElementById('RegisterSinglePage');
+    if (!page || page.classList.contains('view_receipt')) return;
+    updateGift();
+    if (page !== observedPage) {
+      if (observer) observer.disconnect();
+      observedPage = page;
+      observer = new MutationObserver(function () {
+        if (pending) return;
+        pending = true;
+        requestAnimationFrame(function () { pending = false; updateGift(); });
+      });
+      observer.observe(page, {subtree:true,childList:true,attributes:true,attributeFilter:['class','style','hidden','disabled']});
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initialize, {once:true}); else initialize();
+  window.addEventListener('load', initialize, {once:true});
 })();
