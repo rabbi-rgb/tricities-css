@@ -1,27 +1,332 @@
-/* SM27 draft — entirely scoped to the explicitly matched native reservation page. */
-body.tc-sm27-event { --sm-ink:#163b42; --sm-teal:#07505b; --sm-paper:#f5e8d3; --sm-cream:#fffaf1; --sm-copper:#a94d21; --sm-border:rgba(22,59,66,.18); }
-body.tc-sm27-event #tcSm27Intro, body.tc-sm27-event #tcSm27Intro * { box-sizing:border-box; }
-body.tc-sm27-event #tcSm27Intro { margin:0 auto 24px; width:100%; max-width:1160px; border:1px solid var(--sm-border); border-radius:18px; overflow:hidden; background:var(--sm-paper); box-shadow:0 14px 38px rgba(22,59,66,.10); }
-body.tc-sm27-event #tcSm27Intro .tc-sm27-hero { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.8fr); background:var(--sm-ink); color:var(--sm-cream); }
-body.tc-sm27-event #tcSm27Intro .tc-sm27-copy { padding:clamp(28px,5vw,66px); display:flex; flex-direction:column; align-items:flex-start; justify-content:center; min-width:0; }
-body.tc-sm27-event #tcSm27Intro .tc-sm27-kicker { font:700 13px/1.4 Arial,sans-serif; text-transform:uppercase; letter-spacing:.12em; color:#f6bd91; margin:0 0 20px; }
-body.tc-sm27-event #tcSm27Title { font:700 clamp(34px,5vw,64px)/1.02 Georgia,serif; letter-spacing:-.035em; color:var(--sm-cream); margin:0 0 20px; }
-body.tc-sm27-event #tcSm27Title em { display:block; font-weight:400; color:#f6bd91; }
-body.tc-sm27-event #tcSm27Intro .tc-sm27-lede { font:400 17px/1.55 Arial,sans-serif; margin:0 0 26px; color:var(--sm-cream); max-width:36ch; }
-body.tc-sm27-event #tcSm27Intro .tc-sm27-cta { display:inline-flex; background:var(--sm-cream); color:var(--sm-ink); border-radius:6px; padding:14px 20px; font:700 15px/1.2 Arial,sans-serif; text-decoration:none; }
-body.tc-sm27-event #tcSm27Intro .tc-sm27-cta:focus-visible { outline:3px solid #f6bd91; outline-offset:4px; }
-body.tc-sm27-event #tcSm27Intro .tc-sm27-media { min-width:0; background:var(--sm-paper); align-self:stretch; display:flex; align-items:center; justify-content:center; }
-body.tc-sm27-event #tcSm27Intro .tc-sm27-media img { display:block; width:100%; height:auto; object-fit:contain; aspect-ratio:4/5; }
-body.tc-sm27-event #tcSm27Intro .tc-sm27-details { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); background:var(--sm-cream); color:var(--sm-ink); }
-body.tc-sm27-event #tcSm27Intro .tc-sm27-details > div { padding:20px 24px; border-right:1px solid var(--sm-border); }
-body.tc-sm27-event #tcSm27Intro .tc-sm27-details > div:last-child { border:0; }
-body.tc-sm27-event #tcSm27Intro .tc-sm27-details span { display:block; font:700 11px/1.3 Arial,sans-serif; text-transform:uppercase; letter-spacing:.09em; color:var(--sm-copper); margin-bottom:7px; }
-body.tc-sm27-event #tcSm27Intro .tc-sm27-details strong { font:700 15px/1.45 Arial,sans-serif; color:var(--sm-ink); }
-body.tc-sm27-event #Performances { scroll-margin-top:24px; }
-@media(max-width:720px) { body.tc-sm27-event #tcSm27Intro .tc-sm27-hero { grid-template-columns:1fr; } body.tc-sm27-event #tcSm27Intro .tc-sm27-media img { max-width:460px; } body.tc-sm27-event #tcSm27Intro .tc-sm27-details { grid-template-columns:1fr; } body.tc-sm27-event #tcSm27Intro .tc-sm27-details > div { border-right:0; border-bottom:1px solid var(--sm-border); } }
-body.tc-sm27-event #tcSm27GiftChoices {margin:20px 0 8px;padding:18px 20px;background:var(--sm-cream);border:1px solid var(--sm-border);border-radius:10px;color:var(--sm-ink);}
-body.tc-sm27-event #tcSm27GiftChoices p {margin:0 0 8px;line-height:1.45;}
-body.tc-sm27-event #tcSm27GiftChoices .tc-sm27-gift-buttons {display:flex;flex-wrap:wrap;gap:8px;}
-body.tc-sm27-event #tcSm27GiftChoices button {font:700 14px/1.35 Arial,sans-serif;cursor:pointer;border:1px solid var(--sm-teal);background:white;color:var(--sm-teal);padding:10px 13px;border-radius:6px;white-space:normal;}
-body.tc-sm27-event #tcSm27GiftChoices button[aria-pressed="true"] {background:var(--sm-teal);color:white;}
-body.tc-sm27-event #tcSm27GiftChoices button:focus-visible {outline:2px solid var(--sm-copper);outline-offset:3px;}
+/* Smoked Meat Winter Social. The page script adds this class only on SM27. */
+body.tc-sm27-event {
+  --sm-ink: #17363d;
+  --sm-teal: #21464d;
+  --sm-cream: #fffaf1;
+  --sm-paper: #f5eddf;
+  --sm-gold: #efc59f;
+  --sm-copper: #815034;
+  --sm-border: #ded4c5;
+  --sm-display: "Cormorant Garamond", Georgia, serif;
+  --sm-sans: Inter, Arial, sans-serif;
+  background: linear-gradient(#e8dac4, #f5efe5 630px, #f5efe5) !important;
+}
+
+body.tc-sm27-event :is(#BodyContainer, .body_wrapper, #ContentBody, .content_full_width, .master-content-wrapper) {
+  background: transparent !important;
+}
+
+body.tc-sm27-event :is(header.article-header, .master-content-wrapper.g960:has(header.article-header), #RegisterHeader) {
+  display: none !important;
+}
+
+body.tc-sm27-event #RegisterSinglePage {
+  box-sizing: border-box;
+  width: min(1060px, 100% - 40px) !important;
+  max-width: none !important;
+  float: none !important;
+  margin: clamp(24px, 4vw, 52px) auto 50px !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: var(--sm-ink);
+  font-family: var(--sm-sans);
+}
+
+body.tc-sm27-event #tcSm27Intro {
+  box-sizing: border-box;
+  margin: 0 0 22px;
+  overflow: hidden;
+  border: 1px solid var(--sm-border);
+  border-radius: 20px;
+  background: var(--sm-cream);
+  box-shadow: 0 18px 44px rgba(63, 49, 35, .10);
+}
+
+body.tc-sm27-event .tc-sm27-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  background: var(--sm-ink);
+}
+
+body.tc-sm27-event .tc-sm27-copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(30px, 4vw, 62px);
+}
+
+body.tc-sm27-event #tcSm27Intro .tc-sm27-kicker {
+  margin: 0 0 20px;
+  color: var(--sm-gold);
+  font: 700 11px/1.4 var(--sm-sans);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+
+body.tc-sm27-event #tcSm27Intro #tcSm27Title {
+  margin: 0 0 21px !important;
+  color: var(--sm-cream) !important;
+  font: 600 clamp(45px, 6.5vw, 78px)/.88 var(--sm-display) !important;
+  letter-spacing: -.045em !important;
+  text-align: left !important;
+}
+
+body.tc-sm27-event #tcSm27Title em {
+  display: block;
+  margin-top: 6px;
+  color: var(--sm-gold);
+  font-size: .86em;
+  font-weight: 500;
+}
+
+body.tc-sm27-event #tcSm27Intro .tc-sm27-lede {
+  margin: 0 0 25px;
+  max-width: 34ch;
+  color: var(--sm-cream);
+  font: 400 16px/1.6 var(--sm-sans);
+}
+
+body.tc-sm27-event #tcSm27Intro .tc-sm27-cta {
+  display: inline-flex;
+  padding: 13px 21px;
+  border: 1px solid var(--sm-gold);
+  border-radius: 999px;
+  color: var(--sm-cream);
+  font: 700 12px/1.4 var(--sm-sans);
+  letter-spacing: .08em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+body.tc-sm27-event #tcSm27Intro .tc-sm27-cta:hover {
+  background: var(--sm-cream);
+  color: var(--sm-ink);
+}
+
+body.tc-sm27-event .tc-sm27-media {
+  position: relative;
+  overflow: hidden;
+  min-height: 370px;
+  background: #e2cbb0;
+}
+
+/* Frame the food and Scotch from the event artwork. The details link opens the full flyer. */
+body.tc-sm27-event #tcSm27Intro .tc-sm27-media img {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: block;
+  width: 191%;
+  max-width: none;
+  height: auto;
+}
+
+body.tc-sm27-event .tc-sm27-details {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--sm-border);
+  color: var(--sm-ink);
+}
+
+body.tc-sm27-event .tc-sm27-details > div {
+  padding: 20px 26px;
+}
+
+body.tc-sm27-event .tc-sm27-details > div + div {
+  border-left: 1px solid var(--sm-border);
+}
+
+body.tc-sm27-event .tc-sm27-details span {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--sm-copper);
+  font: 700 10px/1.35 var(--sm-sans);
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+body.tc-sm27-event .tc-sm27-details strong {
+  color: var(--sm-ink);
+  font: 600 15px/1.5 var(--sm-sans);
+}
+
+body.tc-sm27-event .tc-sm27-details a {
+  display: inline-block;
+  margin-top: 4px;
+  color: var(--sm-copper);
+  font: 600 13px/1.4 var(--sm-sans);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+body.tc-sm27-event #RegisterBody {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+
+body.tc-sm27-event #RegisterBody :is(#Performances, #Summary, #ReserversInformation, #PaymentInformation) {
+  box-sizing: border-box;
+  margin: 0 0 14px;
+  padding: clamp(16px, 3vw, 28px);
+  background: var(--sm-cream);
+  border: 1px solid var(--sm-border);
+  border-radius: 16px;
+}
+
+body.tc-sm27-event #Performances {
+  scroll-margin-top: 24px;
+}
+
+body.tc-sm27-event #Performances > .title {
+  margin: 0 !important;
+  padding: 0 !important;
+  color: var(--sm-ink);
+  font: 700 34px/1.1 var(--sm-display) !important;
+}
+
+body.tc-sm27-event #Performances > .regular {
+  margin: 5px 0 12px;
+  color: #4f5b59;
+  font: 400 15px/1.5 var(--sm-sans);
+}
+
+body.tc-sm27-event #performance_33226 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+body.tc-sm27-event #performance_33226_additionalsToggle .toggle_options:not([style*="display: none"]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 10px 14px;
+  padding: 15px;
+  border: 1px solid var(--sm-border);
+  border-radius: 12px;
+  background: var(--sm-paper);
+}
+
+body.tc-sm27-event #performance_33226_additionalsToggle .toggle_options > .inline_block:has(select) {
+  flex: 1 1 120px;
+  min-width: 0;
+  color: var(--sm-ink);
+  font: 600 13px/1.4 var(--sm-sans);
+}
+
+body.tc-sm27-event #performance_33226_additionalsToggle select {
+  box-sizing: border-box;
+  width: 100% !important;
+  min-height: 44px;
+  margin: 3px 0 0 !important;
+  padding: 8px 10px;
+  border: 1px solid #b9b5a9;
+  border-radius: 8px;
+  background: white;
+  color: var(--sm-ink);
+  font: 500 15px/1.4 var(--sm-sans);
+}
+
+body.tc-sm27-event #performance_33226_additionalsToggle .toggle_options > .inline_block.large_left_padding {
+  padding-left: 0;
+}
+
+body.tc-sm27-event #performance_33226_additionalsToggle .toggle_options > .inline_block.large_left_padding:has(#performance_33226_pricingNotes:empty) {
+  display: none;
+}
+
+body.tc-sm27-event #performance_33226_addAttendeeButton {
+  min-height: 44px;
+  padding: 10px 22px;
+  border: 1px solid var(--sm-ink);
+  border-radius: 999px;
+  background: var(--sm-ink);
+  color: white;
+  font: 700 12px/1.35 var(--sm-sans);
+  letter-spacing: .06em;
+}
+
+body.tc-sm27-event #performance_33226_addAttendeeButton:hover {
+  background: var(--sm-teal);
+}
+
+body.tc-sm27-event #tcSm27GiftChoices:not([hidden]) {
+  margin: 16px 0 12px;
+  padding: 16px;
+  border: 1px solid var(--sm-border);
+  border-radius: 12px;
+  background: var(--sm-paper);
+  color: var(--sm-ink);
+}
+
+body.tc-sm27-event #tcSm27GiftChoices p {
+  margin: 0 0 8px;
+  color: var(--sm-ink);
+  font: 400 15px/1.5 var(--sm-sans);
+}
+
+body.tc-sm27-event .tc-sm27-gift-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+body.tc-sm27-event #tcSm27GiftChoices button {
+  padding: 9px 13px;
+  border: 1px solid var(--sm-teal);
+  border-radius: 999px;
+  background: var(--sm-cream);
+  color: var(--sm-ink);
+  font: 600 13px/1.4 var(--sm-sans);
+  cursor: pointer;
+  white-space: normal;
+}
+
+body.tc-sm27-event #tcSm27GiftChoices button[aria-pressed="true"] {
+  background: var(--sm-teal);
+  color: white;
+}
+
+body.tc-sm27-event :is(#tcSm27Intro a, #Performances select, #Performances button, #tcSm27GiftChoices button):focus-visible {
+  outline: 2px solid #a25e32;
+  outline-offset: 3px;
+}
+
+body.tc-sm27-event #tcSm27Intro .tc-sm27-cta:focus-visible {
+  outline-color: var(--sm-gold);
+}
+
+@media (max-width: 680px) {
+  body.tc-sm27-event #RegisterSinglePage {
+    width: calc(100% - 24px) !important;
+    margin-top: 20px !important;
+  }
+
+  body.tc-sm27-event .tc-sm27-hero {
+    grid-template-columns: 1fr;
+  }
+
+  body.tc-sm27-event .tc-sm27-media {
+    min-height: 0;
+    aspect-ratio: 1.45;
+  }
+
+  body.tc-sm27-event .tc-sm27-details {
+    grid-template-columns: 1fr;
+  }
+
+  body.tc-sm27-event .tc-sm27-details > div {
+    padding: 14px 22px;
+  }
+
+  body.tc-sm27-event .tc-sm27-details > div + div {
+    border-left: 0;
+    border-top: 1px solid var(--sm-border);
+  }
+}
