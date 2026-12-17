@@ -107,8 +107,21 @@
     if (help) help.classList.toggle('sm27-hidden', inputs.length > 0);
     text(help, 'Choose the number of guests in your booking.');
     const category = page.querySelector('#performance_33226_priceCategory');
-    const hasOneAdult = category && [...category.options].filter(option => !option.disabled && option.value).length === 1
-      && category.selectedOptions[0]?.textContent.trim() === 'Adult';
+    const eligibleCategories = category ? [...category.options].filter(option => !option.disabled && option.value) : [];
+    const hasOneAdult = category && !category.disabled && eligibleCategories.length === 1
+      && eligibleCategories[0].textContent.trim() === 'Adult'
+      && category.value === eligibleCategories[0].value;
+    const categoryControl = category?.closest('.inline_block');
+    // Keep the native select enabled and in the DOM for ChabadOne's add-guest handler.
+    if (categoryControl && hasOneAdult) {
+      categoryControl.classList.toggle('sm27-category-hidden', true);
+      attribute(categoryControl, 'aria-hidden', 'true');
+      if (category.tabIndex !== -1) category.tabIndex = -1;
+    } else if (categoryControl?.classList.contains('sm27-category-hidden')) {
+      categoryControl.classList.remove('sm27-category-hidden');
+      categoryControl.removeAttribute('aria-hidden');
+      category.removeAttribute('tabindex');
+    }
     const reservationList = page.querySelector('#performance_33226_reservations');
     if (reservationList) reservationList.classList.toggle('sm27-single-category', Boolean(hasOneAdult));
 
@@ -245,7 +258,7 @@
   function updateContact(page) {
     const contact = page.querySelector('#ReserversInformation');
     if (!contact) return;
-    text(contact.querySelector('.title > .bold'), 'Booking contact');
+    text(contact.querySelector('.title > .bold'), 'Your info');
     const fields = {
       ReserversFirstName: 'First name', ReserversLastName: 'Last name', ReserversEmailAddress: 'Email',
       ReserversBillingAddress1: 'Billing address', ReserversBillingCity: 'City',

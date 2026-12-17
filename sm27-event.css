@@ -157,7 +157,14 @@ body.tc-sm27-event #tcSm27Intro .tc-sm27-media img {
   object-position: 50% 70%;
 }
 
-body.sm27-cleanup-page .sm27-cleanup #RegisterBody,
+body.sm27-cleanup-page .sm27-cleanup #RegisterBody {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 1px solid var(--sm-border) !important;
+  border-radius: 14px;
+  background: var(--sm-cream) !important;
+}
+
 body.sm27-cleanup-page .sm27-cleanup #SecondaryFormItems {
   margin: 0 !important;
   padding: 0 !important;
@@ -168,11 +175,15 @@ body.sm27-cleanup-page .sm27-cleanup #SecondaryFormItems {
 body.sm27-cleanup-page .sm27-cleanup :is(#Performances, #Summary, #ReserversInformation, #Payment, #Buttons) {
   box-sizing: border-box;
   max-width: 100%;
-  margin: 0 0 11px;
-  padding: clamp(13px, 2.2vw, 20px);
-  background: var(--sm-cream);
-  border: 1px solid var(--sm-border);
-  border-radius: 14px;
+  margin: 0 !important;
+  padding: clamp(16px, 2.6vw, 26px);
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+
+body.sm27-cleanup-page .sm27-cleanup #SecondaryFormItems > :is(#Summary, #ReserversInformation, #Payment, #Buttons) {
+  border-top: 1px solid var(--sm-border);
 }
 
 body.sm27-cleanup-page .sm27-cleanup :is(#Performances, input, select, button) {
@@ -387,9 +398,15 @@ body.sm27-cleanup-page .sm27-cleanup #TotalDonation {
 }
 
 body.sm27-cleanup-page .sm27-cleanup .sm27-donation-row .absolute {
-  top: 12px;
+  top: 0 !important;
+  bottom: 0;
   left: 10px;
+  display: flex;
+  align-items: center;
   margin: 0 !important;
+  color: var(--sm-ink);
+  font: 500 16px/1.35 var(--sm-sans);
+  pointer-events: none;
 }
 
 body.sm27-cleanup-page .sm27-cleanup .sm27-newsletter {
@@ -559,20 +576,22 @@ body.sm27-cleanup-page .sm27-cleanup .sm27-newsletter {
   }
 }
 
-@media (min-width: 850px) {
-  body.sm27-cleanup-page .sm27-cleanup #SecondaryFormItems:not([hidden], [style*="display: none"], [style*="display:none"]):has(> #ReserversInformation + #Payment) {
-    display: grid;
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr);
-    align-items: start;
-    gap: 0 12px;
-  }
+body.sm27-cleanup-page .sm27-cleanup .sm27-category-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+  clip-path: inset(50%);
+  pointer-events: none;
+}
 
-  body.sm27-cleanup-page .sm27-cleanup #SecondaryFormItems > :not(#ReserversInformation, #Payment) {
-    grid-column: 1 / -1;
-  }
+body.sm27-cleanup-page .sm27-cleanup .toggle_options:has(.sm27-category-hidden) > .inline_block:has(#performance_33226_quantityOfAttendees) {
+  flex: 0 1 160px;
+}
 
-  body.sm27-cleanup-page .sm27-cleanup #SecondaryFormItems::before,
-  body.sm27-cleanup-page .sm27-cleanup #SecondaryFormItems::after {
-    content: none;
-  }
+body.sm27-cleanup-page .sm27-cleanup .sm27-contact-grid .sm27-field-row :is(input:not([type="checkbox"]), select) {
+  width: 100% !important;
 }
