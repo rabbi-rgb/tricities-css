@@ -866,7 +866,7 @@ body.sm27-cleanup-page .sm27-cleanup #sm27SponsorshipOptions [data-sm27-rate][ar
 }
 
 /* Standalone Smoked Meat Winter Social RSVP, ChabadOne form 7764772. */
-body:has(form[id="7764772"]) .master-content-wrapper {
+body:has(form[id="7764772"]) {
   --rsvp-ink: #243531;
   --rsvp-muted: #4b5a54;
   --rsvp-accent: #77492f;
