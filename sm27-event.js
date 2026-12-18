@@ -288,7 +288,7 @@
     };
     nativeRow(contact.querySelector('#ReserversFirstName'))?.parentElement.classList.toggle('sm27-contact-grid', true);
     const country = contact.querySelector('#ReserversCountry');
-    if (country && !state.initialCountries.has(country)) {
+    if (shown(country) && !state.initialCountries.has(country)) {
       state.initialCountries.add(country);
       const canada = [...country.options].find(option => !option.disabled && option.text.trim() === 'Canada');
       if (!country.value && canada) {
@@ -297,7 +297,8 @@
       }
     }
     if (country?.selectedOptions[0]?.textContent.trim() === 'Canada') {
-      fields.ReserversBillingState = 'Province (optional)';
+      const province = nativeRow(contact.querySelector('#ReserversBillingState'));
+      fields.ReserversBillingState = province?.classList.contains('required') ? 'Province' : 'Province (optional)';
     }
     for (const [id, label] of Object.entries(fields)) rowLabel(contact.querySelector('#' + id), label);
     const titleRow = nativeRow(contact.querySelector('#ReserversTitle'));
@@ -337,8 +338,9 @@
     if (optIn && !state.initialOptIns.has(optIn)) {
       state.initialOptIns.add(optIn);
       optIn.defaultChecked = false;
-      optIn.checked = state.optInChoice === true;
     }
+    const wantsUpdates = state.optInChoice === true;
+    if (optIn && optIn.checked !== wantsUpdates) optIn.checked = wantsUpdates;
     const optInRow = nativeRow(optIn);
     const buttons = page.querySelector('#Buttons');
     if (optInRow && buttons && optInRow.parentElement !== buttons) {
@@ -611,8 +613,9 @@
       }
       schedule();
     });
+    window.addEventListener('load', schedule, { once: true });
     page.addEventListener('change', event => {
-      if (event.target.id === 'ReserversOptIn') state.optInChoice = event.target.checked;
+      if (event.isTrusted && event.target.id === 'ReserversOptIn') state.optInChoice = event.target.checked;
       schedule();
     });
     refresh(page, state);
