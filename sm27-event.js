@@ -218,12 +218,14 @@
       group.setAttribute('role', 'group');
       group.setAttribute('aria-labelledby', 'sm27ContribTitle');
       group.innerHTML = `<h2 id="sm27ContribTitle">Contribution</h2>
-        <p class="sm27-amount-summary" aria-live="polite" aria-atomic="true"></p>
+        <p class="sm27-amount-summary" aria-live="polite" aria-atomic="true"><span class="sm27-total-value"></span> <span class="sm27-total-currency">CAD</span></p>
         <p class="sm27-amount-detail"></p>
         <div class="sm27-sponsorship">
-          <h3>Support the evening <span>Optional</span></h3>
-          <p>Help cover the cost of the evening by giving a little extra.</p>
-          <button type="button" id="sm27ChangeAmount" aria-expanded="false" aria-controls="sm27SponsorshipOptions sm27AmountEntry">View sponsorship options</button>
+          <div class="sm27-sponsorship-head">
+            <h3>Sponsor the evening <span>Optional</span></h3>
+            <button type="button" id="sm27ChangeAmount" aria-expanded="false" aria-controls="sm27SponsorshipOptions sm27AmountEntry">See options</button>
+          </div>
+          <p>Give a little extra if you’d like to help cover the cost of the evening.</p>
           <div id="sm27SponsorshipOptions" class="sm27-amount-actions" hidden>
             <button type="button" data-sm27-rate="36" aria-pressed="false">$36 per guest</button>
             <button type="button" data-sm27-rate="50" aria-pressed="false">$50 per guest</button>
@@ -237,7 +239,7 @@
       const label = row.querySelector(':scope > .label');
       if (label) {
         label.id = 'sm27CustomTotalLabel';
-        text(label, 'Total contribution (CAD)');
+        text(label, 'Or enter your own total');
         attribute(field, 'aria-labelledby', label.id);
       } else {
         attribute(field, 'aria-label', 'Total contribution in Canadian dollars');
@@ -267,12 +269,14 @@
     const amountIsValid = validAmount(field.value);
     const amount = amountIsValid ? Number(field.value) : null;
     const editing = Boolean(state.editGift);
-    text(group.querySelector('.sm27-amount-summary'), amount === null ? 'Enter a total contribution.' : dollars(amount) + ' CAD total');
-    text(group.querySelector('.sm27-amount-detail'), state.rate !== null
-      ? dollars(state.rate) + ' per guest · ' + guestText
-      : 'For ' + guestText);
+    text(group.querySelector('.sm27-total-value'), amount === null ? 'Enter a total contribution.' : dollars(amount) + ' total');
+    group.querySelector('.sm27-total-currency').toggleAttribute('hidden', amount === null);
+    text(group.querySelector('.sm27-amount-detail'), state.rate === 25 && count === 1
+      ? 'Suggested amount for one guest'
+      : state.rate !== null ? guestText + ' at ' + dollars(state.rate) + ' each' : 'For ' + guestText);
     const change = group.querySelector('#sm27ChangeAmount');
-    text(change, editing ? 'Done' : 'View sponsorship options');
+    text(change, editing ? 'Hide options' : 'See options');
+    attribute(change, 'aria-label', editing ? 'Hide sponsorship options' : 'See sponsorship options');
     const options = group.querySelector('#sm27SponsorshipOptions');
     options.toggleAttribute('hidden', !editing);
     for (const preset of options.querySelectorAll('[data-sm27-rate]')) {

@@ -347,24 +347,6 @@ body.sm27-cleanup-page .sm27-cleanup .sm27-amount-detail {
   font: 400 14px/1.4 var(--sm-sans);
 }
 
-body.sm27-cleanup-page .sm27-cleanup .sm27-amount-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 16px;
-}
-
-body.sm27-cleanup-page .sm27-cleanup :is(.sm27-amount-actions button, #sm27ChangeAmount) {
-  min-height: 44px;
-  padding: 0;
-  color: var(--sm-teal);
-  background: transparent;
-  border: 0;
-  font: 600 14px/1.4 var(--sm-sans);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  cursor: pointer;
-}
-
 body.sm27-cleanup-page .sm27-cleanup .sm27-donation-row {
   margin: 11px 0 0 !important;
 }
@@ -807,15 +789,85 @@ html.sm27-receipt #sm27ReceiptIntro .sm27-receipt-status { font-weight: 700; }
 
 body.sm27-cleanup-page .sm27-cleanup .sm27-donation-row:not(.sm27-active-custom) { visibility: hidden; }
 
-body.sm27-cleanup-page .sm27-cleanup .sm27-sponsorship {
-  padding: .65rem .8rem;
-  margin-top: .65rem;
+body.sm27-cleanup-page .sm27-cleanup .sm27-total-currency {
+  color: #455d61;
+  font: 600 12px/1 var(--sm-sans);
+}
+body.sm27-cleanup-page .sm27-cleanup :is(.sm27-sponsorship, .sm27-donation-row.sm27-active-custom) {
+  box-sizing: border-box;
+  inline-size: min(100%, 34rem);
+  padding: .7rem .85rem;
   background: #f5ecdc;
   border: 1px solid #dfd3bf;
+  color: var(--sm-ink);
+}
+body.sm27-cleanup-page .sm27-cleanup .sm27-sponsorship {
+  margin-top: .65rem;
   border-radius: 10px;
 }
-body.sm27-cleanup-page .sm27-cleanup .sm27-sponsorship h3 { margin: 0 0 .25rem; font-size: 1rem; }
-body.sm27-cleanup-page .sm27-cleanup .sm27-sponsorship h3 span { font: 500 .8rem/1.2 system-ui, sans-serif; margin-inline-start: .35rem; }
-body.sm27-cleanup-page .sm27-cleanup .sm27-sponsorship p { margin: 0 0 .25rem; font-size: .875rem; }
-body.sm27-cleanup-page .sm27-cleanup #sm27SponsorshipOptions[hidden] { display: none; }
-body.sm27-cleanup-page .sm27-cleanup .sm27-amount-actions [aria-pressed="true"] { font-weight: 750; text-decoration: underline; }
+body.sm27-cleanup-page .sm27-cleanup .sm27-sponsorship:has(#sm27ChangeAmount[aria-expanded="true"]) {
+  border-bottom: 0;
+  border-radius: 10px 10px 0 0;
+}
+body.sm27-cleanup-page .sm27-cleanup .sm27-donation-row.sm27-active-custom {
+  margin: 0 !important;
+  border-top: 0;
+  border-radius: 0 0 10px 10px;
+  padding-block-start: 0;
+}
+body.sm27-cleanup-page .sm27-cleanup .sm27-sponsorship-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  column-gap: .7rem;
+}
+body.sm27-cleanup-page .sm27-cleanup .sm27-sponsorship h3 {
+  margin: 0;
+  color: var(--sm-ink);
+  font: 700 1rem/1.3 var(--sm-sans);
+}
+body.sm27-cleanup-page .sm27-cleanup .sm27-sponsorship h3 span {
+  display: inline-block;
+  color: #455d61;
+  font: 500 .75rem/1.3 var(--sm-sans);
+  margin-inline-start: .28rem;
+}
+body.sm27-cleanup-page .sm27-cleanup .sm27-sponsorship p {
+  margin: 0;
+  color: var(--sm-ink);
+  font: 400 .875rem/1.45 var(--sm-sans);
+}
+body.sm27-cleanup-page .sm27-cleanup .sm27-amount-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  margin: .65rem 0 .15rem;
+}
+body.sm27-cleanup-page .sm27-cleanup .sm27-amount-actions [hidden],
+body.sm27-cleanup-page .sm27-cleanup :is(#sm27SponsorshipOptions, .sm27-total-currency)[hidden] { display: none; }
+body.sm27-cleanup-page .sm27-cleanup :is(#sm27ChangeAmount, #sm27UseSuggested, .sm27-amount-actions [data-sm27-rate]) {
+  min-height: 44px;
+  color: var(--sm-teal);
+  font: 650 .875rem/1.2 var(--sm-sans);
+  cursor: pointer;
+}
+body.sm27-cleanup-page .sm27-cleanup :is(#sm27ChangeAmount, #sm27UseSuggested) {
+  padding: 0 .25rem;
+  background: transparent;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+body.sm27-cleanup-page .sm27-cleanup .sm27-amount-actions [data-sm27-rate] {
+  padding: .45rem .65rem;
+  background: #fffaf1;
+  border: 1px solid #a9b3ad;
+  border-radius: 7px;
+}
+body.sm27-cleanup-page .sm27-cleanup .sm27-amount-actions [aria-pressed="true"] {
+  color: #fffaf0;
+  background: var(--sm-teal);
+  border-color: var(--sm-teal);
+  box-shadow: inset 0 0 0 2px #fffaf0;
+}
