@@ -222,10 +222,10 @@
         <p class="sm27-amount-detail"></p>
         <div class="sm27-sponsorship">
           <div class="sm27-sponsorship-head">
-            <h3>Sponsor the evening <span>Optional</span></h3>
+            <h3>Help make this evening possible <span>Optional</span></h3>
             <button type="button" id="sm27ChangeAmount" aria-expanded="false" aria-controls="sm27SponsorshipOptions sm27AmountEntry">See options</button>
           </div>
-          <p>Give a little extra if you’d like to help cover the cost of the evening.</p>
+          <p>The full cost of evenings like this is made possible by our community sponsors. Please consider becoming a sponsor.</p>
           <div id="sm27SponsorshipOptions" class="sm27-amount-actions" hidden>
             <button type="button" data-sm27-rate="36" aria-pressed="false">$36 per guest</button>
             <button type="button" data-sm27-rate="50" aria-pressed="false">$50 per guest</button>
