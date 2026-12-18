@@ -540,7 +540,9 @@
 
   function updateReceipt(page) {
     const summary = page.querySelector('#ReservationSummary');
-    if (!summary || !/\bSmoked Meat Winter Social\b/i.test(summary.textContent)) return;
+    const isSm27 = Array.from(summary?.querySelectorAll('span') || [])
+      .some(label => label.textContent.trim() === 'Smoked Meat Winter Social');
+    if (!isSm27) return;
 
     const root = document.documentElement;
     root.classList.add('sm27-receipt');

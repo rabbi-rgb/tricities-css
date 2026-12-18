@@ -55,7 +55,7 @@ test('direct SM27 receipt replaces legacy branding and preserves the native summ
     const dom = new JSDOM(`<html class="tc-lightup-2026 tc-lightup-receipt"><body>
       <section id="tc-lightup-receipt-hero"></section>
       <form id="RegisterSinglePage" class="view_receipt">
-        <div id="ReservationSummary">${title}<span id="nativeDue">Total Due $50.00</span></div>
+        <div id="ReservationSummary"><span>${title}</span><span>Jan 7, 2027 7:00 PM</span><span id="nativeDue">Total Due $50.00</span></div>
       </form></body></html>`, {
       url: 'https://www.jewishtricities.com/tools/events/register_cdo/code/fixture',
       runScripts: 'outside-only'
