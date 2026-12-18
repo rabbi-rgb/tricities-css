@@ -51,36 +51,30 @@
     section.setAttribute('aria-labelledby', 'tcSm27Title');
     section.innerHTML = `<div class="tc-sm27-hero">
       <div class="tc-sm27-copy">
-        <p class="tc-sm27-kicker">The Chevra · Men’s Event</p>
+        <p class="tc-sm27-kicker">The Chevra · Men’s Event</p><span class="sm27-bh" lang="he" dir="rtl">ב״ה</span>
         <h1 id="tcSm27Title">Smoked Meat <em>Winter Social</em></h1>
-        <p class="sm27-when">Thursday, Jan 7 · 7 PM · Coquitlam</p>
+        <p class="sm27-when">Thursday, January 7, 2027 · 7 PM · Coquitlam</p>
         <p class="sm27-suggested">Suggested contribution: $25 CAD per guest</p>
         <a class="tc-sm27-cta" href="#Performances">Reserve your spot</a>
-        <p class="tc-sm27-lede">Smoked meat, Scotch, and a seat at the table. Come hungry.</p>
+        <p class="tc-sm27-lede">Men of the Tri-Cities, come hungry. Join us for smoked meat, Scotch, and good company.</p>
       </div>
       <div class="tc-sm27-media"><img alt="Sliced smoked brisket with pickles on a dark plate"></div>
     </div>`;
     section.querySelector('img').src = brisketPhoto;
-    const calendar = page.querySelector('#ICalDownload');
-    if (calendar) {
-      text(calendar, 'Add to calendar');
-      if (!calendar.hasAttribute('href')) {
-        calendar.setAttribute('role', 'link');
-        calendar.tabIndex = 0;
-        calendar.addEventListener('keydown', event => {
-          if (event.key === 'Enter') {
-            event.preventDefault();
-            calendar.click();
-          }
-        });
-      }
-      section.querySelector('.tc-sm27-copy').append(calendar);
-    }
+    page.querySelector('#ICalDownload')?.classList.toggle('sm27-hidden', true);
     performances.tabIndex = -1;
     section.querySelector('.tc-sm27-cta').addEventListener('click', () => {
       performances.focus({ preventScroll: true });
     });
     page.prepend(section);
+    const footer = [...document.querySelectorAll('.footer3 b')].find(node => node.textContent.includes('604-787-5667') && !node.children.length);
+    if (footer) {
+      const [before, after] = footer.textContent.split('604-787-5667');
+      const phone = document.createElement('a');
+      phone.href = 'tel:+16047875667';
+      phone.textContent = '604-787-5667';
+      footer.replaceChildren(before, phone, after || '');
+    }
     page.classList.add('sm27-cleanup');
     document.body.classList.add('tc-sm27-event', 'sm27-cleanup-page');
   }
@@ -91,10 +85,16 @@
       const label = document.createElement('label');
       label.className = 'sm27-guest-label';
       label.htmlFor = field.id;
-      label.textContent = caption;
+      label.textContent = caption + ' *';
       field.before(label);
     }
     field.parentElement.classList.toggle('sm27-guest-field', true);
+    if (field.defaultValue?.trim().toLowerCase() === caption.toLowerCase()) {
+      const placeholderValue = field.defaultValue;
+      if (field.value === placeholderValue) field.value = '';
+      field.defaultValue = '';
+    }
+    if (field.hasAttribute('placeholder')) field.removeAttribute('placeholder');
     attribute(field, 'aria-required', 'true');
   }
 
@@ -269,7 +269,7 @@
     row.toggleAttribute('inert', !usingCustom);
   }
 
-  function updateContact(page) {
+  function updateContact(page, firstGuest, state) {
     const contact = page.querySelector('#ReserversInformation');
     if (!contact) return;
     const title = contact.querySelector('.title');
@@ -287,8 +287,17 @@
       ReserversCountry: 'Country', ReserversPhone: 'Phone number'
     };
     nativeRow(contact.querySelector('#ReserversFirstName'))?.parentElement.classList.toggle('sm27-contact-grid', true);
-    if (contact.querySelector('#ReserversCountry')?.selectedOptions[0]?.textContent.trim() === 'Canada') {
-      fields.ReserversBillingState = 'Province';
+    const country = contact.querySelector('#ReserversCountry');
+    if (country && !state.initialCountries.has(country)) {
+      state.initialCountries.add(country);
+      const canada = [...country.options].find(option => !option.disabled && option.text.trim() === 'Canada');
+      if (!country.value && canada) {
+        country.value = canada.value;
+        country.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+    }
+    if (country?.selectedOptions[0]?.textContent.trim() === 'Canada') {
+      fields.ReserversBillingState = 'Province (optional)';
     }
     for (const [id, label] of Object.entries(fields)) rowLabel(contact.querySelector('#' + id), label);
     const titleRow = nativeRow(contact.querySelector('#ReserversTitle'));
@@ -307,7 +316,29 @@
       text(help, 'We’ll send your confirmation here.');
       attribute(email, 'aria-describedby', help.id);
     }
+    const contactNames = ['ReserversFirstName','ReserversLastName'].map(id => contact.querySelector('#' + id));
+    const [given, family] = contactNames;
+    if (firstGuest && given && family) {
+      const lastGuest = firstGuest.closest('.reservation')?.querySelector('input[id$="_lastName"]');
+      let disclosure = contact.querySelector('#sm27DifferentName');
+      if (!disclosure) {
+        disclosure = document.createElement('button');
+        disclosure.type = 'button';
+        disclosure.id = 'sm27DifferentName';
+        nativeRow(given)?.before(disclosure);
+      }
+      const different = state.showContactNames || [firstGuest,lastGuest].some((attendee,i) =>
+        contactNames[i].value.trim() && contactNames[i].value !== attendee?.value);
+      text(disclosure, different ? 'Use the first guest’s name for the booking' : 'Use a different name for the booking');
+      attribute(disclosure, 'aria-expanded', String(different));
+      for (const field of contactNames) nativeRow(field)?.classList.toggle('sm27-linked-name', !different);
+    }
     const optIn = page.querySelector('#ReserversOptIn');
+    if (optIn && !state.initialOptIns.has(optIn)) {
+      state.initialOptIns.add(optIn);
+      optIn.defaultChecked = false;
+      optIn.checked = state.optInChoice === true;
+    }
     const optInRow = nativeRow(optIn);
     const buttons = page.querySelector('#Buttons');
     if (optInRow && buttons && optInRow.parentElement !== buttons) {
@@ -324,7 +355,7 @@
     const lastGuest = firstGuest.closest('.reservation')?.querySelector('input[id$="_lastName"]');
     for (const [id, attendee] of [['ReserversFirstName', firstGuest], ['ReserversLastName', lastGuest]]) {
       const contact = page.querySelector('#' + id);
-      if (!attendee || !contact || state.editedBookingNames.has(id)) continue;
+      if (!attendee || !contact || state.showContactNames || state.editedBookingNames.has(id)) continue;
       const lastCopy = state.bookingNameCopies.get(contact);
       if (contact.value.trim() && contact.value !== lastCopy) continue;
       if (contact.value === attendee.value) continue;
@@ -341,6 +372,24 @@
     if (!method) return;
     text(payment.querySelector('.title > .bold'), 'Payment');
     rowLabel(method, 'Payment method');
+    const options = [...method.options].filter(option => !option.disabled && option.value);
+    const methodRow = nativeRow(method);
+    if (methodRow && options.length === 2 && options.some(option => option.value === 'Bank Transfer') && options.some(option => option.value === 'Credit Card')) {
+      let picker = payment.querySelector('#sm27PaymentChoices');
+      if (!picker) {
+        picker = document.createElement('div');
+        picker.id = 'sm27PaymentChoices';
+        picker.setAttribute('role','group');
+        picker.setAttribute('aria-label','Payment method');
+        picker.innerHTML = '<button type="button" data-method="Credit Card">Credit card</button><button type="button" data-method="Bank Transfer">E-transfer</button><p>Payment is handled by ChabadOne.</p>';
+        methodRow.before(picker);
+        methodRow.classList.toggle('sm27-payment-native', true);
+        method.tabIndex = -1;
+      }
+      const hidePicker = methodRow.hidden || methodRow.style.display === 'none' || method.disabled;
+      picker.toggleAttribute('hidden', hidePicker);
+      for (const choice of picker.querySelectorAll('button')) attribute(choice,'aria-pressed',String(choice.dataset.method === method.value));
+    }
     const bank = [...method.options].find(option => option.value === 'Bank Transfer');
     if (bank) text(bank, 'E-transfer');
     const nativeNote = payment.querySelector('.small_bottom_padding.regular');
@@ -412,7 +461,7 @@
 
   function validation(page, inputs, state) {
     const notice = page.querySelector('#ValidationNotice');
-    const message = shown(notice) ? notice.textContent : '';
+    const message = notice && !notice.hidden && notice.style.display !== 'none' ? notice.textContent : '';
     const guest = message.match(/(first|last) name for reservation #\s*(\d+)/i);
     let field, error;
     if (guest) {
@@ -433,6 +482,10 @@
         error = match[2];
       }
     }
+    if (field?.closest('.sm27-linked-name')) {
+      field = field.id === 'ReserversFirstName' ? inputs[0] : inputs[0]?.closest('.reservation')?.querySelector('input[id$="_lastName"]');
+      if (field) error = field.id.endsWith('_firstName') ? 'Enter your first name.' : 'Enter your last name.';
+    }
     const inlineId = 'sm27FieldError';
     const prior = page.querySelector('#' + inlineId);
     if (prior && (!error || prior.parentElement !== field?.parentElement)) {
@@ -445,7 +498,9 @@
       }
       prior.remove();
     }
-    if (shown(field) && error && (state.attempted || state.touched.has(field))) {
+    const hasInline = Boolean(shown(field) && error && (state.attempted || state.touched.has(field)));
+    notice?.classList.toggle('sm27-mapped-notice', Boolean(shown(field) && error));
+    if (hasInline) {
       let inline = page.querySelector('#' + inlineId);
       if (!inline) {
         inline = document.createElement('div');
@@ -476,8 +531,8 @@
     const inputs = guests(page);
     updateGuests(page, inputs);
     updateGift(page, state, Math.max(1, inputs.length));
-    updateContact(page);
     prefillBookingNames(page, inputs[0], state);
+    updateContact(page, inputs[0], state);
     updatePayment(page);
     updateOrder(page, inputs.length);
     validation(page, inputs, state);
@@ -486,7 +541,7 @@
   function initialize() {
     const page = document.getElementById('RegisterSinglePage');
     if (!page || page.classList.contains('view_receipt') || !page.querySelector('#Performances') || states.has(page)) return;
-    const state = { rate: null, last: null, didDefault: false, scheduled: false, touched: new WeakSet(), bookingNameCopies: new WeakMap(), editedBookingNames: new Set() };
+    const state = { rate: null, last: null, didDefault: false, scheduled: false, touched: new WeakSet(), bookingNameCopies: new WeakMap(), editedBookingNames: new Set(), initialCountries: new WeakSet(), initialOptIns: new WeakSet() };
     states.set(page, state);
     const schedule = () => {
       if (state.scheduled) return;
@@ -497,6 +552,26 @@
       });
     };
     page.addEventListener('click', event => {
+      if (event.target.closest('#sm27DifferentName')) {
+        state.showContactNames = event.target.closest('#sm27DifferentName').getAttribute('aria-expanded') !== 'true';
+        if (!state.showContactNames) {
+          state.editedBookingNames.clear();
+          const first = guests(page)[0];
+          const last = first?.closest('.reservation')?.querySelector('input[id$="_lastName"]');
+          for (const [id, attendee] of [['ReserversFirstName', first], ['ReserversLastName', last]]) {
+            const contact = page.querySelector('#' + id);
+            if (contact && attendee) state.bookingNameCopies.set(contact, contact.value);
+          }
+        }
+        schedule();
+      }
+      const choice = event.target.closest('#sm27PaymentChoices [data-method]');
+      const method = page.querySelector('#PaymentMethod');
+      if (choice && method && method.value !== choice.dataset.method) {
+        method.value = choice.dataset.method;
+        method.dispatchEvent(new Event('change', { bubbles: true }));
+        schedule();
+      }
       const button = event.target.closest('#tcSm27GiftChoices button[data-rate]');
       const field = page.querySelector(donationField);
       if (button && shown(field)) {
@@ -536,7 +611,10 @@
       }
       schedule();
     });
-    page.addEventListener('change', schedule);
+    page.addEventListener('change', event => {
+      if (event.target.id === 'ReserversOptIn') state.optInChoice = event.target.checked;
+      schedule();
+    });
     refresh(page, state);
     new MutationObserver(schedule).observe(page, {
       subtree: true, childList: true, characterData: true, attributes: true,

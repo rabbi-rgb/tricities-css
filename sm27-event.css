@@ -704,3 +704,101 @@ body.sm27-cleanup-page #RegisterSinglePage #Buttons .sm27-newsletter label {
 body.sm27-cleanup-page #RegisterSinglePage #Buttons .sm27-newsletter input {
   accent-color: var(--sm-teal);
 }
+
+/* Public event checkout refinements. Native ChabadOne inputs remain in the form. */
+body.sm27-cleanup-page #RegisterSinglePage :is(.sm27-linked-name, .sm27-payment-native, .sm27-mapped-notice) {
+  position: absolute !important;
+  inline-size: 1px !important;
+  block-size: 1px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+  clip-path: inset(50%);
+}
+body.sm27-cleanup-page #RegisterSinglePage #sm27DifferentName {
+  grid-column: 1 / -1;
+  justify-self: start;
+  min-height: 44px;
+  padding: 4px 0;
+  background: transparent;
+  border: 0;
+  color: var(--sm-teal);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font: 600 14px/1.4 var(--sm-sans);
+  cursor: pointer;
+}
+body.sm27-cleanup-page #RegisterSinglePage .sm27-linked-name input {
+  visibility: hidden;
+}
+body.sm27-cleanup-page #RegisterSinglePage :is(#SubmitButton, #performance_33226_addAttendeeButton):not(:disabled) {
+  background: var(--sm-ink) !important;
+  color: white !important;
+  border-color: var(--sm-ink) !important;
+}
+body.sm27-cleanup-page #RegisterSinglePage :is(.sm27-more, #sm27PaymentChoices button) {
+  color: var(--sm-ink) !important;
+  border-color: var(--sm-border) !important;
+}
+body.sm27-cleanup-page #RegisterSinglePage #sm27PaymentChoices button {
+  min-height: 44px;
+  margin: 0 8px 8px 0;
+  padding: 8px 14px;
+  background: white;
+  border: 1px solid var(--sm-border);
+  border-radius: 8px;
+  font: 650 15px/1.3 var(--sm-sans);
+  cursor: pointer;
+}
+body.sm27-cleanup-page #RegisterSinglePage #sm27PaymentChoices button[aria-pressed="true"] {
+  background: var(--sm-ink);
+  color: white !important;
+}
+body.sm27-cleanup-page #RegisterSinglePage #sm27PaymentChoices p {
+  margin: 0 0 8px;
+  color: var(--sm-ink);
+  font: 400 14px/1.4 var(--sm-sans);
+}
+body.sm27-cleanup-page #RegisterSinglePage #sm27EmailHelp {
+  width: auto !important;
+  max-width: none !important;
+}
+body.sm27-cleanup-page a[href^="tel:"] {
+  white-space: nowrap;
+}
+@media (max-width: 680px) {
+  body.tc-sm27-event #RegisterSinglePage {
+    width: calc(100% - 14px) !important;
+  }
+  body.tc-sm27-event #tcSm27Intro .tc-sm27-media {
+    height: auto;
+    aspect-ratio: 2.1;
+  }
+  body.tc-sm27-event #tcSm27Intro .tc-sm27-media img {
+    object-position: center 52%;
+  }
+  body.sm27-cleanup-page #RegisterSinglePage .sm27-contact-grid {
+    grid-template-columns: minmax(0,1fr);
+    gap: 8px;
+  }
+  body.sm27-cleanup-page #RegisterSinglePage .sm27-contact-grid .label {
+    font-size: 14px;
+  }
+  body.sm27-cleanup-page #RegisterSinglePage .sm27-contact-grid .g240 {
+    width: auto !important;
+    max-width: 100% !important;
+  }
+}
+
+body.tc-sm27-event .bh.mobile-only { display: none !important; }
+body.tc-sm27-event #tcSm27Intro .tc-sm27-copy { position: relative; }
+body.tc-sm27-event #tcSm27Intro .sm27-bh {
+  position: absolute;
+  inset-block-start: 14px;
+  inset-inline-end: 17px;
+  color: var(--sm-ink);
+  font: 600 13px/1.2 Arial, sans-serif;
+}
+body.sm27-cleanup-page #RegisterSinglePage .sm27-payment-native select {
+  visibility: hidden;
+}
