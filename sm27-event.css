@@ -878,9 +878,13 @@ body:has(form[id="7764772"]) {
   --rsvp-width: 800px;
 }
 body:has(form[id="7764772"]) .master-content-wrapper > .article-header {
-  background: var(--rsvp-paper) !important;
+  box-sizing: border-box;
+  width: 100% !important;
+  max-width: calc(var(--rsvp-width) + 40px) !important;
+  margin: 0 auto !important;
+  background: transparent !important;
   border: 0 !important;
-  padding: clamp(24px, 4vw, 48px) 20px 20px !important;
+  padding: 0 20px 20px !important;
 }
 body:has(form[id="7764772"]) .article-header :is(.breadcrumbs, h1.article-header__title) {
   box-sizing: border-box;
@@ -894,14 +898,17 @@ body:has(form[id="7764772"]) .article-header .breadcrumbs__crumb {
 }
 body:has(form[id="7764772"]) .article-header h1.article-header__title {
   color: var(--rsvp-ink) !important;
-  font: 700 clamp(36px, 5.2vw, 64px)/.98 var(--rsvp-display) !important;
+  font: 700 clamp(34px, 5vw, 58px)/.98 var(--rsvp-display) !important;
   letter-spacing: -.025em;
-  text-wrap: balance;
-  margin-block: 10px 0 !important;
+  margin: 10px auto 0 !important;
 }
+body:has(form[id="7764772"]) .master-content-wrapper,
 body:has(form[id="7764772"]) .content.g960.no_margin:has(form[id="7764772"]) {
   background: var(--rsvp-paper) !important;
   padding-top: 0 !important;
+}
+body:has(form[id="7764772"]) .master-content-wrapper {
+  padding-top: clamp(20px, 3vw, 36px) !important;
 }
 form[id="7764772"].userform-form {
   color: var(--rsvp-ink);
