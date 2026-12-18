@@ -790,12 +790,13 @@ body.sm27-cleanup-page a[href^="tel:"] {
   }
 }
 
-body.tc-sm27-event .bh.mobile-only { display: none !important; }
+body.tc-sm27-event.sm27-cleanup-page #BodyContainer .bh.mobile-only { display: none !important; }
 body.tc-sm27-event #tcSm27Intro .tc-sm27-copy { position: relative; }
 body.tc-sm27-event #tcSm27Intro .sm27-bh {
   position: absolute;
   inset-block-start: 14px;
-  inset-inline-end: 17px;
+  right: 17px;
+  left: auto;
   color: var(--sm-ink);
   font: 600 13px/1.2 Arial, sans-serif;
 }
