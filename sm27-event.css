@@ -864,3 +864,140 @@ body.sm27-cleanup-page .sm27-cleanup #sm27SponsorshipOptions [data-sm27-rate][ar
   border-color: var(--sm-teal);
   box-shadow: inset 0 0 0 2px #fffaf0;
 }
+
+/* Standalone Smoked Meat Winter Social RSVP, ChabadOne form 7764772. */
+body:has(form[id="7764772"]) .master-content-wrapper {
+  --rsvp-ink: #243531;
+  --rsvp-muted: #4b5a54;
+  --rsvp-accent: #77492f;
+  --rsvp-paper: #fbf8f2;
+  --rsvp-surface: #f0e8db;
+  --rsvp-border: #d8cdbd;
+  --rsvp-display: "Cormorant Garamond", Georgia, serif;
+  --rsvp-sans: Inter, Arial, sans-serif;
+  --rsvp-width: 800px;
+}
+body:has(form[id="7764772"]) .master-content-wrapper > .article-header {
+  background: var(--rsvp-paper) !important;
+  border: 0 !important;
+  padding: clamp(24px, 4vw, 48px) 20px 20px !important;
+}
+body:has(form[id="7764772"]) .article-header :is(.breadcrumbs, h1.article-header__title) {
+  box-sizing: border-box;
+  width: 100% !important;
+  max-width: var(--rsvp-width) !important;
+  margin-inline: auto !important;
+}
+body:has(form[id="7764772"]) .article-header .breadcrumbs__crumb {
+  color: var(--rsvp-accent) !important;
+  font: 600 13px/1.5 var(--rsvp-sans) !important;
+}
+body:has(form[id="7764772"]) .article-header h1.article-header__title {
+  color: var(--rsvp-ink) !important;
+  font: 700 clamp(36px, 5.2vw, 64px)/.98 var(--rsvp-display) !important;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+  margin-block: 10px 0 !important;
+}
+body:has(form[id="7764772"]) .content.g960.no_margin:has(form[id="7764772"]) {
+  background: var(--rsvp-paper) !important;
+  padding-top: 0 !important;
+}
+form[id="7764772"].userform-form {
+  color: var(--rsvp-ink);
+  font: 400 15px/1.55 var(--rsvp-sans) !important;
+  box-sizing: border-box;
+  width: min(100%, calc(var(--rsvp-width) + 40px)) !important;
+  max-width: none !important;
+  margin: 0 auto !important;
+  padding: 0 20px 48px !important;
+}
+form[id="7764772"] ul.form-section {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+form[id="7764772"] li.form-line {
+  margin: 0 !important;
+  padding: 11px 0 !important;
+}
+form[id="7764772"] li#id_4 {
+  padding-top: 0 !important;
+}
+form[id="7764772"] #text_4 > div:first-child {
+  background: var(--rsvp-surface) !important;
+  border-color: var(--rsvp-border) !important;
+  border-radius: 14px !important;
+}
+form[id="7764772"] #text_4 > div:first-child > div:nth-child(2) > div:nth-child(2),
+form[id="7764772"] .form-html h2 {
+  color: var(--rsvp-ink) !important;
+  font: 700 clamp(27px, 3.4vw, 36px)/1.06 var(--rsvp-display) !important;
+  letter-spacing: -.015em;
+}
+form[id="7764772"] #text_4 > div:first-child > div:nth-child(2) > div:is(:first-child, :nth-child(3), :nth-child(4)) {
+  font-family: var(--rsvp-sans) !important;
+}
+form[id="7764772"] .form-html h2 {
+  margin-bottom: 8px !important;
+}
+form[id="7764772"] #text_9 > div {
+  border-color: var(--rsvp-border) !important;
+  color: var(--rsvp-muted) !important;
+}
+form[id="7764772"] .form-html a {
+  color: var(--rsvp-accent) !important;
+  text-underline-offset: 3px;
+}
+form[id="7764772"] :is(.form-label-left, .label-message, .form-sub-label) {
+  color: var(--rsvp-ink) !important;
+  font-family: var(--rsvp-sans) !important;
+}
+form[id="7764772"] :is(#id_1, #id_3, #id_5, #id_8) :is(input, textarea),
+form[id="7764772"] #id_7 .form-radio-item,
+form[id="7764772"] #id_6 .form-payment-methods .form-radio-item {
+  border-color: var(--rsvp-border) !important;
+  border-radius: 8px !important;
+  font-family: var(--rsvp-sans) !important;
+}
+form[id="7764772"] :is(#id_6, #id_7) .form-radio-item:has(input:checked) {
+  background: var(--rsvp-surface) !important;
+  border-color: var(--rsvp-accent) !important;
+}
+form[id="7764772"] :is(button, input, textarea, a):focus-visible {
+  outline: 2px solid var(--rsvp-accent);
+  outline-offset: 2px;
+}
+form[id="7764772"] #id_10 {
+  border-top: 1px solid var(--rsvp-border);
+  margin-top: 12px !important;
+  padding-top: 18px !important;
+}
+form[id="7764772"] #id_10 .form-input {
+  color: var(--rsvp-ink) !important;
+  font: 700 32px/1 var(--rsvp-display) !important;
+}
+form[id="7764772"] #input_2 {
+  background: var(--rsvp-ink) !important;
+  border: 1px solid var(--rsvp-ink) !important;
+  border-radius: 8px !important;
+  color: white !important;
+  min-height: 50px;
+  padding: 12px 24px !important;
+  font: 700 15px/1.2 var(--rsvp-sans) !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
+form[id="7764772"] #input_2:hover {
+  background: #39534a !important;
+}
+@media (max-width: 600px) {
+  body:has(form[id="7764772"]) .master-content-wrapper > .article-header {
+    padding-inline: 16px !important;
+  }
+  form[id="7764772"].userform-form {
+    padding-inline: 16px !important;
+  }
+  form[id="7764772"] #input_2 {
+    width: 100% !important;
+  }
+}
