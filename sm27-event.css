@@ -815,13 +815,6 @@ body.sm27-cleanup-page .sm27-cleanup .sm27-donation-row.sm27-active-custom {
   border-radius: 0 0 10px 10px;
   padding-block-start: 0;
 }
-body.sm27-cleanup-page .sm27-cleanup .sm27-sponsorship-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  column-gap: .7rem;
-}
 body.sm27-cleanup-page .sm27-cleanup .sm27-sponsorship h3 {
   margin: 0;
   color: var(--sm-ink);
@@ -834,7 +827,7 @@ body.sm27-cleanup-page .sm27-cleanup .sm27-sponsorship h3 span {
   margin-inline-start: .28rem;
 }
 body.sm27-cleanup-page .sm27-cleanup .sm27-sponsorship p {
-  margin: 0;
+  margin: .35rem 0 0;
   color: var(--sm-ink);
   font: 400 .875rem/1.45 var(--sm-sans);
 }
@@ -865,7 +858,7 @@ body.sm27-cleanup-page .sm27-cleanup .sm27-amount-actions [data-sm27-rate] {
   border: 1px solid #a9b3ad;
   border-radius: 7px;
 }
-body.sm27-cleanup-page .sm27-cleanup .sm27-amount-actions [aria-pressed="true"] {
+body.sm27-cleanup-page .sm27-cleanup #sm27SponsorshipOptions [data-sm27-rate][aria-pressed="true"] {
   color: #fffaf0;
   background: var(--sm-teal);
   border-color: var(--sm-teal);

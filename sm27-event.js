@@ -221,11 +221,9 @@
         <p class="sm27-amount-summary" aria-live="polite" aria-atomic="true"><span class="sm27-total-value"></span> <span class="sm27-total-currency">CAD</span></p>
         <p class="sm27-amount-detail"></p>
         <div class="sm27-sponsorship">
-          <div class="sm27-sponsorship-head">
-            <h3>Help make this evening possible <span>Optional</span></h3>
-            <button type="button" id="sm27ChangeAmount" aria-expanded="false" aria-controls="sm27SponsorshipOptions sm27AmountEntry">See options</button>
-          </div>
+          <h3>Help make this evening possible <span>Optional</span></h3>
           <p>The full cost of evenings like this is made possible by our community sponsors. Please consider becoming a sponsor.</p>
+          <button type="button" id="sm27ChangeAmount" aria-expanded="false" aria-controls="sm27SponsorshipOptions sm27AmountEntry">See options</button>
           <div id="sm27SponsorshipOptions" class="sm27-amount-actions" hidden>
             <button type="button" data-sm27-rate="36" aria-pressed="false">$36 per guest</button>
             <button type="button" data-sm27-rate="50" aria-pressed="false">$50 per guest</button>
