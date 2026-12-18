@@ -5,7 +5,8 @@
   const route = location.pathname.match(/^\/tools\/events\/register_cdo\/eventid\/(\d+)(?:\/|$)/i);
   const eventId = route ? route[1] : /^\/tools\/events\/register\.asp$/i.test(location.pathname)
     ? new URLSearchParams(location.search).get('eventid') : null;
-  if (eventId !== '24537') return;
+  const receiptRoute = /^\/tools\/events\/register_cdo\/code\//i.test(location.pathname);
+  if (eventId !== '24537' && !receiptRoute) return;
 
   const brisketPhoto = 'https://rabbi-rgb.github.io/tricities-css/sm27-brisket-plate.jpg';
   const guestField = 'input[id^="reservation_res"][id$="_firstName"]';
@@ -54,7 +55,7 @@
         <p class="tc-sm27-kicker">The Chevra · Men’s Event</p><span class="sm27-bh" lang="he" dir="rtl">ב״ה</span>
         <h1 id="tcSm27Title">Smoked Meat <em>Winter Social</em></h1>
         <p class="sm27-when">Thursday, January 7, 2027 · 7 PM · Coquitlam</p>
-        <p class="sm27-suggested">Suggested contribution: $25 CAD per guest</p>
+        <p class="sm27-suggested">Suggested contribution · $25 CAD per guest</p>
         <a class="tc-sm27-cta" href="#Performances">Reserve your spot</a>
         <p class="tc-sm27-lede">Men of the Tri-Cities, come hungry. Join us for smoked meat, Scotch, and good company.</p>
       </div>
@@ -216,23 +217,30 @@
       group.id = 'tcSm27GiftChoices';
       group.setAttribute('role', 'group');
       group.setAttribute('aria-labelledby', 'sm27ContribTitle');
-      group.innerHTML = `<h2 id="sm27ContribTitle">Your contribution</h2>
-        <div class="tc-sm27-gift-buttons">
-          <button type="button" data-rate="25" aria-pressed="false">$25 / guest (suggested)</button>
-          <button type="button" data-rate="36" aria-pressed="false">$36 / guest</button>
-          <button type="button" data-rate="50" aria-pressed="false">$50 / guest</button>
-          <button type="button" data-rate="custom" aria-pressed="false">Custom amount</button>
-        </div>
-        <p class="sm27-amount-summary" aria-live="polite" aria-atomic="true"></p>`;
+      group.innerHTML = `<h2 id="sm27ContribTitle">Contribution</h2>
+        <p class="sm27-amount-summary" aria-live="polite" aria-atomic="true"></p>
+        <p class="sm27-amount-detail"></p>
+        <div class="sm27-sponsorship">
+          <h3>Support the evening <span>Optional</span></h3>
+          <p>Help cover the cost of the evening by giving a little extra.</p>
+          <button type="button" id="sm27ChangeAmount" aria-expanded="false" aria-controls="sm27SponsorshipOptions sm27AmountEntry">View sponsorship options</button>
+          <div id="sm27SponsorshipOptions" class="sm27-amount-actions" hidden>
+            <button type="button" data-sm27-rate="36" aria-pressed="false">$36 per guest</button>
+            <button type="button" data-sm27-rate="50" aria-pressed="false">$50 per guest</button>
+            <button type="button" id="sm27UseSuggested" hidden>Use $25 per guest</button>
+          </div>
+        </div>`;
       row.before(group);
       row.classList.add('sm27-donation-row');
+      if (!row.id) row.id = 'sm27AmountEntry';
+      attribute(group.querySelector('#sm27ChangeAmount'), 'aria-controls', 'sm27SponsorshipOptions ' + row.id);
       const label = row.querySelector(':scope > .label');
       if (label) {
         label.id = 'sm27CustomTotalLabel';
-        text(label, 'Total amount');
+        text(label, 'Total contribution (CAD)');
         attribute(field, 'aria-labelledby', label.id);
       } else {
-        attribute(field, 'aria-label', 'Total amount');
+        attribute(field, 'aria-label', 'Total contribution in Canadian dollars');
       }
       for (const child of field.parentElement.children) {
         if (child !== field && /thank you/i.test(child.textContent)) child.classList.add('sm27-hidden');
@@ -255,18 +263,25 @@
       state.last = null;
     }
 
-    for (const button of group.querySelectorAll('button[data-rate]')) {
-      const active = state.rate === null ? button.dataset.rate === 'custom' : Number(button.dataset.rate) === state.rate;
-      attribute(button, 'aria-pressed', String(active));
-    }
     const guestText = count + (count === 1 ? ' guest' : ' guests');
-    const total = validAmount(field.value) ? dollars(Number(field.value)) + ' CAD' : '';
-    const usingCustom = state.rate === null;
-    const summary = group.querySelector('.sm27-amount-summary');
-    summary.toggleAttribute('hidden', usingCustom);
-    text(summary, usingCustom ? '' : guestText + ' × ' + dollars(state.rate) + ' = ' + total);
-    row.classList.toggle('sm27-active-custom', usingCustom);
-    row.toggleAttribute('inert', !usingCustom);
+    const amountIsValid = validAmount(field.value);
+    const amount = amountIsValid ? Number(field.value) : null;
+    const editing = Boolean(state.editGift);
+    text(group.querySelector('.sm27-amount-summary'), amount === null ? 'Enter a total contribution.' : dollars(amount) + ' CAD total');
+    text(group.querySelector('.sm27-amount-detail'), state.rate !== null
+      ? dollars(state.rate) + ' per guest · ' + guestText
+      : 'For ' + guestText);
+    const change = group.querySelector('#sm27ChangeAmount');
+    text(change, editing ? 'Done' : 'View sponsorship options');
+    const options = group.querySelector('#sm27SponsorshipOptions');
+    options.toggleAttribute('hidden', !editing);
+    for (const preset of options.querySelectorAll('[data-sm27-rate]')) {
+      attribute(preset, 'aria-pressed', String(state.rate === Number(preset.dataset.sm27Rate)));
+    }
+    attribute(change, 'aria-expanded', String(editing));
+    group.querySelector('#sm27UseSuggested').toggleAttribute('hidden', !editing || state.rate === 25);
+    row.classList.toggle('sm27-active-custom', editing);
+    row.toggleAttribute('inert', !editing);
   }
 
   function updateContact(page, firstGuest, state) {
@@ -451,8 +466,11 @@
       else if (totals.hasAttribute('aria-hidden')) totals.removeAttribute('aria-hidden');
     }
     const wrapper = page.querySelector('#SubmitButton_wrapper');
-    if (!wrapper || !total || !guestCount) return;
     let summary = page.querySelector('#sm27OrderTotal');
+    if (!wrapper || !total || !guestCount) {
+      summary?.remove();
+      return;
+    }
     if (!summary) {
       summary = document.createElement('p');
       summary.id = 'sm27OrderTotal';
@@ -520,11 +538,30 @@
     state.focusInvalid = false;
   }
 
+  function updateReceipt(page) {
+    const summary = page.querySelector('#ReservationSummary');
+    if (!summary || !/\bSmoked Meat Winter Social\b/i.test(summary.textContent)) return;
+
+    const root = document.documentElement;
+    root.classList.add('sm27-receipt');
+    root.classList.remove('tc-lightup-2026', 'tc-lightup-receipt');
+    if (document.getElementById('sm27ReceiptIntro')) return;
+
+    const intro = document.createElement('section');
+    intro.id = 'sm27ReceiptIntro';
+    intro.setAttribute('aria-labelledby', 'sm27ReceiptTitle');
+    intro.innerHTML = `<p class="sm27-receipt-status">Reservation received</p>
+      <h1 id="sm27ReceiptTitle">Smoked Meat Winter Social</h1>
+      <p>Thursday, January 7, 2027 · 7 PM · Coquitlam</p>`;
+    page.before(intro);
+  }
+
   function refresh(page, state) {
     if (page.classList.contains('view_receipt')) {
       page.querySelector('#tcSm27Intro')?.remove();
       page.classList.remove('sm27-cleanup');
       document.body.classList.remove('tc-sm27-event', 'sm27-cleanup-page');
+      updateReceipt(page);
       return;
     }
     const performances = page.querySelector('#Performances');
@@ -542,7 +579,12 @@
 
   function initialize() {
     const page = document.getElementById('RegisterSinglePage');
-    if (!page || page.classList.contains('view_receipt') || !page.querySelector('#Performances') || states.has(page)) return;
+    if (!page) return;
+    if (page.classList.contains('view_receipt')) {
+      updateReceipt(page);
+      return;
+    }
+    if (eventId !== '24537' || !page.querySelector('#Performances') || states.has(page)) return;
     const state = { rate: null, last: null, didDefault: false, scheduled: false, touched: new WeakSet(), bookingNameCopies: new WeakMap(), editedBookingNames: new Set(), initialCountries: new WeakSet(), initialOptIns: new WeakSet() };
     states.set(page, state);
     const schedule = () => {
@@ -574,18 +616,27 @@
         method.dispatchEvent(new Event('change', { bubbles: true }));
         schedule();
       }
-      const button = event.target.closest('#tcSm27GiftChoices button[data-rate]');
+      const changeAmount = event.target.closest('#sm27ChangeAmount');
+      const useSuggested = event.target.closest('#sm27UseSuggested');
+      const preset = event.target.closest('#sm27SponsorshipOptions [data-sm27-rate]');
       const field = page.querySelector(donationField);
-      if (button && shown(field)) {
-        if (button.dataset.rate === 'custom') {
-          state.rate = null;
-          state.last = null;
-        } else {
-          state.rate = Number(button.dataset.rate);
-          choose(state, field, state.rate * Math.max(1, guests(page).length));
+      if ((changeAmount || useSuggested || preset) && shown(field)) {
+        const count = Math.max(1, guests(page).length);
+        if (useSuggested) {
+          state.rate = 25;
+          state.editGift = false;
+          choose(state, field, 25 * count);
+        } else if (preset) {
+          state.rate = Number(preset.dataset.sm27Rate);
+          choose(state, field, state.rate * count);
+        } else if (!state.editGift) {
+          state.editGift = true;
+        } else if (validAmount(field.value)) {
+          state.editGift = false;
         }
-        updateGift(page, state, Math.max(1, guests(page).length));
-        if (state.rate === null) field.focus();
+        updateGift(page, state, count);
+        if (state.editGift && !validAmount(field.value)) field.focus();
+        if (!state.editGift) page.querySelector('#sm27ChangeAmount')?.focus();
       }
       if (event.target.closest('#SubmitButton')) {
         state.attempted = true;

@@ -335,51 +335,34 @@ body.sm27-cleanup-page .sm27-cleanup :is(#Summary, #ReserversInformation, #Payme
   padding-bottom: 0 !important;
 }
 
-body.sm27-cleanup-page .sm27-cleanup .tc-sm27-gift-buttons {
+body.sm27-cleanup-page .sm27-cleanup .sm27-amount-summary {
+  margin: 0;
+  color: var(--sm-ink);
+  font: 700 22px/1.25 var(--sm-sans);
+}
+
+body.sm27-cleanup-page .sm27-cleanup .sm27-amount-detail {
+  margin: 4px 0 0;
+  color: var(--sm-ink);
+  font: 400 14px/1.4 var(--sm-sans);
+}
+
+body.sm27-cleanup-page .sm27-cleanup .sm27-amount-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 4px 16px;
 }
 
-body.sm27-cleanup-page .sm27-cleanup #tcSm27GiftChoices button {
-  box-sizing: border-box;
+body.sm27-cleanup-page .sm27-cleanup :is(.sm27-amount-actions button, #sm27ChangeAmount) {
   min-height: 44px;
-  padding: 8px 12px;
-  border: 1px solid var(--sm-teal);
-  border-radius: 8px;
-  background: var(--sm-cream);
-  color: var(--sm-ink);
-  font: 650 14px/1.35 var(--sm-sans);
+  padding: 0;
+  color: var(--sm-teal);
+  background: transparent;
+  border: 0;
+  font: 600 14px/1.4 var(--sm-sans);
+  text-decoration: underline;
+  text-underline-offset: 3px;
   cursor: pointer;
-  white-space: normal;
-}
-
-body.sm27-cleanup-page .sm27-cleanup #tcSm27GiftChoices button::before {
-  content: "";
-  display: inline-block;
-  box-sizing: border-box;
-  width: 15px;
-  height: 15px;
-  margin-right: 6px;
-  border: 1px solid currentColor;
-  border-radius: 50%;
-  vertical-align: -2px;
-}
-
-body.sm27-cleanup-page .sm27-cleanup #tcSm27GiftChoices button[aria-pressed="true"] {
-  background: var(--sm-ink);
-  color: white;
-}
-
-body.sm27-cleanup-page .sm27-cleanup #tcSm27GiftChoices button[aria-pressed="true"]::before {
-  background: currentColor;
-  box-shadow: inset 0 0 0 3px var(--sm-ink);
-}
-
-body.sm27-cleanup-page .sm27-cleanup .sm27-amount-summary {
-  margin: 12px 0 0;
-  color: var(--sm-ink);
-  font: 700 16px/1.45 var(--sm-sans);
 }
 
 body.sm27-cleanup-page .sm27-cleanup .sm27-donation-row {
@@ -518,10 +501,6 @@ body.sm27-cleanup-page :is(#tcSm27Intro a, .sm27-cleanup a, .sm27-cleanup input,
     grid-column: 1;
     grid-row: auto;
     justify-self: start;
-  }
-
-  body.sm27-cleanup-page .sm27-cleanup #tcSm27GiftChoices button {
-    flex: 1 1 125px;
   }
 
   body.sm27-cleanup-page .sm27-cleanup .sm27-field-row,
@@ -803,3 +782,40 @@ body.tc-sm27-event #tcSm27Intro .sm27-bh {
 body.sm27-cleanup-page #RegisterSinglePage .sm27-payment-native select {
   visibility: hidden;
 }
+
+/* Match the SM27 confirmation header to the registration, keeping the native receipt intact. */
+html.sm27-receipt #tc-lightup-receipt-hero { display: none !important; }
+html.sm27-receipt #sm27ReceiptIntro {
+  margin: 0 0 1rem;
+  padding: clamp(1rem, 4vw, 1.75rem);
+  border-radius: 16px;
+  color: #fffaf0;
+  background: #13353c;
+}
+html.sm27-receipt #sm27ReceiptIntro h1,
+html.sm27-receipt #sm27ReceiptIntro p { color: inherit; margin: 0; }
+html.sm27-receipt #sm27ReceiptIntro h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(1.6rem, 4vw, 2.5rem);
+  line-height: 1.12;
+  margin: .25rem 0 .45rem;
+}
+html.sm27-receipt #sm27ReceiptIntro .sm27-receipt-status { font-weight: 700; }
+@media print {
+  html.sm27-receipt #sm27ReceiptIntro { background: none; color: #13353c; border: 1px solid #13353c; }
+}
+
+body.sm27-cleanup-page .sm27-cleanup .sm27-donation-row:not(.sm27-active-custom) { visibility: hidden; }
+
+body.sm27-cleanup-page .sm27-cleanup .sm27-sponsorship {
+  padding: .65rem .8rem;
+  margin-top: .65rem;
+  background: #f5ecdc;
+  border: 1px solid #dfd3bf;
+  border-radius: 10px;
+}
+body.sm27-cleanup-page .sm27-cleanup .sm27-sponsorship h3 { margin: 0 0 .25rem; font-size: 1rem; }
+body.sm27-cleanup-page .sm27-cleanup .sm27-sponsorship h3 span { font: 500 .8rem/1.2 system-ui, sans-serif; margin-inline-start: .35rem; }
+body.sm27-cleanup-page .sm27-cleanup .sm27-sponsorship p { margin: 0 0 .25rem; font-size: .875rem; }
+body.sm27-cleanup-page .sm27-cleanup #sm27SponsorshipOptions[hidden] { display: none; }
+body.sm27-cleanup-page .sm27-cleanup .sm27-amount-actions [aria-pressed="true"] { font-weight: 750; text-decoration: underline; }
