@@ -150,9 +150,17 @@
       const last = guest.querySelector('input[id$="_lastName"]');
       const index = guest.querySelector('[id$="_index"]');
       const remove = guest.querySelector('button.remove_reservation');
-      const details = first.parentElement.parentElement;
+      const firstGroup = first.parentElement;
+      let details = firstGroup === guest ? guest : firstGroup.parentElement;
+      while (last && !details.contains(last) && details !== guest) details = details.parentElement;
+      guest.classList.toggle('sm27-reservation', true);
+      for (let branch = details; branch !== guest; branch = branch.parentElement) {
+        branch.classList.toggle('sm27-name-path', true);
+      }
       details.classList.toggle('sm27-guest-row', true);
-      const price = details.querySelector('.price-display');
+      const categoryLabel = [...guest.querySelectorAll('.g100')].find(el => el.textContent.trim() === 'Adult' && !el.querySelector('input,select,button'));
+      categoryLabel?.classList.toggle('sm27-hidden', eligibleCategories.length === 1 && eligibleCategories[0].textContent.trim() === 'Adult');
+      const price = guest.querySelector('.price-display');
       if (price) price.classList.toggle('sm27-hidden', /^Free$/i.test(price.textContent.trim()));
       if (index) {
         const [existing, ...duplicates] = guest.querySelectorAll('.sm27-guest-title');
@@ -166,9 +174,15 @@
       labelGuestField(first, 'First name');
       labelGuestField(last, 'Last name');
       if (remove) {
-        remove.parentElement.classList.toggle('sm27-remove-wrap', true);
+        const wrapper = remove.parentElement;
+        const dedicated = wrapper.children.length === 1;
+        remove.classList.toggle('sm27-hidden', i === 0);
+        if (dedicated) {
+          wrapper.classList.toggle('sm27-remove-wrap', true);
+          wrapper.classList.toggle('sm27-hidden', i === 0);
+        }
         attribute(remove, 'aria-label', 'Remove guest ' + (i + 1));
-        text(remove, 'Remove');
+        text(remove, 'Remove guest');
       }
     });
   }
@@ -293,14 +307,31 @@
       text(help, 'We’ll send your confirmation here.');
       attribute(email, 'aria-describedby', help.id);
     }
-    const optIn = contact.querySelector('#ReserversOptIn');
+    const optIn = page.querySelector('#ReserversOptIn');
     const optInRow = nativeRow(optIn);
-    if (optInRow && !optInRow.classList.contains('sm27-newsletter')) {
-      optInRow.classList.add('sm27-newsletter');
-      const title = document.createElement('p');
-      title.className = 'sm27-newsletter-title';
-      title.textContent = 'Newsletter (optional)';
-      optInRow.prepend(title);
+    const buttons = page.querySelector('#Buttons');
+    if (optInRow && buttons && optInRow.parentElement !== buttons) {
+      optInRow.classList.toggle('sm27-newsletter', true);
+      optInRow.querySelector('.sm27-newsletter-title')?.remove();
+      const label = optIn.labels?.[0];
+      if (label && !label.contains(optIn)) text(label, 'Email me updates from Tri-Cities Chabad (optional)');
+      buttons.prepend(optInRow);
+    }
+  }
+
+  function prefillBookingNames(page, firstGuest, state) {
+    if (!firstGuest) return;
+    const lastGuest = firstGuest.closest('.reservation')?.querySelector('input[id$="_lastName"]');
+    for (const [id, attendee] of [['ReserversFirstName', firstGuest], ['ReserversLastName', lastGuest]]) {
+      const contact = page.querySelector('#' + id);
+      if (!attendee || !contact || state.editedBookingNames.has(id)) continue;
+      const lastCopy = state.bookingNameCopies.get(contact);
+      if (contact.value.trim() && contact.value !== lastCopy) continue;
+      if (contact.value === attendee.value) continue;
+      state.bookingNameCopies.set(contact, attendee.value);
+      contact.value = attendee.value;
+      contact.dispatchEvent(new Event('input', { bubbles: true }));
+      contact.dispatchEvent(new Event('change', { bubbles: true }));
     }
   }
 
@@ -446,6 +477,7 @@
     updateGuests(page, inputs);
     updateGift(page, state, Math.max(1, inputs.length));
     updateContact(page);
+    prefillBookingNames(page, inputs[0], state);
     updatePayment(page);
     updateOrder(page, inputs.length);
     validation(page, inputs, state);
@@ -454,7 +486,7 @@
   function initialize() {
     const page = document.getElementById('RegisterSinglePage');
     if (!page || page.classList.contains('view_receipt') || !page.querySelector('#Performances') || states.has(page)) return;
-    const state = { rate: null, last: null, didDefault: false, scheduled: false, touched: new WeakSet() };
+    const state = { rate: null, last: null, didDefault: false, scheduled: false, touched: new WeakSet(), bookingNameCopies: new WeakMap(), editedBookingNames: new Set() };
     states.set(page, state);
     const schedule = () => {
       if (state.scheduled) return;
@@ -495,6 +527,9 @@
       schedule();
     });
     page.addEventListener('input', event => {
+      if (event.isTrusted && event.target.matches('#ReserversFirstName, #ReserversLastName')) {
+        state.editedBookingNames.add(event.target.id);
+      }
       if (event.target.matches(donationField) && !sameAmount(event.target.value, state.last)) {
         state.rate = null;
         state.last = null;

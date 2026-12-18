@@ -271,7 +271,7 @@ body.sm27-cleanup-page .sm27-cleanup :is(.toggle_options select, .sm27-guest-fie
 
 body.sm27-cleanup-page .sm27-cleanup .sm27-guest-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: start;
   gap: 8px 14px;
   padding: 13px;
@@ -620,4 +620,87 @@ body.sm27-cleanup-page .sm27-cleanup #Performances:has(.sm27-guest-title) {
 body.sm27-cleanup-page .sm27-cleanup #SecondaryFormItems > #ReserversInformation.sm27-info-continuation {
   border-top: 0;
   padding-top: 8px;
+}
+
+/* ChabadOne can put Adult and Remove beside a nested name wrapper on mobile. */
+body.sm27-cleanup-page #RegisterSinglePage #Performances .sm27-reservation:not(.sm27-guest-row),
+body.sm27-cleanup-page #RegisterSinglePage #Performances .sm27-name-path:not(.sm27-guest-row) {
+  display: block !important;
+  float: none !important;
+  box-sizing: border-box;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0;
+  padding-inline: 0 !important;
+  margin-inline: 0 !important;
+  background: transparent !important;
+}
+
+body.sm27-cleanup-page #RegisterSinglePage #Performances .sm27-guest-row {
+  box-sizing: border-box;
+  width: 100% !important;
+  min-width: 0;
+}
+
+body.sm27-cleanup-page #RegisterSinglePage #Performances .sm27-guest-row > .sm27-guest-field {
+  min-width: 0;
+}
+
+body.sm27-cleanup-page #RegisterSinglePage #Performances .sm27-remove-wrap {
+  float: none !important;
+  width: auto !important;
+  grid-column: 1 / -1;
+  grid-row: auto;
+  justify-self: end;
+  text-align: right;
+}
+
+body.sm27-cleanup-page #RegisterSinglePage #Performances button.remove_reservation {
+  float: none !important;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 8px 10px;
+  background: transparent !important;
+  color: var(--sm-teal) !important;
+  border: 0 !important;
+  border-radius: 6px;
+  font: 650 13px/1.35 var(--sm-sans) !important;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+body.sm27-cleanup-page #RegisterSinglePage #Performances :is(.sm27-hidden, [hidden]) {
+  display: none !important;
+}
+
+body.sm27-cleanup-page #RegisterSinglePage #performance_33226_additionalsToggle {
+  background: transparent !important;
+  border: 0;
+}
+
+body.sm27-cleanup-page #RegisterSinglePage #Buttons > .sm27-newsletter {
+  margin: 0 0 12px !important;
+  padding: 0 !important;
+  border: 0;
+  color: var(--sm-ink);
+  font: 400 14px/1.4 var(--sm-sans);
+}
+
+body.sm27-cleanup-page #RegisterSinglePage #Buttons .sm27-newsletter > div {
+  float: none !important;
+  width: 100% !important;
+  margin: 0 !important;
+}
+
+body.sm27-cleanup-page #RegisterSinglePage #Buttons .sm27-newsletter > div:first-child:empty {
+  display: none;
+}
+
+body.sm27-cleanup-page #RegisterSinglePage #Buttons .sm27-newsletter label {
+  color: var(--sm-ink);
+  font: 400 14px/1.4 var(--sm-sans);
+}
+
+body.sm27-cleanup-page #RegisterSinglePage #Buttons .sm27-newsletter input {
+  accent-color: var(--sm-teal);
 }
