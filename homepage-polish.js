@@ -72,3 +72,105 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
 })();
+
+(function () {
+  'use strict';
+
+  function initLearningCarousel(track) {
+    var controls = document.createElement('div');
+    controls.className = 'tc-v3-learning-controls';
+    controls.setAttribute('role', 'group');
+    controls.setAttribute('aria-label', 'Browse Learning & Inspiration');
+
+    function arrow(label, symbol) {
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.setAttribute('aria-label', label);
+      button.textContent = symbol;
+      controls.appendChild(button);
+      return button;
+    }
+
+    var previous = arrow('Previous article', '←');
+    var next = arrow('Next article', '→');
+    var cards = [];
+
+    var style = document.createElement('style');
+    style.textContent = [
+      '#tc-home-v3 .tc-v3-learning-grid.tc-v3-learning-carousel {',
+      '  grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 100%;',
+      '  overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;',
+      '  scrollbar-width: thin; padding-bottom: 12px;',
+      '}',
+      '#tc-home-v3 .tc-v3-learning-carousel > .tc-v3-learning-card {',
+      '  min-width: 0; scroll-snap-align: start;',
+      '}',
+      '#tc-home-v3 .tc-v3-learning-controls:not([hidden]) {',
+      '  display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 12px;',
+      '}',
+      '#tc-home-v3 .tc-v3-learning-controls button {',
+      '  width: 44px; height: 44px; border: 1px solid #d7e1e3; border-radius: 50%;',
+      '  background: #fff; color: #196a78; font: 22px/1 sans-serif; cursor: pointer;',
+      '}',
+      '#tc-home-v3 .tc-v3-learning-controls button:disabled { opacity: .45; cursor: default; }'
+    ].join('\n');
+    document.head.appendChild(style);
+
+    controls.hidden = true;
+    track.before(controls);
+
+    function updateArrows() {
+      previous.disabled = track.scrollLeft <= 1;
+      next.disabled = track.scrollLeft >= track.scrollWidth - track.clientWidth - 1;
+    }
+
+    function move(direction) {
+      var start = track.getBoundingClientRect().left;
+      var nearest = cards.reduce(function (best, card, index) {
+        return Math.abs(card.getBoundingClientRect().left - start) <
+          Math.abs(cards[best].getBoundingClientRect().left - start) ? index : best;
+      }, 0);
+      var target = cards[nearest + direction];
+      if (!target) return;
+      track.scrollTo({
+        left: track.scrollLeft + target.getBoundingClientRect().left - start,
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+      });
+    }
+
+    function refresh() {
+      cards = Array.from(track.children).filter(function (card) {
+        return card.matches('.tc-v3-learning-card');
+      });
+      var multiple = cards.length > 1;
+      track.classList.toggle('tc-v3-learning-carousel', multiple);
+      controls.hidden = !multiple;
+      updateArrows();
+    }
+
+    previous.addEventListener('click', function () { move(-1); });
+    next.addEventListener('click', function () { move(1); });
+    track.addEventListener('scroll', updateArrows, { passive: true });
+    new ResizeObserver(updateArrows).observe(track);
+    new MutationObserver(refresh).observe(track, { childList: true });
+    refresh();
+  }
+
+  function findTrack() {
+    return document.querySelector('#tc-home-v3 .tc-v3-learning-grid');
+  }
+
+  var track = findTrack();
+  if (track) {
+    initLearningCarousel(track);
+  } else {
+    var observer = new MutationObserver(function () {
+      var track = findTrack();
+      if (!track) return;
+      observer.disconnect();
+      initLearningCarousel(track);
+    });
+    observer.observe(document.documentElement, { childList: true, subtree: true });
+    window.addEventListener('load', function () { observer.disconnect(); }, { once: true });
+  }
+})();
