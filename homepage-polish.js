@@ -82,17 +82,16 @@
     controls.setAttribute('role', 'group');
     controls.setAttribute('aria-label', 'Browse Learning & Inspiration');
 
-    function arrow(label, symbol) {
+    function arrow(label) {
       var button = document.createElement('button');
       button.type = 'button';
       button.setAttribute('aria-label', label);
-      button.textContent = symbol;
       controls.appendChild(button);
       return button;
     }
 
-    var previous = arrow('Previous article', '←');
-    var next = arrow('Next article', '→');
+    var previous = arrow('Previous article');
+    var next = arrow('Next article');
     var cards = [];
 
     var style = document.createElement('style');
@@ -106,13 +105,25 @@
       '  min-width: 0; scroll-snap-align: start;',
       '}',
       '#tc-home-v3 .tc-v3-learning-controls:not([hidden]) {',
-      '  display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 12px;',
+      '  display: flex; width: max-content; margin: 0 0 14px auto;',
+      '  overflow: hidden; border: 1px solid #dce6e4; border-radius: 999px;',
+      '  background: #f6f9f8; box-shadow: 0 2px 6px rgba(23, 78, 81, .07);',
       '}',
       '#tc-home-v3 .tc-v3-learning-controls button {',
-      '  width: 44px; height: 44px; border: 1px solid #d7e1e3; border-radius: 50%;',
-      '  background: #fff; color: #196a78; font: 22px/1 sans-serif; cursor: pointer;',
+      '  display: grid; place-items: center; width: 46px; height: 44px; padding: 0;',
+      '  border: 0; border-radius: 0; background: transparent; color: #196a78; cursor: pointer;',
       '}',
-      '#tc-home-v3 .tc-v3-learning-controls button:disabled { opacity: .45; cursor: default; }'
+      '#tc-home-v3 .tc-v3-learning-controls button + button { border-left: 1px solid #dce6e4; }',
+      '#tc-home-v3 .tc-v3-learning-controls button::before {',
+      '  content: ""; width: 8px; height: 8px; border: solid currentColor; border-width: 0 1.5px 1.5px 0;',
+      '  transform: translateX(-2px) rotate(-45deg);',
+      '}',
+      '#tc-home-v3 .tc-v3-learning-controls button:first-child::before {',
+      '  transform: translateX(2px) rotate(135deg);',
+      '}',
+      '#tc-home-v3 .tc-v3-learning-controls button:enabled:hover { background: #e7f0ee; }',
+      '#tc-home-v3 .tc-v3-learning-controls button:focus-visible { outline: 2px solid #196a78; outline-offset: -4px; }',
+      '#tc-home-v3 .tc-v3-learning-controls button:disabled { color: #97aaa9; cursor: default; }'
     ].join('\n');
     document.head.appendChild(style);
 
