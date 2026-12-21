@@ -5585,7 +5585,7 @@ html body.cco_body #header {
   & #header_branding .site-logo-wrapper img {width:100%!important;height:auto!important}
   & .tc-mobile-gift {display:none}
   & .header-wrapper {box-sizing:border-box!important}
-  &:not(.on-scroll):is(body.home *, body.tc-home-v3-active *) #header_branding a.site_title {color:white!important;-webkit-text-fill-color:white!important}
+  &:not(.on-scroll):is(body:has(#tc-home-v3 .hero-slide) *) #header_branding a.site_title {color:white!important;-webkit-text-fill-color:white!important}
   @media(min-width:1025px) {
     & .header-wrapper {align-items:center;grid-template-rows:34px 1fr}
     &.on-scroll .header-wrapper {grid-template-rows:1fr}
@@ -5687,7 +5687,8 @@ html body.cco_body #header {
     color:white!important;-webkit-text-fill-color:white!important;
   }
 }
-html body.cco_body:not(.home,.tc-home-v3-active):not(:has(.hp-table)) #header,
+/* Chabad.org sections also use .home. Only the actual photo hero gets a transparent header. */
+html body.cco_body:not(:has(#tc-home-v3 .hero-slide)) #header,
 html body.cco_body #header.on-scroll {
   background:white!important;
   & #header_container {background:white!important}
@@ -5727,15 +5728,48 @@ html body.cco_body #header.on-scroll {
       flex:none;width:6px;height:6px;transform:rotate(45deg);background:none!important;
       border:solid currentColor!important;border-width:1.5px 1.5px 0 0!important;
     }
-    & .co_submenu_container a.item:is(:hover,:focus-visible) {background:#edf5f5!important}
+    &::before, &::after {display:none!important}
+    & .co_submenu_container, & .co_submenu_container .menu_child.selected:not(.empty) {
+      background:#fff!important;border:1px solid #dce8e9!important;border-radius:15px!important;
+      box-shadow:0 8px 26px rgba(12,53,66,.14),0 2px 5px rgba(12,53,66,.06)!important;
+    }
+    & .co_submenu_container :is(.wrapper,.column_wrapper,.co_column,.column_left_wrapper,table) {
+      border:none!important;background:transparent!important;box-shadow:none!important;
+    }
+    & .co_submenu_container .column_wrapper > .co_column,
+    & .co_submenu_container .menu_child .column_left_wrapper {padding:7px!important}
+    & .co_submenu_container :is(a.item,a.child_item) {
+      border:none!important;border-radius:9px!important;box-shadow:none!important;
+      font:500 14px/1.45 var(--tc-nav-sans)!important;
+      text-decoration:none!important;background:transparent!important;
+    }
+    & .co_submenu_container a.item {padding:12px 14px!important;gap:22px;min-height:44px}
+    & .co_submenu_container a.item::after {opacity:.65}
+    & .co_submenu_container a.child_item {
+      display:block;white-space:normal!important;padding:10px 12px!important;
+      color:var(--tc-nav-ink)!important;
+    }
+    & .co_submenu_container :is(a.item,a.child_item) span {
+      font:inherit!important;color:inherit!important;letter-spacing:normal!important;
+    }
+    & .co_submenu_container :is(a.item,a.child_item):is(:hover,.hover,:focus-visible) {
+      background:#eaf5f4!important;color:#114f60!important;-webkit-text-fill-color:#114f60!important;
+    }
+
     & .co_submenu_container:not(.reversed) .menu_child.selected {left:100%!important}
     & .co_submenu_container a.child_item {color:var(--tc-nav-ink)!important}
+    &.tc-key-open {position:relative!important}
+    &.tc-key-open .co_menu_content {position:absolute!important;top:100%!important;left:0!important;width:max-content!important;z-index:5}
+    &.tc-key-open .co_submenu_container {position:relative!important;inset:auto!important}
+    &.tc-key-open:nth-last-child(-n+6) .co_menu_content {left:auto!important;right:0!important}
     &.tc-key-open .co_menu_content, &.tc-key-open .co_submenu_container {
       display:block!important;visibility:visible!important;opacity:1!important;clip:auto!important;overflow:visible!important;
     }
     &.tc-key-open .co_submenu_container {max-height:calc(100vh - 150px)!important;overflow:auto!important}
     &.tc-key-open .menu_child, &.tc-key-closed .co_menu_content {display:none!important}
-    &.tc-key-open .tc-subpages {display:grid}
+    &.tc-key-open .tc-subpages {display:grid;text-align:left;border-radius:9px;background:#f3f8f8;padding:4px}
+    &.tc-key-open .tc-subpages a {text-align:left!important;box-sizing:border-box;min-height:40px;border-radius:7px;border:none!important;padding:10px 14px!important;font:500 14px/1.45 var(--tc-nav-sans)!important}
+    &.tc-key-open .tc-subpages a:is(:hover,:focus-visible) {background:#e0efee!important}
     & .co_submenu_container a:focus-visible {outline:2px solid #15697c!important;outline-offset:-3px;box-shadow:none!important}
   }
 }
@@ -5765,6 +5799,12 @@ html body.cco_body #footer .tc-footer-nav .tc-footer-gift {padding:10px 21px;bor
  }
 }
 html body.cco_body #header #header_branding a.site_title {text-decoration:none!important}
+/* Anchor, text fill and nested wordmarks must remain legible in syndicated layouts. */
+html body:not(:has(#tc-home-v3 .hero-slide)) #header #header_branding .site_title,
+html body #header.on-scroll #header_branding .site_title {
+  color:#15697c!important;-webkit-text-fill-color:#15697c!important;
+  opacity:1!important;text-shadow:none!important;
+}
 @media(min-width:1025px) {
  html body.cco_body #header#header #tabContentMain .co_menu_item.donate_link span.parent > div > a.parent {
   display:inline-flex!important;align-items:center;justify-content:center;padding:10px 20px!important;

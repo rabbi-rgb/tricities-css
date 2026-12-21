@@ -105,3 +105,10 @@ test('school navigation wraps and registration stays in the normal flow on narro
   assert.equal(dom.window.getComputedStyle(dom.window.document.querySelector('#chabad_head')).height, 'auto');
   dom.window.close();
 });
+
+test('syndicated home classes cannot turn the wordmark white without the Tri-Cities hero',()=>{
+ const shared=css.split("/* Keep ChabadOne's menu")[1].split('/* Native Hebrew School theme:')[0];
+ assert.doesNotMatch(shared,/body\.home |:not\(\.home/);
+ assert.match(shared,/body:not\(:has\(#tc-home-v3 \.hero-slide\)\) #header #header_branding \.site_title/);
+ assert.match(shared,/body #header\.on-scroll #header_branding \.site_title \{\s*color:#15697c!important;-webkit-text-fill-color:#15697c!important/);
+});
