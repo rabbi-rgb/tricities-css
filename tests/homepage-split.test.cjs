@@ -20,3 +20,24 @@ test('homepage retains links, native form and late event dates',async()=>{
  assert.match(d.querySelectorAll('time')[2].textContent,/January/);
  dom.window.close();
 });
+
+test('homepage gallery remains accessible, footer links are actionable and signup is preserved',()=>{
+ const dom=new JSDOM('<main id="tc-home-v3"><div class="hero-slide"><h1>Welcome</h1></div><section class="photos"><div class="section-head"></div><div class="gallery">'+
+   '<a href="/photo">Photo</a>'.repeat(8)+'</div><div class="photos-foot"><a class="pill" href="/photos">More galleries</a></div></section><form><input name="email" value="example"></form></main><div id="footer"><div class="footer3"><b>info@jewishtricities.com | 604-787-5667</b></div></div>',{runScripts:'outside-only'});
+ const d=dom.window.document,form=d.querySelector('form');
+ for(let i=0;i<2;i++) dom.window.eval('(function applyHomepageDesign'+code);
+ assert.equal(d.querySelectorAll('.tc-gallery-toggle').length,1);
+ const toggle=d.querySelector('.tc-gallery-toggle');
+ assert.equal(d.querySelectorAll('.gallery a[hidden]').length,4);
+ toggle.click();
+ assert.equal(d.querySelectorAll('.gallery a[hidden]').length,0);
+ assert.equal(toggle.getAttribute('aria-expanded'),'true');
+ toggle.click();
+ assert.equal(d.querySelectorAll('.gallery a[hidden]').length,4);
+ assert.equal(d.querySelector('.photos .section-head a').getAttribute('href'),'/photos');
+ assert.equal(d.querySelector('#footer a').href,'mailto:info@jewishtricities.com');
+ assert.equal(d.querySelector('#footer a:last-child').href,'tel:+16047875667');
+ assert.equal(form,d.querySelector('form'));
+ assert.equal(form.elements.email.value,'example');
+ dom.window.close();
+});
