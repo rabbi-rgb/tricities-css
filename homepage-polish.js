@@ -185,3 +185,139 @@
     window.addEventListener('load', function () { observer.disconnect(); }, { once: true });
   }
 })();
+
+// Homepage only. Keep the native header, feed, carousel controls and signup form.
+(function applyHomepageDesign() {
+  'use strict';
+  function install() {
+    const root = document.getElementById('tc-home-v3');
+    if (!root || root.dataset.tcDesign || !root.querySelector('.hero-slide h1')) return;
+    root.dataset.tcDesign = 'split-1';
+    const style = document.createElement('style');
+    style.id = 'tc-home-split';
+    style.textContent = `
+html body.cco_body #tc-home-v3[data-tc-design] {
+  --display:'Cormorant Garamond',Georgia,serif;
+  --body:Inter,system-ui,sans-serif;
+  --radius:14px; --shadow:none; --teal:#174e57; --green-dark:#486b2d;
+  --tc-mist:#f0f6f5;
+  font-family:var(--body);
+  & .hero {background:linear-gradient(#103f50 0 var(--tc-v3-header-space),var(--tc-mist) var(--tc-v3-header-space));}
+  & .hero-slide:not([hidden]) {
+    display:grid;grid-template-columns:51% minmax(0,1fr);text-align:left;
+    padding:var(--tc-v3-header-space) 0 0;min-height:calc(500px + var(--tc-v3-header-space));
+    background:inherit;
+  }
+  & .hero-slide::after {display:none}
+  & .hero-slide > img {position:absolute;inset:var(--tc-v3-header-space) auto 0 0;width:51%;height:calc(100% - var(--tc-v3-header-space));object-fit:cover;z-index:0}
+  & .hero-slide > .wrap {grid-column:2;width:100%;padding:48px clamp(26px,4vw,76px) 86px;min-width:0}
+  & .hero-copy {margin:0;max-width:575px;text-align:left}
+  & .hero .hero-copy .eyebrow {font:600 11px/1.5 var(--body)!important;letter-spacing:.16em;color:#45634c!important}
+  & .hero .hero-copy :is(h1,h2) {font:600 clamp(46px,4.5vw,76px)/1 var(--display)!important;letter-spacing:-.03em;color:#164e57!important;text-align:left}
+  & .hero .hero-copy h1 {font-size:clamp(52px,6vw,98px)!important;line-height:.94!important}
+  & .hero h1 em {display:block;color:#507035;font:italic 500 1em/1 var(--display)}
+  & .hero .hero-copy p:not(.eyebrow) {margin:20px 0 0;color:#455e63!important;font-size:clamp(16px,1.35vw,19px);max-width:42ch}
+  & .hero .hero-actions {justify-content:flex-start;gap:10px!important}
+  & .pill {border-radius:9px;font:500 14px/1.4 var(--body);letter-spacing:0;text-transform:none}
+  & .hero .pill {padding:12px 18px;background:#486b2d;color:white;border:1px solid #486b2d}
+  & .hero .ghost, & .event-copy .pill {background:transparent;color:#195964;border:1px solid #35717a}
+  & .hero .pill:hover, & .event-copy .pill:hover {background:#174e57;color:white;border-color:#174e57}
+  & .hero-controls .wrap {justify-content:flex-end}
+  & .hero .arrow {background:white;color:#174e57;border-color:#b7cecb}
+  & .hero .arrow:hover {color:white;background:#174e57}
+  & .dot::after {background:#175764}
+  & .section {padding-block:clamp(42px,5vw,74px);background:white}
+  & :is(#events,.mission,.quick-section,.subscribe) {background:white}
+  @media(min-width:901px) { & #event-track {--event-width:calc((100% - 2 * var(--event-gap)) / 3)} }
+  & :is(#programs,.photos,.tc-v3-learning) {background:var(--tc-mist)}
+  & .section-head, & .section-head.centered {text-align:left;justify-content:space-between}
+  & .section-head h2::after {display:none}
+  & .events-head {display:grid;grid-template-columns:minmax(0,1fr) auto}
+  & .events-head h2 {grid-column:1;text-align:left}
+  & .photos .section-head {justify-content:flex-start}
+  & .section h2 {font:600 clamp(34px,3.6vw,46px)/1.1 var(--display);color:#164e57;letter-spacing:-.025em}
+  & .feed h2 {font-size:32px}
+  & .event-card, & .feed {border:1px solid #dce7e6;box-shadow:none;border-radius:14px}
+  & .event-copy h3 {font:600 28px/1.08 var(--display);color:#164e57}
+  & .event-copy p {-webkit-line-clamp:3}
+  & .event-copy time {font:500 13px/1.5 var(--body);letter-spacing:0;text-transform:none;color:#44636b}
+  & .tc-calendar {position:relative;margin:-52px 0 12px;display:grid;text-align:center;min-width:58px;background:white;border:1px solid #dae5e5;border-radius:10px;padding:7px;color:#174e57;font:600 28px/1 var(--display)}
+  & .tc-calendar span {font:600 11px/1.6 var(--body);text-transform:uppercase;letter-spacing:.1em}
+  & .program {aspect-ratio:4/3;border-radius:14px}
+  & .program::after {background:linear-gradient(transparent 34%,rgba(8,32,40,.86))}
+  & .gallery a {aspect-ratio:1;border-radius:14px}
+  & .mission p {max-width:680px;font-size:clamp(17px,1.6vw,20px)}
+  & :focus-visible {outline:3px solid #217484;outline-offset:2px}
+  @media(min-width:901px) { & .feeds {grid-template-columns:minmax(0,55fr) minmax(0,45fr)} }
+  @media(min-width:701px) and (max-width:900px) { & #event-track {--event-width:calc((100% - var(--event-gap)) / 2)} }
+  @media(max-width:900px) {
+    & .hero-slide:not([hidden]) {display:block;min-height:0}
+    & .hero-slide > img {display:block;position:relative;inset:auto;width:100%;height:clamp(165px,53vw,330px)}
+    & .hero-slide > .wrap {padding:30px 5% 80px}
+    & .hero .hero-copy h1 {font-size:clamp(45px,13vw,68px)!important}
+    & .hero-controls .wrap {justify-content:space-between}
+    & .hero .pill {padding:11px 12px;font-size:13px}
+    & .program-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media(max-width:560px) {
+    & .tc-v3-learning-card {grid-template-columns:minmax(0,1fr)}
+    & .tc-v3-learning-card img {height:170px;min-height:0}
+    & .program-grid {grid-template-columns:1fr}
+    & .program {aspect-ratio:1.65;font-size:25px}
+    & .section-head h2 {font-size:31px}
+    & .events-head {column-gap:6px}
+  }
+  @media(prefers-reduced-motion:reduce) { & *, & *::after {animation:none!important;transition:none!important;scroll-behavior:auto!important} }
+}`;
+    document.head.append(style);
+    const title = root.querySelector('.hero-slide h1');
+    const copy = title.parentElement;
+    const about = copy.querySelector('.hero-actions a.primary');
+    const events = copy.querySelector('a[href="#events"]');
+    if (about && events && copy.querySelector('.eyebrow') && copy.querySelector('p:not(.eyebrow)')) {
+      copy.querySelector('.eyebrow').textContent = 'Chabad of the Tri-Cities';
+      const word = document.createElement('em');
+      word.textContent = 'joyfully.';
+      title.replaceChildren('Judaism done ', word);
+      copy.querySelector('p:not(.eyebrow)').textContent = 'A welcoming Jewish community serving Coquitlam, Port Coquitlam and Port Moody.';
+      about.classList.replace('primary','ghost');
+      about.textContent = 'Get to know us';
+      events.classList.replace('ghost','primary');
+      events.textContent = 'Upcoming events';
+      about.before(events);
+    }
+    const track = root.querySelector('#event-track');
+    if (!track) return;
+    function decorate() {
+      for (const time of track.querySelectorAll('.event-copy time')) {
+        const card = time.closest('.event-card');
+        if (!card?.querySelector('.event-media') || card.querySelector('.tc-calendar')) continue;
+        const full = time.textContent.trim();
+        const parts = full.match(/^([A-Za-z]+), (January|February|March|April|May|June|July|August|September|October|November|December) (\d{1,2}), (\d{4})\s*·\s*(.+)$/);
+        if (!parts) continue;
+        const badge = document.createElement('div');
+        badge.className = 'tc-calendar';
+        badge.setAttribute('aria-hidden','true');
+        const month = document.createElement('span');
+        month.textContent = parts[2].slice(0,3);
+        badge.append(parts[3],month);
+        time.before(badge);
+        time.setAttribute('aria-label',full);
+        time.title = full;
+        time.textContent = parts[1] + ' · ' + parts[5];
+      }
+    }
+    decorate();
+    new MutationObserver(decorate).observe(track,{childList:true});
+  }
+  install();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',install,{once:true});
+  if (document.readyState !== 'complete') window.addEventListener('load',install,{once:true});
+  if (!document.getElementById('tc-home-v3') && document.querySelector('.hp-table')) {
+    const watch = new MutationObserver(() => {
+      if (document.getElementById('tc-home-v3')) { watch.disconnect(); install(); }
+    });
+    watch.observe(document.body,{childList:true,subtree:true});
+    window.addEventListener('load',()=>watch.disconnect(),{once:true});
+  }
+})();
