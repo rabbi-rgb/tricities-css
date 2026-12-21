@@ -192,40 +192,21 @@
   function install() {
     const root = document.getElementById('tc-home-v3');
     if (!root || root.dataset.tcDesign || !root.querySelector('.hero-slide h1')) return;
-    root.dataset.tcDesign = 'split-1';
+    root.dataset.tcDesign = 'sections-2';
     const style = document.createElement('style');
     style.id = 'tc-home-split';
     style.textContent = `
 html body.cco_body #tc-home-v3[data-tc-design] {
+  & > .section {
   --display:'Cormorant Garamond',Georgia,serif;
   --body:Inter,system-ui,sans-serif;
   --radius:14px; --shadow:none; --teal:#174e57; --green-dark:#486b2d;
   --tc-mist:#f0f6f5;
   font-family:var(--body);
-  & .hero {background:linear-gradient(#103f50 0 var(--tc-v3-header-space),var(--tc-mist) var(--tc-v3-header-space));}
-  & .hero-slide:not([hidden]) {
-    display:grid;grid-template-columns:51% minmax(0,1fr);text-align:left;
-    padding:var(--tc-v3-header-space) 0 0;min-height:calc(500px + var(--tc-v3-header-space));
-    background:inherit;
   }
-  & .hero-slide::after {display:none}
-  & .hero-slide > img {position:absolute;inset:var(--tc-v3-header-space) auto 0 0;width:51%;height:calc(100% - var(--tc-v3-header-space));object-fit:cover;z-index:0}
-  & .hero-slide > .wrap {grid-column:2;width:100%;padding:48px clamp(26px,4vw,76px) 86px;min-width:0}
-  & .hero-copy {margin:0;max-width:575px;text-align:left}
-  & .hero .hero-copy .eyebrow {font:600 11px/1.5 var(--body)!important;letter-spacing:.16em;color:#45634c!important}
-  & .hero .hero-copy :is(h1,h2) {font:600 clamp(46px,4.5vw,76px)/1 var(--display)!important;letter-spacing:-.03em;color:#164e57!important;text-align:left}
-  & .hero .hero-copy h1 {font-size:clamp(52px,6vw,98px)!important;line-height:.94!important}
-  & .hero h1 em {display:block;color:#507035;font:italic 500 1em/1 var(--display)}
-  & .hero .hero-copy p:not(.eyebrow) {margin:20px 0 0;color:#455e63!important;font-size:clamp(16px,1.35vw,19px);max-width:42ch}
-  & .hero .hero-actions {justify-content:flex-start;gap:10px!important}
-  & .pill {border-radius:9px;font:500 14px/1.4 var(--body);letter-spacing:0;text-transform:none}
-  & .hero .pill {padding:12px 18px;background:#486b2d;color:white;border:1px solid #486b2d}
-  & .hero .ghost, & .event-copy .pill {background:transparent;color:#195964;border:1px solid #35717a}
-  & .hero .pill:hover, & .event-copy .pill:hover {background:#174e57;color:white;border-color:#174e57}
-  & .hero-controls .wrap {justify-content:flex-end}
-  & .hero .arrow {background:white;color:#174e57;border-color:#b7cecb}
-  & .hero .arrow:hover {color:white;background:#174e57}
-  & .dot::after {background:#175764}
+  & .section .pill {border-radius:9px;font:500 14px/1.4 var(--body);letter-spacing:0;text-transform:none}
+  & .event-copy .pill {background:transparent;color:#195964;border:1px solid #35717a}
+  & .event-copy .pill:hover {background:#174e57;color:white;border-color:#174e57}
   & .section {padding-block:clamp(42px,5vw,74px);background:white}
   & :is(#events,.mission,.quick-section,.subscribe) {background:white}
   @media(min-width:901px) { & #event-track {--event-width:calc((100% - 2 * var(--event-gap)) / 3)} }
@@ -247,16 +228,10 @@ html body.cco_body #tc-home-v3[data-tc-design] {
   & .program::after {background:linear-gradient(transparent 34%,rgba(8,32,40,.86))}
   & .gallery a {aspect-ratio:1;border-radius:14px}
   & .mission p {max-width:680px;font-size:clamp(17px,1.6vw,20px)}
-  & :focus-visible {outline:3px solid #217484;outline-offset:2px}
+  & .section :focus-visible {outline:3px solid #217484;outline-offset:2px}
   @media(min-width:901px) { & .feeds {grid-template-columns:minmax(0,55fr) minmax(0,45fr)} }
   @media(min-width:701px) and (max-width:900px) { & #event-track {--event-width:calc((100% - var(--event-gap)) / 2)} }
   @media(max-width:900px) {
-    & .hero-slide:not([hidden]) {display:block;min-height:0}
-    & .hero-slide > img {display:block;position:relative;inset:auto;width:100%;height:clamp(165px,53vw,330px)}
-    & .hero-slide > .wrap {padding:30px 5% 80px}
-    & .hero .hero-copy h1 {font-size:clamp(45px,13vw,68px)!important}
-    & .hero-controls .wrap {justify-content:space-between}
-    & .hero .pill {padding:11px 12px;font-size:13px}
     & .program-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
   }
   @media(max-width:560px) {
@@ -270,22 +245,6 @@ html body.cco_body #tc-home-v3[data-tc-design] {
   @media(prefers-reduced-motion:reduce) { & *, & *::after {animation:none!important;transition:none!important;scroll-behavior:auto!important} }
 }`;
     document.head.append(style);
-    const title = root.querySelector('.hero-slide h1');
-    const copy = title.parentElement;
-    const about = copy.querySelector('.hero-actions a.primary');
-    const events = copy.querySelector('a[href="#events"]');
-    if (about && events && copy.querySelector('.eyebrow') && copy.querySelector('p:not(.eyebrow)')) {
-      copy.querySelector('.eyebrow').textContent = 'Chabad of the Tri-Cities';
-      const word = document.createElement('em');
-      word.textContent = 'joyfully.';
-      title.replaceChildren('Judaism done ', word);
-      copy.querySelector('p:not(.eyebrow)').textContent = 'A welcoming Jewish community serving Coquitlam, Port Coquitlam and Port Moody.';
-      about.classList.replace('primary','ghost');
-      about.textContent = 'Get to know us';
-      events.classList.replace('ghost','primary');
-      events.textContent = 'Upcoming events';
-      about.before(events);
-    }
     const track = root.querySelector('#event-track');
     if (!track) return;
     function decorate() {
