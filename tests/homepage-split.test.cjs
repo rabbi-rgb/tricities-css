@@ -1,0 +1,20 @@
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const {JSDOM}=require('jsdom');
+const code=require('node:fs').readFileSync('homepage-polish.js','utf8').split('// Homepage only.')[1].split('(function applyHomepageDesign')[1];
+test('homepage retains links, native form and late event dates',async()=>{
+ const dom=new JSDOM('<main id="tc-home-v3"><div class="hero-slide"><p class="eyebrow"></p><h1></h1><p></p><div class="hero-actions"><a class="primary" href="/about"></a><a href="#events" class="ghost"></a></div></div><div id="event-track"></div><form><input name="email"></form></main>',{runScripts:'outside-only'});
+ const d=dom.window.document, input=d.querySelector('input');
+ const run=()=>dom.window.eval('(function applyHomepageDesign'+code);
+ run();run();
+ assert.equal(d.querySelectorAll('#tc-home-split').length,1);
+ assert.equal(d.querySelector('.primary').hash,'#events');
+ assert.equal(input,d.querySelector('input'));
+ d.querySelector('#event-track').innerHTML=['Sunday, December 20, 2026 · 3:00pm - 5:00pm','Multi-day','Friday, January 1, 2027 · Noon'].map((t,i)=>'<article class="event-card">'+(i===2?'':'<div class="event-media"></div>')+'<div class="event-copy"><time>'+t+'</time></div></article>').join('');
+ await new Promise(r=>setImmediate(r));
+ assert.equal(d.querySelectorAll('.tc-calendar').length,1);
+ assert.equal(d.querySelector('.tc-calendar').textContent,'20Dec');
+ assert.equal(d.querySelectorAll('time')[1].textContent,'Multi-day');
+ assert.match(d.querySelectorAll('time')[2].textContent,/January/);
+ dom.window.close();
+});
