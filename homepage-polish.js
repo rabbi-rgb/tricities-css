@@ -629,10 +629,13 @@ html body.cco_body #tc-home-v3[data-tc-design] {
         const title = copy?.querySelector('h3');
         const link = copy?.querySelector('a[href]');
         const time = copy?.querySelector('time');
+        // The native fallback links to calendar days when the richer feed is unavailable.
+        const classPage = link && /^\/(?:6736121|templates\/articlecco_cdo\/aid\/6736121(?:\/jewish\/Weekly-Torah-Class\.htm)?)\/?$/i.test(link.pathname)
+          && !link.search;
+        const calendarDay = link && link.pathname === '/calendar/view/day.asp'
+          && /^\?tdate=\d{1,2}\/\d{1,2}\/\d{4}$/i.test(link.search);
         const series = !!time?.textContent.trim() && title?.textContent.trim() === 'Weekly Torah Class'
-          && link && link.origin === location.origin
-          && /^\/(?:6736121|templates\/articlecco_cdo\/aid\/6736121(?:\/jewish\/Weekly-Torah-Class\.htm)?)\/?$/i.test(link.pathname)
-          && !link.search && !link.hash;
+          && link && link.origin === location.origin && !link.hash && (classPage || calendarDay);
         const later = !!series && !!nextClass;
         card.classList.toggle('tc-later-class',later);
         const label = card.querySelector('.tc-weekly-label');

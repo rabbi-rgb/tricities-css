@@ -125,5 +125,10 @@ test('only the next standard weekly class is shown and the next date takes its p
  await tick();
  assert.equal(track.firstElementChild.querySelector('time').textContent,'Jan 5');
  assert.equal(track.querySelectorAll('.tc-later-class').length,1);
+ track.innerHTML=make('Dec 22','/calendar/view/day.asp?tdate=12/22/2026')+make('Dec 29','/calendar/view/day.asp?tdate=12/29/2026')+make('Special','/tools/events/register_cdo/eventid/12345');
+ await tick();
+ assert.equal(track.querySelectorAll('.tc-later-class').length,1);
+ assert.equal(track.firstElementChild.querySelector('a').search,'?tdate=12/22/2026');
+ assert.equal(track.lastElementChild.classList.contains('tc-later-class'),false);
  dom.window.close();
 });
