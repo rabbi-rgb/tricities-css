@@ -189,6 +189,130 @@
 // Homepage only. Keep the native header, feed, carousel controls and signup form.
 (function applyHomepageDesign() {
   'use strict';
+  function sharedNavigation() {
+    function formatContact() {
+      const contact = document.querySelector('#footer .footer3 b');
+      if (!contact || contact.children.length) return;
+      const lines = contact.textContent.split('|').map(line => line.trim()).filter(Boolean);
+      if (lines.length < 2) return;
+      contact.classList.add('tc-contact-lines');
+      contact.replaceChildren(...lines.map(line => {
+        const email = /^info@jewishtricities\.com$/i.test(line);
+        const phone = line.replace(/\D/g,'') === '6047875667';
+        const item = document.createElement(email || phone ? 'a' : 'span');
+        if (email) item.href = 'mailto:' + line;
+        if (phone) item.href = 'tel:+16047875667';
+        item.textContent = line;
+        return item;
+      }));
+    }
+    formatContact();
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',formatContact,{once:true});
+
+    const header = document.querySelector('#header');
+    if (header) {
+      const menu = header.querySelector('.header-wrapper > .cs-mobile-menu-open');
+      const donate = header.querySelector('.donate_link a.parent[href]');
+      if (menu && donate && !header.querySelector('.tc-mobile-gift')) {
+        const gift = document.createElement('a');
+        gift.href = donate.href;
+        gift.className = 'tc-mobile-gift';
+        gift.hidden = true;
+        gift.textContent = 'Donate';
+        menu.before(gift);
+      }
+      const labels = [
+        ['.cs-mobile-menu-open','Open menu'],
+        ['.cs-mobile-menu-close-back','Back to main menu'],
+        ['.cs-mobile-menu-close','Close menu']
+      ];
+      for (const [selector,label] of labels) {
+        for (const button of header.querySelectorAll(selector)) {
+          if (!button.hasAttribute('aria-label') && !button.textContent.trim()) button.setAttribute('aria-label',label);
+        }
+      }
+      for (const button of header.querySelectorAll('button.cs-menu-item-toggle')) {
+        const name = button.closest('.co_menu_item')?.querySelector('a.parent')?.textContent.trim();
+        if (name && !button.hasAttribute('aria-label')) button.setAttribute('aria-label','Toggle ' + name + ' submenu');
+      }
+    }
+    const viewport = document.querySelector('meta[name="viewport"]');
+    if (viewport) {
+      const next = viewport.content.split(/[,;]/).filter(s=>!/^\s*(maximum-scale|user-scalable)\s*=/i.test(s)).join(',');
+      if (next !== viewport.content) viewport.content = next;
+    }
+    const footer = document.querySelector('#footer .footer_inner_container');
+    if (footer && !footer.querySelector('.tc-footer-nav')) {
+      const nav = document.createElement('nav');
+      nav.className = 'tc-footer-nav';
+      nav.setAttribute('aria-label','Footer');
+      for (const [name,path] of [['About','/5827405'],['Events','/7425496'],['Contact','/tools/feedback.asp'],['Donate','/4970020']]) {
+        const link = document.createElement('a');
+        link.href = path;
+        link.textContent = name;
+        if (name === 'Donate') link.className = 'tc-footer-gift';
+        nav.append(link);
+      }
+      footer.querySelector('.footer3')?.after(nav);
+    }
+    if (!header || header.dataset.tcNavigation) return;
+    header.dataset.tcNavigation = 'ready';
+    const desktop = () => window.matchMedia?.('(min-width:1025px)').matches;
+    for (const group of header.querySelectorAll('#tabContentMain .co_menu_item.multi_level')) {
+      const parent = group.querySelector('span.parent a.parent');
+      const panel = group.querySelector('.co_submenu_container');
+      const column = panel?.querySelector('.column_wrapper > .co_column');
+      if (!parent || !column) continue;
+      for (const item of column.querySelectorAll('a.item[id]')) {
+        const nested = document.getElementById(item.id.replace('menu_item','menu_child'));
+        if (!nested || !panel.contains(nested)) continue;
+        const pages = document.createElement('div');
+        pages.className = 'tc-subpages';
+        pages.hidden = true;
+        for (const source of nested.querySelectorAll('a.child_item[href]:not([href=""])')) {
+          if (!source.textContent.trim() || !/^https?:$/.test(source.protocol)) continue;
+          const link = document.createElement('a');
+          link.href = source.href;
+          link.textContent = source.textContent.trim();
+          pages.append(link);
+        }
+        if (pages.children.length) item.after(pages);
+      }
+      const hide = () => group.classList.remove('tc-key-open');
+      group.addEventListener('focusin',e=>{
+        if (desktop() && e.target === parent && parent.matches(':focus-visible') && !group.classList.contains('tc-key-closed')) group.classList.add('tc-key-open');
+      });
+      group.addEventListener('focusout',e=>{
+        if (!group.contains(e.relatedTarget)) { hide(); group.classList.remove('tc-key-closed'); }
+      });
+      group.addEventListener('pointerenter',()=>group.classList.remove('tc-key-closed'));
+      group.addEventListener('keydown',e=>{
+        if (!desktop()) return;
+        if (e.key === 'Escape') {
+          e.preventDefault();hide();group.classList.add('tc-key-closed');parent.focus();return;
+        }
+        if (e.target === parent && e.key === 'ArrowDown') {
+          group.classList.remove('tc-key-closed');group.classList.add('tc-key-open');
+        }
+        const links = [...column.querySelectorAll('a[href]')].filter(a=>a.tabIndex >= 0 && a.getClientRects().length && getComputedStyle(a).visibility === "visible");
+        if (!links.length) return;
+        if (e.target === parent && (e.key === 'ArrowDown' || (e.key === 'Tab' && !e.shiftKey && group.classList.contains('tc-key-open')))) {
+          e.preventDefault();links[0].focus();return;
+        }
+        if (e.key !== 'Tab') return;
+        if (e.shiftKey && e.target === parent) { hide(); return; }
+        if (e.shiftKey && e.target === links[0]) {e.preventDefault();parent.focus();}
+        if (!e.shiftKey && e.target === links.at(-1)) {
+          const parents = [...header.querySelectorAll('#tabContentMain span.parent a.parent')].filter(a=>a.tabIndex >= 0 && a.getClientRects().length && getComputedStyle(a).visibility === "visible");
+          const index = parents.indexOf(parent);
+          const next = index < 0 ? null : parents[index+1];
+          if (next) {e.preventDefault();next.focus();}
+        }
+      });
+    }
+  }
+  sharedNavigation();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',sharedNavigation,{once:true});
   function install() {
     const root = document.getElementById('tc-home-v3');
     if (!root || root.dataset.tcDesign || !root.querySelector('.hero-slide h1')) return;
@@ -371,103 +495,28 @@ html body.cco_body #tc-home-v3[data-tc-design] {
     & .quick a {padding:12px 8px;gap:6px;font-size:13px}
     & .program {padding:9px}
   }
+  & .hero .hero-actions {gap:12px!important}
+  & .hero-controls .dots {display:flex;gap:6px}
+  & .tc-v3-learning-card img {object-fit:contain!important;min-height:0;background:#f1f5f4;aspect-ratio:16/9;height:auto;align-self:center}
+  & .tc-v3-learning-grid {align-items:start}
+  & #event-track .event-card-all {
+    display:inline-flex;flex-direction:row;gap:8px;align-items:center;justify-content:center;
+    place-self:center;width:fit-content;min-height:44px;height:auto;padding:11px 22px;
+    background:#fff;color:#15697c;border:1px solid currentColor;border-radius:999px;font:500 15px/1.4 Inter,sans-serif;
+  }
+  & .hero .primary,& .tc-v3-signup button {background:#457229}
+  @media(max-width:700px) {
+    & #event-track {align-items:start}
+    & .event-copy a {margin-top:12px}
+    & .tc-v3-learning-card {display:flex;flex-direction:column}
+    & .tc-v3-learning-card > div {padding:16px}
+  }
+  @media(max-width:420px) {
+    & .hero .hero-actions {display:flex;flex-direction:column;align-items:stretch;width:100%}
+    & .hero .hero-actions .pill {width:100%!important;max-width:none!important;justify-content:center}
+  }
   @media(prefers-reduced-motion:reduce) { & *, & *::after {animation:none!important;transition:none!important;scroll-behavior:auto!important} }
 }
-/* Keep ChabadOne's menu, breakpoints and scroll behaviour. */
-html body.cco_body.tc-home-v3-active #header {
-  & #header_branding .site-logo-wrapper {
-    box-sizing:border-box!important;width:56px!important;height:56px!important;padding:5px!important;
-    background:#fff!important;align-self:center;
-  }
-  & #header_branding .site-logo-wrapper img {width:100%!important;height:auto!important}
-  & .tc-mobile-gift {display:none}
-  & .header-wrapper {box-sizing:border-box!important}
-  &:not(.on-scroll) #header_branding a.site_title {color:white!important;-webkit-text-fill-color:white!important}
-  @media(min-width:1025px) {
-    & .header-wrapper {align-items:center;grid-template-rows:34px 1fr}
-    &.on-scroll .header-wrapper {grid-template-rows:1fr}
-    & #header_container .topBarLink a {font-size:12px!important;text-transform:none!important}
-  }
-  @media(max-width:1024px) {
-    & .header-wrapper:has(.tc-mobile-gift) {
-      display:grid!important;box-sizing:border-box!important;width:100%!important;grid-template-areas:"b gift menu"!important;
-      grid-template-columns:minmax(0,1fr) auto 44px;grid-template-rows:64px;
-      height:64px!important;padding:0 16px!important;column-gap:8px;align-items:center;
-    }
-    & .header-wrapper:has(.tc-mobile-gift) #header_container {display:none!important}
-    & .header-wrapper .branding-search {grid-area:b;min-width:0}
-    & #header_branding {gap:8px}
-    & #header_branding .site-logo-wrapper {width:44px!important;height:44px!important;padding:4px!important}
-    &.on-scroll .header-wrapper:has(.tc-mobile-gift) {grid-template-areas:"b gift menu"!important;grid-template-rows:58px;height:58px!important}
-    & .header-wrapper .tc-mobile-gift {
-      grid-area:gift;display:inline-flex!important;justify-content:center;align-items:center;
-      box-sizing:border-box;min-height:40px;padding:8px 14px;border-radius:8px;
-      background:#466c2b!important;color:white!important;-webkit-text-fill-color:white!important;
-      font:600 14px/1.3 Inter,Arial,sans-serif!important;text-decoration:none!important;
-    }
-    & .header-wrapper .cs-mobile-menu-open {
-      grid-area:menu;width:44px;height:44px;border:0!important;padding:0!important;
-      margin:0!important;background:transparent!important;box-shadow:none!important;
-    }
-    & .header-wrapper .cs-mobile-menu-open i, & .header-wrapper .cs-mobile-menu-open i::before {
-      color:#fff!important;-webkit-text-fill-color:#fff!important;
-    }
-    &.on-scroll .header-wrapper .cs-mobile-menu-open i, &.on-scroll .header-wrapper .cs-mobile-menu-open i::before {
-      color:#174e57!important;-webkit-text-fill-color:#174e57!important;
-    }
-  }
-  @media(max-width:700px) {
-    & .header-wrapper:has(.tc-mobile-gift) {height:64px!important;grid-template-areas:"b gift menu"!important;grid-template-rows:64px;padding:0 10px 0 15px!important;column-gap:4px}
-    & .header-wrapper .tc-mobile-gift {padding:8px 12px;font-size:13px!important}
-  }
-  & #header_branding a.site_title {
-    font-family:'Cormorant Garamond',Georgia,serif!important;
-    font-size:clamp(24px,2.08vw,34px)!important;
-    font-weight:700!important;letter-spacing:-.025em!important;
-    text-transform:none!important;line-height:1.08!important;
-  }
-  & :is(a,button):focus-visible {
-    outline:2px solid white!important;outline-offset:2px;
-    box-shadow:0 0 0 5px #175967!important;
-  }
-  @media(min-width:1025px) {
-    & #tabContentMain .co_menu_item span.parent a.parent {
-      font:500 clamp(14px,1.06vw,17px)/1.45 Inter,Arial,sans-serif!important;
-      letter-spacing:0!important;text-transform:none!important;
-    }
-    & #tabContentMain .co_menu_item:not(.donate_link) span.parent a.parent:is(:hover,:focus-visible) {
-      text-decoration:underline!important;text-underline-offset:6px;text-decoration-thickness:1px!important;
-    }
-    & #tabContentMain .co_menu_item.donate_link span.parent a.parent {
-      border-radius:9px!important;font-size:15px!important;
-      padding:11px 21px!important;
-    }
-    & #header_container .topBarLink a {
-      letter-spacing:.035em;font-family:Inter,Arial,sans-serif;
-    }
-    & #tabContentMain .co_menu_item .co_submenu_container {
-      border-radius:0 0 12px 12px;box-shadow:0 10px 24px rgba(14,51,59,.13);
-    }
-  }
-  @media(max-width:1024px) {
-    & #header_branding a.site_title {font-size:clamp(18px,5.3vw,26px)!important}
-    & #tabContentMain .co_menu_item span.parent a.parent {font-family:Inter,Arial,sans-serif!important;line-height:1.5}
-    & .cs-menu-item-toggle:focus-visible {outline-offset:-4px}
-  }
-}
-html body.cco_body.tc-home-v3-active #footer {
-  background:#123f48!important;border-top:0!important;text-align:center;
-}
-html body.cco_body.tc-home-v3-active #footer .footer_inner_container {
-  font:400 14px/1.8 Inter,system-ui,sans-serif;color:#e2eded!important;text-align:center;overflow-wrap:anywhere;
-}
-html body.cco_body.tc-home-v3-active #footer .footer_inner_container a {color:#fff!important;text-underline-offset:3px}
-html body.cco_body.tc-home-v3-active #footer .footer3 b.tc-contact-lines {
-  display:grid!important;justify-items:center;gap:4px;line-height:1.55!important;font-weight:400!important;
-}
-html body.cco_body.tc-home-v3-active #footer .tc-contact-lines span:first-child {font:600 24px/1.3 'Cormorant Garamond',Georgia,serif}
-html body.cco_body.tc-home-v3-active #footer .footer3 a {padding:4px 0;display:inline-block;max-width:100%}
-html body.cco_body.tc-home-v3-active #footer a:focus-visible {outline:2px solid #fff;outline-offset:3px}
 `;
     document.head.append(style);
     const photos = root.querySelector('.photos');
@@ -502,51 +551,6 @@ html body.cco_body.tc-home-v3-active #footer a:focus-visible {outline:2px solid 
     if (candleTitle?.textContent.trim() === 'Candle Lighting Times' && candleTitle.previousElementSibling?.matches('h2')) {
       candleTitle.previousElementSibling.textContent = candleTitle.textContent;
       candleTitle.remove();
-    }
-    function formatContact() {
-      const contact = document.querySelector('#footer .footer3 b');
-      if (!contact || contact.children.length) return;
-      const lines = contact.textContent.split('|').map(line => line.trim()).filter(Boolean);
-      if (lines.length < 2) return;
-      contact.classList.add('tc-contact-lines');
-      contact.replaceChildren(...lines.map(line => {
-        const email = /^info@jewishtricities\.com$/i.test(line);
-        const phone = line.replace(/\D/g,'') === '6047875667';
-        const item = document.createElement(email || phone ? 'a' : 'span');
-        if (email) item.href = 'mailto:' + line;
-        if (phone) item.href = 'tel:+16047875667';
-        item.textContent = line;
-        return item;
-      }));
-    }
-    formatContact();
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',formatContact,{once:true});
-
-    const header = document.querySelector('#header');
-    if (header) {
-      const menu = header.querySelector('.header-wrapper > .cs-mobile-menu-open');
-      const donate = header.querySelector('.donate_link a.parent[href]');
-      if (menu && donate && !header.querySelector('.tc-mobile-gift')) {
-        const gift = document.createElement('a');
-        gift.href = donate.href;
-        gift.className = 'tc-mobile-gift';
-        gift.textContent = 'Donate';
-        menu.before(gift);
-      }
-      const labels = [
-        ['.cs-mobile-menu-open','Open menu'],
-        ['.cs-mobile-menu-close-back','Back to main menu'],
-        ['.cs-mobile-menu-close','Close menu']
-      ];
-      for (const [selector,label] of labels) {
-        for (const button of header.querySelectorAll(selector)) {
-          if (!button.hasAttribute('aria-label') && !button.textContent.trim()) button.setAttribute('aria-label',label);
-        }
-      }
-      for (const button of header.querySelectorAll('button.cs-menu-item-toggle')) {
-        const name = button.closest('.co_menu_item')?.querySelector('a.parent')?.textContent.trim();
-        if (name && !button.hasAttribute('aria-label')) button.setAttribute('aria-label','Toggle ' + name + ' submenu');
-      }
     }
     for (const image of root.querySelectorAll('.program img,.gallery img,.tc-v3-learning-card img')) {
       image.decoding = 'async';
@@ -584,9 +588,35 @@ html body.cco_body.tc-home-v3-active #footer a:focus-visible {outline:2px solid 
       image.alt = crop[1];
       image.src = source;
     }
+    document.title = 'Tri-Cities Chabad | Jewish Life in the Tri-Cities, BC';
+    for (const [name,value] of Object.entries({fname:'given-name',lname:'family-name',email:'email'})) {
+      root.querySelector('input[name="'+name+'" i], .tc-v3-signup input[id="'+name+'" i]')?.setAttribute('autocomplete',value);
+    }
+    let first;
     const track = root.querySelector('#event-track');
     if (!track) return;
     function decorate() {
+      const all = track.querySelector('.event-card-all span');
+      if (all) all.textContent = 'See all events';
+      let weekly;
+      for (const card of track.querySelectorAll('.event-card')) {
+        const title = card.querySelector('h3');
+        if (title?.textContent.trim().toLowerCase() !== 'weekly torah class') continue;
+        if (weekly) {card.remove();continue;}
+        weekly = card;
+        const time = card.querySelector('time');
+        if (time && /^Tuesday/i.test(time.title || time.textContent.trim()) && !card.querySelector('.tc-weekly')) {
+          const note = document.createElement('small');
+          note.className = 'tc-weekly';
+          note.textContent = 'Every Tuesday';
+          title.after(note);
+        }
+      }
+      if (first !== track.firstElementChild) {
+        first = track.firstElementChild;
+        track.scrollLeft = 0;
+      }
+      track.dispatchEvent(new Event('scroll'));
       track.querySelectorAll('.event-media img').forEach(prepareImage);
       for (const time of track.querySelectorAll('.event-copy time')) {
         const card = time.closest('.event-card');

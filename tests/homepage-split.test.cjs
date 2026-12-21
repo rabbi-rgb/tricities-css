@@ -74,3 +74,14 @@ test('mobile gift, contact lines and single candle heading survive repeat setup'
  assert.equal(d.querySelector('.footer3 b').textContent.includes('|'),false);
  dom.window.close();
 });
+test('inner pages receive one mobile gift and accessible footer without homepage content',()=>{
+ const dom=new JSDOM('<div id="header"><div class="header-wrapper"><button class="cs-mobile-menu-open"></button><div class="donate_link"><a class="parent" href="/give">Donate</a></div></div></div><div id="footer"><div class="footer_inner_container"><div class="footer3"><b>Chabad | Tri-Cities, BC | info@jewishtricities.com | 604-787-5667</b></div></div></div>',{runScripts:'outside-only'});
+ const d=dom.window.document;
+ for(let i=0;i<2;i++) dom.window.eval('(function applyHomepageDesign'+code);
+ assert.equal(d.querySelectorAll('.tc-mobile-gift').length,1);
+ assert.equal(d.querySelector('.tc-mobile-gift').getAttribute('href'),'/give');
+ assert.equal(d.querySelectorAll('.tc-footer-nav').length,1);
+ assert.ok(d.querySelector('a[href="tel:+16047875667"]'));
+ assert.ok(d.querySelector('a[href="mailto:info@jewishtricities.com"]'));
+ assert.equal(d.querySelector('#tc-home-split'),null);
+});
