@@ -9,7 +9,7 @@ test('homepage retains links, native form and late event dates',async()=>{
  run();run();
  assert.equal(d.querySelectorAll('#tc-home-split').length,1);
  assert.equal(d.querySelector('.primary').getAttribute('href'),'/about');
- assert.equal(d.querySelector('.ghost').hash,'#events');
+ assert.equal(d.querySelector('.hero-actions a[href="#events"]'),null);
  assert.equal(d.querySelector('h1').textContent,'');
  assert.equal(input,d.querySelector('input'));
  d.querySelector('#event-track').innerHTML=['Sunday, December 20, 2026 · 3:00pm - 5:00pm','Multi-day','Friday, January 1, 2027 · Noon'].map((t,i)=>'<article class="event-card">'+(i===2?'':'<div class="event-media"></div>')+'<div class="event-copy"><time>'+t+'</time></div></article>').join('');
@@ -81,6 +81,9 @@ test('inner pages receive one mobile gift and accessible footer without homepage
  assert.equal(d.querySelectorAll('.tc-mobile-gift').length,1);
  assert.equal(d.querySelector('.tc-mobile-gift').getAttribute('href'),'/give');
  assert.equal(d.querySelectorAll('.tc-footer-nav').length,1);
+ const gift=d.querySelector('.tc-footer-nav a[href="/4970020"]');
+ assert.equal(gift.textContent,'Donate');
+ assert.equal(gift.className,d.querySelector('.tc-footer-nav a').className);
  assert.ok(d.querySelector('a[href="tel:+16047875667"]'));
  assert.ok(d.querySelector('a[href="mailto:info@jewishtricities.com"]'));
  assert.equal(d.querySelector('#tc-home-split'),null);

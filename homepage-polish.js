@@ -250,7 +250,6 @@
         const link = document.createElement('a');
         link.href = path;
         link.textContent = name;
-        if (name === 'Donate') link.className = 'tc-footer-gift';
         nav.append(link);
       }
       footer.querySelector('.footer3')?.after(nav);
@@ -511,9 +510,12 @@ html body.cco_body #tc-home-v3[data-tc-design] {
     & .tc-v3-learning-card {display:flex;flex-direction:column}
     & .tc-v3-learning-card > div {padding:16px}
   }
-  @media(max-width:420px) {
-    & .hero .hero-actions {display:flex;flex-direction:column;align-items:stretch;width:100%}
-    & .hero .hero-actions .pill {width:100%!important;max-width:none!important;justify-content:center}
+  @media(max-width:700px) {
+    & .hero .hero-actions {display:flex;justify-content:center;align-items:center}
+    & .hero .hero-actions .pill {
+      flex:0 1 auto;width:fit-content!important;max-width:100%!important;
+      padding-inline:24px;min-height:44px;justify-content:center;
+    }
   }
   @media(prefers-reduced-motion:reduce) { & *, & *::after {animation:none!important;transition:none!important;scroll-behavior:auto!important} }
 }
@@ -546,6 +548,7 @@ html body.cco_body #tc-home-v3[data-tc-design] {
       }
     }
     const title = root.querySelector('.hero-slide h1');
+    title.closest('.hero-slide').querySelector('.hero-actions a[href="#events"]')?.remove();
     if (!title.children.length) title.textContent = title.textContent.replace('Tri-Cities','Tri‑Cities');
     const candleTitle = root.querySelector('.feeds .feed:first-child h3');
     if (candleTitle?.textContent.trim() === 'Candle Lighting Times' && candleTitle.previousElementSibling?.matches('h2')) {
