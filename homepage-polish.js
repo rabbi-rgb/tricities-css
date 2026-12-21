@@ -220,8 +220,8 @@ html body.cco_body #tc-home-v3[data-tc-design] {
   & .feed h2 {font-size:32px}
   & .event-card, & .feed {border:1px solid #dce7e6;box-shadow:none;border-radius:14px}
   & .event-media {aspect-ratio:2/1;height:auto;width:100%;overflow:hidden;background:#edf4f4}
-  & .event-media .event-flyer {object-fit:contain;object-position:center;min-width:0}
-  & .event-media .event-flyer[data-tc-photo] {object-fit:cover}
+  & .event-media .event-flyer {width:100%;height:100%;object-fit:cover;object-position:center;min-width:0;min-height:0}
+  & .event-card:has(.event-copy a[href*="24537"],.event-copy a[href*="SM27" i]) .event-flyer {object-position:50% 85%}
   & .event-media .event-flyer[data-tc-photo="school"] {object-position:50% 40%}
   & .event-copy h3 {font:600 28px/1.08 var(--display);color:#164e57}
   & .event-copy p {-webkit-line-clamp:3}
