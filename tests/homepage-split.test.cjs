@@ -85,3 +85,18 @@ test('inner pages receive one mobile gift and accessible footer without homepage
  assert.ok(d.querySelector('a[href="mailto:info@jewishtricities.com"]'));
  assert.equal(d.querySelector('#tc-home-split'),null);
 });
+test('every recurring date retains its original event link, position and node on feed refresh',async()=>{
+ const dom=new JSDOM('<main id="tc-home-v3"><div class="hero-slide"><h1>Welcome</h1></div><div id="event-track"></div></main>',{runScripts:'outside-only'});
+ const d=dom.window.document, track=d.querySelector('#event-track');
+ dom.window.eval('(function applyHomepageDesign'+code);
+ for (const day of [8,15,22]) {
+   track.insertAdjacentHTML('beforeend','<article class="event-card"><div class="event-media"></div><div class="event-copy"><time>Tuesday, December '+day+', 2026 · 7:30pm</time><h3>Weekly Torah Class</h3><a href="/class/'+day+'">Register</a></div></article>');
+   const nodes=[...track.children];
+   await new Promise(r=>setImmediate(r));
+   assert.equal(track.children.length,(day-1)/7);
+   nodes.forEach((node,i)=>assert.equal(track.children[i],node));
+   assert.equal(track.lastElementChild.querySelector('a').getAttribute('href'),'/class/'+day);
+   assert.doesNotMatch(track.textContent,/Every Tuesday/);
+ }
+ dom.window.close();
+});

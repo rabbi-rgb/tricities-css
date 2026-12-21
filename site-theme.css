@@ -5773,6 +5773,9 @@ html body.cco_body #header #header_branding a.site_title {text-decoration:none!i
  }
 }
 
+html body.cco_body #header #tabContentMain .donate_link > a.bg_extension:empty {
+  background:transparent!important;border:none!important;padding:0!important;
+}
 /* Native Hebrew School theme: keep long school names above the menu.
    The legacy 32% side margins force four lines into a fixed-height hero. */
 html:not(.tc-chai):not(.tc-high-holidays-minisite):has(link[href*="/themes/hebrew_school/"]) body #chabad_head .chabad_content_head .chabad_titles .HeaderTitle {

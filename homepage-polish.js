@@ -598,25 +598,10 @@ html body.cco_body #tc-home-v3[data-tc-design] {
     function decorate() {
       const all = track.querySelector('.event-card-all span');
       if (all) all.textContent = 'See all events';
-      let weekly;
-      for (const card of track.querySelectorAll('.event-card')) {
-        const title = card.querySelector('h3');
-        if (title?.textContent.trim().toLowerCase() !== 'weekly torah class') continue;
-        if (weekly) {card.remove();continue;}
-        weekly = card;
-        const time = card.querySelector('time');
-        if (time && /^Tuesday/i.test(time.title || time.textContent.trim()) && !card.querySelector('.tc-weekly')) {
-          const note = document.createElement('small');
-          note.className = 'tc-weekly';
-          note.textContent = 'Every Tuesday';
-          title.after(note);
-        }
-      }
       if (first !== track.firstElementChild) {
         first = track.firstElementChild;
         track.scrollLeft = 0;
       }
-      track.dispatchEvent(new Event('scroll'));
       track.querySelectorAll('.event-media img').forEach(prepareImage);
       for (const time of track.querySelectorAll('.event-copy time')) {
         const card = time.closest('.event-card');
