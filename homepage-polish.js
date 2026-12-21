@@ -192,7 +192,7 @@
   function install() {
     const root = document.getElementById('tc-home-v3');
     if (!root || root.dataset.tcDesign || !root.querySelector('.hero-slide h1')) return;
-    root.dataset.tcDesign = 'sections-4';
+    root.dataset.tcDesign = 'sections-5';
     const style = document.createElement('style');
     style.id = 'tc-home-split';
     style.textContent = `
@@ -241,8 +241,6 @@ html body.cco_body #tc-home-v3[data-tc-design] {
   @media(max-width:560px) {
     & .tc-v3-learning-card {grid-template-columns:minmax(0,1fr)}
     & .tc-v3-learning-card img {height:170px;min-height:0}
-    & .program-grid {grid-template-columns:1fr}
-    & .program {aspect-ratio:1.65;font-size:25px}
     & .section-head h2 {font-size:31px}
     & .events-head {column-gap:6px}
   }
@@ -260,7 +258,6 @@ html body.cco_body #tc-home-v3[data-tc-design] {
   & :is(.photos-foot a,.feed p a)::after {content:' →'}
   & .gallery {gap:12px}
   & .gallery a:focus-visible {outline-offset:-4px;outline-color:white}
-  & .tc-gallery-toggle {display:block;cursor:pointer;border:0;background:transparent;margin:18px auto 0;padding:10px 16px}
   & .feeds {gap:24px;align-items:stretch}
   & .feeds .feed {padding:clamp(20px,2.5vw,32px);min-width:0;overflow-wrap:anywhere}
   & .feeds .feed:only-child, & .feeds .feed:first-child:has(+ [hidden]) {grid-column:1/-1}
@@ -276,9 +273,6 @@ html body.cco_body #tc-home-v3[data-tc-design] {
   & .feed [data-thought-summary] {font:500 clamp(22px,1.85vw,27px)/1.38 var(--display)!important;color:#284951;margin:14px 0 20px}
   & .quick-section {padding-top:0;text-align:left}
   & .quick {max-width:none;gap:18px;margin:28px 0 0}
-  & .quick a {text-align:center;color:#184e56;font:500 16px/1.4 var(--body);padding:10px 0;gap:12px}
-  & .quick .badge {width:54px;height:54px;color:#486b2d;background:#f0f5eb}
-  & .quick a:is(:hover,:focus-visible) .badge {color:white;background:#486b2d}
   & .tc-v3-learning .wrap {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 14px;align-items:center}
   & .tc-v3-learning .section-head, & .tc-v3-learning-controls:not([hidden]) {margin:0}
   & .tc-v3-learning-controls button:focus-visible {outline-offset:-4px}
@@ -319,10 +313,113 @@ html body.cco_body #tc-home-v3[data-tc-design] {
     & .photos .section-head {margin-bottom:18px}
   }
   @media(max-width:370px) { & .tc-v3-signup fieldset {grid-template-columns:minmax(0,1fr)} }
+  & .hero-slide::after {
+    background:linear-gradient(180deg,rgba(8,38,49,.56),rgba(8,38,49,.4) 43%,rgba(8,38,49,.67));
+  }
+  & .hero-slide:not(:has(h1))::after {background:linear-gradient(180deg,rgba(8,38,49,.6),rgba(8,38,49,.57) 45%,rgba(8,38,49,.7))}
+  & .hero-copy {text-shadow:0 2px 12px rgba(0,24,31,.56)}
+  & .hero-copy :is(h1,h2,p) {text-wrap:balance}
+  & .hero-slide:has(h1) .eyebrow, & .hero-controls .dots, & .program b[aria-hidden] {display:none}
+  & .hero-controls {bottom:14px}
+  & .hero-controls .wrap {justify-content:flex-end}
+  & .hero-controls .controls {display:flex;gap:2px}
+  & .hero-controls .arrow {background:transparent;border:0;color:white}
+  & .hero-controls .arrow:hover {background:rgba(0,30,40,.35)}
+  & .hero .pill {border-radius:9px;text-shadow:none}
+  & .hero .ghost {background:rgba(6,40,48,.36)}
+  & .hero .ghost:hover {background:#174e57}
+  & .hero :focus-visible {outline:2px solid white;outline-offset:2px}
+  & :is(.event-track,.tc-v3-learning-grid) {scrollbar-width:none}
+  & :is(.event-track,.tc-v3-learning-grid)::-webkit-scrollbar {display:none}
+  & .program-grid {gap:18px}
+  & .program span {text-wrap:balance}
+  & .quick a {
+    display:flex;align-items:center;text-align:left;justify-content:flex-start;
+    padding:18px;border:1px solid #d4e4e3;border-radius:14px;color:#184e56;
+    font:500 16px/1.35 var(--body);gap:13px;background:white;
+  }
+  & .quick a:hover {border-color:#25747d;text-decoration:none}
+  & .quick .badge {width:42px;height:42px;flex:none;background:#edf5f1;color:#24615c}
+  & .quick svg {width:23px;height:23px}
+  & .quick a:is(:hover,:focus-visible) .badge {color:white;background:#175965}
+  & .tc-gallery-toggle {display:block;cursor:pointer;border:1px solid #34717b;border-radius:9px;background:white;margin:22px auto 0;padding:11px 20px}
+  & .tc-gallery-toggle:hover {color:white;background:#174e57;text-decoration:none}
+  @media(max-width:1024px) {
+    & .quick {grid-template-columns:repeat(2,minmax(0,1fr))}
+    & .hero-slide {min-height:0;padding:calc(var(--tc-v3-header-space) + 42px) 0 82px}
+  }
+  @media(max-width:700px) {
+    & .hero-slide {padding:calc(var(--tc-v3-header-space) + 28px) 0 68px}
+    & .hero-copy :is(h1,h2) {font-size:clamp(32px,8.8vw,45px);line-height:1.1}
+    & .hero .hero-copy p:not(.eyebrow) {margin-top:14px;line-height:1.45;font-size:16px}
+    & .hero .hero-actions {margin-top:20px;gap:8px!important}
+    & .hero .hero-actions .pill {font-size:clamp(12px,3.5vw,14px);padding:10px 12px;min-height:44px}
+    & .hero-controls {bottom:8px}
+    & .hero-controls .wrap {justify-content:center}
+    & .program-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    & .program {aspect-ratio:1.28;min-height:112px;padding:12px;font-size:clamp(18px,4.8vw,24px);overflow-wrap:anywhere}
+    & .program::after {background:linear-gradient(transparent 12%,rgba(6,32,40,.92))}
+    & .photos .section-head {display:grid;gap:6px;justify-items:start}
+    & .photos-foot a {display:inline-block;padding:6px 0}
+    & .quick {gap:10px;margin-top:18px}
+    & .quick a {padding:13px 10px;gap:8px;font-size:14px}
+    & .quick .badge {width:32px;height:32px}
+    & .quick svg {width:19px;height:19px}
+  }
+  @media(max-width:365px) {
+    & .hero .hero-actions .pill {padding-inline:8px}
+    & .quick a {padding:12px 8px;gap:6px;font-size:13px}
+    & .program {padding:9px}
+  }
   @media(prefers-reduced-motion:reduce) { & *, & *::after {animation:none!important;transition:none!important;scroll-behavior:auto!important} }
 }
 /* Keep ChabadOne's menu, breakpoints and scroll behaviour. */
 html body.cco_body.tc-home-v3-active #header {
+  & #header_branding .site-logo-wrapper {
+    box-sizing:border-box!important;width:56px!important;height:56px!important;padding:5px!important;
+    background:#fff!important;align-self:center;
+  }
+  & #header_branding .site-logo-wrapper img {width:100%!important;height:auto!important}
+  & .tc-mobile-gift {display:none}
+  & .header-wrapper {box-sizing:border-box!important}
+  &:not(.on-scroll) #header_branding a.site_title {color:white!important;-webkit-text-fill-color:white!important}
+  @media(min-width:1025px) {
+    & .header-wrapper {align-items:center;grid-template-rows:34px 1fr}
+    &.on-scroll .header-wrapper {grid-template-rows:1fr}
+    & #header_container .topBarLink a {font-size:12px!important;text-transform:none!important}
+  }
+  @media(max-width:1024px) {
+    & .header-wrapper:has(.tc-mobile-gift) {
+      display:grid!important;box-sizing:border-box!important;width:100%!important;grid-template-areas:"b gift menu"!important;
+      grid-template-columns:minmax(0,1fr) auto 44px;grid-template-rows:64px;
+      height:64px!important;padding:0 16px!important;column-gap:8px;align-items:center;
+    }
+    & .header-wrapper:has(.tc-mobile-gift) #header_container {display:none!important}
+    & .header-wrapper .branding-search {grid-area:b;min-width:0}
+    & #header_branding {gap:8px}
+    & #header_branding .site-logo-wrapper {width:44px!important;height:44px!important;padding:4px!important}
+    &.on-scroll .header-wrapper:has(.tc-mobile-gift) {grid-template-areas:"b gift menu"!important;grid-template-rows:58px;height:58px!important}
+    & .header-wrapper .tc-mobile-gift {
+      grid-area:gift;display:inline-flex!important;justify-content:center;align-items:center;
+      box-sizing:border-box;min-height:40px;padding:8px 14px;border-radius:8px;
+      background:#466c2b!important;color:white!important;-webkit-text-fill-color:white!important;
+      font:600 14px/1.3 Inter,Arial,sans-serif!important;text-decoration:none!important;
+    }
+    & .header-wrapper .cs-mobile-menu-open {
+      grid-area:menu;width:44px;height:44px;border:0!important;padding:0!important;
+      margin:0!important;background:transparent!important;box-shadow:none!important;
+    }
+    & .header-wrapper .cs-mobile-menu-open i, & .header-wrapper .cs-mobile-menu-open i::before {
+      color:#fff!important;-webkit-text-fill-color:#fff!important;
+    }
+    &.on-scroll .header-wrapper .cs-mobile-menu-open i, &.on-scroll .header-wrapper .cs-mobile-menu-open i::before {
+      color:#174e57!important;-webkit-text-fill-color:#174e57!important;
+    }
+  }
+  @media(max-width:700px) {
+    & .header-wrapper:has(.tc-mobile-gift) {height:64px!important;grid-template-areas:"b gift menu"!important;grid-template-rows:64px;padding:0 10px 0 15px!important;column-gap:4px}
+    & .header-wrapper .tc-mobile-gift {padding:8px 12px;font-size:13px!important}
+  }
   & #header_branding a.site_title {
     font-family:'Cormorant Garamond',Georgia,serif!important;
     font-size:clamp(24px,2.08vw,34px)!important;
@@ -354,11 +451,6 @@ html body.cco_body.tc-home-v3-active #header {
   }
   @media(max-width:1024px) {
     & #header_branding a.site_title {font-size:clamp(18px,5.3vw,26px)!important}
-    & .header-wrapper .cs-mobile-menu-open {
-      min-width:44px;min-height:44px;border-radius:9px;
-      background:#f4f9f8!important;
-    }
-    & .header-wrapper .cs-mobile-menu-open i, & .header-wrapper .cs-mobile-menu-open i::before {color:#185969!important;-webkit-text-fill-color:#185969!important}
     & #tabContentMain .co_menu_item span.parent a.parent {font-family:Inter,Arial,sans-serif!important;line-height:1.5}
     & .cs-menu-item-toggle:focus-visible {outline-offset:-4px}
   }
@@ -370,7 +462,11 @@ html body.cco_body.tc-home-v3-active #footer .footer_inner_container {
   font:400 14px/1.8 Inter,system-ui,sans-serif;color:#e2eded!important;text-align:center;overflow-wrap:anywhere;
 }
 html body.cco_body.tc-home-v3-active #footer .footer_inner_container a {color:#fff!important;text-underline-offset:3px}
-html body.cco_body.tc-home-v3-active #footer .footer3 a {display:inline-block;max-width:100%}
+html body.cco_body.tc-home-v3-active #footer .footer3 b.tc-contact-lines {
+  display:grid!important;justify-items:center;gap:4px;line-height:1.55!important;font-weight:400!important;
+}
+html body.cco_body.tc-home-v3-active #footer .tc-contact-lines span:first-child {font:600 24px/1.3 'Cormorant Garamond',Georgia,serif}
+html body.cco_body.tc-home-v3-active #footer .footer3 a {padding:4px 0;display:inline-block;max-width:100%}
 html body.cco_body.tc-home-v3-active #footer a:focus-visible {outline:2px solid #fff;outline-offset:3px}
 `;
     document.head.append(style);
@@ -400,21 +496,43 @@ html body.cco_body.tc-home-v3-active #footer a:focus-visible {outline:2px solid 
         expand(false);
       }
     }
-    // Only link plain contact text. Keep any CMS-provided links intact.
-    const contact = document.querySelector('#footer .footer3 b');
-    if (contact && !contact.children.length) {
-      const parts = contact.textContent.split(/(info@jewishtricities\.com|604-787-5667)/i);
-      if (parts.length > 1) contact.replaceChildren(...parts.map((part,index) => {
-        if (index % 2 === 0) return part;
-        const link = document.createElement('a');
-        link.href = part.includes('@') ? 'mailto:' + part : 'tel:+16047875667';
-        link.textContent = part;
-        return link;
+    const title = root.querySelector('.hero-slide h1');
+    if (!title.children.length) title.textContent = title.textContent.replace('Tri-Cities','Tri‑Cities');
+    const candleTitle = root.querySelector('.feeds .feed:first-child h3');
+    if (candleTitle?.textContent.trim() === 'Candle Lighting Times' && candleTitle.previousElementSibling?.matches('h2')) {
+      candleTitle.previousElementSibling.textContent = candleTitle.textContent;
+      candleTitle.remove();
+    }
+    function formatContact() {
+      const contact = document.querySelector('#footer .footer3 b');
+      if (!contact || contact.children.length) return;
+      const lines = contact.textContent.split('|').map(line => line.trim()).filter(Boolean);
+      if (lines.length < 2) return;
+      contact.classList.add('tc-contact-lines');
+      contact.replaceChildren(...lines.map(line => {
+        const email = /^info@jewishtricities\.com$/i.test(line);
+        const phone = line.replace(/\D/g,'') === '6047875667';
+        const item = document.createElement(email || phone ? 'a' : 'span');
+        if (email) item.href = 'mailto:' + line;
+        if (phone) item.href = 'tel:+16047875667';
+        item.textContent = line;
+        return item;
       }));
     }
+    formatContact();
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',formatContact,{once:true});
 
     const header = document.querySelector('#header');
     if (header) {
+      const menu = header.querySelector('.header-wrapper > .cs-mobile-menu-open');
+      const donate = header.querySelector('.donate_link a.parent[href]');
+      if (menu && donate && !header.querySelector('.tc-mobile-gift')) {
+        const gift = document.createElement('a');
+        gift.href = donate.href;
+        gift.className = 'tc-mobile-gift';
+        gift.textContent = 'Donate';
+        menu.before(gift);
+      }
       const labels = [
         ['.cs-mobile-menu-open','Open menu'],
         ['.cs-mobile-menu-close-back','Back to main menu'],
