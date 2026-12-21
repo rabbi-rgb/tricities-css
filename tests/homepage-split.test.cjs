@@ -60,3 +60,17 @@ test('header controls and recurring event photos preserve the CMS menu, hero and
  assert.equal(img.hasAttribute('data-tc-photo'),false);
  dom.window.close();
 });
+
+test('mobile gift, contact lines and single candle heading survive repeat setup',()=>{
+ const dom=new JSDOM('<div id="header"><div class="header-wrapper"><button class="cs-mobile-menu-open"></button><div class="donate_link"><a class="parent" href="/4970020">Donate</a></div></div></div><main id="tc-home-v3"><div class="hero-slide"><h1>Welcome to Chabad of the Tri-Cities!</h1></div><div class="feeds"><div class="feed"><h2>Shabbat &amp; Holidays</h2><h3>Candle Lighting Times</h3></div></div></main><div id="footer"><div class="footer3"><b>Chabad | Tri-Cities, BC | info@jewishtricities.com | 604-787-5667</b></div></div>',{runScripts:'outside-only',url:'https://www.jewishtricities.com/'});
+ const d=dom.window.document;
+ for(let i=0;i<2;i++)dom.window.eval('(function applyHomepageDesign'+code);
+ assert.equal(d.querySelectorAll('.tc-mobile-gift').length,1);
+ assert.equal(d.querySelector('.tc-mobile-gift + button').getAttribute('aria-label'),'Open menu');
+ assert.equal(d.querySelector('.tc-mobile-gift').href,d.querySelector('.donate_link a').href);
+ assert.match(d.querySelector('h1').textContent,/Tri‑Cities/);
+ assert.equal(d.querySelector('.feed').textContent,'Candle Lighting Times');
+ assert.equal(d.querySelector('.footer3 b').children.length,4);
+ assert.equal(d.querySelector('.footer3 b').textContent.includes('|'),false);
+ dom.window.close();
+});
