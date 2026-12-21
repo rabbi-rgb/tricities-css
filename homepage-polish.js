@@ -192,7 +192,7 @@
   function install() {
     const root = document.getElementById('tc-home-v3');
     if (!root || root.dataset.tcDesign || !root.querySelector('.hero-slide h1')) return;
-    root.dataset.tcDesign = 'sections-3';
+    root.dataset.tcDesign = 'sections-4';
     const style = document.createElement('style');
     style.id = 'tc-home-split';
     style.textContent = `
@@ -219,10 +219,14 @@ html body.cco_body #tc-home-v3[data-tc-design] {
   & .section h2 {font:600 clamp(34px,3.6vw,46px)/1.1 var(--display);color:#164e57;letter-spacing:-.025em}
   & .feed h2 {font-size:32px}
   & .event-card, & .feed {border:1px solid #dce7e6;box-shadow:none;border-radius:14px}
+  & .event-media {aspect-ratio:2/1;height:auto;width:100%;overflow:hidden;background:#edf4f4}
+  & .event-media .event-flyer {object-fit:contain;object-position:center;min-width:0}
+  & .event-media .event-flyer[data-tc-photo] {object-fit:cover}
+  & .event-media .event-flyer[data-tc-photo="school"] {object-position:50% 40%}
   & .event-copy h3 {font:600 28px/1.08 var(--display);color:#164e57}
   & .event-copy p {-webkit-line-clamp:3}
   & .event-copy time {font:500 13px/1.5 var(--body);letter-spacing:0;text-transform:none;color:#44636b}
-  & .tc-calendar {position:relative;margin:-52px 0 12px;display:grid;text-align:center;min-width:58px;background:white;border:1px solid #dae5e5;border-radius:10px;padding:7px;color:#174e57;font:600 28px/1 var(--display)}
+  & .tc-calendar {position:relative;margin:-38px 0 12px;display:grid;text-align:center;min-width:58px;background:white;border:1px solid #dae5e5;border-radius:10px;padding:7px;color:#174e57;font:600 28px/1 var(--display)}
   & .tc-calendar span {font:600 11px/1.6 var(--body);text-transform:uppercase;letter-spacing:.1em}
   & .program {aspect-ratio:4/3;border-radius:14px}
   & .program::after {background:linear-gradient(transparent 34%,rgba(8,32,40,.86))}
@@ -317,6 +321,48 @@ html body.cco_body #tc-home-v3[data-tc-design] {
   @media(max-width:370px) { & .tc-v3-signup fieldset {grid-template-columns:minmax(0,1fr)} }
   @media(prefers-reduced-motion:reduce) { & *, & *::after {animation:none!important;transition:none!important;scroll-behavior:auto!important} }
 }
+/* Keep ChabadOne's menu, breakpoints and scroll behaviour. */
+html body.cco_body.tc-home-v3-active #header {
+  & #header_branding a.site_title {
+    font-family:'Cormorant Garamond',Georgia,serif!important;
+    font-size:clamp(24px,2.08vw,34px)!important;
+    font-weight:700!important;letter-spacing:-.025em!important;
+    text-transform:none!important;line-height:1.08!important;
+  }
+  & :is(a,button):focus-visible {
+    outline:2px solid white!important;outline-offset:2px;
+    box-shadow:0 0 0 5px #175967!important;
+  }
+  @media(min-width:1025px) {
+    & #tabContentMain .co_menu_item span.parent a.parent {
+      font:500 clamp(14px,1.06vw,17px)/1.45 Inter,Arial,sans-serif!important;
+      letter-spacing:0!important;text-transform:none!important;
+    }
+    & #tabContentMain .co_menu_item:not(.donate_link) span.parent a.parent:is(:hover,:focus-visible) {
+      text-decoration:underline!important;text-underline-offset:6px;text-decoration-thickness:1px!important;
+    }
+    & #tabContentMain .co_menu_item.donate_link span.parent a.parent {
+      border-radius:9px!important;font-size:15px!important;
+      padding:11px 21px!important;
+    }
+    & #header_container .topBarLink a {
+      letter-spacing:.035em;font-family:Inter,Arial,sans-serif;
+    }
+    & #tabContentMain .co_menu_item .co_submenu_container {
+      border-radius:0 0 12px 12px;box-shadow:0 10px 24px rgba(14,51,59,.13);
+    }
+  }
+  @media(max-width:1024px) {
+    & #header_branding a.site_title {font-size:clamp(18px,5.3vw,26px)!important}
+    & .header-wrapper .cs-mobile-menu-open {
+      min-width:44px;min-height:44px;border-radius:9px;
+      background:#f4f9f8!important;
+    }
+    & .header-wrapper .cs-mobile-menu-open i, & .header-wrapper .cs-mobile-menu-open i::before {color:#185969!important;-webkit-text-fill-color:#185969!important}
+    & #tabContentMain .co_menu_item span.parent a.parent {font-family:Inter,Arial,sans-serif!important;line-height:1.5}
+    & .cs-menu-item-toggle:focus-visible {outline-offset:-4px}
+  }
+}
 html body.cco_body.tc-home-v3-active #footer {
   background:#123f48!important;border-top:0!important;text-align:center;
 }
@@ -367,9 +413,63 @@ html body.cco_body.tc-home-v3-active #footer a:focus-visible {outline:2px solid 
       }));
     }
 
+    const header = document.querySelector('#header');
+    if (header) {
+      const labels = [
+        ['.cs-mobile-menu-open','Open menu'],
+        ['.cs-mobile-menu-close-back','Back to main menu'],
+        ['.cs-mobile-menu-close','Close menu']
+      ];
+      for (const [selector,label] of labels) {
+        for (const button of header.querySelectorAll(selector)) {
+          if (!button.hasAttribute('aria-label') && !button.textContent.trim()) button.setAttribute('aria-label',label);
+        }
+      }
+      for (const button of header.querySelectorAll('button.cs-menu-item-toggle')) {
+        const name = button.closest('.co_menu_item')?.querySelector('a.parent')?.textContent.trim();
+        if (name && !button.hasAttribute('aria-label')) button.setAttribute('aria-label','Toggle ' + name + ' submenu');
+      }
+    }
+    for (const image of root.querySelectorAll('.program img,.gallery img,.tc-v3-learning-card img')) {
+      image.decoding = 'async';
+      image.loading = 'lazy';
+    }
+
+    // Match the original asset, not the event name. New artwork stays with its event.
+    const crops = new Map([
+      ['/media/images/1387/eluE13876768.png',['school','Children taking part in Hebrew School activities']],
+      ['/media/images/1378/CeXQ13786743.png',['coffee','A cup of coffee for Torah study']],
+      ['/media/images/1377/Frfj13772339.png',['shabbat','Shabbat challah cover and pastries']]
+    ]);
+    const prepared = new WeakSet();
+    function prepareImage(image) {
+      if (prepared.has(image)) return;
+      prepared.add(image);
+      image.decoding = 'async';
+      image.loading = 'lazy';
+      const original = image.getAttribute('src');
+      if (!original) return;
+      let url;
+      try { url = new URL(original,document.baseURI); } catch { return; }
+      if (!/(^|\.)(jewishtricities\.com|chabad\.org)$/i.test(url.hostname)) return;
+      const crop = crops.get(url.pathname);
+      if (!crop) return;
+      const alt = image.alt;
+      const source = 'https://rabbi-rgb.github.io/tricities-css/images/home-' + crop[0] + '-1.webp?v=e38bab6';
+      image.addEventListener('error', () => {
+        if (image.src !== source) return;
+        image.removeAttribute('data-tc-photo');
+        image.alt = alt;
+        image.src = original;
+      }, {once:true});
+      image.dataset.tcPhoto = crop[0];
+      image.alt = crop[1];
+      image.src = source;
+    }
     const track = root.querySelector('#event-track');
     if (!track) return;
     function decorate() {
+      track.querySelectorAll('.event-media img').forEach(prepareImage);
       for (const time of track.querySelectorAll('.event-copy time')) {
         const card = time.closest('.event-card');
         if (!card?.querySelector('.event-media') || card.querySelector('.tc-calendar')) continue;

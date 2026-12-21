@@ -41,3 +41,22 @@ test('homepage gallery remains accessible, footer links are actionable and signu
  assert.equal(form.elements.email.value,'example');
  dom.window.close();
 });
+
+test('header controls and recurring event photos preserve the CMS menu, hero and fallback',()=>{
+ const source='https://jewishtricities.com/media/images/1387/eluE13876768.png';
+ const dom=new JSDOM('<div id="header"><button class="cs-mobile-menu-open"></button><button class="cs-mobile-menu-close" aria-label="Exit"></button></div><main id="tc-home-v3"><div class="hero-slide"><h1>Welcome</h1><img src="hero.png"></div><div id="event-track"><div class="event-media"><img alt="Original" src="'+source+'"><img src="https://jewishtricities.com/new.jpg"></div></div></main>',{runScripts:'outside-only'});
+ const d=dom.window.document,open=d.querySelector('button'),hero=d.querySelector('.hero-slide').outerHTML;
+ dom.window.eval('(function applyHomepageDesign'+code);
+ assert.equal(d.querySelector('button'),open);
+ assert.equal(open.getAttribute('aria-label'),'Open menu');
+ assert.equal(d.querySelector('.cs-mobile-menu-close').getAttribute('aria-label'),'Exit');
+ assert.equal(d.querySelector('.hero-slide').outerHTML,hero);
+ const [img,other]=d.querySelectorAll('.event-media img');
+ assert.match(img.src,/home-school-1.webp/);
+ assert.equal(other.src,'https://jewishtricities.com/new.jpg');
+ img.dispatchEvent(new dom.window.Event('error'));
+ assert.equal(img.src,source);
+ assert.equal(img.alt,'Original');
+ assert.equal(img.hasAttribute('data-tc-photo'),false);
+ dom.window.close();
+});
