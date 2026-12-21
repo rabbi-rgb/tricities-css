@@ -252,7 +252,13 @@
         link.textContent = name;
         nav.append(link);
       }
-      footer.querySelector('.footer3')?.after(nav);
+      const contact = footer.querySelector('.footer3');
+      if (contact) {
+        const columns = document.createElement('div');
+        columns.className = 'tc-footer-columns';
+        contact.before(columns);
+        columns.append(contact, nav);
+      }
     }
     if (!header || header.dataset.tcNavigation) return;
     header.dataset.tcNavigation = 'ready';
@@ -496,7 +502,23 @@ html body.cco_body #tc-home-v3[data-tc-design] {
   }
   & .hero .hero-actions {gap:12px!important}
   & .hero-controls .dots {display:flex;gap:6px}
-  & .tc-v3-learning-card img {object-fit:contain!important;min-height:0;background:#f1f5f4;aspect-ratio:16/9;height:auto;align-self:center}
+  /* Keep each illustration at its own proportions, independent of copy length. */
+  & .tc-v3-learning-card {
+    grid-template-columns:minmax(0,1.24fr) minmax(0,1fr);align-items:center;
+    background:transparent;border:0;box-shadow:none;gap:clamp(24px,3.2vw,48px);
+    overflow:visible;border-radius:0;
+  }
+  & .tc-v3-learning-card img {
+    display:block;width:auto;max-width:100%;height:auto!important;min-height:0!important;
+    aspect-ratio:auto;object-fit:contain!important;justify-self:center;align-self:center;
+    background:transparent;border-radius:14px;
+  }
+  & .tc-v3-learning-card > div {padding:0}
+  & #event-track .tc-later-class {display:none!important}
+  & #event-track .tc-weekly-label {
+    display:inline-block;font:600 12px/1.5 var(--body);color:#165b61;
+    padding:2px 9px;background:#eaf5f2;border-radius:999px;margin:0 0 9px;
+  }
   & .tc-v3-learning-grid {align-items:start}
   & #event-track .event-card-all {
     display:inline-flex;flex-direction:row;gap:8px;align-items:center;justify-content:center;
@@ -507,8 +529,8 @@ html body.cco_body #tc-home-v3[data-tc-design] {
   @media(max-width:700px) {
     & #event-track {align-items:start}
     & .event-copy a {margin-top:12px}
-    & .tc-v3-learning-card {display:flex;flex-direction:column}
-    & .tc-v3-learning-card > div {padding:16px}
+    & .tc-v3-learning-card {display:flex;flex-direction:column;gap:17px;align-items:stretch}
+    & .tc-v3-learning-card > div {padding:0 2px}
   }
   @media(max-width:700px) {
     & .hero .hero-actions {display:flex;justify-content:center;align-items:center}
@@ -599,6 +621,32 @@ html body.cco_body #tc-home-v3[data-tc-design] {
     const track = root.querySelector('#event-track');
     if (!track) return;
     function decorate() {
+      // ChabadOne supplies upcoming dates in calendar order. Only collapse this
+      // series on the homepage. Do not discard cards or group special signups.
+      let nextClass = null;
+      for (const card of track.querySelectorAll('article.event-card')) {
+        const copy = card.querySelector('.event-copy');
+        const title = copy?.querySelector('h3');
+        const link = copy?.querySelector('a[href]');
+        const time = copy?.querySelector('time');
+        const series = !!time?.textContent.trim() && title?.textContent.trim() === 'Weekly Torah Class'
+          && link && link.origin === location.origin
+          && /^\/(?:6736121|templates\/articlecco_cdo\/aid\/6736121(?:\/jewish\/Weekly-Torah-Class\.htm)?)\/?$/i.test(link.pathname)
+          && !link.search && !link.hash;
+        const later = !!series && !!nextClass;
+        card.classList.toggle('tc-later-class',later);
+        const label = card.querySelector('.tc-weekly-label');
+        if (!series || later) { label?.remove(); continue; }
+        nextClass = card;
+        if (!label) {
+          const tag = document.createElement('span');
+          tag.className = 'tc-weekly-label';
+          tag.textContent = 'Weekly';
+          title.after(tag);
+        }
+      }
+      // The native arrows measure scroll width before this observer runs.
+      track.dispatchEvent(new Event('scroll'));
       const all = track.querySelector('.event-card-all span');
       if (all) all.textContent = 'See all events';
       if (first !== track.firstElementChild) {

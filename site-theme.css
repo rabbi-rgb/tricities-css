@@ -5730,8 +5730,8 @@ html body.cco_body #header.on-scroll {
     }
     &::before, &::after {display:none!important}
     & .co_submenu_container, & .co_submenu_container .menu_child.selected:not(.empty) {
-      background:#fff!important;border:1px solid #dce8e9!important;border-radius:15px!important;
-      box-shadow:0 8px 26px rgba(12,53,66,.14),0 2px 5px rgba(12,53,66,.06)!important;
+      background:#fff!important;border:1px solid #dce8e9!important;border-radius:12px!important;
+      box-shadow:0 10px 28px rgba(12,53,66,.10)!important;
     }
     & .co_submenu_container :is(.wrapper,.column_wrapper,.co_column,.column_left_wrapper,table) {
       border:none!important;background:transparent!important;box-shadow:none!important;
@@ -5743,8 +5743,10 @@ html body.cco_body #header.on-scroll {
       font:500 14px/1.45 var(--tc-nav-sans)!important;
       text-decoration:none!important;background:transparent!important;
     }
-    & .co_submenu_container a.item {padding:12px 14px!important;gap:22px;min-height:44px}
-    & .co_submenu_container a.item::after {opacity:.65}
+    & .co_submenu_container a.item {padding:11px 14px!important;gap:18px;min-height:44px;font-weight:400!important;border-radius:7px!important}
+    & .co_submenu_container a.item::after {opacity:.52;width:5px;height:5px}
+    & .co_submenu_container a.item.empty::after {display:none!important}
+    & .co_submenu_container a.item.empty {padding-right:32px!important}
     & .co_submenu_container a.child_item {
       display:block;white-space:normal!important;padding:10px 12px!important;
       color:var(--tc-nav-ink)!important;
@@ -5753,7 +5755,7 @@ html body.cco_body #header.on-scroll {
       font:inherit!important;color:inherit!important;letter-spacing:normal!important;
     }
     & .co_submenu_container :is(a.item,a.child_item):is(:hover,.hover,:focus-visible) {
-      background:#eaf5f4!important;color:#114f60!important;-webkit-text-fill-color:#114f60!important;
+      background:#f0f7f6!important;color:#114f60!important;-webkit-text-fill-color:#114f60!important;
     }
 
     & .co_submenu_container:not(.reversed) .menu_child.selected {left:100%!important}
@@ -5816,6 +5818,35 @@ html body #header.on-scroll #header_branding .site_title {
 html body.cco_body #header #tabContentMain .donate_link > a.bg_extension:empty {
   background:transparent!important;border:none!important;padding:0!important;
 }
+/* Keep the platform credit, privacy link and social icons below the divider. */
+html body.cco_body #footer .footer_inner_container:has(.tc-footer-columns) {
+  max-width:1060px;margin-inline:auto!important;font-size:13px!important;color:#c2d9dc!important;
+}
+html body.cco_body #footer .tc-footer-columns {
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
+  gap:28px;text-align:left;margin:0 auto 18px;padding:12px 0 28px;
+  border-bottom:1px solid rgba(255,255,255,.18);
+  & .footer3 {margin:0!important;padding:0!important;text-align:left!important}
+  & .footer3 b.tc-contact-lines {justify-items:start!important;gap:2px}
+  & .footer3 b.tc-contact-lines span:first-child {
+    font:600 clamp(24px,2.2vw,30px)/1.2 var(--tc-nav-serif)!important;margin-bottom:5px;
+  }
+  & .footer3 b.tc-contact-lines a {padding:1px 0!important}
+  & .tc-footer-nav {
+    display:grid;grid-template-columns:repeat(2,minmax(80px,1fr));gap:4px 48px;
+    text-align:left;justify-items:start;margin:0!important;
+  }
+  & .tc-footer-nav a {display:inline-flex;align-items:center;min-height:40px;font-size:15px!important;text-decoration:none!important}
+  & a:is(:hover,:focus-visible) {text-decoration:underline!important;text-underline-offset:4px}
+  @media(max-width:680px) {
+    grid-template-columns:1fr;gap:16px;padding:8px 4px 20px;
+    & .tc-footer-nav {width:100%;gap:0 18px}
+    & .tc-footer-nav a {min-height:44px}
+  }
+}
+html body.cco_body #footer .footer_inner_container a.privacy-link {white-space:nowrap}
+html body.cco_body #footer .tc-footer-columns + img[width="1"],
+html body.cco_body #footer .tc-footer-columns + img[width="1"] + br {display:none}
 /* Native Hebrew School theme: keep long school names above the menu.
    The legacy 32% side margins force four lines into a fixed-height hero. */
 html:not(.tc-chai):not(.tc-high-holidays-minisite):has(link[href*="/themes/hebrew_school/"]) body #chabad_head .chabad_content_head .chabad_titles .HeaderTitle {

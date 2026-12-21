@@ -103,3 +103,27 @@ test('every recurring date retains its original event link, position and node on
  }
  dom.window.close();
 });
+test('only the next standard weekly class is shown and the next date takes its place', async()=>{
+ const dom=new JSDOM('<main id="tc-home-v3"><div class="hero-slide"><h1>Welcome</h1></div><div id="event-track"></div></main>',{runScripts:'outside-only',url:'https://www.jewishtricities.com/'});
+ const d=dom.window.document, track=d.querySelector('#event-track');
+ dom.window.eval('(function applyHomepageDesign'+code);
+ const make=(date,path='/6736121',name='Weekly Torah Class')=>'<article class="event-card"><div class="event-copy"><time>'+date+'</time><h3>'+name+'</h3><a href="'+path+'">Info</a></div></article>';
+ const tick=()=>new Promise(r=>setImmediate(r));
+ track.innerHTML=make('Dec 22')+make('Dec 29')+make('Jan 5')+make('Jan 6','/6736121?register=1')+make('Jan 9','/6736121','Special class');
+ await tick();
+ assert.equal(track.children.length,5);
+ assert.equal(track.querySelectorAll('.tc-later-class').length,2);
+ assert.equal(track.querySelectorAll('.tc-weekly-label').length,1);
+ assert.equal(track.querySelector('.tc-weekly-label').closest('article').querySelector('time').textContent,'Dec 22');
+ const next=track.children[1];
+ track.firstElementChild.remove();
+ await tick();
+ assert.equal(next,track.firstElementChild);
+ assert.equal(next.classList.contains('tc-later-class'),false);
+ assert.equal(next.querySelector('.tc-weekly-label').textContent,'Weekly');
+ track.innerHTML=make('Jan 5')+make('Jan 12');
+ await tick();
+ assert.equal(track.firstElementChild.querySelector('time').textContent,'Jan 5');
+ assert.equal(track.querySelectorAll('.tc-later-class').length,1);
+ dom.window.close();
+});
