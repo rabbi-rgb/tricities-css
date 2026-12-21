@@ -346,6 +346,11 @@
         return url.href;
       }
     }
+    // Use the full-resolution original for this specific CMS thumbnail only.
+    // A later CMS photo selection automatically takes precedence.
+    const highRes = {
+      '6326564:/media/images/1402/hZjB14026951.png': 'https://rabbi-rgb.github.io/tricities-css/images/program-hebrew-school.webp'
+    };
     const originals = new WeakMap();
     function sync() {
       const sources = [...table.querySelectorAll('.sneak_peek')].map(widget=>({
@@ -361,14 +366,19 @@
         const img = tile.querySelector('img');
         if (!img || choices.length !== 1 || !choices[0].src) continue;
         const src = choices[0].src;
-        if (img.src === src || img.dataset.tcProgramSource === src) continue;
+        const displaySrc = highRes[id + ':' + new URL(src).pathname] || src;
+        if (img.src === displaySrc || img.dataset.tcProgramSource === src) continue;
         if (!originals.has(img)) originals.set(img,img.src);
         img.dataset.tcProgramSource = src;
         img.onerror = () => {
+          if (img.src === displaySrc && displaySrc !== src) {
+            img.src = src;
+            return;
+          }
           img.onerror = null;
           img.src = originals.get(img);
         };
-        img.src = src;
+        img.src = displaySrc;
       }
     }
     sync();

@@ -34,3 +34,15 @@ test('missing, unrelated and ambiguous CMS widgets retain the original photos',a
  assert.equal(imgs[1].getAttribute('src'),'/6326564.jpg');
  dom.window.close();
 });
+test('higher resolution school photo replaces only the matching CMS thumbnail and follows later CMS edits',async()=>{
+ const {dom,d,imgs}=create(widget('/6326564','<img src="https://w2.chabad.org/media/images/1402/hZjB14026951.png">'));
+ assert.match(imgs[1].src,/program-hebrew-school.webp$/);
+ imgs[1].dispatchEvent(new dom.window.Event('error'));
+ assert.match(imgs[1].src,/hZjB14026951.png$/);
+ imgs[1].dispatchEvent(new dom.window.Event('error'));
+ assert.match(imgs[1].src,/6326564.jpg$/);
+ d.querySelector('.thumbnail img').src='/media/images/1403/new-school.png';
+ await tick();
+ assert.match(imgs[1].src,/new-school.png$/);
+ dom.window.close();
+});
