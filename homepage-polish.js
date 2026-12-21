@@ -318,6 +318,66 @@
   }
   sharedNavigation();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',sharedNavigation,{once:true});
+  // ChabadOne keeps the original program widgets in the hidden homepage table.
+  // Read those on every visit. Never map by position or edit CMS links.
+  function connectProgramImages(root) {
+    const table = document.querySelector('.hp-table');
+    const tiles = [...root.querySelectorAll('#programs a.program[href]')];
+    if (!table || !tiles.length) return;
+    const label = node => node?.textContent.trim().replace(/\s+/g,' ').toLowerCase();
+    function articleId(link) {
+      if (!link) return;
+      let url;
+      try { url = new URL(link.href, document.baseURI); } catch { return; }
+      return url.pathname.match(/(?:^\/|\/aid\/)(\d{5,})(?:\/|$)/i)?.[1]
+        || url.searchParams.get('aid') || url.searchParams.get('AID');
+    }
+    function photo(widget) {
+      const img = widget.querySelector('.thumbnail img, img.thumbnail') || widget.querySelector('img[data-src]') || widget.querySelector('img');
+      const nodes = [img, widget.querySelector('.thumbnail'), widget.querySelector('.thumbnail span'), widget.querySelector('.widget_content')];
+      const backgrounds = nodes.map(node=>node?.style.backgroundImage.match(/^url\(["']?(.*?)["']?\)$/)?.[1]);
+      for (const raw of [img?.dataset.original, img?.dataset.src, ...backgrounds, img?.getAttribute('src')]) {
+        if (!raw) continue;
+        let url;
+        try { url = new URL(raw,document.baseURI); } catch { continue; }
+        if (!/^https?:$/.test(url.protocol) || !/\/media\/images\//i.test(url.pathname)) continue;
+        if (url.hostname !== location.hostname && !/(^|\.)(chabad\.org|jewishtricities\.com)$/i.test(url.hostname)) continue;
+        url.protocol = 'https:';
+        return url.href;
+      }
+    }
+    const originals = new WeakMap();
+    function sync() {
+      const sources = [...table.querySelectorAll('.sneak_peek')].map(widget=>({
+        id: articleId(widget.querySelector('h6 a[href]') || widget.querySelector('a.thumbnail[href]') || widget.querySelector('a[href]')),
+        name: label(widget.querySelector('h6')),
+        src: photo(widget)
+      }));
+      for (const tile of tiles) {
+        const id = articleId(tile);
+        const name = label(tile.querySelector('span'));
+        const matches = sources.filter(s=>id && s.id === id);
+        const choices = matches.length ? matches : sources.filter(s=>!s.id && name && s.name === name);
+        const img = tile.querySelector('img');
+        if (!img || choices.length !== 1 || !choices[0].src) continue;
+        const src = choices[0].src;
+        if (img.src === src || img.dataset.tcProgramSource === src) continue;
+        if (!originals.has(img)) originals.set(img,img.src);
+        img.dataset.tcProgramSource = src;
+        img.onerror = () => {
+          img.onerror = null;
+          img.src = originals.get(img);
+        };
+        img.src = src;
+      }
+    }
+    sync();
+    const observer = new MutationObserver(changes=>{
+      if (changes.some(c=>c.target.closest?.('.sneak_peek, .sneak-peek-container') ||
+          [...c.addedNodes].some(n=>n.matches?.('.sneak_peek') || n.querySelector?.('.sneak_peek')))) sync();
+    });
+    observer.observe(table,{subtree:true,childList:true,attributes:true,attributeFilter:['src','href','data-original','data-src','style']});
+  }
   function install() {
     const root = document.getElementById('tc-home-v3');
     if (!root || root.dataset.tcDesign || !root.querySelector('.hero-slide h1')) return;
@@ -617,6 +677,7 @@ html body.cco_body #tc-home-v3[data-tc-design] {
     for (const [name,value] of Object.entries({fname:'given-name',lname:'family-name',email:'email'})) {
       root.querySelector('input[name="'+name+'" i], .tc-v3-signup input[id="'+name+'" i]')?.setAttribute('autocomplete',value);
     }
+    connectProgramImages(root);
     let first;
     const track = root.querySelector('#event-track');
     if (!track) return;
