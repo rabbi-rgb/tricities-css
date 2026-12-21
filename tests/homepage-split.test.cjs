@@ -8,7 +8,9 @@ test('homepage retains links, native form and late event dates',async()=>{
  const run=()=>dom.window.eval('(function applyHomepageDesign'+code);
  run();run();
  assert.equal(d.querySelectorAll('#tc-home-split').length,1);
- assert.equal(d.querySelector('.primary').hash,'#events');
+ assert.equal(d.querySelector('.primary').getAttribute('href'),'/about');
+ assert.equal(d.querySelector('.ghost').hash,'#events');
+ assert.equal(d.querySelector('h1').textContent,'');
  assert.equal(input,d.querySelector('input'));
  d.querySelector('#event-track').innerHTML=['Sunday, December 20, 2026 · 3:00pm - 5:00pm','Multi-day','Friday, January 1, 2027 · Noon'].map((t,i)=>'<article class="event-card">'+(i===2?'':'<div class="event-media"></div>')+'<div class="event-copy"><time>'+t+'</time></div></article>').join('');
  await new Promise(r=>setImmediate(r));
