@@ -6310,3 +6310,139 @@ body #torah-v2 .next-copy { padding-block: 20px 22px; }
 body #torah-v2 .class-card:not(:has(.class-subtitle)) { padding-block: 15px; }
 body #torah-v2 .class-card:not(:has(.class-subtitle)) h3 { font-size: 22px !important; margin-bottom: 5px !important; }
 body #torah-v2 .class-card:not(:has(.class-subtitle)) .class-meta { margin-bottom: 5px; }
+
+
+/* ============================================================
+   WELCOME SECTION — 2026-12-21
+   Scoped to the native Welcome section; does not change other pages.
+   ============================================================ */
+html body.cco_body:has(td.co_menu_item.selected[aid="5827405"]) #co_content_container .master-content-wrapper.g960[style*="background-image"] {
+  background-color: #25474b !important;
+  background-image: linear-gradient(90deg, #25474b 0%, #25474b 22%, rgba(37,71,75,.97) 32%, rgba(37,71,75,.62) 45%, rgba(37,71,75,0) 69%), url("https://w2.chabad.org/media/images/1375/Uqmf13756809.jpeg") !important;
+  background-size: 100% 100%, 68% auto !important;
+  background-position: center, right top !important;
+  background-repeat: no-repeat !important;
+  min-height: 320px !important;
+  padding: 62px 24px !important;
+}
+html body.cco_body:has(td.co_menu_item.selected[aid="5827405"]) #co_content_container .master-content-wrapper.g960[style*="background-image"]::before {
+  opacity: 0 !important;
+  background: transparent !important;
+}
+html body.cco_body:has(td.co_menu_item.selected[aid="5827405"]) #co_content_container .master-content-wrapper.g960[style*="background-image"] .article-header {
+  max-width: 1120px !important;
+  text-align: left !important;
+}
+html body.cco_body:has(td.co_menu_item.selected[aid="5827405"]) #co_content_container .master-content-wrapper.g960[style*="background-image"] h1.article-header__title {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-size: clamp(44px, 4.5vw, 68px) !important;
+  font-weight: 600 !important;
+  line-height: 1.06 !important;
+  letter-spacing: -.02em !important;
+  text-align: left !important;
+  max-width: 48% !important;
+  display: block !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  text-shadow: 0 2px 12px rgba(22,37,38,.28) !important;
+}
+html body.cco_body:has(td.co_menu_item.selected[aid="5827405"]) #co_content_container .master-content-wrapper .breadcrumbs,
+html body.cco_body:has(td.co_menu_item.selected[aid="5827405"]) #co_content_container .master-content-wrapper .breadcrumbs a {
+  text-align: left !important;
+  padding-left: 0 !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
+html body.cco_body:has(td.co_menu_item.selected[aid="5827405"]) article.content .tc-welcome-page {
+  color: #354640 !important;
+  font-family: 'Inter', Arial, sans-serif !important;
+}
+html body.cco_body:has(td.co_menu_item.selected[aid="5827405"]) article.content .tc-welcome-page h2,
+html body.cco_body:has(td.co_menu_item.selected[aid="5827405"]) article.content .tc-welcome-page h3,
+html body.cco_body:has(td.co_menu_item.selected[aid="5827405"]) article.content div[style*="font-family:Georgia"],
+html body.cco_body:has(td.co_menu_item.selected[aid="5827405"]) article.content div[style*="font-family: Georgia"] {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  color: #254d52 !important;
+  -webkit-text-fill-color: #254d52 !important;
+  font-weight: 600 !important;
+  letter-spacing: -.025em !important;
+}
+html body.cco_body:has(td.co_menu_item.selected[aid="5827405"]) article.content .tc-welcome-page h2 {
+  font-size: clamp(36px, 4vw, 50px) !important;
+  line-height: 1.10 !important;
+}
+html body.cco_body:has(td.co_menu_item.selected[aid="5827405"]) article.content .tc-welcome-page h3 {
+  font-size: clamp(26px, 2.3vw, 32px) !important;
+  line-height: 1.17 !important;
+}
+html body.cco_body:has(td.co_menu_item.selected[aid="5827405"]) article.content .tc-welcome-nav {
+  gap: 10px 25px !important;
+  margin-bottom: 44px !important;
+}
+html body.cco_body:has(td.co_menu_item.selected[aid="5827405"]) article.content .tc-welcome-nav a {
+  padding: 8px 0 !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  text-decoration: none !important;
+  border-bottom: 2px solid transparent;
+}
+html body.cco_body:has(td.co_menu_item.selected[aid="5827405"]) article.content .tc-welcome-nav a:hover {
+  border-bottom-color: #597944;
+}
+html body.cco_body:has(td.co_menu_item.selected[aid="5827405"]) article.content .tc-welcome-program-row {
+  display: grid !important;
+  grid-template-columns: minmax(145px, 1fr) minmax(0, 1.35fr) 22px;
+  gap: 20px !important;
+  align-items: center;
+}
+html body.cco_body:has(td.co_menu_item.selected[aid="5827405"]) article.content .tc-welcome-program-row:hover {
+  background: rgba(89,121,68,.055);
+}
+html body.cco_body:has(td.co_menu_item.selected[aid="5827405"]) article.content .tc-welcome-page a:focus-visible {
+  outline: 2px solid #315f3c;
+  outline-offset: 4px;
+}
+html body.cco_body:has(td.co_menu_item.selected[aid="5827405"]) article.content .tc-welcome-page .tc-welcome-button {
+  border-radius: 5px !important;
+  background: #4d6e35 !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
+@media (max-width: 760px) {
+  html body.cco_body:has(td.co_menu_item.selected[aid="5827405"]) #co_content_container .master-content-wrapper.g960[style*="background-image"] {
+    min-height: 260px !important;
+    padding: 18px 20px 26px !important;
+    align-items: flex-end !important;
+    background-image: linear-gradient(0deg, rgba(24,50,54,.96), rgba(24,50,54,.57) 33%, rgba(24,50,54,0) 76%), url("https://w2.chabad.org/media/images/1375/Uqmf13756809.jpeg") !important;
+    background-size: cover, cover !important;
+    background-position: center, center 10% !important;
+  }
+  html body.cco_body:has(td.co_menu_item.selected[aid="5827405"]) #co_content_container .master-content-wrapper.g960[style*="background-image"] .article-header {
+    text-align: center !important;
+  }
+  html body.cco_body:has(td.co_menu_item.selected[aid="5827405"]) #co_content_container .master-content-wrapper.g960[style*="background-image"] h1.article-header__title {
+    font-size: clamp(35px, 9vw, 46px) !important;
+    text-align: center !important;
+    max-width: 100% !important;
+  }
+  html body.cco_body:has(td.co_menu_item.selected[aid="5827405"]) #co_content_container .master-content-wrapper .breadcrumbs,
+  html body.cco_body:has(td.co_menu_item.selected[aid="5827405"]) #co_content_container .master-content-wrapper .breadcrumbs a {
+    text-align: center !important;
+  }
+  html body.cco_body:has(td.co_menu_item.selected[aid="5827405"]) article.content .tc-welcome-page {
+    padding-left: 6px !important;
+    padding-right: 6px !important;
+  }
+  html body.cco_body:has(td.co_menu_item.selected[aid="5827405"]) article.content .tc-welcome-nav {
+    gap: 6px 18px !important;
+    margin-bottom: 30px !important;
+    justify-content: flex-start !important;
+  }
+  html body.cco_body:has(td.co_menu_item.selected[aid="5827405"]) article.content .tc-welcome-program-row {
+    grid-template-columns: 1fr 20px;
+    gap: 6px 12px !important;
+  }
+  html body.cco_body:has(td.co_menu_item.selected[aid="5827405"]) article.content .tc-welcome-program-row > :first-child { grid-column: 1; }
+  html body.cco_body:has(td.co_menu_item.selected[aid="5827405"]) article.content .tc-welcome-program-row > :nth-child(2) { grid-column: 1; }
+  html body.cco_body:has(td.co_menu_item.selected[aid="5827405"]) article.content .tc-welcome-program-row > :last-child { grid-column: 2; grid-row: 1 / span 2; }
+}
