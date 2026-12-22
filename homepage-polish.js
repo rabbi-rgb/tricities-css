@@ -760,3 +760,27 @@ html body.cco_body #tc-home-v3[data-tc-design] {
     window.addEventListener('load',()=>watch.disconnect(),{once:true});
   }
 })();
+
+/* Shared navigation for the Welcome section and its request forms. */
+(function () {
+  const pages=[['5827405','Welcome'],['6319373','Our Team'],['7769248','What We Offer'],['7769249','New to the Tri-Cities?'],['5918232','About Chabad'],['6736431','Photos']];
+  const requests={'7769586':'7769248','7769591':'7769249'};
+  function install(){
+    const id=(location.pathname.match(/\/aid\/(\d+)/i)||location.pathname.match(/^\/(\d+)\/?$/)||[])[1];
+    const active=requests[id]||id;
+    if(!pages.some(p=>p[0]===active))return;
+    const root=document.querySelector('.tc-welcome-page')||document.querySelector('.article-body')||document.querySelector('article.content');
+    if(!root)return;
+    if(!root.querySelector('.tc-welcome-section-nav')){
+      const nav=document.createElement('nav');nav.className='tc-welcome-section-nav';nav.setAttribute('aria-label','Welcome section');
+      for(const [pid,label] of pages){const a=document.createElement('a');a.href='/'+pid;a.textContent=label;if(pid===active)a.setAttribute('aria-current','page');nav.append(a);}
+      const old=root.querySelector('.tc-welcome-nav');if(old)old.replaceWith(nav);else root.prepend(nav);
+    }
+    if(id==='7769248'){
+      const button=root.querySelector('a.tc-welcome-button[href="/tools/feedback.asp"]');
+      if(button){button.href='/7769586';button.textContent='Request a service';}
+    }
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install,{once:true});else install();
+  window.addEventListener('load',install,{once:true});
+})();
