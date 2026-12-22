@@ -5819,10 +5819,10 @@ html body.cco_body #header #tabContentMain .donate_link > a.bg_extension:empty {
   background:transparent!important;border:none!important;padding:0!important;
 }
 /* Keep the platform credit, privacy link and social icons below the divider. */
-html body.cco_body #footer .footer_inner_container:has(.tc-footer-columns) {
+html body.cco_body #footer#footer .footer_inner_container:has(.tc-footer-columns) {
   max-width:1200px;margin-inline:auto!important;font-size:13px!important;color:#c2d9dc!important;
 }
-html body.cco_body #footer .tc-footer-columns {
+html body.cco_body #footer#footer .tc-footer-columns {
   display:grid;grid-template-columns:minmax(0, 1.15fr) minmax(0, 1fr);align-items:center;
   gap:clamp(24px,4vw,56px);text-align:left;margin:0 auto 16px;padding:10px 0 26px;
   border-bottom:1px solid rgba(255,255,255,.18);
@@ -5845,21 +5845,21 @@ html body.cco_body #footer .tc-footer-columns {
     & .tc-footer-nav a {min-height:44px}
   }
 }
-html body.cco_body #footer .footer_inner_container a.privacy-link {white-space:nowrap}
-html body.cco_body #footer .footer_inner_container:has(.tc-footer-columns) a.privacy-link {
+html body.cco_body #footer#footer .footer_inner_container a.privacy-link {white-space:nowrap}
+html body.cco_body #footer#footer .footer_inner_container:has(.tc-footer-columns) a.privacy-link {
   display:inline-block;margin-inline-start:9px;padding-inline-start:10px;
   border-inline-start:1px solid rgba(255,255,255,.32);line-height:1.2;
 }
 @media(max-width:440px) {
-  html body.cco_body #footer .footer_inner_container:has(.tc-footer-columns) a.privacy-link {
+  html body.cco_body #footer#footer .footer_inner_container:has(.tc-footer-columns) a.privacy-link {
     display:block;width:fit-content;margin:5px auto 0;padding:0;border:0;
   }
 }
-html body.cco_body #footer:has(.tc-footer-columns) .cs-f-social-icons {
+html body.cco_body #footer#footer:has(.tc-footer-columns) .cs-f-social-icons {
   margin-top:18px!important;
 }
-html body.cco_body #footer .tc-footer-columns + img[width="1"],
-html body.cco_body #footer .tc-footer-columns + img[width="1"] + br {display:none}
+html body.cco_body #footer#footer .tc-footer-columns + img[width="1"],
+html body.cco_body #footer#footer .tc-footer-columns + img[width="1"] + br {display:none}
 /* Native Hebrew School theme: keep long school names above the menu.
    The legacy 32% side margins force four lines into a fixed-height hero. */
 html:not(.tc-chai):not(.tc-high-holidays-minisite):has(link[href*="/themes/hebrew_school/"]) body #chabad_head .chabad_content_head .chabad_titles .HeaderTitle {
