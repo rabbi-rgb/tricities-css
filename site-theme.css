@@ -6587,14 +6587,3 @@ html body.cco_body #co_content_container.content:has(.tc-welcome-section-nav),
 html body.cco_body #co_content_container.content:has(.tc-welcome-nav) {
   overflow:visible!important;
 }
-html body.cco_body #co_body_container:has(.tc-welcome-page) {
-  padding-top:16px!important;
-}
-html body.cco_body #co_body_container .tc-welcome-page {
-  margin-top:0!important;
-}
-@media(max-width:760px){
-  html body.cco_body #co_body_container:has(.tc-welcome-page) {
-    padding-top:10px!important;
-  }
-}
