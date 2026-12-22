@@ -6320,7 +6320,8 @@ html body.cco_body:has(td.co_menu_item.selected[aid="5827405"]) #co_content_cont
   background-color: #25474b !important;
   background-image: linear-gradient(90deg, #25474b 0%, #25474b 22%, rgba(37,71,75,.97) 32%, rgba(37,71,75,.62) 45%, rgba(37,71,75,0) 69%), url("https://w2.chabad.org/media/images/1375/Uqmf13756809.jpeg") !important;
   background-size: 100% 100%, 68% auto !important;
-  background-position: center, right top !important;
+  background-blend-mode: normal !important;
+  background-position: center, right 5% !important;
   background-repeat: no-repeat !important;
   min-height: 320px !important;
   padding: 62px 24px !important;
