@@ -36,7 +36,7 @@ test('Newcomer opt-in is initially off, but later user choice is retained', () =
   dom.window.close();
 });
 
-test('Welcome hero uses the supplied community photo with a larger atmospheric banner', () => {
+test('Welcome hero uses a directional editorial overlay and responsive left-aligned title', () => {
   const dom=page('5827405');
   const css=dom.window.document.querySelector('#tc-welcome-compact-css').textContent;
   assert.match(css, /welcome-community-group\.webp/);
@@ -44,9 +44,13 @@ test('Welcome hero uses the supplied community photo with a larger atmospheric b
   assert.match(css, /background-position: center, center 36%/);
   assert.ok(css.includes('clamp(285px, 26vw, 380px)'));
   assert.ok(css.includes('clamp(210px, 58vw, 265px)'));
-  assert.ok(css.includes('rgba(16,43,46,.80)'));
+  assert.ok(css.includes('linear-gradient(90deg, rgba(13,36,39,.94)'));
+  assert.ok(css.includes('text-align: left !important'));
+  assert.ok(css.includes('font-weight: 500 !important'));
+  assert.ok(css.includes('max-width: 860px !important'));
+  assert.ok(css.includes('padding-top: 8px !important'));
   assert.ok(css.includes('align-items: center !important'));
-  assert.ok(css.includes('font-size: clamp(32px, 8vw, 42px)'));
+  assert.ok(css.includes('font-size: clamp(40px, 10vw, 52px)'));
   assert.ok(css.includes('white-space: normal !important'));
   dom.window.close();
 });
