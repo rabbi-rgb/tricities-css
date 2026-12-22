@@ -6318,7 +6318,7 @@ body #torah-v2 .class-card:not(:has(.class-subtitle)) .class-meta { margin-botto
    ============================================================ */
 html body.cco_body:has(td.co_menu_item.selected[aid="5827405"]) #co_content_container .master-content-wrapper.g960[style*="background-image"] {
   background-color: #25474b !important;
-  background-image: linear-gradient(90deg, #25474b 0%, #25474b 22%, rgba(37,71,75,.97) 32%, rgba(37,71,75,.62) 45%, rgba(37,71,75,0) 69%), url("https://jewishtricities.com/media/images/1401/MiVo14019049.jpg") !important;
+  background-image: linear-gradient(90deg, #25474b 0%, #25474b 22%, rgba(37,71,75,.97) 32%, rgba(37,71,75,.62) 45%, rgba(37,71,75,0) 69%), url("https://w2.chabad.org/media/images/1391/ROHk13919014.jpeg") !important;
   background-size: 100% 100%, 68% auto !important;
   background-blend-mode: normal !important;
   background-position: center, right 5% !important;
@@ -6414,7 +6414,7 @@ html body.cco_body:has(td.co_menu_item.selected[aid="5827405"]) article.content 
     min-height: 260px !important;
     padding: 18px 20px 26px !important;
     align-items: flex-end !important;
-    background-image: linear-gradient(0deg, rgba(24,50,54,.96), rgba(24,50,54,.57) 33%, rgba(24,50,54,0) 76%), url("https://jewishtricities.com/media/images/1401/MiVo14019049.jpg") !important;
+    background-image: linear-gradient(0deg, rgba(24,50,54,.96), rgba(24,50,54,.57) 33%, rgba(24,50,54,0) 76%), url("https://w2.chabad.org/media/images/1391/ROHk13919014.jpeg") !important;
     background-size: cover, cover !important;
     background-position: center, center 10% !important;
   }
@@ -6464,13 +6464,13 @@ html body.cco_body:has(td.co_menu_item.selected[aid="5827405"]) article.content 
 .tc-welcome-main .tc-welcome-letter {width:100%!important;max-width:760px!important;margin:0 auto!important;}
 html body.cco_body:has(td.co_menu_item.selected[aid="5827405"]) #co_content_container .master-content-wrapper.g960[style*="background-image"] {
   background-size:cover,cover!important; background-position:center,center 48%!important;
-  background-image:linear-gradient(90deg,rgba(25,55,58,.91),rgba(25,55,58,.64) 35%,rgba(25,55,58,.08) 75%),url("https://jewishtricities.com/media/images/1401/MiVo14019049.jpg")!important;
+  background-image:linear-gradient(90deg,rgba(25,55,58,.91),rgba(25,55,58,.64) 35%,rgba(25,55,58,.08) 75%),url("https://w2.chabad.org/media/images/1391/ROHk13919014.jpeg")!important;
 }
 @media(max-width:760px){
   .tc-welcome-section-nav {gap:3px 17px;justify-content:flex-start;padding:8px 5px 14px!important;margin-bottom:25px!important;font-size:14px;}
   html body.cco_body:has(td.co_menu_item.selected[aid="5827405"]) #co_content_container .master-content-wrapper.g960[style*="background-image"] {
     background-position:center,center 45%!important;
-    background-image:linear-gradient(0deg,rgba(25,55,58,.93),rgba(25,55,58,.2) 54%,rgba(25,55,58,0) 85%),url("https://jewishtricities.com/media/images/1401/MiVo14019049.jpg")!important;
+    background-image:linear-gradient(0deg,rgba(25,55,58,.93),rgba(25,55,58,.2) 54%,rgba(25,55,58,0) 85%),url("https://w2.chabad.org/media/images/1391/ROHk13919014.jpeg")!important;
   }
 }
 
@@ -6479,7 +6479,7 @@ html body.cco_body:has(td.co_menu_item.selected[aid="5827405"]) #co_content_cont
   min-height:clamp(250px,29vw,350px)!important;
   padding:40px 28px 36px!important;
   align-items:flex-end!important;
-  background-image:linear-gradient(0deg,rgba(14,39,42,.78) 0%,rgba(14,39,42,.24) 30%,rgba(14,39,42,0) 65%),url("https://jewishtricities.com/media/images/1401/MiVo14019049.jpg")!important;
+  background-image:linear-gradient(0deg,rgba(14,39,42,.78) 0%,rgba(14,39,42,.24) 30%,rgba(14,39,42,0) 65%),url("https://w2.chabad.org/media/images/1391/ROHk13919014.jpeg")!important;
   background-size:cover,cover!important;
   background-position:center,center 45%!important;
   margin-bottom:0!important;
@@ -6516,7 +6516,7 @@ html body.cco_body:has(td.co_menu_item.selected[aid="5827405"]) .tc-welcome-main
     min-height:clamp(200px,58vw,280px)!important;
     padding:16px 16px 18px!important;
     background-position:center,center 42%!important;
-    background-image:linear-gradient(0deg,rgba(14,39,42,.76),rgba(14,39,42,.2) 27%,transparent 62%),url("https://jewishtricities.com/media/images/1401/MiVo14019049.jpg")!important;
+    background-image:linear-gradient(0deg,rgba(14,39,42,.76),rgba(14,39,42,.2) 27%,transparent 62%),url("https://w2.chabad.org/media/images/1391/ROHk13919014.jpeg")!important;
   }
   html body.cco_body:has(td.co_menu_item.selected[aid="5827405"]) #co_content_container .master-content-wrapper.g960[style*="background-image"] h1.article-header__title {font-size:clamp(34px,8vw,43px)!important;}
   html body.cco_body:has(td.co_menu_item.selected[aid="5827405"]) #co_content_container > .clearfix > .body_wrapper {
@@ -6567,4 +6567,17 @@ html body.cco_body #BodyContainer #co_content_container :is(.tc-welcome-section-
   -webkit-text-fill-color:#4d6e35!important;
   font-weight:600!important;
   border-bottom-color:#4d6e35!important;
+}
+
+/* Welcome hero: use the existing June 2026 community festival photograph. */
+html body.cco_body:has(td.co_menu_item.selected[aid="5827405"]) #co_content_container .master-content-wrapper.g960[style*="background-image"] {
+  background-image:linear-gradient(0deg,rgba(14,39,42,.82),rgba(14,39,42,.20) 33%,rgba(14,39,42,0) 67%),url("https://w2.chabad.org/media/images/1391/ROHk13919014.jpeg")!important;
+  background-position:center,center 15%!important;
+  min-height:clamp(300px,29vw,415px)!important;
+}
+@media(max-width:760px){
+  html body.cco_body:has(td.co_menu_item.selected[aid="5827405"]) #co_content_container .master-content-wrapper.g960[style*="background-image"] {
+    background-position:center,center 25%!important;
+    min-height:clamp(220px,60vw,300px)!important;
+  }
 }
