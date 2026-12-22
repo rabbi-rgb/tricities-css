@@ -44,6 +44,9 @@ test('Welcome hero uses the supplied community photo with a larger atmospheric b
   assert.match(css, /background-position: center, center 36%/);
   assert.ok(css.includes('clamp(285px, 26vw, 380px)'));
   assert.ok(css.includes('clamp(210px, 58vw, 265px)'));
-  assert.ok(css.includes('rgba(20,49,52,.60)'));
+  assert.ok(css.includes('rgba(16,43,46,.80)'));
+  assert.ok(css.includes('align-items: center !important'));
+  assert.ok(css.includes('font-size: clamp(32px, 8vw, 42px)'));
+  assert.ok(css.includes('white-space: normal !important'));
   dom.window.close();
 });
