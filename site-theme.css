@@ -6318,7 +6318,7 @@ body #torah-v2 .class-card:not(:has(.class-subtitle)) .class-meta { margin-botto
    ============================================================ */
 html body.cco_body:has(td.co_menu_item.selected[aid="5827405"]) #co_content_container .master-content-wrapper.g960[style*="background-image"] {
   background-color: #25474b !important;
-  background-image: linear-gradient(90deg, #25474b 0%, #25474b 22%, rgba(37,71,75,.97) 32%, rgba(37,71,75,.62) 45%, rgba(37,71,75,0) 69%), url("https://w2.chabad.org/media/images/1305/zgGJ13050975.jpg") !important;
+  background-image: linear-gradient(90deg, #25474b 0%, #25474b 22%, rgba(37,71,75,.97) 32%, rgba(37,71,75,.62) 45%, rgba(37,71,75,0) 69%), url("https://w2.chabad.org/media/images/1389/bKLN13899304.jpeg") !important;
   background-size: 100% 100%, 68% auto !important;
   background-blend-mode: normal !important;
   background-position: center, right 5% !important;
@@ -6414,7 +6414,7 @@ html body.cco_body:has(td.co_menu_item.selected[aid="5827405"]) article.content 
     min-height: 260px !important;
     padding: 18px 20px 26px !important;
     align-items: flex-end !important;
-    background-image: linear-gradient(0deg, rgba(24,50,54,.96), rgba(24,50,54,.57) 33%, rgba(24,50,54,0) 76%), url("https://w2.chabad.org/media/images/1305/zgGJ13050975.jpg") !important;
+    background-image: linear-gradient(0deg, rgba(24,50,54,.96), rgba(24,50,54,.57) 33%, rgba(24,50,54,0) 76%), url("https://w2.chabad.org/media/images/1389/bKLN13899304.jpeg") !important;
     background-size: cover, cover !important;
     background-position: center, center 10% !important;
   }
@@ -6464,12 +6464,12 @@ html body.cco_body:has(td.co_menu_item.selected[aid="5827405"]) article.content 
 .tc-welcome-main .tc-welcome-letter {width:100%!important;max-width:760px!important;margin:0 auto!important;}
 html body.cco_body:has(td.co_menu_item.selected[aid="5827405"]) #co_content_container .master-content-wrapper.g960[style*="background-image"] {
   background-size:cover,cover!important; background-position:center,center 48%!important;
-  background-image:linear-gradient(90deg,rgba(25,55,58,.91),rgba(25,55,58,.64) 35%,rgba(25,55,58,.08) 75%),url("https://w2.chabad.org/media/images/1305/zgGJ13050975.jpg")!important;
+  background-image:linear-gradient(90deg,rgba(25,55,58,.91),rgba(25,55,58,.64) 35%,rgba(25,55,58,.08) 75%),url("https://w2.chabad.org/media/images/1389/bKLN13899304.jpeg")!important;
 }
 @media(max-width:760px){
   .tc-welcome-section-nav {gap:3px 17px;justify-content:flex-start;padding:8px 5px 14px!important;margin-bottom:25px!important;font-size:14px;}
   html body.cco_body:has(td.co_menu_item.selected[aid="5827405"]) #co_content_container .master-content-wrapper.g960[style*="background-image"] {
     background-position:center,center 45%!important;
-    background-image:linear-gradient(0deg,rgba(25,55,58,.93),rgba(25,55,58,.2) 54%,rgba(25,55,58,0) 85%),url("https://w2.chabad.org/media/images/1305/zgGJ13050975.jpg")!important;
+    background-image:linear-gradient(0deg,rgba(25,55,58,.93),rgba(25,55,58,.2) 54%,rgba(25,55,58,0) 85%),url("https://w2.chabad.org/media/images/1389/bKLN13899304.jpeg")!important;
   }
 }
