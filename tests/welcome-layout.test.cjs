@@ -35,3 +35,12 @@ test('Newcomer opt-in is initially off, but later user choice is retained', () =
   assert.equal(dom.window.document.querySelectorAll('#tc-welcome-compact-css').length,1);
   dom.window.close();
 });
+
+test('Welcome hero uses the supplied community photo with responsive face-focused positioning', () => {
+  const dom=page('5827405');
+  const css=dom.window.document.querySelector('#tc-welcome-compact-css').textContent;
+  assert.match(css, /welcome-community-group\.webp/);
+  assert.match(css, /background-position: center, center 31%/);
+  assert.match(css, /background-position: center, center 27%/);
+  dom.window.close();
+});
