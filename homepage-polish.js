@@ -763,10 +763,16 @@ html body.cco_body #tc-home-v3[data-tc-design] {
 
 /* Shared navigation for the Welcome section and its request forms. */
 (function () {
-  const pages=[['5827405','Welcome'],['6319373','Our Team'],['7769248','What We Offer'],['7769249','New to the Tri-Cities?'],['5918232','About Chabad'],['6736431','Photos']];
-  const requests={'7769586':'7769248','7769591':'7769249'};
+  const pages=[['5827405','Welcome'],['6319373','Our Team'],['7769248','What We Offer'],['7769613','New to the Tri-Cities?'],['5918232','About Chabad'],['6736431','Photos']];
+  const requests={'7769586':'7769248','7769591':'7769613','7769249':'7769613','7769253':'6736431'};
   function install(){
     const id=(location.pathname.match(/\/aid\/(\d+)/i)||location.pathname.match(/^\/(\d+)\/?$/)||[])[1];
+    // Existing links and bookmarks should open the actual native welcome form.
+    for (const a of document.querySelectorAll('a[href]')) {
+      const h=a.getAttribute('href');
+      if (/^(?:https?:\/\/(?:www\.)?jewishtricities\.com)?\/(?:templates\/[^/]+\/aid\/)?7769249(?:\/|$|[?#])/i.test(h)) a.href='/7769613';
+    }
+    if(id==='7769249'){location.replace('/7769613');return;}
     const active=requests[id]||id;
     if(!pages.some(p=>p[0]===active))return;
     const root=document.querySelector('.tc-welcome-page')||document.querySelector('.article-body')||document.querySelector('article.content');
@@ -777,6 +783,7 @@ html body.cco_body #tc-home-v3[data-tc-design] {
       const old=root.querySelector('.tc-welcome-nav');if(old)old.replaceWith(nav);else root.prepend(nav);
     }
     if(id==='7769248'){
+      if(!root.querySelector('.tc-program-directory-link')){const link=document.createElement('a');link.href='/7769683';link.className='tc-welcome-button tc-program-directory-link';link.textContent='Explore all programs and services';const nav=root.querySelector('.tc-welcome-section-nav');if(nav)nav.after(link);}
       const button=root.querySelector('a.tc-welcome-button[href="/tools/feedback.asp"]');
       if(button){button.href='/7769586';button.textContent='Request a service';}
     }
