@@ -346,10 +346,15 @@
         return url.href;
       }
     }
-    // Use the full-resolution original for this specific CMS thumbnail only.
+    // Use the full-resolution originals for these specific CMS thumbnails only.
     // A later CMS photo selection automatically takes precedence.
     const highRes = {
-      '6326564:/media/images/1402/hZjB14026951.png': 'https://rabbi-rgb.github.io/tricities-css/images/program-hebrew-school.webp'
+      '6326564:/media/images/1402/hZjB14026951.png': 'https://rabbi-rgb.github.io/tricities-css/images/program-hebrew-school.webp',
+      '6488377:/media/images/1402/OaeF14026884.png': 'https://rabbi-rgb.github.io/tricities-css/images/program-shabbat.webp',
+      '5917093:/media/images/1402/iWdP14026938.png': 'https://rabbi-rgb.github.io/tricities-css/images/program-adult-education.webp',
+      '5917310:/media/images/1402/mQnu14026939.png': 'https://rabbi-rgb.github.io/tricities-css/images/program-holidays.webp',
+      '5917337:/media/images/1402/GtBJ14026942.png': 'https://rabbi-rgb.github.io/tricities-css/images/program-community.webp',
+      '6140139:/media/images/1402/jqQF14026941.png': 'https://rabbi-rgb.github.io/tricities-css/images/program-teen.webp'
     };
     const originals = new WeakMap();
     function sync() {

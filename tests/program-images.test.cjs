@@ -5,7 +5,7 @@ const code = require('node:fs').readFileSync('homepage-polish.js','utf8').split(
 const widget=(href,image,name='Program')=>'<div class="sneak_peek"><div class="widget_content"><div class="thumbnail">'+image+'</div><h6><a href="'+href+'">'+name+'</a></h6></div></div>';
 const tile=(id,name)=>'<a href="/'+id+'" class="program"><img src="/'+id+'.jpg"><span>'+name+'</span></a>';
 const create=widgets=>{
- const dom=new JSDOM('<div class="hp-table"><div class="sneak-peek-container">'+widgets+'</div></div><main id="tc-home-v3"><div class="hero-slide"><h1>Welcome</h1></div><section id="programs">'+tile(6488377,'Shabbat Services')+tile(6326564,'Hebrew School')+'</section></main>',{url:'https://www.jewishtricities.com/',runScripts:'outside-only'});
+ const dom=new JSDOM('<div class="hp-table"><div class="sneak-peek-container">'+widgets+'</div></div><main id="tc-home-v3"><div class="hero-slide"><h1>Welcome</h1></div><section id="programs">'+tile(6488377,'Shabbat Services')+tile(6326564,'Hebrew School')+tile(5917093,'Adult Education')+tile(5917310,'Holiday Celebrations')+tile(5917337,'Community Events')+tile(6140139,'Teen Programs')+'</section></main>',{url:'https://www.jewishtricities.com/',runScripts:'outside-only'});
  dom.window.eval('//'+code);
  const d=dom.window.document;
  return {dom,d,imgs:[...d.querySelectorAll('#programs img')]};
@@ -44,5 +44,29 @@ test('higher resolution school photo replaces only the matching CMS thumbnail an
  d.querySelector('.thumbnail img').src='/media/images/1403/new-school.png';
  await tick();
  assert.match(imgs[1].src,/new-school.png$/);
+ dom.window.close();
+});
+test('all six full-resolution originals are scoped to their CMS article and thumbnail',async()=>{
+ const programs=[
+  [6488377,'OaeF14026884','shabbat'],
+  [6326564,'hZjB14026951','hebrew-school'],
+  [5917093,'iWdP14026938','adult-education'],
+  [5917310,'mQnu14026939','holidays'],
+  [5917337,'GtBJ14026942','community'],
+  [6140139,'jqQF14026941','teen']
+ ];
+ const {dom,d,imgs}=create(programs.map(([id,source])=>widget('/'+id,'<img src="/media/images/1402/'+source+'.png">')).reverse().join(''));
+ for (let i=0;i<programs.length;i++){
+  const [id,source,name]=programs[i];
+  assert.equal(imgs[i].src,'https://rabbi-rgb.github.io/tricities-css/images/program-'+name+'.webp');
+  assert.equal(imgs[i].parentElement.pathname,'/'+id);
+  assert.equal(imgs[i].dataset.tcProgramSource,'https://www.jewishtricities.com/media/images/1402/'+source+'.png');
+ }
+ const first=d.querySelector('.sneak_peek img');
+ first.src='/media/images/1403/updated-teen.png';
+ await tick();
+ assert.match(imgs[5].src,/updated-teen.png$/);
+ imgs[0].dispatchEvent(new dom.window.Event('error'));
+ assert.match(imgs[0].src,/OaeF14026884.png$/);
  dom.window.close();
 });
