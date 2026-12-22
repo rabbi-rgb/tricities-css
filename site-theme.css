@@ -5820,11 +5820,11 @@ html body.cco_body #header #tabContentMain .donate_link > a.bg_extension:empty {
 }
 /* Keep the platform credit, privacy link and social icons below the divider. */
 html body.cco_body #footer .footer_inner_container:has(.tc-footer-columns) {
-  max-width:1060px;margin-inline:auto!important;font-size:13px!important;color:#c2d9dc!important;
+  max-width:1200px;margin-inline:auto!important;font-size:13px!important;color:#c2d9dc!important;
 }
 html body.cco_body #footer .tc-footer-columns {
-  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
-  gap:28px;text-align:left;margin:0 auto 18px;padding:12px 0 28px;
+  display:grid;grid-template-columns:minmax(0, 1.15fr) minmax(0, 1fr);align-items:center;
+  gap:clamp(24px,4vw,56px);text-align:left;margin:0 auto 16px;padding:10px 0 26px;
   border-bottom:1px solid rgba(255,255,255,.18);
   & .footer3 {margin:0!important;padding:0!important;text-align:left!important}
   & .footer3 b.tc-contact-lines {justify-items:start!important;gap:2px}
@@ -5833,18 +5833,31 @@ html body.cco_body #footer .tc-footer-columns {
   }
   & .footer3 b.tc-contact-lines a {padding:1px 0!important}
   & .tc-footer-nav {
-    display:grid;grid-template-columns:repeat(2,minmax(80px,1fr));gap:4px 48px;
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 24px;
+    width:100%;max-width:400px;justify-self:start;
     text-align:left;justify-items:start;margin:0!important;
   }
   & .tc-footer-nav a {display:inline-flex;align-items:center;min-height:40px;font-size:15px!important;text-decoration:none!important}
   & a:is(:hover,:focus-visible) {text-decoration:underline!important;text-underline-offset:4px}
   @media(max-width:680px) {
-    grid-template-columns:1fr;gap:16px;padding:8px 4px 20px;
+    grid-template-columns:minmax(0,1fr);gap:16px;padding:8px 0 20px;
     & .tc-footer-nav {width:100%;gap:0 18px}
     & .tc-footer-nav a {min-height:44px}
   }
 }
 html body.cco_body #footer .footer_inner_container a.privacy-link {white-space:nowrap}
+html body.cco_body #footer .footer_inner_container:has(.tc-footer-columns) a.privacy-link {
+  display:inline-block;margin-inline-start:9px;padding-inline-start:10px;
+  border-inline-start:1px solid rgba(255,255,255,.32);line-height:1.2;
+}
+@media(max-width:440px) {
+  html body.cco_body #footer .footer_inner_container:has(.tc-footer-columns) a.privacy-link {
+    display:block;width:fit-content;margin:5px auto 0;padding:0;border:0;
+  }
+}
+html body.cco_body #footer:has(.tc-footer-columns) .cs-f-social-icons {
+  margin-top:18px!important;
+}
 html body.cco_body #footer .tc-footer-columns + img[width="1"],
 html body.cco_body #footer .tc-footer-columns + img[width="1"] + br {display:none}
 /* Native Hebrew School theme: keep long school names above the menu.
