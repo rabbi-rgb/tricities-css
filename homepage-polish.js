@@ -768,8 +768,27 @@ html body.cco_body #tc-home-v3[data-tc-design] {
 
 /* Shared Welcome navigation and plain-language community contact links. */
 (function () {
-  const pages=[['5827405','Welcome'],['6319373','Our Team'],['7769248','What We Offer'],['7769613','New to the Tri-Cities?'],['5918232','About Chabad'],['7769253','Photos']];
+  const pages=[['5827405','Welcome'],['6319373','Meet Us'],['7769248','What We Offer'],['7769613','New to the Tri-Cities?'],['5918232','About Chabad'],['7769253','Photos']];
   const related={'7769586':'7769248','6736431':'7769253'};
+  const initializedOptins = new WeakSet();
+  function refineWelcome(id) {
+    if (!pages.some(p => p[0] === id) && id !== '6736431') return;
+    document.documentElement.classList.add('tc-welcome-layout');
+    if (!document.getElementById('tc-welcome-compact-css')) {
+      const style = document.createElement('style');
+      style.id = 'tc-welcome-compact-css';
+      style.textContent = "\nhtml.tc-welcome-layout body.cco_body:has(td.co_menu_item.selected[aid=\"5827405\"]) #co_content_container .master-content-wrapper.g960[style*=\"background-image\"] {\n  min-height: clamp(160px, 14.5vw, 205px) !important;\n  padding: 18px 20px 14px !important;\n  background-position: center, center 15% !important;\n}\nhtml.tc-welcome-layout body.cco_body #co_content_container article.content {\n  width: 100% !important;\n  max-width: 860px !important;\n  margin-inline: auto !important;\n  box-sizing: border-box !important;\n}\nhtml.tc-welcome-layout body.cco_body #co_content_container article.content .tc-welcome-page,\nhtml.tc-welcome-layout body.cco_body #co_content_container article.content .tc-welcome-section-nav,\nhtml.tc-welcome-layout body.cco_body #co_content_container article.content .tc-welcome-letter,\nhtml.tc-welcome-layout body.cco_body #co_content_container article.content .form-all {\n  width: 100% !important;\n  max-width: 100% !important;\n  margin-inline: 0 !important;\n  padding-inline: 0 !important;\n  box-sizing: border-box !important;\n}\nhtml.tc-welcome-layout body.cco_body #co_content_container .tc-welcome-page > p,\nhtml.tc-welcome-layout body.cco_body #co_content_container .tc-offers .tc-intro,\nhtml.tc-welcome-layout body.cco_body #co_content_container .tc-offers .tc-section-intro {\n  max-width: none !important;\n}\nhtml.tc-welcome-layout body.cco_body #co_content_container form.userform-form[id=\"7769613\"] #id_9.form-line {\n  padding-inline: 0 !important;\n}\nhtml.tc-welcome-layout body.cco_body #co_content_container form.userform-form[id=\"7769613\"] button#input_2[type=\"submit\"] {\n  background: #4d6e35 !important;\n  border-color: #4d6e35 !important;\n  color: #fff !important;\n  -webkit-text-fill-color: #fff !important;\n  text-transform: none !important;\n}\n@media (max-width: 767px) {\n  html.tc-welcome-layout body.cco_body:has(td.co_menu_item.selected[aid=\"5827405\"]) #co_content_container .master-content-wrapper.g960[style*=\"background-image\"] {\n    min-height: clamp(120px, 32vw, 150px) !important;\n    padding: 8px 12px 10px !important;\n    background-position: center, center 22% !important;\n  }\n}\n";
+      document.head.append(style);
+    }
+    if (id === '7769613') {
+      const optin = document.querySelector('form.userform-form[id="7769613"] input#input_5[name="optin"][type="checkbox"]');
+      if (optin && !initializedOptins.has(optin)) {
+        initializedOptins.add(optin);
+        optin.defaultChecked = false;
+        optin.checked = false;
+      }
+    }
+  }
   function idOf(h){
     return (h.match(/\/aid\/(\d+)/i)||h.match(/^(?:https?:\/\/(?:www\.)?jewishtricities\.com)?\/(\d+)(?:\/|$|[?#])/i)||[])[1];
   }
@@ -782,6 +801,7 @@ html body.cco_body #tc-home-v3[data-tc-design] {
       if(target==='7769586' && /^(?:request (?:a |this )?service|request help|jewish services request)$/i.test(a.textContent.trim())) a.textContent='Get in touch';
       if(a.closest('.tc-welcome-section-nav')&&target==='6736431') a.href='/7769253';
     }
+    refineWelcome(id);
     const active=related[id]||id;
     if(!pages.some(p=>p[0]===active))return;
     const root=document.querySelector('.tc-welcome-page')||document.querySelector('.article-body')||document.querySelector('article.content');
