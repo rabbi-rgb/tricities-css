@@ -6550,3 +6550,21 @@ html body.cco_body:has(td.co_menu_item.selected[aid="5827405"]) .tc-welcome-main
     font-size:14px!important;margin-bottom:20px!important;
   }
 }
+
+/* Welcome navigation: explicitly set the painted text color on every section page. */
+html body.cco_body #BodyContainer #co_content_container :is(.tc-welcome-section-nav,.tc-welcome-nav) > :is(a,span),
+html body.cco_body #BodyContainer #co_content_container :is(.tc-welcome-section-nav,.tc-welcome-nav) > a :is(span,strong) {
+  color:#26545b!important;
+  -webkit-text-fill-color:#26545b!important;
+  opacity:1!important;
+  visibility:visible!important;
+  text-shadow:none!important;
+  text-decoration:none!important;
+}
+html body.cco_body #BodyContainer #co_content_container :is(.tc-welcome-section-nav,.tc-welcome-nav) > a[aria-current="page"],
+html body.cco_body #BodyContainer #co_content_container :is(.tc-welcome-section-nav,.tc-welcome-nav) > a[aria-current="page"] :is(span,strong) {
+  color:#4d6e35!important;
+  -webkit-text-fill-color:#4d6e35!important;
+  font-weight:600!important;
+  border-bottom-color:#4d6e35!important;
+}
