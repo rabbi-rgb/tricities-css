@@ -27,3 +27,17 @@ test('homepage stays within eight custom external JS and CSS tags',()=>{
 test('shared stylesheet must be regenerated whenever its sources change',()=>{
  require('node:child_process').execFileSync(process.execPath,['scripts/build-shared-design.cjs','--check'],{stdio:'pipe'});
 });
+
+
+test('native homepage uses one scoped stylesheet and excludes the obsolete Netlify calendar script',()=>{
+ for(const path of ['/','/default.asp']){
+  const urls=route(path);
+  assert.equal(urls.filter(u=>u.includes('/homepage-v3.css')).length,1);
+  assert.equal(urls.filter(u=>u.includes('/homepage-v3.js')).length,1);
+  assert.ok(!urls.some(u=>u.includes('netlify.app/script.js')));
+ }
+ const inner=route('/templates/articlecco_cdo/aid/5827405/jewish/About.htm');
+ assert.ok(!inner.some(u=>/homepage-v3\.(js|css)/.test(u)));
+ assert.equal(inner.filter(u=>u.includes('netlify.app/script.js')).length,1);
+ assert.match(header,/\.hp-table:not\(:has\(#tc-home-v3\.tc-home-native\)\)/);
+});
