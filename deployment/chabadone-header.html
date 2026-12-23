@@ -1,0 +1,179 @@
+<!-- TC homepage first-paint safety: never hide header/footer and fail open after 2s. -->
+<style id="tc-home-first-paint">html.tc-home-pending #BodyContainer .hp-table{visibility:hidden!important}</style>
+<script id="tc-home-first-paint-runtime">(function(){
+  if(location.pathname!=="/"||/[?&](aid|eventid)=/i.test(location.search))return;
+  var root=document.documentElement,observer;
+  function release(){root.classList.remove("tc-home-pending");if(observer)observer.disconnect();}
+  setTimeout(release,2000);
+  root.classList.add("tc-home-pending");
+  if(window.MutationObserver){observer=new MutationObserver(function(){
+    if(document.body&&document.body.classList.contains("tc-home-v3-active")&&document.querySelector("#tc-home-v3"))release();
+  });observer.observe(root,{subtree:true,childList:true,attributes:true,attributeFilter:["class"]});}
+})();</script>
+<script id="tc-home-critical-preload">(function(){if(location.pathname!=="/"||/[?&](aid|eventid)=/i.test(location.search))return;var links=[["script","https://cdn.jsdelivr.net/gh/rabbi-rgb/tricities-css@e9abd4a340a614326aa640f7a7b842ac9bb68cb8/homepage-v3.js"],["image","https://w2.chabad.org/media/images/1375/WyNU13752360.png"]];links.forEach(function(item){var link=document.createElement("link");link.rel="preload";link.as=item[0];link.href=item[1];if(item[0]==="image")link.fetchPriority="high";document.head.appendChild(link);});})();</script>
+<!-- TC page asset routing. Edit the canonical templates in GitHub, not a new global patch. -->
+<script id="tc-page-asset-router">(function(){
+  "use strict";
+  function scopeMatch(scope){
+    var path=location.pathname,search=location.search,canonical=document.querySelector('link[rel="canonical"]');
+    var urls=[path+search,canonical?canonical.href:""];
+    var home=(document.body&&document.body.classList.contains("home"))||(path==="/"&&!/[?&](aid|eventid)=/i.test(search));
+    var evt=urls.map(function(url){return url.match(/(?:[?&]eventid=|\/eventid\/)(\d+)/i);}).find(Boolean);
+    var receipt=urls.some(function(url){return /\/tools\/events\/register(?:_cdo|\.asp)?\/code\//i.test(url);});
+    var registration=receipt||!!evt||!!document.querySelector("#RegisterBody,#RegisterSinglePage");
+    function aid(ids){return urls.some(function(url){return ids.some(function(id){return new RegExp("(?:/aid/|[?&]aid=|/|^)" + id + "(?:/|[?&#]|$)","i").test(url);});});}
+    if(scope==="home")return !!home;
+    if(scope==="nonhome")return !home;
+    if(scope==="receipt")return !home&&receipt;
+    if(scope==="registration")return !home&&registration;
+    if(scope==="archived-registration")return !home&&(receipt||(registration&&(!evt||["24229","24377","24379"].includes(evt[1])))||aid(["7609191"])||!!document.querySelector('form[id="7609191"],#id_tran7609191-1'));
+    if(scope==="gallery")return !home&&(aid(["6736431"])||!!document.querySelector("#photos"));
+    if(scope==="candlelighting")return !home&&urls.some(function(url){return /\/calendar\/candlelighting(?:_cdo\/|\.htm)/i.test(url);});
+    if(scope.indexOf("event:")===0)return !home&&registration&&(receipt||!evt||scope.slice(6).split(",").indexOf(evt[1])!==-1);
+    if(scope.indexOf("aid:")===0)return !home&&aid(scope.slice(4).split(","));
+    if(scope==="chai")return !home&&(aid(["5995797"])||/^\/chai(?:\/|$)/i.test(path)||!!document.querySelector('form[id="5995797"]'));
+    if(scope==="donation")return !home&&(aid(["4970020"])||/^\/donate(?:\/|$)/i.test(path)||!!document.querySelector("#js-donate-form"));
+    if(scope==="forms")return !home&&(aid(["6736121"])||/^\/tools\/(?:feedback|subscribe|asktherabbi)/i.test(path)||!!document.querySelector('#co_content_container form[name="subscribe"],#co_content_container form[name="feedback"]'));
+    return false;
+  }
+  var seen=new Set();
+  window.tcLoadPageAsset=function(scope,tag,attrs){
+    if(!scopeMatch(scope))return;
+    var url=attrs.src||attrs.href;
+    if(seen.has(url))return;
+    seen.add(url);
+    var el=document.createElement(tag);
+    if(tag==="script")el.async=false;
+    Object.keys(attrs).forEach(function(key){el.setAttribute(key,attrs[key]);});
+    document.currentScript.after(el);
+  };
+})();</script>
+<link href="https://webmk.co/sites/general/cdo-normalize.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rabbi-rgb/tricities-css@a0fad7d8936109e89e4d30fcb8e45a301950a20e/site-shell.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style id="tc-chai-boot-styles">html.tc-chai-loading body.cco_body #co_content_container{visibility:hidden!important}</style>
+<link id="tc-chai-refinement-styles" rel="stylesheet" href="https://rabbi-rgb.github.io/tricities-css/chai-club-refinement.css?v=24">
+
+
+<!-- Hosted page code (was inline). Bump ?v= after every change. -->
+
+<link rel="stylesheet" href="https://vocal-narwhal-02ad02.netlify.app/tc-header.css?v=3">
+
+<!-- Existing design rules preserved in original order; original files retained for rollback. -->
+<link rel="stylesheet" href="https://rabbi-rgb.github.io/tricities-css/site-polish-bundle.4e48c0370e624e0d.css?v=817d844">
+
+<!-- homepage-polish.css is preserved in the shared design bundle. -->
+
+
+<!-- homepage-finish.css is preserved in the shared design bundle. -->
+<!-- forms-refresh-v2.css is preserved in the shared design bundle. -->
+
+
+<!-- homepage-cleanup.css is preserved in the shared design bundle. -->
+<!-- homepage-signup-simple.css is preserved in the shared design bundle. -->
+
+<!-- forms-alignment.css is preserved in the shared design bundle. -->
+
+<!-- learning-image-fix.css is preserved in the shared design bundle. -->
+<!-- homepage-radius.css is preserved in the shared design bundle. -->
+<!-- homepage-blue-outline.css is preserved in the shared design bundle. -->
+<!-- homepage-header-align.css is preserved in the shared design bundle. -->
+
+<!-- Light Up the Tri-Cities event 24229; remove this link to roll back the styles. -->
+<script>window.tcLoadPageAsset("event:24229","link",{"rel":"stylesheet","id":"tc-light-up-2026-style","href":"https://cdn.jsdelivr.net/gh/rabbi-rgb/jewishtricities-web-assets@73a442ad9a27e8154c6d07f0e53030d7387ac3e0/light-up-2026.css"});</script><noscript><link rel="stylesheet" id="tc-light-up-2026-style" href="https://cdn.jsdelivr.net/gh/rabbi-rgb/jewishtricities-web-assets@73a442ad9a27e8154c6d07f0e53030d7387ac3e0/light-up-2026.css"></noscript>
+
+<!-- Light Up Maple Ridge event 24377; remove this script to roll back the enhancements. -->
+
+<!-- Restore the theme article layout without the legacy holiday strip. -->
+<style type="text/css" id="tc-resource-native-layout">
+html body.cco_body.sites-article .co_section_branding.hide_for_print{display:none!important}
+</style>
+
+
+<!-- Compact homepage Chanukah card; remove this script to roll back. -->
+
+
+<script src="https://vocal-narwhal-02ad02.netlify.app/script.js?v=2"></script><script>(function(){var p=(location.pathname+location.search).toLowerCase();if(/5995797/.test(p)||/^\/chai(?:\/|\?|$)/.test(p)){document.documentElement.classList.add('tc-chai','tc-chai-loading');}})();</script><script src="https://rabbi-rgb.github.io/tricities-css/chai-club.js?v=24" defer=""></script><script src="https://cdn.jsdelivr.net/gh/rabbi-rgb/tricities-css@e18126b83112e4411889c8e1138a0e52d74006f2/tc-header-native-layout-single-theme.js"></script><link rel="stylesheet" href="https://rabbi-rgb.github.io/tricities-css/site-theme.css?v=20261221-5"><script>window.tcLoadPageAsset("nonhome","link",{"rel":"stylesheet","href":"https://cdn.jsdelivr.net/gh/rabbi-rgb/tricities-css@48c980a67bf8789592160317833b5b26d0bf3aaf/donation-form.css"});</script><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rabbi-rgb/tricities-css@48c980a67bf8789592160317833b5b26d0bf3aaf/donation-form.css"></noscript><script src="https://rabbi-rgb.github.io/tricities-css/homepage-polish.js?v=20261222-10" defer=""></script><script type="text/javascript" id="tc-shared-forms-only">
+/*<![CDATA[*/
+(function () {
+  'use strict';
+  function start() {
+    var forms = Array.from(document.querySelectorAll('#co_content_container form[name="asktherabbi"], #co_content_container form[name="subscribe"], #co_content_container form[name="feedback"]'));
+    forms.forEach(function (form) {
+      if (form.dataset.tcFormReady) return;
+      form.dataset.tcFormReady = 'true';
+      form.querySelectorAll('textarea').forEach(function (textarea) {
+        textarea.style.removeProperty('height');
+      });
+      Array.from(form.querySelectorAll('input:not([type="hidden"])')).forEach(function (input) {
+        var name = (input.name || '').toLowerCase();
+        if (/^(firstname|fname)$/.test(name)) input.setAttribute('autocomplete', 'given-name');
+        if (/^(lastname|lname)$/.test(name)) input.setAttribute('autocomplete', 'family-name');
+        if (/^(email|middlename|middlename2)$/.test(name)) {
+          input.setAttribute('autocomplete', 'email');
+          input.setAttribute('inputmode', 'email');
+        }
+      });
+      if (form.name === 'subscribe') {
+        form.querySelectorAll('.subscribe_form tr').forEach(function (row, index) {
+          var input = row.querySelector('input');
+          var cell = row.querySelector('td');
+          if (!input || !cell || cell.querySelector('label')) return;
+          if (!input.id) input.id = 'tc-subscribe-field-' + index;
+          var label = document.createElement('label');
+          label.htmlFor = input.id;
+          label.textContent = cell.textContent.trim();
+          cell.replaceChildren(label);
+        });
+      }
+      if (form.name === 'asktherabbi') {
+        form.querySelectorAll('[tabindex]').forEach(function (el) {
+          if (Number(el.getAttribute('tabindex')) > 0) el.removeAttribute('tabindex');
+        });
+        var optin = form.querySelector('.co_optin');
+        if (optin && optin.parentElement.parentElement.querySelector('.co_global_button')) {
+          var optinBox = optin.parentElement;
+          var actions = optinBox.parentElement;
+          actions.insertBefore(optinBox, actions.firstChild);
+          actions.classList.add('tc-form-actions');
+        }
+      }
+      var submitLabel = form.querySelector('button[type="submit"] > span');
+      if (submitLabel && form.name === 'asktherabbi') submitLabel.textContent = 'Send Question';
+      if (submitLabel && form.name === 'feedback') submitLabel.textContent = 'Send Message';
+      if (form.name === 'feedback') {
+        var location = document.querySelector('#MosadInformation a[href*="maps.google.com"]');
+        if (location) location.textContent = 'Located in Coquitlam';
+      }
+      var guidance = document.createElement('p');
+      guidance.className = 'tc-form-guidance';
+      guidance.textContent = form.name === 'subscribe'
+        ? 'Name and email are required. Choose at least one newsletter.'
+        : 'All fields below are required. Email updates are optional.';
+      form.insertBefore(guidance, form.firstChild);
+      form.querySelectorAll('a').forEach(function (link) {
+        if (form.name === 'subscribe' && link.textContent.trim() === 'Details') {
+          link.classList.add('tc-newsletter-details');
+        }
+      });
+      var optinLabel = form.querySelector('.co_optin label');
+      if (optinLabel) {
+        var optional = document.createElement('span');
+        optional.className = 'tc-optional-label';
+        optional.textContent = ' (optional)';
+        optinLabel.appendChild(optional);
+      }
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
+})();
+
+
+
+/*]]>*/
+</script><script>window.tcLoadPageAsset("home","script",{"src":"https://rabbi-rgb.github.io/tricities-css/homepage-signup-simple.js?v=20261015-1","defer":""});</script><script>window.tcLoadPageAsset("nonhome","script",{"src":"https://rabbi-rgb.github.io/tricities-css/forms-alignment.js?v=20261015-1","defer":""});</script>
