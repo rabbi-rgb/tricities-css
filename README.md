@@ -23,3 +23,8 @@ Follow [AGENTS.md](AGENTS.md) for the required desktop/mobile visual checks, ind
 After changing one of those source files, run `node scripts/build-polish-bundle.cjs`, then `pnpm test`. Review responsive previews and update the header to the newly generated filename only after successful deployment. Keep old bundle files available for rollback. Do not change a content-named file in place.
 
 Rollback uses the exact pre-change ChabadOne header saved with the release backup. If other work has updated that header since, restore only the 11 original stylesheet tags in their recorded positions; preserve newer unrelated edits. Footer code, scripts, site-shell, site-theme and Chai-specific files are not changed by this optimization.
+
+
+## Homepage first-paint and page-specific loading
+
+The canonical ChabadOne deployment templates are in [deployment/](deployment/README.md). They provide the homepage's two-second fail-open first-paint guard, one theme loader, route-scoped assets, and consolidated archived registration code. Keep these templates synchronized with the live CMS. Run `node --test tests/chabadone-performance.test.cjs` for focused loading regression checks, and follow the mandatory performance contract in [AGENTS.md](AGENTS.md). The December 22 optimization reduced observed homepage custom CSS/JS tags from 45 to 16; it is not a measured speed benchmark or a native-server-rendered homepage.
