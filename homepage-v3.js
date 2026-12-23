@@ -217,7 +217,7 @@
 
     const page = document.createElement('main');
     page.id = 'tc-home-v3';
-    page.innerHTML = "<section id=\"top\" class=\"hero on-dark\" aria-label=\"Featured at Chabad\" data-carousel>\n  <article class=\"hero-slide\" data-slide>\n    <img src=\"https://w2.chabad.org/media/images/1375/WyNU13752360.png\" alt=\"\" fetchpriority=\"high\">\n    <div class=\"wrap\"><div class=\"hero-copy\">\n      <p class=\"eyebrow\">Judaism Done Joyfully</p>\n      <h1>Welcome to Chabad of the Tri-Cities!</h1>\n      <p>Your Jewish home for discovery, learning, and connection.</p>\n      <div class=\"hero-actions\"><a class=\"pill primary\" href=\"/templates/articlecco_cdo/aid/5827405/jewish/About.htm\">Get to Know Us</a><a class=\"pill ghost\" href=\"#events\">See Upcoming Events</a></div>\n    </div></div>\n  </article>\n  <article class=\"hero-slide\" data-slide hidden>\n    <img src=\"https://w2.chabad.org/media/images/707/XlXN7075888.jpg\" alt=\"\">\n    <div class=\"wrap\"><div class=\"hero-copy\">\n      <p class=\"eyebrow\">Every Second and Fourth Shabbat</p>\n      <h2>Shabbat Morning Service</h2>\n      <p>Join us for prayer, community, and a warm Shabbat morning. Everyone is welcome.</p>\n      <div class=\"hero-actions\"><a class=\"pill primary\" href=\"https://www.jewishtricities.com/shabbatday\">RSVP for Shabbat</a></div>\n    </div></div>\n  </article>\n  <article class=\"hero-slide\" data-slide hidden>\n    <img src=\"https://w2.chabad.org/media/images/1096/eNxf10965033.jpg\" alt=\"\">\n    <div class=\"wrap\"><div class=\"hero-copy\">\n      <p class=\"eyebrow\">2026–27 School Year</p>\n      <h2>Hebrew School</h2>\n      <p>Joyful Jewish learning, Hebrew, and holidays in a warm, welcoming community.</p>\n      <div class=\"hero-actions\"><a class=\"pill primary\" href=\"https://www.jewishtricities.com/6326564\">Explore Hebrew School</a></div>\n    </div></div>\n  </article>\n  <span class=\"visually-hidden\" data-slide-status aria-live=\"polite\"></span>\n  <div class=\"hero-controls\"><div class=\"wrap\">\n    <div class=\"dots\" aria-label=\"Choose a featured slide\">\n      <button class=\"dot\" type=\"button\" data-go=\"0\" aria-label=\"Welcome\" aria-current=\"true\"></button>\n      <button class=\"dot\" type=\"button\" data-go=\"1\" aria-label=\"Shabbat Morning Service\"></button>\n      <button class=\"dot\" type=\"button\" data-go=\"2\" aria-label=\"Hebrew School\"></button>\n    </div>\n    <div class=\"controls\">\n      <button class=\"arrow\" type=\"button\" data-step=\"-1\" aria-label=\"Previous featured slide\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"m14 5-7 7 7 7\"/></svg></button>\n      <button class=\"arrow\" type=\"button\" data-step=\"1\" aria-label=\"Next featured slide\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"m10 5 7 7-7 7\"/></svg></button>\n    </div>\n  </div></div>\n</section>\n<section id=\"events\" class=\"section warm\" aria-labelledby=\"events-heading\">\n  <div class=\"wrap\">\n    <div class=\"section-head events-head\">\n      <h2 id=\"events-heading\">Upcoming Events</h2>\n      <div class=\"controls\" aria-label=\"Browse upcoming events\">\n        <button class=\"arrow\" type=\"button\" id=\"event-prev\" aria-controls=\"event-track\" aria-label=\"Previous event\" aria-disabled=\"true\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"m14 5-7 7 7 7\"/></svg></button>\n        <button class=\"arrow\" type=\"button\" id=\"event-next\" aria-controls=\"event-track\" aria-label=\"Next event\" aria-disabled=\"true\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"m10 5 7 7-7 7\"/></svg></button>\n      </div>\n    </div>\n    <p class=\"tc-v3-event-status\" role=\"status\">Loading upcoming events…</p>\n    <div class=\"event-track\" id=\"event-track\" tabindex=\"0\" role=\"region\" aria-label=\"Upcoming events and full events listing\"></div>\n    <template data-all-events-card>\n      <a class=\"event-card event-card-all\" href=\"/templates/articlecco_cdo/aid/7425496/jewish/Upcoming-Events.htm\">\n        <span>See All Upcoming Events</span>\n        <span aria-hidden=\"true\">→</span>\n      </a>\n    </template>\n  </div>\n</section>\n<section id=\"programs\" class=\"section\">\n  <div class=\"wrap\">\n    <div class=\"section-head centered\"><h2>Programs</h2></div>\n    <div class=\"program-grid\">\n      <a class=\"program\" href=\"https://www.jewishtricities.com/6488377\"><img loading=\"lazy\" src=\"https://w2.chabad.org/media/images/1402/OaeF14026884.png\" alt=\"\"><span>Shabbat Services</span><b aria-hidden=\"true\">↗</b></a>\n      <a class=\"program\" href=\"https://www.jewishtricities.com/5917093\"><img loading=\"lazy\" src=\"https://w2.chabad.org/media/images/1402/qiKK14026800.png\" alt=\"\"><span>Adult Education</span><b aria-hidden=\"true\">↗</b></a>\n      <a class=\"program\" href=\"https://www.jewishtricities.com/6326564\"><img loading=\"lazy\" src=\"https://w2.chabad.org/media/images/1262/ucHj12628267.jpg\" alt=\"\"><span>Hebrew School</span><b aria-hidden=\"true\">↗</b></a>\n      <a class=\"program\" href=\"https://www.jewishtricities.com/5917310\"><img loading=\"lazy\" src=\"https://w2.chabad.org/media/images/1402/mNjt14026824.png\" alt=\"\"><span>Holiday Celebrations</span><b aria-hidden=\"true\">↗</b></a>\n      <a class=\"program\" href=\"https://www.jewishtricities.com/5917337\"><img loading=\"lazy\" src=\"https://w2.chabad.org/media/images/1402/emKW14026848.jpg\" alt=\"\"><span>Community Events</span><b aria-hidden=\"true\">↗</b></a>\n      <a class=\"program\" href=\"https://www.jewishtricities.com/6140139\"><img loading=\"lazy\" src=\"https://w2.chabad.org/media/images/1402/jVRt14026881.png\" alt=\"\"><span>Teen Programs</span><b aria-hidden=\"true\">↗</b></a>\n    </div>\n  </div>\n</section>\n<section class=\"section warm mission\">\n  <div class=\"wrap\">\n    <h2>Our Mission</h2>\n    <p>A welcoming Jewish home for Coquitlam, Port Coquitlam, and Port Moody. Wherever you are on your Jewish journey, join us to celebrate, learn, connect, and discover the joy of Jewish life.</p>\n    <a class=\"pill\" href=\"https://www.jewishtricities.com/5827405\">Learn More</a>\n  </div>\n</section>\n<section class=\"section photos\" aria-labelledby=\"photos-heading\">\n  <div class=\"wrap\">\n    <div class=\"section-head\"><h2 id=\"photos-heading\">Latest Photos</h2></div>\n    <div class=\"gallery\">\n      <a href=\"https://www.jewishtricities.com/article.asp?aid=7648218#photoid=13984713\"><img loading=\"lazy\" src=\"https://w2.chabad.org/media/images/1398/lbmI13984712.jpg\" alt=\"View community gallery photo 1\"></a>\n      <a href=\"https://www.jewishtricities.com/article.asp?aid=7648218#photoid=13984709\"><img loading=\"lazy\" src=\"https://w2.chabad.org/media/images/1398/qYQj13984708.jpg\" alt=\"View community gallery photo 2\"></a>\n      <a href=\"https://www.jewishtricities.com/article.asp?aid=7648218#photoid=13984707\"><img loading=\"lazy\" src=\"https://w2.chabad.org/media/images/1398/Chvh13984706.jpg\" alt=\"View community gallery photo 3\"></a>\n      <a href=\"https://www.jewishtricities.com/article.asp?aid=7648218#photoid=13984705\"><img loading=\"lazy\" src=\"https://w2.chabad.org/media/images/1398/qwFQ13984704.jpg\" alt=\"View community gallery photo 4\"></a>\n      <a href=\"https://www.jewishtricities.com/article.asp?aid=7648218#photoid=13984702\"><img loading=\"lazy\" src=\"https://w2.chabad.org/media/images/1398/Zjon13984701.jpg\" alt=\"View community gallery photo 5\"></a>\n      <a href=\"https://www.jewishtricities.com/article.asp?aid=7648218#photoid=13984700\"><img loading=\"lazy\" src=\"https://w2.chabad.org/media/images/1398/gwTf13984699.jpg\" alt=\"View community gallery photo 6\"></a>\n      <a href=\"https://www.jewishtricities.com/article.asp?aid=7648218#photoid=13984696\"><img loading=\"lazy\" src=\"https://w2.chabad.org/media/images/1398/xHwE13984695.jpg\" alt=\"View community gallery photo 7\"></a>\n      <a href=\"https://www.jewishtricities.com/article.asp?aid=7648218#photoid=13984693\"><img loading=\"lazy\" src=\"https://w2.chabad.org/media/images/1398/vPap13984692.jpg\" alt=\"View community gallery photo 8\"></a>\n    </div>\n    <div class=\"photos-foot\"><a class=\"pill\" href=\"https://www.jewishtricities.com/6736431\">See More Galleries</a></div>\n  </div>\n</section>\n<div class=\"section\">\n  <div class=\"wrap feeds\">\n    <section class=\"feed\">\n      <h2>Shabbat &amp; Holidays</h2>\n      <h3>Candle Lighting Times</h3>\n      <p>Tri-Cities, British Columbia, Canada</p>\n      <dl>\n        <dt>Light Candles</dt><dd><a href=\"https://www.jewishtricities.com/calendar/candlelighting.htm\">Fri, Dec 18 · 4:56 PM</a></dd>\n        <dt>Shabbat Ends</dt><dd><a href=\"https://www.jewishtricities.com/calendar/candlelighting.htm\">Sat, Dec 19 · 6:09 PM</a></dd>\n        <dt>Torah Portion</dt><dd><a href=\"https://www.jewishtricities.com/parshah/default.asp?tdate=12/15/2026\">Vayigash</a></dd>\n        <dt>Upcoming Holiday</dt><dd><a href=\"https://www.jewishtricities.com/article.asp?aid=102698\">Fast of Tevet 10</a></dd>\n      </dl>\n    </section>\n    <section class=\"feed\">\n      <h2>Daily Thought</h2>\n      <h3></h3>\n      <p data-thought-summary></p>\n      <p style=\"margin-top:16px\"><a>Read Today’s Thought</a></p>\n    </section>\n  </div>\n</div>\n<section class=\"section quick-section\">\n  <div class=\"wrap\">\n    <h2>I Would Like To...</h2>\n    <div class=\"quick\">\n      <a href=\"https://www.jewishtricities.com/5995797\"><span class=\"badge\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M20.8 9c0 4.3-8.8 9.5-8.8 9.5S3.2 13.3 3.2 9a4.5 4.5 0 0 1 8.8-1.3A4.5 4.5 0 0 1 20.8 9Z\"/></svg></span>Chai Club</a>\n      <a href=\"https://www.jewishtricities.com/tools/feedback.htm\"><span class=\"badge\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"7\" r=\"3\"/><path d=\"M6 20v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3M8 20v-3m8 3v-3M3 20h18\"/></svg></span>Connect</a>\n      <a href=\"https://www.jewishtricities.com/donate\"><span class=\"badge\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M4 8h16v4H4zm1 4v8h14v-8m-7-4v12m0-12H8a2 2 0 1 1 2-2c0 1.2 2 2 2 2Zm0 0h4a2 2 0 1 0-2-2c0 1.2-2 2-2 2Z\"/></svg></span>Donate</a>\n      <a href=\"https://www.chabad.org/library/article_cdo/aid/1675887/jewish/Learning-Values.htm\"><span class=\"badge\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M12 7v13m0-13C9 4 7 4 3 4v13c4 0 6 0 9 3 3-3 5-3 9-3V4c-4 0-6 0-9 3Z\"/></svg></span>Learn Online</a>\n    </div>\n  </div>\n</section>\n<section class=\"section warm tc-v3-learning\" aria-labelledby=\"learning-heading\">\n  <div class=\"wrap\">\n    <div class=\"section-head centered\"><h2 id=\"learning-heading\">Learning &amp; Inspiration</h2></div>\n    <div class=\"tc-v3-learning-grid\"></div>\n    <template data-learning-card>\n      <article class=\"tc-v3-learning-card\">\n        <img alt=\"\" loading=\"lazy\">\n        <div><h3></h3><p></p><a>Read More <span aria-hidden=\"true\">→</span></a></div>\n      </article>\n    </template>\n  </div>\n</section>\n<section class=\"section subscribe\">\n  <div class=\"wrap\">\n    <h2>Join Our Mailing List</h2>\n    <p>Stay connected with what’s happening in our community.</p>\n    <div class=\"tc-v3-signup\"></div>\n  </div>\n</section>\n";
+    page.innerHTML = "<section id=\"top\" class=\"hero on-dark\" aria-label=\"Featured at Chabad\" data-carousel>\n  <article class=\"hero-slide\" data-slide>\n    <img src=\"https://w2.chabad.org/media/images/1375/WyNU13752360.png\" alt=\"\" fetchpriority=\"high\" loading=\"eager\" width=\"1999\" height=\"1333\">\n    <div class=\"wrap\"><div class=\"hero-copy\">\n      <p class=\"eyebrow\">Judaism Done Joyfully</p>\n      <h1>Welcome to Chabad of the Tri-Cities!</h1>\n      <p>Your Jewish home for discovery, learning, and connection.</p>\n      <div class=\"hero-actions\"><a class=\"pill primary\" href=\"/templates/articlecco_cdo/aid/5827405/jewish/About.htm\">Get to Know Us</a><a class=\"pill ghost\" href=\"#events\">See Upcoming Events</a></div>\n    </div></div>\n  </article>\n  <article class=\"hero-slide\" data-slide hidden>\n    <img data-slide-src=\"https://w2.chabad.org/media/images/707/XlXN7075888.jpg\" decoding=\"async\" fetchpriority=\"low\" width=\"650\" height=\"245\" alt=\"\">\n    <div class=\"wrap\"><div class=\"hero-copy\">\n      <p class=\"eyebrow\">Every Second and Fourth Shabbat</p>\n      <h2>Shabbat Morning Service</h2>\n      <p>Join us for prayer, community, and a warm Shabbat morning. Everyone is welcome.</p>\n      <div class=\"hero-actions\"><a class=\"pill primary\" href=\"https://www.jewishtricities.com/shabbatday\">RSVP for Shabbat</a></div>\n    </div></div>\n  </article>\n  <article class=\"hero-slide\" data-slide hidden>\n    <img data-slide-src=\"https://w2.chabad.org/media/images/1096/eNxf10965033.jpg\" decoding=\"async\" fetchpriority=\"low\" width=\"1900\" height=\"750\" alt=\"\">\n    <div class=\"wrap\"><div class=\"hero-copy\">\n      <p class=\"eyebrow\">2026–27 School Year</p>\n      <h2>Hebrew School</h2>\n      <p>Joyful Jewish learning, Hebrew, and holidays in a warm, welcoming community.</p>\n      <div class=\"hero-actions\"><a class=\"pill primary\" href=\"https://www.jewishtricities.com/6326564\">Explore Hebrew School</a></div>\n    </div></div>\n  </article>\n  <span class=\"visually-hidden\" data-slide-status aria-live=\"polite\"></span>\n  <div class=\"hero-controls\"><div class=\"wrap\">\n    <div class=\"dots\" aria-label=\"Choose a featured slide\">\n      <button class=\"dot\" type=\"button\" data-go=\"0\" aria-label=\"Welcome\" aria-current=\"true\"></button>\n      <button class=\"dot\" type=\"button\" data-go=\"1\" aria-label=\"Shabbat Morning Service\"></button>\n      <button class=\"dot\" type=\"button\" data-go=\"2\" aria-label=\"Hebrew School\"></button>\n    </div>\n    <div class=\"controls\">\n      <button class=\"arrow\" type=\"button\" data-step=\"-1\" aria-label=\"Previous featured slide\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"m14 5-7 7 7 7\"/></svg></button>\n      <button class=\"arrow\" type=\"button\" data-step=\"1\" aria-label=\"Next featured slide\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"m10 5 7 7-7 7\"/></svg></button>\n    </div>\n  </div></div>\n</section>\n<section id=\"events\" class=\"section warm\" aria-labelledby=\"events-heading\">\n  <div class=\"wrap\">\n    <div class=\"section-head events-head\">\n      <h2 id=\"events-heading\">Upcoming Events</h2>\n      <div class=\"controls\" aria-label=\"Browse upcoming events\">\n        <button class=\"arrow\" type=\"button\" id=\"event-prev\" aria-controls=\"event-track\" aria-label=\"Previous event\" aria-disabled=\"true\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"m14 5-7 7 7 7\"/></svg></button>\n        <button class=\"arrow\" type=\"button\" id=\"event-next\" aria-controls=\"event-track\" aria-label=\"Next event\" aria-disabled=\"true\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"m10 5 7 7-7 7\"/></svg></button>\n      </div>\n    </div>\n    <p class=\"tc-v3-event-status\" role=\"status\">Loading upcoming events…</p>\n    <div class=\"event-track\" id=\"event-track\" tabindex=\"0\" role=\"region\" aria-label=\"Upcoming events and full events listing\"></div>\n    <template data-all-events-card>\n      <a class=\"event-card event-card-all\" href=\"/templates/articlecco_cdo/aid/7425496/jewish/Upcoming-Events.htm\">\n        <span>See All Upcoming Events</span>\n        <span aria-hidden=\"true\">→</span>\n      </a>\n    </template>\n  </div>\n</section>\n<section id=\"programs\" class=\"section\">\n  <div class=\"wrap\">\n    <div class=\"section-head centered\"><h2>Programs</h2></div>\n    <div class=\"program-grid\">\n      <a class=\"program\" href=\"https://www.jewishtricities.com/6488377\"><img loading=\"lazy\" decoding=\"async\" data-fallback-src=\"https://w2.chabad.org/media/images/1402/OaeF14026884.png\" alt=\"\"><span>Shabbat Services</span><b aria-hidden=\"true\">↗</b></a>\n      <a class=\"program\" href=\"https://www.jewishtricities.com/5917093\"><img loading=\"lazy\" decoding=\"async\" data-fallback-src=\"https://w2.chabad.org/media/images/1402/qiKK14026800.png\" alt=\"\"><span>Adult Education</span><b aria-hidden=\"true\">↗</b></a>\n      <a class=\"program\" href=\"https://www.jewishtricities.com/6326564\"><img loading=\"lazy\" decoding=\"async\" data-fallback-src=\"https://w2.chabad.org/media/images/1262/ucHj12628267.jpg\" alt=\"\"><span>Hebrew School</span><b aria-hidden=\"true\">↗</b></a>\n      <a class=\"program\" href=\"https://www.jewishtricities.com/5917310\"><img loading=\"lazy\" decoding=\"async\" data-fallback-src=\"https://w2.chabad.org/media/images/1402/mNjt14026824.png\" alt=\"\"><span>Holiday Celebrations</span><b aria-hidden=\"true\">↗</b></a>\n      <a class=\"program\" href=\"https://www.jewishtricities.com/5917337\"><img loading=\"lazy\" decoding=\"async\" data-fallback-src=\"https://w2.chabad.org/media/images/1402/emKW14026848.jpg\" alt=\"\"><span>Community Events</span><b aria-hidden=\"true\">↗</b></a>\n      <a class=\"program\" href=\"https://www.jewishtricities.com/6140139\"><img loading=\"lazy\" decoding=\"async\" data-fallback-src=\"https://w2.chabad.org/media/images/1402/jVRt14026881.png\" alt=\"\"><span>Teen Programs</span><b aria-hidden=\"true\">↗</b></a>\n    </div>\n  </div>\n</section>\n<section class=\"section warm mission\">\n  <div class=\"wrap\">\n    <h2>Our Mission</h2>\n    <p>A welcoming Jewish home for Coquitlam, Port Coquitlam, and Port Moody. Wherever you are on your Jewish journey, join us to celebrate, learn, connect, and discover the joy of Jewish life.</p>\n    <a class=\"pill\" href=\"https://www.jewishtricities.com/5827405\">Learn More</a>\n  </div>\n</section>\n<section class=\"section photos\" aria-labelledby=\"photos-heading\">\n  <div class=\"wrap\">\n    <div class=\"section-head\"><h2 id=\"photos-heading\">Latest Photos</h2></div>\n    <div class=\"gallery\">\n      <a href=\"https://www.jewishtricities.com/article.asp?aid=7648218#photoid=13984713\"><img loading=\"lazy\" decoding=\"async\" data-gallery-src=\"https://w2.chabad.org/media/images/1398/lbmI13984712.jpg\" alt=\"View community gallery photo 1\"></a>\n      <a href=\"https://www.jewishtricities.com/article.asp?aid=7648218#photoid=13984709\"><img loading=\"lazy\" decoding=\"async\" data-gallery-src=\"https://w2.chabad.org/media/images/1398/qYQj13984708.jpg\" alt=\"View community gallery photo 2\"></a>\n      <a href=\"https://www.jewishtricities.com/article.asp?aid=7648218#photoid=13984707\"><img loading=\"lazy\" decoding=\"async\" data-gallery-src=\"https://w2.chabad.org/media/images/1398/Chvh13984706.jpg\" alt=\"View community gallery photo 3\"></a>\n      <a href=\"https://www.jewishtricities.com/article.asp?aid=7648218#photoid=13984705\"><img loading=\"lazy\" decoding=\"async\" data-gallery-src=\"https://w2.chabad.org/media/images/1398/qwFQ13984704.jpg\" alt=\"View community gallery photo 4\"></a>\n      <a href=\"https://www.jewishtricities.com/article.asp?aid=7648218#photoid=13984702\"><img loading=\"lazy\" decoding=\"async\" data-gallery-src=\"https://w2.chabad.org/media/images/1398/Zjon13984701.jpg\" alt=\"View community gallery photo 5\"></a>\n      <a href=\"https://www.jewishtricities.com/article.asp?aid=7648218#photoid=13984700\"><img loading=\"lazy\" decoding=\"async\" data-gallery-src=\"https://w2.chabad.org/media/images/1398/gwTf13984699.jpg\" alt=\"View community gallery photo 6\"></a>\n      <a href=\"https://www.jewishtricities.com/article.asp?aid=7648218#photoid=13984696\"><img loading=\"lazy\" decoding=\"async\" data-gallery-src=\"https://w2.chabad.org/media/images/1398/xHwE13984695.jpg\" alt=\"View community gallery photo 7\"></a>\n      <a href=\"https://www.jewishtricities.com/article.asp?aid=7648218#photoid=13984693\"><img loading=\"lazy\" decoding=\"async\" data-gallery-src=\"https://w2.chabad.org/media/images/1398/vPap13984692.jpg\" alt=\"View community gallery photo 8\"></a>\n    </div>\n    <div class=\"photos-foot\"><a class=\"pill\" href=\"https://www.jewishtricities.com/6736431\">See More Galleries</a></div>\n  </div>\n</section>\n<div class=\"section\">\n  <div class=\"wrap feeds\">\n    <section class=\"feed\">\n      <h2>Shabbat &amp; Holidays</h2>\n      <h3>Candle Lighting Times</h3>\n      <p>Tri-Cities, British Columbia, Canada</p>\n      <dl>\n        <dt>Light Candles</dt><dd><a href=\"https://www.jewishtricities.com/calendar/candlelighting.htm\">Fri, Dec 18 · 4:56 PM</a></dd>\n        <dt>Shabbat Ends</dt><dd><a href=\"https://www.jewishtricities.com/calendar/candlelighting.htm\">Sat, Dec 19 · 6:09 PM</a></dd>\n        <dt>Torah Portion</dt><dd><a href=\"https://www.jewishtricities.com/parshah/default.asp?tdate=12/15/2026\">Vayigash</a></dd>\n        <dt>Upcoming Holiday</dt><dd><a href=\"https://www.jewishtricities.com/article.asp?aid=102698\">Fast of Tevet 10</a></dd>\n      </dl>\n    </section>\n    <section class=\"feed\">\n      <h2>Daily Thought</h2>\n      <h3></h3>\n      <p data-thought-summary></p>\n      <p style=\"margin-top:16px\"><a>Read Today’s Thought</a></p>\n    </section>\n  </div>\n</div>\n<section class=\"section quick-section\">\n  <div class=\"wrap\">\n    <h2>I Would Like To...</h2>\n    <div class=\"quick\">\n      <a href=\"https://www.jewishtricities.com/5995797\"><span class=\"badge\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M20.8 9c0 4.3-8.8 9.5-8.8 9.5S3.2 13.3 3.2 9a4.5 4.5 0 0 1 8.8-1.3A4.5 4.5 0 0 1 20.8 9Z\"/></svg></span>Chai Club</a>\n      <a href=\"https://www.jewishtricities.com/tools/feedback.htm\"><span class=\"badge\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"7\" r=\"3\"/><path d=\"M6 20v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3M8 20v-3m8 3v-3M3 20h18\"/></svg></span>Connect</a>\n      <a href=\"https://www.jewishtricities.com/donate\"><span class=\"badge\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M4 8h16v4H4zm1 4v8h14v-8m-7-4v12m0-12H8a2 2 0 1 1 2-2c0 1.2 2 2 2 2Zm0 0h4a2 2 0 1 0-2-2c0 1.2-2 2-2 2Z\"/></svg></span>Donate</a>\n      <a href=\"https://www.chabad.org/library/article_cdo/aid/1675887/jewish/Learning-Values.htm\"><span class=\"badge\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M12 7v13m0-13C9 4 7 4 3 4v13c4 0 6 0 9 3 3-3 5-3 9-3V4c-4 0-6 0-9 3Z\"/></svg></span>Learn Online</a>\n    </div>\n  </div>\n</section>\n<section class=\"section warm tc-v3-learning\" aria-labelledby=\"learning-heading\">\n  <div class=\"wrap\">\n    <div class=\"section-head centered\"><h2 id=\"learning-heading\">Learning &amp; Inspiration</h2></div>\n    <div class=\"tc-v3-learning-grid\"></div>\n    <template data-learning-card>\n      <article class=\"tc-v3-learning-card\">\n        <img alt=\"\" loading=\"lazy\">\n        <div><h3></h3><p></p><a>Read More <span aria-hidden=\"true\">→</span></a></div>\n      </article>\n    </template>\n  </div>\n</section>\n<section class=\"section subscribe\">\n  <div class=\"wrap\">\n    <h2>Join Our Mailing List</h2>\n    <p>Stay connected with what’s happening in our community.</p>\n    <div class=\"tc-v3-signup\"></div>\n  </div>\n</section>\n";
     page.querySelector('.hero').id = 'tc-v3-top';
 
     function setLink(target, source) {
@@ -231,7 +231,7 @@
       return background?.[1] || image?.getAttribute('src');
     }
 
-    const photos = [...table.querySelectorAll('.latest_photos li a')].slice(0, 8);
+    const photos = [...table.querySelectorAll('.latest_photos li a')].filter(source => { const url = imageURL(source.querySelector('img')); return url && !/spacer\.gif/i.test(url); }).slice(0, 8);
     if (photos.length) {
       const cards = photos.map((source, index) => {
         const link = document.createElement('a');
@@ -239,12 +239,14 @@
         link.href = source.href;
         image.loading = 'lazy';
         image.alt = source.title.replace(/^[,\s]+|[,\s]+$/g, '') || `View community gallery photo ${index + 1}`;
-        image.src = imageURL(source.querySelector('img'));
+        image.dataset.gallerySrc = imageURL(source.querySelector('img'));
+        image.decoding = 'async';
         link.append(image);
         return link;
       });
       page.querySelector('.gallery').replaceChildren(...cards);
     }
+    for (const image of [...page.querySelectorAll('.gallery img')].slice(0,4)) image.src = image.dataset.gallerySrc;
 
     const shabbat = page.querySelector('.feeds .feed');
     const nativeShabbat = table.querySelector('.candlelighting');
@@ -388,6 +390,24 @@
       incoming.classList.remove('tc-v3-slide-entering');
     }
 
+    function loadSlideImage(slide, priority = 'low') {
+      const image = slide.querySelector('img[data-slide-src]');
+      if (!image) return;
+      image.fetchPriority = priority;
+      image.src = image.dataset.slideSrc;
+      delete image.dataset.slideSrc;
+    }
+    // Wait for the primary hero to finish before warming secondary slides.
+    const primaryHero = slides[0]?.querySelector('img');
+    function warmSecondarySlides() {
+      if (navigator.connection?.saveData) return;
+      const warm = () => slides.slice(1).forEach(slide => loadSlideImage(slide));
+      if ('requestIdleCallback' in window) window.requestIdleCallback(warm, {timeout: 2500});
+      else window.setTimeout(warm, 1000);
+    }
+    if (primaryHero?.complete) warmSecondarySlides();
+    else { primaryHero?.addEventListener('load', warmSecondarySlides, {once:true}); primaryHero?.addEventListener('error', warmSecondarySlides, {once:true}); }
+
     function showSlide(index) {
       const nextIndex = (index + slides.length) % slides.length;
       if (nextIndex === active) return;
@@ -395,6 +415,7 @@
       const outgoing = slides[active];
       active = nextIndex;
       const incoming = slides[active];
+      loadSlideImage(incoming, 'high');
       const fade = !reducedMotion.matches && typeof incoming.animate === 'function';
       slides.forEach((slide, i) => {
         slide.hidden = i !== active && (!fade || slide !== outgoing);
@@ -485,6 +506,24 @@
     if ('ResizeObserver' in window) new ResizeObserver(updateArrows).observe(track);
     else window.addEventListener('resize', updateArrows);
 
+    // Select known crops before assigning src. Unknown or new flyers keep their CMS source.
+    const eventCrops = new Map([
+      ['/media/images/1387/eluE13876768.png',['school','Children taking part in Hebrew School activities']],
+      ['/media/images/1378/CeXQ13786743.png',['coffee','A cup of coffee for Torah study']],
+      ['/media/images/1377/Frfj13772339.png',['shabbat','Shabbat challah cover and pastries']]
+    ]);
+    function setEventImage(image, original, alt) {
+      image.decoding = 'async';
+      image.alt = alt;
+      let crop;
+      try { const url = new URL(original,document.baseURI); if (/(^|\.)(jewishtricities\.com|chabad\.org)$/i.test(url.hostname)) crop = eventCrops.get(url.pathname); } catch {}
+      if (!crop) { image.src = original; return; }
+      const source = 'https://rabbi-rgb.github.io/tricities-css/images/home-' + crop[0] + '-1.webp?v=e38bab6';
+      image.addEventListener('error', () => { image.removeAttribute('data-tc-photo'); image.alt = alt; image.src = original; }, {once:true});
+      image.dataset.tcPhoto = crop[0];
+      image.alt = crop[1];
+      image.src = source;
+    }
     function renderEvents(events) {
       const cards = events.map((event) => {
         const card = document.createElement('article');
@@ -495,8 +534,7 @@
           const image = document.createElement('img');
           image.className = 'event-flyer';
           image.loading = 'lazy';
-          image.src = event.flyer;
-          image.alt = event.title + ' flyer';
+          setEventImage(image, event.flyer, event.title + ' flyer');
           media.append(image);
           card.append(media);
         }
@@ -673,21 +711,37 @@ window.addEventListener('load',enhance,{once:true});
         const matches = sources.filter(s=>id && s.id === id);
         const choices = matches.length ? matches : sources.filter(s=>!s.id && name && s.name === name);
         const img = tile.querySelector('img');
-        if (!img || choices.length !== 1 || !choices[0].src) continue;
+        if (!img) continue;
+        if (choices.length !== 1 || !choices[0].src) {
+          if (!img.hasAttribute('src')) img.src = img.dataset.fallbackSrc;
+          continue;
+        }
         const src = choices[0].src;
         const displaySrc = highRes[id + ':' + new URL(src).pathname] || src;
-        if (img.src === displaySrc || img.dataset.tcProgramSource === src) continue;
-        if (!originals.has(img)) originals.set(img,img.src);
+        if (img.dataset.tcProgramSource === src) continue;
+        if (!originals.has(img)) originals.set(img,img.dataset.fallbackSrc);
         img.dataset.tcProgramSource = src;
+        img.removeAttribute('srcset');
+        img.removeAttribute('sizes');
+        let optimized = displaySrc !== src;
         img.onerror = () => {
-          if (img.src === displaySrc && displaySrc !== src) {
+          img.removeAttribute('srcset');
+          img.removeAttribute('sizes');
+          if (optimized) {
+            optimized = false;
             img.src = src;
             return;
           }
           img.onerror = null;
           img.src = originals.get(img);
         };
-        img.src = displaySrc;
+        if (optimized) {
+          const base = displaySrc.replace('https://rabbi-rgb.github.io/tricities-css/','https://cdn.jsdelivr.net/gh/rabbi-rgb/tricities-css@d361ff8cff4de8f9357429899ad54120e3a591e6/');
+          const variant = w => base.replace('.webp','-' + w + 'w.webp');
+          img.sizes = '(max-width: 900px) 45vw, 388px';
+          img.srcset = variant(480) + ' 480w, ' + variant(800) + ' 800w, ' + base + ' 1672w';
+          img.src = variant(480);
+        } else img.src = src;
       }
     }
     sync();
@@ -984,7 +1038,10 @@ html body.cco_body #tc-home-v3[data-tc-design] {
         toggle.type = 'button';
         toggle.className = 'tc-gallery-toggle';
         function expand(open) {
-          extra.forEach(photo => { photo.hidden = !open; });
+          extra.forEach(photo => {
+            photo.hidden = !open;
+            if (open) { const image = photo.querySelector('img[data-gallery-src]'); if (image && !image.hasAttribute('src')) image.src = image.dataset.gallerySrc; }
+          });
           toggle.setAttribute('aria-expanded', String(open));
           toggle.textContent = open ? 'Show fewer photos' : 'Show more photos';
         }
@@ -1010,37 +1067,6 @@ html body.cco_body #tc-home-v3[data-tc-design] {
       image.loading = 'lazy';
     }
 
-    // Match the original asset, not the event name. New artwork stays with its event.
-    const crops = new Map([
-      ['/media/images/1387/eluE13876768.png',['school','Children taking part in Hebrew School activities']],
-      ['/media/images/1378/CeXQ13786743.png',['coffee','A cup of coffee for Torah study']],
-      ['/media/images/1377/Frfj13772339.png',['shabbat','Shabbat challah cover and pastries']]
-    ]);
-    const prepared = new WeakSet();
-    function prepareImage(image) {
-      if (prepared.has(image)) return;
-      prepared.add(image);
-      image.decoding = 'async';
-      image.loading = 'lazy';
-      const original = image.getAttribute('src');
-      if (!original) return;
-      let url;
-      try { url = new URL(original,document.baseURI); } catch { return; }
-      if (!/(^|\.)(jewishtricities\.com|chabad\.org)$/i.test(url.hostname)) return;
-      const crop = crops.get(url.pathname);
-      if (!crop) return;
-      const alt = image.alt;
-      const source = 'https://rabbi-rgb.github.io/tricities-css/images/home-' + crop[0] + '-1.webp?v=e38bab6';
-      image.addEventListener('error', () => {
-        if (image.src !== source) return;
-        image.removeAttribute('data-tc-photo');
-        image.alt = alt;
-        image.src = original;
-      }, {once:true});
-      image.dataset.tcPhoto = crop[0];
-      image.alt = crop[1];
-      image.src = source;
-    }
     document.title = 'Tri-Cities Chabad | Jewish Life in the Tri-Cities, BC';
     for (const [name,value] of Object.entries({fname:'given-name',lname:'family-name',email:'email'})) {
       root.querySelector('input[name="'+name+'" i], .tc-v3-signup input[id="'+name+'" i]')?.setAttribute('autocomplete',value);
@@ -1085,7 +1111,6 @@ html body.cco_body #tc-home-v3[data-tc-design] {
         first = track.firstElementChild;
         track.scrollLeft = 0;
       }
-      track.querySelectorAll('.event-media img').forEach(prepareImage);
       for (const time of track.querySelectorAll('.event-copy time')) {
         const card = time.closest('.event-card');
         if (!card?.querySelector('.event-media') || card.querySelector('.tc-calendar')) continue;
