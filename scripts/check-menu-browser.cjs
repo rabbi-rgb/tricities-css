@@ -67,6 +67,17 @@ const sel='td.co_menu_item[aid="7769683"]';
     await page.keyboard.press('Escape');
     assert.ok(await group.evaluate(e=>e.classList.contains('tc-key-closed')));
     assert.equal(await group.locator('.co_menu_content').evaluate(e=>getComputedStyle(e).display),'none');
+    // Vendor's selected Hebrew School flyout must contain all six links
+    // in flow and start beside the parent, not below it.
+    const youth=page.locator('td.co_menu_item[aid="6338510"]'),yp=youth.locator('.co_submenu_container'),yf=youth.locator('#menu_child3-1');
+    await yp.evaluate(e=>{e.style.display='block';e.style.clip='auto';e.style.opacity='1'});
+    await yf.evaluate(e=>e.classList.add('selected'));
+    const ypr=await yp.boundingBox(),yfr=await yf.boundingBox();
+    assert.ok(ypr&&yfr&&Math.abs(yfr.y-ypr.y)<=3,'Hebrew School flyout top aligned');
+    const ylinks=await yf.locator('a.child_item').all();
+    assert.equal(ylinks.length,6);
+    for(const l of ylinks){const b=await l.boundingBox();assert.ok(b&&b.y>=yfr.y&&b.y+b.height<=yfr.y+yfr.height+1,'Hebrew School link within white panel');}
+    await yp.evaluate(e=>e.style.display='none');
     // Stale menu order must not acquire grid treatment.
     await column.evaluate(e=>{const a=e.querySelector(':scope > a.item[data-aid="7425496"]');e.append(a)});
     assert.notEqual(await column.evaluate(e=>getComputedStyle(e,'::before').content),'"Jewish Living"');
