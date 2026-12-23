@@ -75,7 +75,8 @@ const sel='td.co_menu_item[aid="7769683"]';
     const ypr=await yp.boundingBox(),yfr=await yf.boundingBox();
     assert.ok(ypr&&yfr&&Math.abs(yfr.y-ypr.y)<=3,'Hebrew School flyout top aligned');
     const ylinks=await yf.locator('a.child_item').all();
-    assert.equal(ylinks.length,6);
+    // Captured CMS preview includes Register in addition to the six public links.
+    assert.deepEqual(await yf.locator('a.child_item').evaluateAll(as=>as.map(a=>a.dataset.aid)),['7433287','6326572','6326568','6326569','6326570','6326571','6458566']);
     for(const l of ylinks){const b=await l.boundingBox();assert.ok(b&&b.y>=yfr.y&&b.y+b.height<=yfr.y+yfr.height+1,'Hebrew School link within white panel');}
     await yp.evaluate(e=>e.style.display='none');
     // Stale menu order must not acquire grid treatment.
