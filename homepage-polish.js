@@ -400,6 +400,18 @@
     const style = document.createElement('style');
     style.id = 'tc-home-split';
     style.textContent = `
+/* Give the homepage hero CTA priority on mobile; keep solid Donate on white headers. */
+@media (max-width:1024px) {
+  html body.cco_body:has(#tc-home-v3 .hero-slide) #header:not(.on-scroll) .header-wrapper a.tc-mobile-gift {
+    background:transparent!important;
+    border:1px solid rgba(255,255,255,.9)!important;
+    color:#fff!important;
+    -webkit-text-fill-color:#fff!important;
+  }
+  html body.cco_body:has(#tc-home-v3 .hero-slide) #header:not(.on-scroll) .header-wrapper a.tc-mobile-gift:hover {
+    background:rgba(255,255,255,.12)!important;
+  }
+}
 html body.cco_body #tc-home-v3[data-tc-design] {
   & > .section {
   --display:'Cormorant Garamond',Georgia,serif;
