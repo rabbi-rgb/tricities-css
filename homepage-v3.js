@@ -596,6 +596,7 @@
 ;
 /* Native signup accessibility, without retired carousel observer or CSS. */
 (function(){
+const readyLabels=new WeakSet();
 function enhance(){
   const signup=document.querySelector('#tc-home-v3 .tc-v3-signup') || document.querySelector('.hp-table .hp_subscribe');
   if(!signup)return;
@@ -604,11 +605,11 @@ function enhance(){
     if(!input)continue;
     input.setAttribute('aria-label',label);
     input.setAttribute('autocomplete',autocomplete);
-    if(input.dataset.tcLabelReady)continue;
-    input.dataset.tcLabelReady='true';
     for(const el of signup.querySelectorAll('label')){
-      if(el.htmlFor!==input.id)continue;
+      if(!input.id||el.htmlFor!==input.id)continue;
       el.removeAttribute('for');
+      if(readyLabels.has(el))continue;
+      readyLabels.add(el);
       el.addEventListener('click',()=>{if(!input.disabled)input.focus();});
     }
   }
