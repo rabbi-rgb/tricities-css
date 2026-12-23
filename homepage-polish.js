@@ -424,6 +424,31 @@
     background:rgba(255,255,255,.12);
   }
 }
+/* Match the mobile Donate pill on the desktop homepage. */
+@media (min-width:1025px) {
+  html body.cco_body:has(#tc-home-v3 .hero-slide) #header #tabContentMain .donate_link span.parent a.parent {
+    position:relative!important;
+    border-radius:999px!important;
+    min-height:44px!important;
+    padding:0 16px!important;
+    align-items:center!important;
+    justify-content:center!important;
+  }
+  html body.cco_body:has(#tc-home-v3 .hero-slide) #header:not(.on-scroll) #tabContentMain .donate_link span.parent a.parent {
+    --tc-v3-donate-fill:transparent!important;
+  }
+  html body.cco_body:has(#tc-home-v3 .hero-slide) #header:not(.on-scroll) #tabContentMain .donate_link span.parent a.parent::before {
+    content:"";
+    position:absolute;
+    inset:4px 0;
+    border:1px solid rgba(255,255,255,.9);
+    border-radius:999px;
+    pointer-events:none;
+  }
+  html body.cco_body:has(#tc-home-v3 .hero-slide) #header:not(.on-scroll) #tabContentMain .donate_link span.parent a.parent:hover::before {
+    background:rgba(255,255,255,.12);
+  }
+}
 html body.cco_body #tc-home-v3[data-tc-design] {
   & > .section {
   --display:'Cormorant Garamond',Georgia,serif;
