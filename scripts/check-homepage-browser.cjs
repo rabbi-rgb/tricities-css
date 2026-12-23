@@ -53,9 +53,11 @@ async function footerLayout(browser,width){
   const data=await page.evaluate(()=>{
    const grid=document.querySelector('.tc-footer-grid'),bar=document.querySelector('.tc-footer-bottom');
    const rect=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,b:r.bottom,r:r.right};};
-   return {width:document.documentElement.clientWidth,scrollWidth:document.documentElement.scrollWidth,grid:rect(grid),bar:rect(bar),cols:[...grid.children].map(rect),targets:[...grid.querySelectorAll('a'),...bar.querySelectorAll('a')].map(a=>({name:a.textContent||a.getAttribute('aria-label'),...rect(a)}))};
+   return {icons:[...grid.querySelectorAll('.cs-f-social-icons a')].map(a=>({glyph:getComputedStyle(a,'::before').fontSize,...rect(a)})),width:document.documentElement.clientWidth,scrollWidth:document.documentElement.scrollWidth,grid:rect(grid),bar:rect(bar),cols:[...grid.children].map(rect),targets:[...grid.querySelectorAll('a'),...bar.querySelectorAll('a')].map(a=>({name:a.textContent||a.getAttribute('aria-label'),...rect(a)}))};
   });
   assert.equal(data.width,width);
+  assert.equal(data.icons.length,3);
+  assert.ok(data.icons.every(i=>i.glyph==='20px'&&i.w===44&&i.h===44),JSON.stringify(data.icons));
   assert.ok(data.scrollWidth<=width+1,JSON.stringify(data));
   assert.ok(Math.abs(data.grid.x-data.bar.x)<1 && Math.abs(data.grid.w-data.bar.w)<1,JSON.stringify(data));
   const [contact,explore,involved,social]=data.cols;
