@@ -1,6 +1,6 @@
 {
-  "output": "site-polish-bundle.4e48c0370e624e0d.css",
-  "sha256": "4e48c0370e624e0d0449df51c9492b5c31cf01962fe9179be2976d34439df50b",
+  "output": "site-polish-bundle.71b19698eba2f881.css",
+  "sha256": "71b19698eba2f881fc4b030a3266c239917e97018d3ae4e73ddfc029da1125e7",
   "sources": [
     {
       "path": "homepage-corners.css",
@@ -56,6 +56,12 @@
       "path": "homepage-header-align.css",
       "sha256": "487643e3ce52e092c6c4b4b99247424002f028ec37525bc439351335c863370b",
       "bytes": 591
+    },
+    {
+      "path": "site-polish-campaign-event-overrides.css",
+      "sha256": "bff0ab9cb5465d2a9bdd3f6ab0f2b3fce80dc2839237d2c8782e77e85c55c8c4",
+      "bytes": 3551,
+      "mode": "verbatim-tail"
     }
   ]
 }

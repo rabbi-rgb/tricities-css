@@ -7,8 +7,10 @@ const theme = fs.readFileSync('site-theme.css', 'utf8');
 const fontImport = /@import\s+url\(['"]https:\/\/fonts\.googleapis\.com\/css2\?[^'"]+['"]\);/g;
 const themeWithoutFonts = theme.replace(fontImport, '');
 if (/@import\b/i.test(themeWithoutFonts)) throw new Error('Unexpected CSS import; review order before bundling.');
-const content = '/* Shared design bundle; original polish CSS followed by original theme CSS. Fonts loaded once in the header. */\n'
+const raw = '/* Shared design bundle; original polish CSS followed by original theme CSS. Fonts loaded once in the header. */\n'
   + polish + '\n\n/* Original site-theme.css (only its already-loaded font import removed) */\n' + themeWithoutFonts;
+const {optimizeSharedDesign} = require('./optimize-shared-design.cjs');
+const {css:content,stats} = optimizeSharedDesign(raw);
 const header = fs.readFileSync('deployment/chabadone-header.html', 'utf8');
 const current = header.match(/\/(site-shared-design-[a-z0-9.]+\.css)/i)?.[1];
 if (process.argv.includes('--check')) {
@@ -21,5 +23,5 @@ if (process.argv.includes('--check')) {
   if (fs.existsSync(output) && fs.readFileSync(output,'utf8') !== content)
     throw new Error('Refusing to overwrite immutable shared design bundle.');
   fs.writeFileSync(output, content);
-  console.log(output);
+  console.log(output, stats);
 }

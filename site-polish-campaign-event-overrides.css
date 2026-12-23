@@ -1,0 +1,93 @@
+
+/* Separate the mobile navigation colors from the campaign alert. */
+@media screen and (max-width: 767px) {
+  html body.cco_body:has(.mosad_sitewide_alert a[href="/7621303"]) #header {
+    background: #fff !important;
+  }
+  html body.cco_body:has(.mosad_sitewide_alert a[href="/7621303"]) #header #header_branding .site_title,
+  html body.cco_body:has(.mosad_sitewide_alert a[href="/7621303"]) #header #header_branding .site_title a {
+    color: #0e6e7b !important;
+    -webkit-text-fill-color: #0e6e7b !important;
+  }
+}
+
+/* Campaign announcement. Keep the desktop offset in sync with the strip height. */
+html body.cco_body .mosad_sitewide_alert:has(a[href="/7621303"]) {
+  min-height: 40px !important;
+  padding: 9px 42px !important;
+  background: #f1f5f1 !important;
+  border-bottom: 1px solid #dae5db !important;
+  color: #284d3c !important;
+}
+html body.cco_body .mosad_sitewide_alert:has(a[href="/7621303"]) .alert-links {
+  text-align: center !important;
+}
+html body.cco_body .mosad_sitewide_alert:has(a[href="/7621303"]) .alert-links > a:not(.more-link) {
+  color: #284d3c !important;
+  -webkit-text-fill-color: #284d3c !important;
+  font: 500 13px/20px 'Montserrat', Arial, sans-serif !important;
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+}
+html body.cco_body .mosad_sitewide_alert:has(a[href="/7621303"]) .more-link {
+  display: none !important;
+}
+html body.cco_body .mosad_sitewide_alert:has(a[href="/7621303"]) a:focus-visible {
+  outline-color: #284d3c !important;
+}
+html body.cco_body .mosad_sitewide_alert:has(a[href="/7621303"]) .close {
+  top: 50% !important;
+  right: 5px !important;
+  transform: translateY(-50%) !important;
+}
+html body.cco_body .mosad_sitewide_alert:has(a[href="/7621303"]) .close:before,
+html body.cco_body .mosad_sitewide_alert:has(a[href="/7621303"]) .close:after {
+  background: #284d3c !important;
+}
+html body.cco_body .mosad_sitewide_alert:has(a[href="/7621303"]) .close:hover {
+  background: #e0ebe1 !important;
+}
+@media screen and (min-width: 768px) {
+  html body.cco_body:has(.mosad_sitewide_alert:not([style*="display: none"]):not([style*="display:none"]) a[href="/7621303"]) #header {
+    margin-top: 40px !important;
+  }
+  html body.cco_body:has(.mosad_sitewide_alert:not([style*="display: none"]):not([style*="display:none"]) a[href="/7621303"]) #header.on-scroll {
+    margin-top: 0 !important;
+  }
+}
+
+/* Light Up event 24229 address-flow workaround.
+   Scoped to this event because ChabadOne's custom-code publisher is currently unavailable. */
+html.tc-lightup-2026 #ReserversInformation .tc-lightup-address-intro {
+  grid-column: 1 / -1 !important;
+  margin: 8px 0 0 !important;
+  padding: 20px 0 2px !important;
+  border-top: 1px solid #e1e5e7 !important;
+}
+
+html.tc-lightup-2026 #ReserversInformation .tc-lightup-address-intro h3 {
+  margin: 0 !important;
+  color: #1d1d1f !important;
+  font-family: system-ui, -apple-system, sans-serif !important;
+  font-size: 18px !important;
+  font-weight: 680 !important;
+  line-height: 1.25 !important;
+  letter-spacing: -.015em !important;
+}
+
+html.tc-lightup-2026 #ReserversInformation .tc-lightup-address-intro p {
+  max-width: 620px;
+  margin: 5px 0 0 !important;
+  color: #515154 !important;
+  font-family: system-ui, -apple-system, sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  line-height: 1.5 !important;
+}
+
+@media (max-width: 600px) {
+  html.tc-lightup-2026 #ReserversInformation .tc-lightup-address-intro {
+    margin-top: 4px !important;
+    padding-top: 18px !important;
+  }
+}
