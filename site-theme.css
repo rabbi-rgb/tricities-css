@@ -5775,6 +5775,101 @@ html body.cco_body #header.on-scroll {
     & .co_submenu_container a:focus-visible {outline:2px solid #15697c!important;outline-offset:-3px;box-shadow:none!important}
   }
 }
+/* Programs: native flat list, grouped on wide screens only. Match every expected item before changing panel geometry. */
+@media (min-width:1025px) {
+  html body.cco_body #header #tabContentMain .co_menu_item.multi_level[aid="7769683"]:has(.column_wrapper > .co_column > a.item[data-aid="7769685"]:nth-of-type(1) ~ a.item[data-aid="7769691"]:nth-of-type(2) ~ a.item[data-aid="7769692"]:nth-of-type(3) ~ a.item[data-aid="7425496"]:nth-of-type(4) ~ a.item[data-aid="7769693"]:nth-of-type(5) ~ a.item[data-aid="7769694"]:nth-of-type(6) ~ a.item[data-aid="7769695"]:nth-of-type(7) ~ a.item[data-aid="7769696"]:nth-of-type(8) ~ a.item[data-aid="7769698"]:nth-of-type(9) ~ a.item[data-aid="7769712"]:nth-of-type(10) ~ a.item[data-aid="7769714"]:nth-of-type(11) ~ a.item[data-aid="7769710"]:nth-of-type(12) ~ a.item[data-aid="7769707"]:nth-of-type(13) ~ a.item[data-aid="7769701"]:nth-of-type(14) ~ a.item[data-aid="7769703"]:nth-of-type(15)):not(:has(.column_wrapper > .co_column > a.item:nth-of-type(16))) {
+    --tc-programs-width:min(780px, calc(100vw - 370px));
+    position:relative!important;
+    & .co_menu_content {
+      left:auto!important;right:0!important;width:var(--tc-programs-width)!important;
+    }
+    & .co_submenu_container {
+      box-sizing:border-box;width:var(--tc-programs-width)!important;min-width:0!important;
+      max-width:var(--tc-programs-width)!important;left:auto!important;right:auto!important;
+      overflow:visible!important;
+    }
+    & .co_submenu_container > .wrapper,
+    & .co_submenu_container > .wrapper > .column_wrapper {
+      box-sizing:border-box;width:100%!important;min-width:0!important;max-width:100%!important;
+      padding:0!important;position:relative!important;overflow:visible!important;
+    }
+    & .column_wrapper > .co_column {
+      box-sizing:border-box;width:100%!important;min-width:0!important;max-width:100%!important;
+      display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));
+      grid-template-rows: auto repeat(6,minmax(40px,auto));
+      align-items:start;align-content:start;gap:2px 24px;padding:24px!important;
+    }
+    & .column_wrapper > .co_column::before,
+    & .column_wrapper > .co_column::after,
+    & .column_wrapper::before {
+      display:block!important;box-sizing:border-box;pointer-events:none;
+      border-bottom:1px solid #e3eaec;padding:0 0 8px;
+      color:#5f7378;font:700 12px/1.4 var(--tc-nav-sans)!important;
+      letter-spacing:.06em;text-transform:uppercase;
+      white-space:nowrap;min-width:0;
+    }
+    & .column_wrapper > .co_column::before {content:"Jewish Living";grid-area:1/1}
+    & .column_wrapper > .co_column::after {content:"Lifecycle";grid-area:1/2}
+    & .column_wrapper::before {
+      content:"Community & Care";position:absolute;top:24px;
+      left:calc(66.666667% + 8px);width:calc((100% - 96px) / 3);
+    }
+    & .co_submenu_container .column_wrapper > .co_column > a.item {
+      min-width:0!important;width:100%!important;min-height:40px!important;
+      height:auto!important;padding:9px 12px!important;gap:8px!important;
+      border-radius:8px!important;white-space:normal!important;
+      font:400 15px/1.35 var(--tc-nav-sans)!important;
+      align-self:stretch;
+    }
+    & .column_wrapper > .co_column > a.item span {
+      min-width:0;white-space:normal!important;overflow-wrap:break-word;
+    }
+    & .column_wrapper > .co_column > a.item:is(:hover,.hover,:focus-visible) {background:#eaf3f4!important}
+    & .column_wrapper > .co_column > a.item[data-aid="7769685"] {grid-area:2/1}
+    & .column_wrapper > .co_column > a.item[data-aid="7769691"] {grid-area:3/1}
+    & .column_wrapper > .co_column > a.item[data-aid="7769692"] {grid-area:4/1}
+    & .column_wrapper > .co_column > a.item[data-aid="7425496"] {grid-area:5/1}
+    & .column_wrapper > .co_column > a.item[data-aid="7769693"] {grid-area:2/2}
+    & .column_wrapper > .co_column > a.item[data-aid="7769694"] {grid-area:3/2}
+    & .column_wrapper > .co_column > a.item[data-aid="7769695"] {grid-area:4/2}
+    & .column_wrapper > .co_column > a.item[data-aid="7769696"] {grid-area:5/2}
+    & .column_wrapper > .co_column > a.item[data-aid="7769698"] {grid-area:6/2}
+    & .column_wrapper > .co_column > a.item[data-aid="7769712"] {grid-area:2/3}
+    & .column_wrapper > .co_column > a.item[data-aid="7769714"] {grid-area:3/3}
+    & .column_wrapper > .co_column > a.item[data-aid="7769710"] {grid-area:4/3}
+    & .column_wrapper > .co_column > a.item[data-aid="7769707"] {grid-area:5/3}
+    & .column_wrapper > .co_column > a.item[data-aid="7769701"] {grid-area:6/3}
+    & .column_wrapper > .co_column > a.item[data-aid="7769703"] {grid-area:7/3}
+    & .column_wrapper > .co_column > a.item[data-aid="7425496"] {
+      border-top:1px solid #e3eaec!important;border-radius:0 0 8px 8px!important;
+      margin-top:4px;
+    }
+    & .column_wrapper > .co_column > a.item[data-aid="7425496"]::after {transform:rotate(225deg)}
+    & .column_wrapper > .menu_child.selected:not(.empty) {
+      box-sizing:border-box;position:absolute!important;left:auto!important;right:100%!important;
+      top:24px!important;width:174px!important;min-width:0!important;height:auto!important;
+      margin:0!important;overflow:visible!important;
+    }
+    & .column_wrapper > .menu_child.selected:not(.empty) table {
+      width:100%!important;height:auto!important;
+    }
+    &.tc-key-open .column_wrapper > .co_column > .tc-subpages {
+      grid-area:6/1/span 2;min-width:0;overflow-wrap:anywhere;
+    }
+  }
+  html body.cco_body #header #tabContentMain .co_menu_item.multi_level[aid="6338510"] {
+    & .co_submenu_container .column_wrapper > .co_column > a.item {
+      padding:9px 12px!important;border-radius:8px!important;font-size:15px!important;
+      line-height:1.35!important;white-space:normal!important;
+    }
+    & .co_submenu_container .column_wrapper > .co_column > a.item span {white-space:normal!important}
+    & .column_wrapper > .co_column > a.item:is(:hover,.hover,:focus-visible) {background:#eaf3f4!important}
+  }
+  html body.cco_body #header #tabContentMain .co_menu_item.multi_level:is([aid="7769683"],[aid="6338510"]):is(:hover,.hover,.tc-key-open) span.parent a.parent {
+    text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:6px;
+  }
+}
+
 body.cco_body #header .tc-subpages {display:none}
 html body.cco_body #header .tc-subpages a {
   display:block;padding:10px 14px 10px 26px;white-space:normal;max-width:260px;
