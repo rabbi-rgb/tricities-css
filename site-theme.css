@@ -5861,7 +5861,7 @@ html body.cco_body #footer#footer:has(.tc-footer-columns:not(.tc-footer-grid)) .
 html body.cco_body #footer#footer .tc-footer-columns + img[width="1"],
 html body.cco_body #footer#footer .tc-footer-columns + img[width="1"] + br {display:none}
 /* Four-column footer; scope to the verified native markup enhancement. */
-html body.cco_body #footer#footer:has(.tc-footer-grid) {padding:16px 0 12px!important}
+html body.cco_body #footer#footer:has(.tc-footer-grid) {padding:16px 0 18px!important}
 html body.cco_body #footer#footer .footer_inner_container:has(.tc-footer-grid) {
   box-sizing:border-box;width:min(1200px,calc(100% - 40px))!important;
   max-width:1200px;margin:0 auto!important;padding:0!important;text-align:left!important;
@@ -5885,7 +5885,7 @@ html body.cco_body #footer#footer .tc-footer-grid {
   & .tc-footer-nav a {font:400 15px/1.55 var(--tc-nav-sans)!important;display:inline-flex;align-items:center;min-height:30px}
   & .cs-f-social-icons {justify-content:flex-start!important;gap:8px!important;margin:0!important;padding:0!important;flex-wrap:wrap}
   & .cs-f-social-icons a {width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important}
-  & .cs-f-social-icons a.fa:before {font-size:1.15rem!important}
+  & .cs-f-social-icons a.fa:before {font-size:20px!important}
   & a:is(:hover,:focus-visible) {text-decoration:underline!important;text-underline-offset:4px}
 }
 html body.cco_body #footer#footer .tc-footer-bottom {
