@@ -403,13 +403,25 @@
 /* Give the homepage hero CTA priority on mobile; keep solid Donate on white headers. */
 @media (max-width:1024px) {
   html body.cco_body:has(#tc-home-v3 .hero-slide) #header:not(.on-scroll) .header-wrapper a.tc-mobile-gift {
+    position:relative!important;
+    min-height:44px!important;
+    padding:0 12px!important;
+    border:0!important;
+    border-radius:22px!important;
     background:transparent!important;
-    border:1px solid rgba(255,255,255,.9)!important;
     color:#fff!important;
     -webkit-text-fill-color:#fff!important;
   }
-  html body.cco_body:has(#tc-home-v3 .hero-slide) #header:not(.on-scroll) .header-wrapper a.tc-mobile-gift:hover {
-    background:rgba(255,255,255,.12)!important;
+  html body.cco_body:has(#tc-home-v3 .hero-slide) #header:not(.on-scroll) .header-wrapper a.tc-mobile-gift::before {
+    content:"";
+    position:absolute;
+    inset:5px 0;
+    border:1px solid rgba(255,255,255,.9);
+    border-radius:20px;
+    pointer-events:none;
+  }
+  html body.cco_body:has(#tc-home-v3 .hero-slide) #header:not(.on-scroll) .header-wrapper a.tc-mobile-gift:hover::before {
+    background:rgba(255,255,255,.12);
   }
 }
 html body.cco_body #tc-home-v3[data-tc-design] {
