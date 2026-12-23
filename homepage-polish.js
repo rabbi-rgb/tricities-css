@@ -827,3 +827,152 @@ html body.cco_body #tc-home-v3[data-tc-design] {
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install,{once:true});else install();
   window.addEventListener('load',install,{once:true});
 })();
+
+/* Programs directory and dedicated service pages. Scope by article ID AND native content marker. */
+(function () {
+  const DIRECTORY='7769683';
+  const details=new Set(['7769685','7769691','7769692','7769693','7769695','7769696','7769698','7769701','7769703','7769707','7769710','7769712','7769714']);
+  const categoryIds=['tc-community-learning','tc-jewish-home','tc-life-cycle','tc-community-care'];
+  const cardCopy={
+    '6488377':'Join us for meals, services and celebrations.',
+    '7769714':'Meet and connect with other Jewish men.',
+    '7769701':'Arrange a visit or a prayer for healing.',
+    '7769703':'A confidential, listening ear when you need it.'
+  };
+  const optionHeadings={
+    '7769691':'Find or check a pair',
+    '7769692':'Keeping kosher at home',
+    '7769693':'Jewish baby naming and customs',
+    '7769695':'Marriage preparation',
+    '7769696':'Shiva and remembrance',
+    '7769698':'Observing a yahrzeit',
+    '7769701':'Prayer for healing',
+    '7769707':'Meals and local support',
+    '7769710':'Other ways to help'
+  };
+  const css=`
+html.tc-programs-layout body.cco_body #BodyContainer #co_content_container .tc-programs-banner {
+  background-image:linear-gradient(90deg,rgba(13,36,39,.88),rgba(16,43,46,.75),rgba(20,48,50,.65)),url("https://w2.chabad.org/media/images/1372/kSEc13724276.jpg")!important;
+  background-position:center,center 42%!important;background-size:cover,cover!important;
+  min-height:clamp(145px,14vw,190px)!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:20px 16px!important;box-sizing:border-box!important;margin:0!important;border:0!important;
+}
+html.tc-programs-layout body.cco_body #BodyContainer #co_content_container .tc-programs-banner .article-header {width:100%!important;margin:0 auto!important;padding:0!important;text-align:center!important;}
+html.tc-programs-layout body.cco_body #BodyContainer #co_content_container .tc-programs-banner h1.article-header__title {font:500 clamp(44px,5vw,64px)/1.05 "Cormorant Garamond",Georgia,serif!important;color:white!important;-webkit-text-fill-color:white!important;margin:0!important;text-align:center!important;letter-spacing:-.025em!important;text-shadow:0 2px 14px rgba(0,0,0,.22)!important;}
+html.tc-programs-layout body.cco_body #co_content_container .tc-programs-directory .tc-program-events {display:flex!important;align-items:center;flex-wrap:wrap;gap:10px 16px;margin:0 0 24px!important;}
+html.tc-programs-layout body.cco_body #co_content_container .tc-programs-directory .tc-program-events a {display:inline-block;background:#466b32!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font:600 15px/1.5 Inter,Arial,sans-serif!important;text-decoration:none!important;padding:11px 20px!important;border-radius:6px;}
+html.tc-programs-layout body.cco_body #co_content_container .tc-programs-directory .tc-program-events p {font:400 15px/1.6 Inter,Arial,sans-serif!important;color:#425653!important;margin:0!important;}
+html.tc-programs-layout body.cco_body #co_content_container .tc-programs-directory .tc-program-card-grid {display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:20px!important;}
+html.tc-programs-layout body.cco_body #co_content_container .tc-programs-directory .tc-program-card-grid>a {max-width:none!important;min-width:0!important;width:100%!important;}
+html.tc-programs-layout body.cco_body #co_content_container .tc-programs-directory .tc-program-card-grid>a p {margin-bottom:0!important;}
+html.tc-programs-layout body.cco_body #co_content_container .tc-programs-directory .tc-program-card-grid>a:hover,html.tc-programs-layout body.cco_body #co_content_container .tc-programs-directory .tc-program-card-grid>a:focus-visible {border-color:#466b32!important;box-shadow:0 3px 12px rgba(30,60,49,.12)!important;}
+html.tc-programs-layout body.cco_body #co_content_container .tc-programs-directory .tc-program-text-list {display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:0 32px!important;}
+html.tc-programs-layout body.cco_body #co_content_container .tc-programs-directory .tc-program-text-list>a {display:block!important;width:100%!important;max-width:none!important;min-width:0!important;border:0!important;border-bottom:1px solid #d6dbd1!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:14px 0!important;}
+html.tc-programs-layout body.cco_body #co_content_container .tc-programs-directory .tc-program-text-list>a>div {padding:0!important;display:block!important;}
+html.tc-programs-layout body.cco_body #co_content_container .tc-programs-directory .tc-program-text-list h3 {font-size:23px!important;margin:0 0 4px!important;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px;}
+html.tc-programs-layout body.cco_body #co_content_container .tc-programs-directory .tc-program-text-list a:hover h3,html.tc-programs-layout body.cco_body #co_content_container .tc-programs-directory .tc-program-text-list a:focus-visible h3 {text-decoration-color:#466b32;}
+html.tc-programs-layout body.cco_body #co_content_container .tc-programs-directory .tc-program-text-list p {margin:0!important;}
+html.tc-programs-layout body.cco_body #co_content_container .tc-programs-directory a:focus-visible {outline:2px solid #466b32;outline-offset:3px;}
+html.tc-program-detail-layout body.cco_body #BodyContainer #co_content_container .tc-program-native-title {position:absolute!important;clip:rect(0,0,0,0)!important;clip-path:inset(50%)!important;width:1px!important;height:1px!important;min-height:0!important;max-height:1px!important;overflow:hidden!important;padding:0!important;margin:0!important;border:0!important;white-space:nowrap!important;}
+html.tc-program-detail-layout body.cco_body #co_content_container #co_body_container {padding-top:18px!important;}
+html.tc-program-detail-layout body.cco_body #co_content_container .tc-sai-program {max-width:975px!important;width:100%!important;margin-inline:auto!important;box-sizing:border-box!important;}
+html.tc-program-detail-layout body.cco_body #co_content_container .tc-sai-program .tc-sai-copy {max-width:740px!important;width:100%!important;margin:0!important;padding:32px 0 0!important;}
+html.tc-program-detail-layout body.cco_body #co_content_container .tc-sai-program .tc-sai-hero {display:flex!important;align-items:stretch!important;}
+html.tc-program-detail-layout body.cco_body #co_content_container .tc-sai-program .tc-sai-hero-title {display:flex!important;align-items:center!important;min-width:0!important;}
+html.tc-program-detail-layout body.cco_body #co_content_container .tc-sai-program .tc-sai-hero-photo {min-width:0!important;}
+html.tc-program-detail-layout body.cco_body #co_content_container .tc-sai-program .tc-sai-hero-photo img {height:100%!important;min-height:250px;max-height:295px!important;}
+html.tc-program-detail-layout body.cco_body #co_content_container .tc-sai-program .tc-sai-option {font:600 29px/1.2 "Cormorant Garamond",Georgia,serif!important;letter-spacing:-.015em!important;color:#254d52!important;-webkit-text-fill-color:#254d52!important;margin:26px 0 8px!important;}
+html.tc-program-detail-layout body.cco_body #co_content_container .tc-sai-program .tc-sai-sponsor {margin-bottom:12px!important;}
+@media(max-width:1000px){html.tc-programs-layout body.cco_body #co_content_container .tc-programs-directory .tc-program-card-grid {grid-template-columns:repeat(2,minmax(0,1fr))!important;}}
+@media(max-width:700px){
+ html.tc-programs-layout body.cco_body #BodyContainer #co_content_container .tc-programs-banner {min-height:clamp(110px,30vw,135px)!important;}
+ html.tc-programs-layout body.cco_body #BodyContainer #co_content_container .tc-programs-banner h1.article-header__title {font-size:clamp(36px,10vw,48px)!important;}
+ html.tc-programs-layout body.cco_body #co_content_container .tc-programs-directory .tc-program-text-list {grid-template-columns:minmax(0,1fr)!important;}
+ html.tc-program-detail-layout body.cco_body #co_content_container .tc-sai-program .tc-sai-hero {display:block!important;}
+ html.tc-program-detail-layout body.cco_body #co_content_container .tc-sai-program .tc-sai-hero-title,
+ html.tc-program-detail-layout body.cco_body #co_content_container .tc-sai-program .tc-sai-hero-photo {width:100%!important;}
+ html.tc-program-detail-layout body.cco_body #co_content_container .tc-sai-program .tc-sai-hero-photo img {height:220px!important;min-height:0!important;}
+ html.tc-program-detail-layout body.cco_body #co_content_container .tc-sai-program .tc-sai-copy {padding-top:25px!important;}
+}
+@media(max-width:540px){html.tc-programs-layout body.cco_body #co_content_container .tc-programs-directory .tc-program-card-grid {grid-template-columns:minmax(0,1fr)!important;}}
+`;
+  function idOf(h){return (String(h||'').match(/\/aid\/(\d+)/i)||String(h||'').match(/[?&]aid=(\d+)(?:&|$)/i)||String(h||'').match(/^(?:https?:\/\/(?:www\.)?jewishtricities\.com)?\/(\d+)(?:\/|$|[?#])/i)||[])[1];}
+  function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e;}
+  function directory(root,band) {
+    document.documentElement.classList.add('tc-programs-layout');
+    if(band)band.classList.add('tc-programs-banner');
+    const intro=root.querySelector('h2');
+    if(intro&&intro.textContent.trim()==='Jewish life, for every stage of life.')intro.textContent='Jewish life at every age and stage.';
+    const old=[...root.querySelectorAll('a[href]')].find(a=>idOf(a.getAttribute('href'))==='7425496'&&a.querySelector('h3'));
+    if(old&&intro&&!root.querySelector('.tc-program-events')){
+      const row=el('div','tc-program-events'),button=el('a','','Upcoming events');
+      button.href=old.getAttribute('href');
+      row.append(button,el('p','','See what’s coming up in the Tri-Cities area.'));
+      const p=intro.nextElementSibling;if(p&&p.tagName==='P'){p.after(row);old.remove();}
+    }
+    for(const [index,sectionId] of categoryIds.entries()){
+      const section=root.querySelector('#'+sectionId);
+      if(!section)continue;
+      const cards=[...section.querySelectorAll('a[href]')].filter(a=>a.querySelector('h3'));
+      if(!cards.length)continue;
+      const grid=cards[0].parentElement;
+      grid.classList.add(index<2?'tc-program-card-grid':'tc-program-text-list');
+      // Current editor HTML uses inline !important. Remove only layout properties replaced by scoped CSS.
+      for(const prop of ['display','flex-wrap','gap','align-items'])grid.style.removeProperty(prop);
+      for(const a of cards){
+        const id=idOf(a.getAttribute('href')),h=a.querySelector('h3'),p=a.querySelector('p');
+        for(const prop of ['max-width','min-width','width'])a.style.removeProperty(prop);
+        if(p)p.style.removeProperty('margin');
+        if(index>=2){
+          for(const prop of ['display','flex-direction','flex','border','border-radius','background','box-shadow','padding'])a.style.removeProperty(prop);
+          const inner=h.parentElement;for(const prop of ['display','padding'])inner.style.removeProperty(prop);
+          for(const prop of ['font-size','margin'])h.style.removeProperty(prop);
+        }
+        if(id==='7769707')h.textContent='Acts of Kindness';
+        if(cardCopy[id]&&p)p.textContent=cardCopy[id];
+        for(const s of a.querySelectorAll('span'))if(/^Explore (?:more|events)\s*→?$/i.test(s.textContent.trim()))s.remove();
+        if(index>=2)for(const img of a.querySelectorAll('img'))img.remove();
+      }
+    }
+  }
+  function detail(root,band,id){
+    document.documentElement.classList.add('tc-program-detail-layout');
+    if(band)band.classList.add('tc-program-native-title');
+    const copy=root.querySelector('.tc-sai-copy'),contact=root.querySelector('.tc-sai-contact');
+    if(!copy||!contact||contact.parentElement!==copy||copy.dataset.tcOptions==='1')return;
+    if(id==='7769685'){
+      const sections=[
+        ['','Moved into a new home, or ready to put up your first mezuzah? We’re happy to help.'],
+        ['Get a mezuzah','Rabbi Mottel can help you choose a kosher mezuzah and show you where and how to put it up.'],
+        ['Have yours checked','Mezuzot in a private home should be checked twice every seven years. We can arrange it for you.'],
+        ['Sponsor a mezuzah','Help another family bring this mitzvah into their home.']
+      ];
+      for(const p of copy.querySelectorAll(':scope > p.tc-sai-para'))p.remove();
+      for(const [heading,paragraph] of sections){
+        if(heading)contact.before(el('h3','tc-sai-option',heading));
+        contact.before(el('p','tc-sai-para',paragraph));
+      }
+      const sponsor=el('a','tc-sai-button tc-sai-sponsor','Sponsor a mezuzah');sponsor.href='/tools/feedback.asp';contact.before(sponsor);
+    }else if(optionHeadings[id]){
+      const paras=[...copy.querySelectorAll(':scope > p.tc-sai-para')];
+      if(paras.length>1)paras[1].before(el('h3','tc-sai-option',optionHeadings[id]));
+    }
+    copy.dataset.tcOptions='1';
+  }
+  function run(){
+    const id=idOf(location.pathname+location.search);
+    const root=id===DIRECTORY?document.querySelector('article.content .tc-programs-directory'):details.has(id)?document.querySelector('article.content .tc-sai-program.tc-program-detail'):null;
+    if(!root)return;
+    if(!document.getElementById('tc-programs-refinement-css')){const s=el('style');s.id='tc-programs-refinement-css';s.textContent=css;document.head.append(s);}
+    const band=document.querySelector('#co_content_container .master-content-wrapper.g960');
+    if(id===DIRECTORY)directory(root,band);else detail(root,band,id);
+    if(id==='7769707'){
+      const native=band?.querySelector('h1.article-header__title');
+      if(native&&native.textContent.trim()==='Chesed & Acts of Kindness')native.textContent='Acts of Kindness';
+      document.title=document.title.replace('Chesed & Acts of Kindness','Acts of Kindness');
+    }
+    for(const a of document.querySelectorAll('a[href]'))if(idOf(a.getAttribute('href'))==='7769707'&&a.textContent.trim()==='Chesed & Acts of Kindness')a.textContent='Acts of Kindness';
+  }
+  run();
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run,{once:true});
+  if(document.readyState!=='complete')window.addEventListener('load',run,{once:true});
+})();
