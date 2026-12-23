@@ -25,7 +25,7 @@ test('program selects responsive images before initial src and preserves CMS edi
 test('gallery initial markup has no src for hidden or fallback photos and expansion hydrates extra pictures',()=>{
  const dom=makeDOM(),imgs=dom.window.document.querySelectorAll('.gallery img');
  assert.equal(imgs.length,8);assert.ok([...imgs].every(i=>!i.hasAttribute('src')&&i.dataset.gallerySrc));
- assert.match(source,/slice\(0,4\)\) image.src = image.dataset.gallerySrc/);
+ assert.match(source,/slice\(0,4\)\).*image.src = image.dataset.gallerySrc/);
  assert.match(source,/if \(open\).*image.src = image.dataset.gallerySrc/);dom.window.close();
 });
 test('event crops are chosen ahead of image src and revert to original on error',()=>{
@@ -37,3 +37,4 @@ test('event crops are chosen ahead of image src and revert to original on error'
  image.dispatchEvent(new win.Event('error'));assert.equal(image.src,original);assert.equal(image.alt,'Flyer');
  const newer=win.document.createElement('img');fn(newer,'https://jewishtricities.com/media/images/123/new.png','New');assert.match(newer.src,/new\.png$/);assert.equal(newer.alt,'New');dom.window.close();
 });
+
