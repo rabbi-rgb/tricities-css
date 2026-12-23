@@ -1,6 +1,174 @@
 /* Shared navigation and footer; extracted from homepage-polish.js. */
 (function(){
 'use strict';
+  /* Mobile-only view of the native CMS links. Leave the desktop DOM and
+     platform handlers intact, including as a fallback if this view cannot open. */
+  function initMobileDrawer(header) {
+    const opener = header.querySelector('.header-wrapper > button.js-mobile-menu-open');
+    const native = header.querySelector('.site-nav-wrapper');
+    const mobile = window.matchMedia?.('(max-width: 1024px)');
+    if (!opener || !native || !mobile || !window.HTMLDialogElement?.prototype.showModal) return;
+    const drawer = document.createElement('dialog');
+    drawer.className = 'tc-mobile-drawer';
+    drawer.id = 'tc-mobile-drawer';
+    drawer.setAttribute('aria-label', 'Site menu');
+    const html = document.documentElement;
+    let focusBefore;
+    const el = (tag, cls, label) => {
+      const node = document.createElement(tag);
+      if (cls) node.className = cls;
+      if (label) node.textContent = label;
+      return node;
+    };
+    const link = (source, cls) => {
+      const label = source?.textContent.trim().replace(/\s+/g, ' ');
+      if (!label || !source.getAttribute('href') || !/^https?:$/.test(source.protocol)) return null;
+      const dest = el('a', cls, label);
+      for (const attr of ['href','target','rel','aria-current','aria-label']) {
+        if (source.hasAttribute(attr)) dest.setAttribute(attr, source.getAttribute(attr));
+      }
+      return dest;
+    };
+    const programGroups = [
+      ['Jewish Living', ['7769685','7769691','7769692','7425496']],
+      ['Lifecycle', ['7769693','7769694','7769695','7769696','7769698']],
+      ['Community & Care', ['7769712','7769714','7769710','7769707','7769701','7769703']]
+    ];
+    const knownProgramOrder = programGroups.flatMap(([, aids]) => aids).join(' ');
+    function build() {
+      const groups = [...native.querySelectorAll('#tabContentMain > td.co_menu_item')]
+        .filter(group => !group.matches('.home,.donate_link'));
+      const donate = link(native.querySelector('#tabContentMain > .donate_link a.parent'), 'tc-drawer-donate');
+      const sourceUtilities = [...native.querySelectorAll(':scope > .mobile-menu-bottom-links > a[href]')];
+      const utilities = sourceUtilities.map(a => link(a));
+      if (!groups.length || !donate || utilities.length !== 3 || utilities.some(a => !a)) return null;
+      const panel = el('div', 'tc-drawer-panel');
+      const top = el('div', 'tc-drawer-top');
+      const close = el('button', 'tc-drawer-close', '×');
+      close.type = 'button';
+      close.setAttribute('aria-label', 'Close menu');
+      close.setAttribute('autofocus', '');
+      close.addEventListener('click', () => drawer.close());
+      top.append(el('span', 'tc-drawer-title', 'Menu'), close);
+      const nav = el('nav', 'tc-drawer-scroll');
+      nav.setAttribute('aria-label', 'Primary navigation');
+      const main = el('ul', 'tc-drawer-main');
+      nav.append(main);
+      for (const [index, group] of groups.entries()) {
+        const parent = link(group.querySelector('span.parent a.parent'), 'tc-drawer-parent');
+        if (!parent) return null;
+        const item = el('li');
+        const row = el('div', 'tc-drawer-row');
+        row.append(parent);
+        item.append(row);
+        main.append(item);
+        const nativePanel = group.querySelector('.co_submenu_container');
+        const sources = [...(nativePanel?.querySelectorAll('.column_wrapper > .co_column > a.item') || [])];
+        if (!sources.length) {
+          if (group.classList.contains('multi_level')) return null;
+          continue;
+        }
+        const children = el('div', 'tc-drawer-children');
+        children.hidden = true;
+        children.id = 'tc-drawer-children-' + (index + 1);
+        const toggle = el('button', 'tc-drawer-toggle');
+        toggle.type = 'button';
+        const toggleLabel = expanded => (expanded ? 'Collapse ' : 'Expand ') + parent.textContent + ' submenu';
+        toggle.setAttribute('aria-label', toggleLabel(false));
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-controls', children.id);
+        toggle.addEventListener('click', () => {
+          const expanded = children.hidden;
+          children.hidden = !expanded;
+          toggle.setAttribute('aria-expanded', String(expanded));
+          toggle.setAttribute('aria-label', toggleLabel(expanded));
+        });
+        row.append(toggle);
+        item.append(children);
+        const rows = [];
+        for (const source of sources) {
+          const child = link(source);
+          if (!child) return null;
+          const li = el('li');
+          li.append(child);
+          const nativeNested = source.id && document.getElementById(source.id.replace('menu_item', 'menu_child'));
+          if (nativeNested && nativePanel.contains(nativeNested)) {
+            const nested = el('ul', 'tc-drawer-nested');
+            for (const original of nativeNested.querySelectorAll('a.child_item[href]:not([href=""])')) {
+              // Preserve the existing mobile rule excluding gallery-page sublinks.
+              if (original.getAttribute('href').includes('/templates/photogallery_cdo/')) continue;
+              const sublink = link(original);
+              if (!sublink) return null;
+              const subrow = el('li');
+              subrow.append(sublink);
+              nested.append(subrow);
+            }
+            if (nested.children.length) li.append(nested);
+          }
+          rows.push(li);
+        }
+        const addList = (heading, links) => {
+          const list = el('ul', 'tc-drawer-list');
+          if (heading) {
+            const title = el('div', 'tc-drawer-group', heading);
+            children.append(title);
+            list.setAttribute('aria-label', heading);
+          }
+          list.append(...links);
+          children.append(list);
+        };
+        if (group.getAttribute('aid') === '7769683' && sources.map(a => a.dataset.aid).join(' ') === knownProgramOrder) {
+          let offset = 0;
+          for (const [heading, aids] of programGroups) {
+            addList(heading, rows.slice(offset, offset + aids.length));
+            offset += aids.length;
+          }
+        } else {
+          // A later CMS reorder/addition keeps every link in native order.
+          addList(null, rows);
+        }
+      }
+      const bottom = el('div', 'tc-drawer-bottom');
+      const utilityNav = el('nav', 'tc-drawer-utilities');
+      utilityNav.setAttribute('aria-label', 'Quick links');
+      utilityNav.append(...utilities);
+      bottom.append(donate, utilityNav);
+      panel.append(top, nav, bottom);
+      return panel;
+    }
+    document.body.append(drawer);
+    drawer.addEventListener('click', e => { if (e.target === drawer) drawer.close(); });
+    drawer.addEventListener('close', () => {
+      html.classList.remove('tc-mobile-drawer-open');
+      if (mobile.matches && !document.hidden) focusBefore?.focus({preventScroll:true});
+      focusBefore = null;
+    });
+    drawer.addEventListener('keydown', e => {
+      if (e.key !== 'Tab') return;
+      const actions = [...drawer.querySelectorAll('a[href],button')].filter(n => n.getClientRects().length);
+      const first = actions[0], last = actions.at(-1);
+      if ((e.shiftKey && e.target === first) || (!e.shiftKey && e.target === last)) {
+        e.preventDefault();
+        (e.shiftKey ? last : first)?.focus();
+      }
+    });
+    mobile.addEventListener('change', e => { if (!e.matches && drawer.open) drawer.close(); });
+    window.addEventListener('pagehide', () => { if (drawer.open) drawer.close(); });
+    opener.addEventListener('click', e => {
+      if (!mobile.matches || drawer.open || document.body.classList.contains('menu-open') ||
+          getComputedStyle(drawer).getPropertyValue('--tc-drawer-ready').trim() !== '1') return;
+      const panel = build();
+      if (!panel) return;
+      drawer.replaceChildren(panel);
+      focusBefore = opener;
+      try { drawer.showModal(); } catch { focusBefore = null; return; }
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      html.classList.add('tc-mobile-drawer-open');
+      panel.querySelector('.tc-drawer-close').focus({preventScroll:true});
+    }, true);
+  }
+
   function sharedNavigation() {
     function formatContact() {
       const contact = document.querySelector('#footer .footer3 b');
@@ -117,6 +285,7 @@
     }
     if (!header || header.dataset.tcNavigation) return;
     header.dataset.tcNavigation = 'ready';
+    initMobileDrawer(header);
     const desktop = () => window.matchMedia?.('(min-width:1025px)').matches;
     for (const group of header.querySelectorAll('#tabContentMain .co_menu_item.multi_level')) {
       const parent = group.querySelector('span.parent a.parent');
