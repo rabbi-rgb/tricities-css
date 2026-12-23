@@ -97,12 +97,25 @@ test('mobile school homepage lets the title and subtitle flow inside the hero', 
 
 
 test('school navigation wraps and registration stays in the normal flow on narrow screens', () => {
-  const rule = css.slice(css.indexOf('/* The native school menu has a fixed'));
+  const start = css.indexOf('/* The native school menu has a fixed');
+  const end = css.indexOf('/* Light Up 2026 survey.', start);
+  assert.ok(start >= 0 && end > start, 'the complete school-specific block exists');
+  const rule = css.slice(start, end).trimEnd();
+  assert.match(rule, /@media screen and \(max-width: 1024px\)\s*\{/);
+  // jsdom does not evaluate media queries. Exercise all declarations inside this one,
+  // rather than stripping the outer braces from the rest of the shared stylesheet.
   const body = rule.slice(rule.indexOf('{') + 1, rule.lastIndexOf('}'));
   const dom = new JSDOM(`<!doctype html><html><head><link rel="stylesheet" href="/themes/hebrew_school/new-styles.css"><style>${body}</style></head><body><div id="chabad_head"><div class="navLogo"><div class="NavButton"><a href="/6458566">Register Here</a></div></div><div id="navigation"><div class="chabad_menu_content"><ul id="menu"><li>Home</li><li>Curriculum</li></ul></div></div></div></body></html>`);
-  assert.equal(dom.window.getComputedStyle(dom.window.document.querySelector('#menu')).flexWrap, 'wrap');
-  assert.equal(dom.window.getComputedStyle(dom.window.document.querySelector('.NavButton')).position, 'static');
-  assert.equal(dom.window.getComputedStyle(dom.window.document.querySelector('#chabad_head')).height, 'auto');
+  const { document } = dom.window;
+  const checks = [['#menu','flexWrap','wrap'],['.NavButton','position','static'],['#chabad_head','height','auto']];
+  for (const [sel, name, expected] of checks) assert.equal(dom.window.getComputedStyle(document.querySelector(sel))[name], expected);
+  for (const marker of ['tc-chai','tc-high-holidays-minisite']) {
+    document.documentElement.classList.add(marker);
+    for (const [sel, name, expected] of checks) assert.notEqual(dom.window.getComputedStyle(document.querySelector(sel))[name], expected, marker);
+    document.documentElement.classList.remove(marker);
+  }
+  document.querySelector('link').remove();
+  for (const [sel, name, expected] of checks) assert.notEqual(dom.window.getComputedStyle(document.querySelector(sel))[name], expected, 'without the Hebrew School stylesheet');
   dom.window.close();
 });
 

@@ -13,7 +13,11 @@ function refinementRules() {
   virtualConsole.on('jsdomError', error => errors.push(error.message));
   const dom = new JSDOM('<!doctype html><style></style>', { virtualConsole });
   const style = dom.window.document.querySelector('style');
-  style.textContent = css.slice(start);
+  const end = css.indexOf('WELCOME SECTION', start);
+  assert.ok(end > start, 'the later, unrelated Welcome rules are not part of the Torah test');
+  const nextBlock = css.lastIndexOf('/*', end);
+  assert.ok(nextBlock > start, 'the section boundary is a CSS comment');
+  style.textContent = css.slice(start, nextBlock);
   assert.ok(style.sheet, 'the refinement stylesheet parses');
   assert.deepEqual(errors, []);
   return { dom, rules: Array.from(style.sheet.cssRules) };
