@@ -8,7 +8,7 @@ const shared=read('deployment/chabadone-header.html').match(/site-shared-design-
 const css=['site-shell.css',shared].map(p=>'<style>'+read(p)+'</style>').join('');
 const fixture=read('tests/fixtures/programs-nav.html').replace(/ onmouse(?:over|out)="[^"]*"/g,'');
 const expected=['7769685','7769691','7769692','7425496','7769693','7769694','7769695','7769696','7769698','7769712','7769714','7769710','7769707','7769701','7769703'];
-const markup='<!doctype html><html><head><base href="https://www.jewishtricities.com/"><style>body{margin:0}#header{position:relative;width:100%;height:80px} #co_menu_container{position:relative;margin-left:auto;margin-right:164px;width:max-content} #tabContentMain td.co_menu_item{position:relative;height:56px;width:120px} .co_menu_content{position:absolute;top:100%;left:0}.co_submenu_container{position:relative}.menu_child{display:none}.menu_child.selected:not(.empty){display:block;position:absolute}.co_column a.item{display:block}.menu_child.empty{display:none!important}</style>'+css+'</head><body class="cco_body sites-article"><div id="header"><div id="co_menu_container"><table><tbody><tr id="tabContentMain">'+fixture+'</tr></tbody></table></div></div><script>'+read('site-shared-navigation.js')+'</script></body></html>';
+const markup='<!doctype html><html><head><base href="https://www.jewishtricities.com/"><style>body{margin:0}#header{position:relative;width:100%;height:80px} #co_menu_container{position:relative;margin-left:auto;margin-right:164px;width:max-content} #tabContentMain td.co_menu_item{position:relative;height:56px;width:120px} .co_menu_content{position:absolute;top:100%;left:0}.co_submenu_container{position:relative}.menu_child{display:none}.menu_child table{position:absolute}.menu_child.selected:not(.empty){display:block;position:absolute}.co_column a.item{display:block}.menu_child.empty{display:none!important}</style>'+css+'</head><body class="cco_body sites-article"><div id="header"><div id="co_menu_container"><table><tbody><tr id="tabContentMain">'+fixture+'</tr></tbody></table></div></div><script>'+read('site-shared-navigation.js')+'</script></body></html>';
 const sel='td.co_menu_item[aid="7769683"]';
 (async()=>{
  const browser=await chromium.launch(process.env.PLAYWRIGHT_EXECUTABLE_PATH?{executablePath:process.env.PLAYWRIGHT_EXECUTABLE_PATH,args:['--no-sandbox']}:{});
@@ -50,6 +50,8 @@ const sel='td.co_menu_item[aid="7769683"]';
     assert.equal(await fly.evaluate(e=>getComputedStyle(e).visibility),'visible','pointer flyout visible');
     const hoverRect=await fly.boundingBox(), eventRect=await event.boundingBox();
     assert.ok(hoverRect&&hoverRect.x>=0&&hoverRect.x+hoverRect.width<=result.panel.left+2,'pointer flyout left');
+    const nestedRect=await fly.locator('a.child_item').boundingBox();
+    assert.ok(nestedRect&&hoverRect.height>=40&&nestedRect.y>=hoverRect.y&&nestedRect.y+nestedRect.height<=hoverRect.y+hoverRect.height+1,'native table remains inside visible flyout background');
     assert.ok(hoverRect.y<eventRect.y+eventRect.height&&hoverRect.y+hoverRect.height>eventRect.y,'flyout aligns to event');
     const crossingY=Math.round(Math.max(hoverRect.y,eventRect.y)+8);
     await page.mouse.move(eventRect.x+2,crossingY);
@@ -65,6 +67,18 @@ const sel='td.co_menu_item[aid="7769683"]';
     await page.keyboard.press('Escape');
     assert.ok(await group.evaluate(e=>e.classList.contains('tc-key-closed')));
     assert.equal(await group.locator('.co_menu_content').evaluate(e=>getComputedStyle(e).display),'none');
+    // Vendor's selected Hebrew School flyout must contain all six links
+    // in flow and start beside the parent, not below it.
+    const youth=page.locator('td.co_menu_item[aid="6338510"]'),yp=youth.locator('.co_submenu_container'),yf=youth.locator('#menu_child3-1');
+    await yp.evaluate(e=>{e.style.display='block';e.style.clip='auto';e.style.opacity='1'});
+    await yf.evaluate(e=>e.classList.add('selected'));
+    const ypr=await yp.boundingBox(),yfr=await yf.boundingBox();
+    assert.ok(ypr&&yfr&&Math.abs(yfr.y-ypr.y)<=3,'Hebrew School flyout top aligned');
+    const ylinks=await yf.locator('a.child_item').all();
+    // Captured CMS preview includes Register in addition to the six public links.
+    assert.deepEqual(await yf.locator('a.child_item').evaluateAll(as=>as.map(a=>a.dataset.aid)),['7433287','6326572','6326568','6326569','6326570','6326571','6458566']);
+    for(const l of ylinks){const b=await l.boundingBox();assert.ok(b&&b.y>=yfr.y&&b.y+b.height<=yfr.y+yfr.height+1,'Hebrew School link within white panel');}
+    await yp.evaluate(e=>e.style.display='none');
     // Stale menu order must not acquire grid treatment.
     await column.evaluate(e=>{const a=e.querySelector(':scope > a.item[data-aid="7425496"]');e.append(a)});
     assert.notEqual(await column.evaluate(e=>getComputedStyle(e,'::before').content),'"Jewish Living"');

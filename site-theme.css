@@ -5866,8 +5866,10 @@ html body.cco_body #header.on-scroll {
       box-shadow:0 10px 28px rgba(12,53,66,.10)!important;
     }
     & .column_wrapper > #menu_child5-4 table {
-      width:100%!important;height:auto!important;
+      position:static!important;width:100%!important;height:auto!important;
     }
+    & .column_wrapper > #menu_child5-4 td.co_column {padding:0!important}
+
     &.tc-key-open .column_wrapper > .co_column > .tc-subpages {
       grid-area:6/1/span 2;min-width:0;overflow-wrap:anywhere;
     }
@@ -5879,6 +5881,16 @@ html body.cco_body #header.on-scroll {
     }
     & .co_submenu_container .column_wrapper > .co_column > a.item span {white-space:normal!important}
     & .column_wrapper > .co_column > a.item:is(:hover,.hover,:focus-visible) {background:#eaf3f4!important}
+    /* Hebrew School: retain the native selection and side; align the nested
+       box with its first parent row and let all six native links size it. */
+    &:not(.tc-key-open) .column_wrapper > #menu_child3-1.selected:not(.empty) {
+      top:0!important;height:auto!important;min-height:0!important;
+      max-height:calc(100vh - 150px)!important;overflow:auto!important;
+    }
+    & .column_wrapper > #menu_child3-1 table {
+      position:static!important;width:100%!important;height:auto!important;
+    }
+    & .column_wrapper > #menu_child3-1 td.co_column {padding:0!important}
   }
   html body.cco_body #header #tabContentMain .co_menu_item.multi_level:is([aid="7769683"],[aid="6338510"]):is(:hover,.hover,.tc-key-open) span.parent a.parent {
     text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:6px;
