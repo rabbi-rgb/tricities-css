@@ -25,11 +25,11 @@
     if(scope==="home")return !!home;
     if(scope==="nonhome")return !home;
     if(scope==="receipt")return !home&&receipt;
-    if(scope==="registration")return !home&&registration;
+    if(scope==="registration")return !home&& registration;
     if(scope==="archived-registration")return !home&&(receipt||(registration&&(!evt||["24229","24377","24379"].includes(evt[1])))||aid(["7609191"])||!!document.querySelector('form[id="7609191"],#id_tran7609191-1'));
     if(scope==="gallery")return !home&&(aid(["6736431"])||!!document.querySelector("#photos"));
     if(scope==="candlelighting")return !home&&urls.some(function(url){return /\/calendar\/candlelighting(?:_cdo\/|\.htm)/i.test(url);});
-    if(scope.indexOf("event:")===0)return !home&&registration&&(receipt||!evt||scope.slice(6).split(",").indexOf(evt[1])!==-1);
+    if(scope.indexOf("event:")===0)return !home&& registration&&(receipt||!evt||scope.slice(6).split(",").indexOf(evt[1])!==-1);
     if(scope.indexOf("aid:")===0)return !home&&aid(scope.slice(4).split(","));
     if(scope==="chai")return !home&&(aid(["5995797"])||/^\/chai(?:\/|$)/i.test(path)||!!document.querySelector('form[id="5995797"]'));
     if(scope==="donation")return !home&&(aid(["4970020"])||/^\/donate(?:\/|$)/i.test(path)||!!document.querySelector("#js-donate-form"));
