@@ -17,3 +17,13 @@ test('Chai and non-home runtime do not load on homepage',()=>{const urls=route('
 test('homepage runtime and preload pin match; old runtime tags removed',()=>{const pin=route('/').find(u=>u.includes('/homepage-v3.js'));assert.ok(pin&&header.includes(pin));assert.ok(!/src="[^"]*homepage-polish\.js/.test(header));assert.ok(!/src="[^"]*footer-09-/.test(footer));});
 
 test('CMS named-entity parsing cannot corrupt the registration router',()=>{assert.ok(!/&&(?:reg|not|copy|amp|lt|gt|quot)/i.test(header),'Separate logical AND from HTML named-entity prefixes');assert.ok(!header.includes('&®istration'));});
+
+test('homepage stays within eight custom external JS and CSS tags',()=>{
+ const staticUrls=[...(header+footer).replace(/<noscript>[\s\S]*?<\/noscript>/g,'').matchAll(/<(?:script|link)\b[^>]*\b(?:src|href)="([^"]+)"[^>]*>/g)].map(m=>m[1]).filter(u=>/rabbi-rgb|netlify|webmk/.test(u));
+ const urls=[...staticUrls,...route('/')];
+ assert.equal(new Set(urls).size,urls.length,'No duplicate homepage resources');
+ assert.ok(urls.length<=8,`Homepage budget exceeded: ${urls.length} custom assets`);
+});
+test('shared stylesheet must be regenerated whenever its sources change',()=>{
+ require('node:child_process').execFileSync(process.execPath,['scripts/build-shared-design.cjs','--check'],{stdio:'pipe'});
+});
