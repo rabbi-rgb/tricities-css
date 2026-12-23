@@ -426,7 +426,7 @@
 }
 /* Match the mobile Donate pill on the desktop homepage. */
 @media (min-width:1025px) {
-  html body.cco_body:has(#tc-home-v3 .hero-slide) #header #tabContentMain .donate_link span.parent a.parent {
+  html body.cco_body:has(#tc-home-v3 .hero-slide) #header#header #tabContentMain .donate_link span.parent a.parent {
     position:relative!important;
     border-radius:999px!important;
     min-height:44px!important;
