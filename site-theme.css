@@ -5819,10 +5819,10 @@ html body.cco_body #header #tabContentMain .donate_link > a.bg_extension:empty {
   background:transparent!important;border:none!important;padding:0!important;
 }
 /* Keep the platform credit, privacy link and social icons below the divider. */
-html body.cco_body #footer#footer .footer_inner_container:has(.tc-footer-columns) {
+html body.cco_body #footer#footer .footer_inner_container:has(.tc-footer-columns:not(.tc-footer-grid)) {
   max-width:1200px;margin-inline:auto!important;font-size:13px!important;color:#c2d9dc!important;
 }
-html body.cco_body #footer#footer .tc-footer-columns {
+html body.cco_body #footer#footer .tc-footer-columns:not(.tc-footer-grid) {
   display:grid;grid-template-columns:minmax(0, 1.15fr) minmax(0, 1fr);align-items:center;
   gap:clamp(24px,4vw,56px);text-align:left;margin:0 auto 16px;padding:10px 0 26px;
   border-bottom:1px solid rgba(255,255,255,.18);
@@ -5846,20 +5846,70 @@ html body.cco_body #footer#footer .tc-footer-columns {
   }
 }
 html body.cco_body #footer#footer .footer_inner_container a.privacy-link {white-space:nowrap}
-html body.cco_body #footer#footer .footer_inner_container:has(.tc-footer-columns) a.privacy-link {
+html body.cco_body #footer#footer .footer_inner_container:has(.tc-footer-columns:not(.tc-footer-grid)) a.privacy-link {
   display:inline-block;margin-inline-start:9px;padding-inline-start:10px;
   border-inline-start:1px solid rgba(255,255,255,.32);line-height:1.2;
 }
 @media(max-width:440px) {
-  html body.cco_body #footer#footer .footer_inner_container:has(.tc-footer-columns) a.privacy-link {
+  html body.cco_body #footer#footer .footer_inner_container:has(.tc-footer-columns:not(.tc-footer-grid)) a.privacy-link {
     display:block;width:fit-content;margin:5px auto 0;padding:0;border:0;
   }
 }
-html body.cco_body #footer#footer:has(.tc-footer-columns) .cs-f-social-icons {
+html body.cco_body #footer#footer:has(.tc-footer-columns:not(.tc-footer-grid)) .cs-f-social-icons {
   margin-top:18px!important;
 }
 html body.cco_body #footer#footer .tc-footer-columns + img[width="1"],
 html body.cco_body #footer#footer .tc-footer-columns + img[width="1"] + br {display:none}
+/* Four-column footer; scope to the verified native markup enhancement. */
+html body.cco_body #footer#footer:has(.tc-footer-grid) {padding:16px 0 12px!important}
+html body.cco_body #footer#footer .footer_inner_container:has(.tc-footer-grid) {
+  box-sizing:border-box;width:min(1200px,calc(100% - 40px))!important;
+  max-width:1200px;margin:0 auto!important;padding:0!important;text-align:left!important;
+}
+html body.cco_body #footer#footer .tc-footer-grid {
+  display:grid;grid-template-columns:minmax(0,1.8fr) repeat(3,minmax(0,1fr));
+  align-items:start;gap:clamp(16px,2.5vw,36px);padding:0 0 18px;
+  margin:0;border-bottom:1px solid rgba(255,255,255,.24);text-align:left!important;
+  & > * {min-width:0;text-align:left!important;margin:0!important;padding:0!important}
+  & .footer3, & .footer3 b.tc-contact-lines, & .footer3 b.tc-contact-lines > * {text-align:left!important}
+  & .footer3 b.tc-contact-lines {justify-items:start!important;gap:3px}
+  & .footer3 b.tc-contact-lines span:first-child {
+    font:600 clamp(24px,2.2vw,30px)/1.2 var(--tc-nav-serif)!important;margin:0 0 6px!important;
+  }
+  & .footer3 b.tc-contact-lines a {padding:0!important;overflow-wrap:anywhere}
+  & .tc-footer-nav {display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin:0!important}
+  & .tc-footer-heading {
+    font:600 15px/1.45 var(--tc-nav-sans)!important;color:#fff!important;
+    text-align:left!important;margin:0 0 8px!important;padding:0!important;
+  }
+  & .tc-footer-nav a {font:400 15px/1.55 var(--tc-nav-sans)!important;display:inline-flex;align-items:center;min-height:30px}
+  & .cs-f-social-icons {justify-content:flex-start!important;gap:8px!important;margin:0!important;padding:0!important;flex-wrap:wrap}
+  & .cs-f-social-icons a {width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important}
+  & .cs-f-social-icons a.fa:before {font-size:1.15rem!important}
+  & a:is(:hover,:focus-visible) {text-decoration:underline!important;text-underline-offset:4px}
+}
+html body.cco_body #footer#footer .tc-footer-bottom {
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;
+  gap:0 16px;padding:10px 0 0!important;margin:0!important;text-align:left!important;opacity:.86;
+}
+html body.cco_body #footer#footer .tc-footer-bottom,html body.cco_body #footer#footer .tc-footer-bottom * {
+  font:400 13px/1.5 var(--tc-nav-sans)!important;color:#fff!important;
+}
+html body.cco_body #footer#footer .tc-footer-bottom .privacy-link {margin:0!important;padding:0!important;border:0!important;white-space:nowrap}
+html body.cco_body #footer#footer .tc-footer-grid + img[width="1"],
+html body.cco_body #footer#footer .tc-footer-grid + img[width="1"] + br {display:none}
+@media(max-width:960px) {
+  html body.cco_body #footer#footer .tc-footer-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;
+    & .footer3, & .tc-footer-connected {grid-column:1/-1}
+    & .tc-footer-nav {gap:0}
+    & .footer3 b.tc-contact-lines a, & .tc-footer-nav a {display:inline-flex;align-items:center;min-height:44px;min-width:44px}
+  }
+  html body.cco_body #footer#footer .tc-footer-bottom a {display:inline-flex;align-items:center;min-height:44px;min-width:44px}
+}
+@media(max-width:440px) {
+  html body.cco_body #footer#footer .tc-footer-bottom {flex-direction:column;align-items:flex-start}
+}
 /* Native Hebrew School theme: keep long school names above the menu.
    The legacy 32% side margins force four lines into a fixed-height hero. */
 html:not(.tc-chai):not(.tc-high-holidays-minisite):has(link[href*="/themes/hebrew_school/"]) body #chabad_head .chabad_content_head .chabad_titles .HeaderTitle {
