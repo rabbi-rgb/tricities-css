@@ -14,7 +14,7 @@
         const item = document.createElement(email || phone ? 'a' : 'span');
         if (email) item.href = 'mailto:' + line;
         if (phone) item.href = 'tel:+16047875667';
-        item.textContent = line;
+        item.textContent = line === 'Tri-Cities, BC' ? 'Serving the Tri-Cities area' : line;
         return item;
       }));
     }
@@ -54,22 +54,65 @@
       if (next !== viewport.content) viewport.content = next;
     }
     const footer = document.querySelector('#footer .footer_inner_container');
-    if (footer && !footer.querySelector('.tc-footer-nav')) {
-      const nav = document.createElement('nav');
-      nav.className = 'tc-footer-nav';
-      nav.setAttribute('aria-label','Footer');
-      for (const [name,path] of [['About','/5827405'],['Events','/7425496'],['Contact','/tools/feedback.asp'],['Donate','/4970020']]) {
-        const link = document.createElement('a');
-        link.href = path;
-        link.textContent = name;
-        nav.append(link);
-      }
-      const contact = footer.querySelector('.footer3');
-      if (contact) {
-        const columns = document.createElement('div');
-        columns.className = 'tc-footer-columns';
+    const contact = footer?.querySelector(':scope > .footer3');
+    const social = document.querySelector('#footer .cs-f-social-icons');
+    for (const [selector,label] of [['.facebook_homepage','Facebook'],['.whatsapp_homepage','WhatsApp'],['.instagram_homepage','Instagram']]) {
+      social?.querySelector(selector)?.setAttribute('aria-label',label);
+    }
+    const privacy = footer?.querySelector(':scope > a.privacy-link');
+    const credit = footer?.querySelector(':scope > a[href="https://www.chabad.org/"]');
+    if (footer && contact && !footer.querySelector('.tc-footer-columns')) {
+      const columns = document.createElement('div');
+      columns.className = 'tc-footer-columns';
+      const createNav = (title, links) => {
+        const nav = document.createElement('nav');
+        nav.className = 'tc-footer-nav';
+        nav.setAttribute('aria-label', title);
+        const heading = document.createElement('div');
+        heading.className = 'tc-footer-heading';
+        heading.textContent = title;
+        nav.append(heading);
+        for (const [name,path] of links) {
+          const link = document.createElement('a');
+          link.href = path;
+          link.textContent = name;
+          nav.append(link);
+        }
+        return nav;
+      };
+      const explore = [['About','/5827405'],['Programs','/templates/articlecco_cdo/aid/7769683/jewish/Programs.htm'],['Contact','/tools/feedback.asp']];
+      const involved = [['Events','/7425496'],['Donate','/4970020']];
+      // Only regroup the native platform line when its known structure is present.
+      // Move the original text and anchors, never recreate or edit the mandatory credit.
+      const beforeCredit = credit?.previousSibling;
+      const afterCredit = credit?.nextSibling;
+      const knownCredit = beforeCredit?.nodeType === 3 && /^\s*Powered by\s*$/.test(beforeCredit.textContent)
+        && afterCredit?.nodeType === 3 && /^\s*©\s*1993[-–]\d{4}\s*$/.test(afterCredit.textContent)
+        && afterCredit.nextSibling === privacy;
+      const localContact = contact.querySelector('b.tc-contact-lines');
+      if (social && privacy && knownCredit && localContact) {
+        const connected = document.createElement('div');
+        connected.className = 'tc-footer-connected';
+        const heading = document.createElement('div');
+        heading.className = 'tc-footer-heading';
+        heading.textContent = 'Stay Connected';
+        connected.append(heading,social);
+        columns.classList.add('tc-footer-grid');
         contact.before(columns);
-        columns.append(contact, nav);
+        columns.append(contact,createNav('Explore',explore),createNav('Get Involved',involved),connected);
+        const bar = document.createElement('div');
+        bar.className = 'tc-footer-bottom';
+        const attribution = document.createElement('span');
+        attribution.className = 'tc-footer-credit';
+        beforeCredit.before(bar);
+        attribution.append(beforeCredit,credit,afterCredit);
+        bar.append(attribution,privacy);
+      } else {
+        // Preserve the original template's layout on unfamiliar platform variants.
+        const nav = createNav('Footer',[['About','/5827405'],['Events','/7425496'],['Contact','/tools/feedback.asp'],['Donate','/4970020']]);
+        nav.querySelector('.tc-footer-heading').remove();
+        contact.before(columns);
+        columns.append(contact,nav);
       }
     }
     if (!header || header.dataset.tcNavigation) return;

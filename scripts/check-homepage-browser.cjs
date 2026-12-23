@@ -11,6 +11,8 @@ assert.ok(shared, 'shared stylesheet pin must resolve');
 // Minimal vendor-form box model in the synthetic fixture; native platform CSS is not bundled.
 const css = ['site-shell.css',shared,'homepage-v3.css'].map(path=>'<style>'+read(path)+'</style>').join('');
 const source = read('homepage-v3.js');
+const footerMarkup=read('tests/fixtures/footer-native.html');
+const sharedNav=read('site-shared-navigation.js');
 const widths = [320,390,768,820,1024,1280];
 const nativeSource = '<div class="hp-row hp-row-first"><div class="promo_slider"></div></div><div class="hp-row"><div class="hp_subscribe"><div id="formContainer"><form action="/subscribe" method="post"><fieldset><label for="Fname">First name</label><input name="Fname" id="Fname"><label for="Lname">Last name</label><input name="Lname" id="Lname"><label for="Email">Email</label><input type="email" name="Email" id="Email"><input type="submit" id="submit" value="Subscribe"></fieldset></form></div><small id="response"></small></div></div>';
 const heroGuard=header.match(/<style id="tc-home-first-paint">([\s\S]*?)<\/style>/)?.[1];
@@ -41,6 +43,32 @@ async function layout(page,width){
  assert.ok(result.heading.height>0&&result.heading.left>=-1&&result.heading.right<=width+1,'hero heading clips '+JSON.stringify(result));
  assert.ok(result.heroHeight>100&&result.heroHeight<1300,'unexpected hero height '+JSON.stringify(result));
 }
+async function footerLayout(browser,width){
+ const context=await browser.newContext({viewport:{width,height:900}});
+ const page=await context.newPage();
+ try{
+  await page.route('**/*',r=>r.abort());
+  await page.setContent('<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0}</style>'+css+'</head><body class="cco_body home tc-home-v3-active">'+footerMarkup+'</body></html>');
+  await page.addScriptTag({content:sharedNav});
+  const data=await page.evaluate(()=>{
+   const grid=document.querySelector('.tc-footer-grid'),bar=document.querySelector('.tc-footer-bottom');
+   const rect=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,b:r.bottom,r:r.right};};
+   return {width:document.documentElement.clientWidth,scrollWidth:document.documentElement.scrollWidth,grid:rect(grid),bar:rect(bar),cols:[...grid.children].map(rect),targets:[...grid.querySelectorAll('a'),...bar.querySelectorAll('a')].map(a=>({name:a.textContent||a.getAttribute('aria-label'),...rect(a)}))};
+  });
+  assert.equal(data.width,width);
+  assert.ok(data.scrollWidth<=width+1,JSON.stringify(data));
+  assert.ok(Math.abs(data.grid.x-data.bar.x)<1 && Math.abs(data.grid.w-data.bar.w)<1,JSON.stringify(data));
+  const [contact,explore,involved,social]=data.cols;
+  if(width>960){
+   assert.ok(data.cols.every(c=>Math.abs(c.y-contact.y)<2),JSON.stringify(data));
+   assert.ok(contact.w>explore.w && contact.w>involved.w && contact.w>social.w,JSON.stringify(data));
+  }else{
+   assert.ok(explore.y>=contact.b&&Math.abs(explore.y-involved.y)<2&&social.y>=Math.max(explore.b,involved.b),JSON.stringify(data));
+   assert.ok(data.targets.every(t=>t.h>=44&&t.w>=44),JSON.stringify(data));
+  }
+  console.log('PASS responsive footer '+width+'px');
+ }finally{await context.close();}
+}
 (async()=>{
  const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_EXECUTABLE?{executablePath:process.env.CHROMIUM_EXECUTABLE}:{}),args:['--no-sandbox']});
  try {
@@ -70,6 +98,7 @@ async function layout(page,width){
     console.log('PASS hydrated homepage '+width+'px');
    }finally{await context.close();}
   }
+  for(const width of widths) await footerLayout(browser,width);
   const nojs=await fixture(browser,390,{js:false});
   try{await layout(nojs.page,390);assert.equal(await nojs.page.locator('#tc-home-v3 h1').isVisible(),true);assert.equal(await nojs.page.locator('.hp_subscribe form').isVisible(),true);assert.equal(nojs.requests.length,0);console.log('PASS JavaScript disabled: native hero and signup visible');}finally{await nojs.context.close();}
   const failed=await fixture(browser,390,{fail:true});
