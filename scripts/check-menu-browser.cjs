@@ -2,7 +2,7 @@
  * display and selection signals are simulated, not a test of vendor event code. */
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
-const {chromium}=require('playwright');
+const {chromium,webkit}=require('playwright');
 const read=p=>fs.readFileSync(p,'utf8');
 const shared=read('deployment/chabadone-header.html').match(/site-shared-design-[a-f0-9]+\.css/)[0];
 const css=['site-shell.css',shared].map(p=>'<style>'+read(p)+'</style>').join('');
@@ -11,10 +11,101 @@ const shabbatSel='td.co_menu_item[aid="6488377"]';
 const expected=['7769685','7769691','7769692','7425496','7769693','7769694','7769695','7769696','7769698','7769712','7769714','7769710','7769707','7769701','7769703'];
 const markup='<!doctype html><html><head><base href="https://www.jewishtricities.com/"><style>body{margin:0}#header{position:relative;width:100%;height:80px} #co_menu_container{position:relative;margin-left:auto;margin-right:164px;width:max-content} #tabContentMain td.co_menu_item{position:relative;height:56px;width:120px} .co_menu_content{position:absolute;top:100%;left:0}.co_submenu_container{position:relative}.menu_child{display:none}.menu_child table{position:absolute}.menu_child.selected:not(.empty){display:block;position:absolute}.co_column a.item{display:block}.menu_child.empty{display:none!important}</style>'+css+'</head><body class="cco_body sites-article"><div id="header"><div id="co_menu_container"><table><tbody><tr id="tabContentMain">'+fixture+'</tr></tbody></table></div></div><script>'+read('site-shared-navigation.js')+'</script></body></html>';
 const sel='td.co_menu_item[aid="7769683"]';
-(async()=>{
- const browser=await chromium.launch(process.env.PLAYWRIGHT_EXECUTABLE_PATH?{executablePath:process.env.PLAYWRIGHT_EXECUTABLE_PATH,args:['--no-sandbox']}:{});
+const mobileMarkup=(styles=css)=>`<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><base href="https://www.jewishtricities.com/"><style>body{margin:0} .site-nav-wrapper{display:none} .cs-mobile-menu-open{display:block;margin-inline-start:auto} main{height:2000px}</style>${styles}</head><body class="cco_body"><div id="header"><div class="header-wrapper"><button type="button" class="cs-mobile-menu-open js-mobile-menu-open">Open menu</button><div class="site-nav-wrapper"><div id="co_menu_container_wrapper"><div id="co_menu_container"><table><tbody><tr id="tabContentMain">${fixture}<td class="co_menu_item donate_link"><span class="parent"><a class="parent" href="/4970020">Donate</a></span></td></tr></tbody></table></div></div><div class="mobile-menu-bottom-links"><a href="/5827405">About</a><a href="/search">Search</a><a href="/tools/feedback.asp">Contact</a></div></div></div></div><main><button>Outside drawer</button></main><script>document.querySelector('.js-mobile-menu-open').addEventListener('click',()=>document.body.classList.add('menu-open'))</script><script>${read('site-shared-navigation.js')}</script></body></html>`;
+async function checkMobileDrawer(browser,width,height){
+ const page=await browser.newPage({viewport:{width,height},isMobile:true,hasTouch:true});
  try{
-  for(const width of [320,390,768,820,1024,1025,1280,1440]){
+  await page.route('**/*',r=>r.abort());
+  await page.setContent(mobileMarkup());
+  const opener=page.getByRole('button',{name:'Open menu'}), drawer=page.getByRole('dialog',{name:'Site menu'});
+  await opener.tap();
+  assert.ok(await drawer.isVisible(),'the real button opened the custom modal');
+  assert.ok(!await page.locator('body').evaluate(e=>e.classList.contains('menu-open')),'vendor click did not also open a second drawer');
+  const close=drawer.getByRole('button',{name:'Close menu'});
+  assert.equal(await page.evaluate(()=>document.activeElement.getAttribute('aria-label')),'Close menu');
+  const expectedLinks=await page.locator('#tabContentMain > td.co_menu_item:not(.donate_link)').evaluateAll(groups=>groups.flatMap(g=>{
+   const tuple=a=>[a.textContent.trim().replace(/\s+/g,' '),a.getAttribute('href')];
+   const out=[tuple(g.querySelector('span.parent a.parent'))];
+   for(const a of g.querySelectorAll('.column_wrapper > .co_column > a.item')){
+    out.push(tuple(a));
+    const nest=document.getElementById(a.id.replace('menu_item','menu_child'));
+    if(nest)for(const n of nest.querySelectorAll('a.child_item[href]:not([href=""])'))if(!n.getAttribute('href').includes('/templates/photogallery_cdo/'))out.push(tuple(n));
+   }
+   return out;
+  }));
+  const allLinks=drawer.locator('.tc-drawer-scroll a');
+  assert.deepEqual(await allLinks.evaluateAll(as=>as.map(a=>[a.textContent,a.getAttribute('href')])),expectedLinks,'native titles, ordering and destinations carried over');
+  for(const heading of ['Shabbat & Synagogue','Children & Youth','Programs']){
+   const toggle=drawer.getByRole('button',{name:`Expand ${heading} submenu`,exact:true});
+   assert.equal(await toggle.getAttribute('aria-expanded'),'false');
+   assert.ok(await drawer.getByRole('link',{name:heading,exact:true}).isVisible(),'parent is a separate usable link');
+   await toggle.tap();
+   const collapse=drawer.getByRole('button',{name:`Collapse ${heading} submenu`,exact:true});
+   const controls=await collapse.getAttribute('aria-controls');
+   assert.equal(await collapse.getAttribute('aria-expanded'),'true');
+   assert.ok(await drawer.locator('#'+controls).isVisible());
+   if(heading!=='Programs'){await collapse.tap();assert.ok(!await drawer.locator('#'+controls).isVisible());await toggle.tap();}
+  }
+  const programsList=drawer.locator('.tc-drawer-group');
+  assert.deepEqual(await programsList.allTextContents(),['Jewish Living','Lifecycle','Community & Care']);
+  const tea=drawer.getByRole('link',{name:'Torah and Tea',exact:true});
+  assert.equal(await tea.evaluate(a=>a.closest('ul').parentNode.firstElementChild.textContent),'Upcoming Events');
+  assert.ok((await tea.boundingBox()).x>(await drawer.getByRole('link',{name:'Upcoming Events',exact:true}).boundingBox()).x,'nested destination visibly indented');
+  const quick=drawer.locator('.tc-drawer-utilities a');
+  assert.deepEqual(await quick.evaluateAll(as=>as.map(a=>a.getAttribute('href'))),['/5827405','/search','/tools/feedback.asp']);
+  assert.equal(await drawer.getByRole('link',{name:'Donate',exact:true}).getAttribute('href'),'/4970020');
+  async function measure(){return drawer.evaluate(d=>{
+   const rect=e=>e.getBoundingClientRect().toJSON();
+   const s=d.querySelector('.tc-drawer-scroll'),t=d.querySelector('.tc-drawer-top'),b=d.querySelector('.tc-drawer-bottom');
+   const bars=[t,s,b].map(rect), hit=(e)=>{const r=rect(e);return e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))};
+   const actions=[...d.querySelectorAll('a,button')].filter(a=>a.getClientRects().length);
+   return {bars,scroll:s.scrollTop,full:s.scrollHeight-s.clientHeight,viewport:window.innerHeight,width:window.innerWidth,
+     bottom:[...b.querySelectorAll('a')].map(e=>({hit:hit(e),rect:rect(e)})),closeHit:hit(t.querySelector('button')),
+     small:actions.filter(x=>rect(x).height<44||rect(x).width<44).map(x=>x.textContent),overflow:s.scrollWidth>s.clientWidth};
+  });}
+  const start=await measure();
+  assert.ok(start.full>0);
+  for(const y of [Math.ceil(start.full/2),start.full]){
+   await drawer.locator('.tc-drawer-scroll').evaluate((e,y)=>{e.scrollTop=y},y);
+   const m=await measure();
+   assert.equal(m.scroll,y);
+   assert.deepEqual(m.bars,start.bars,'top and bottom stay put while the center actually scrolls');
+   assert.ok(m.bars[0].bottom<=m.bars[1].top && m.bars[1].bottom<=m.bars[2].top,'three non-overlapping rows');
+   assert.ok(Math.abs(m.bars[2].bottom-m.viewport)<2,'footer occupies the actual viewport bottom');
+   assert.ok(!m.overflow&&m.closeHit&&m.bottom.every(x=>x.hit),'no clipping or lost targets');
+   assert.ok(m.bottom[0].rect.bottom<=m.bottom[2].rect.top,'Donate and Search occupy separate tap areas');
+   assert.deepEqual(m.small,[],'all visible drawer controls at least 44 by 44');
+  }
+  const last=drawer.getByRole('link',{name:'Contact',exact:true});
+  await last.focus(); await page.keyboard.press('Tab');
+  assert.equal(await page.evaluate(()=>document.activeElement.getAttribute('aria-label')),'Close menu');
+  await page.keyboard.press('Shift+Tab');
+  assert.equal(await page.evaluate(()=>document.activeElement.textContent),'Contact');
+  await page.keyboard.press('Escape');
+  await drawer.waitFor({state:'hidden'});
+  await page.waitForFunction(()=>document.activeElement.matches('.js-mobile-menu-open')&&!document.documentElement.classList.contains('tc-mobile-drawer-open'));
+  await opener.tap(); await close.tap(); await drawer.waitFor({state:'hidden'});
+  await opener.tap(); await page.touchscreen.tap(10,height/2); await drawer.waitFor({state:'hidden'});
+  await opener.tap(); await page.setViewportSize({width:1280,height}); await drawer.waitFor({state:'hidden'});
+  await page.setViewportSize({width,height});
+  // Moved/added CMS links stay accessible without misleading group labels.
+  await page.locator('td[aid="7769683"] .column_wrapper > .co_column').evaluate(column=>column.append(column.querySelector(':scope > a.item')));
+  await opener.tap(); await drawer.getByRole('button',{name:'Expand Programs submenu'}).tap();
+  assert.equal(await programsList.count(),0);
+  assert.ok(await drawer.getByRole('link',{name:'Mezuzah',exact:true}).isVisible());
+  await page.setContent(mobileMarkup(''));
+  await opener.tap();
+  assert.ok(!await drawer.isVisible(),'missing CSS keeps native menu usable');
+  assert.ok(await page.locator('body').evaluate(e=>e.classList.contains('menu-open')));
+  console.log('Mobile drawer fixture passed at '+width+'×'+height);
+ }finally{await page.close()}
+}
+
+(async()=>{
+ const mobileOnlyWebKit=process.env.TC_MENU_WEBKIT==='1';
+ const browser=mobileOnlyWebKit ? await webkit.launch() : await chromium.launch(process.env.PLAYWRIGHT_EXECUTABLE_PATH?{executablePath:process.env.PLAYWRIGHT_EXECUTABLE_PATH,args:['--no-sandbox']}:{});
+ try{
+  if(!mobileOnlyWebKit)for(const width of [320,390,768,820,1024,1025,1280,1440]){
    const page=await browser.newPage({viewport:{width,height:900}});
    await page.route('**/*',route=>route.abort());
    await page.setContent(markup);
@@ -123,5 +214,6 @@ const sel='td.co_menu_item[aid="7769683"]';
    console.log('Menu fixture passed at '+width+'px');
    await page.close();
   }
+  for(const [width,height] of [[320,568],[390,844],[390,640],[768,900],[820,1180],[1024,768]])await checkMobileDrawer(browser,width,height);
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
