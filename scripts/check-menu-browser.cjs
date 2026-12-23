@@ -1,0 +1,63 @@
+/* Real Chromium CSS regression on captured, public navigation markup. Vendor menu
+ * display and selection signals are simulated, not a test of vendor event code. */
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const {chromium}=require('playwright');
+const read=p=>fs.readFileSync(p,'utf8');
+const shared=read('deployment/chabadone-header.html').match(/site-shared-design-[a-f0-9]+\.css/)[0];
+const css=['site-shell.css',shared].map(p=>'<style>'+read(p)+'</style>').join('');
+const fixture=read('tests/fixtures/programs-nav.html').replace(/ onmouse(?:over|out)="[^"]*"/g,'');
+const expected=['7769685','7769691','7769692','7425496','7769693','7769694','7769695','7769696','7769698','7769712','7769714','7769710','7769707','7769701','7769703'];
+const markup='<!doctype html><html><head><base href="https://www.jewishtricities.com/"><style>body{margin:0}#header{position:relative;width:100%;height:80px} #co_menu_container{position:relative;margin-left:auto;margin-right:164px;width:max-content} #tabContentMain td.co_menu_item{position:relative;height:56px;width:120px} .co_menu_content{position:absolute;top:100%;left:0}.co_submenu_container{position:relative}.menu_child{display:none}.menu_child.selected:not(.empty){display:block;position:absolute}.co_column a.item{display:block}.menu_child.empty{display:none!important}</style>'+css+'</head><body class="cco_body sites-article"><div id="header"><div id="co_menu_container"><table><tbody><tr id="tabContentMain">'+fixture+'</tr></tbody></table></div></div><script>'+read('site-shared-navigation.js')+'</script></body></html>';
+const sel='td.co_menu_item[aid="7769683"]';
+(async()=>{
+ const browser=await chromium.launch(process.env.PLAYWRIGHT_EXECUTABLE_PATH?{executablePath:process.env.PLAYWRIGHT_EXECUTABLE_PATH,args:['--no-sandbox']}:{});
+ try{
+  for(const width of [320,390,768,820,1024,1025,1280,1440]){
+   const page=await browser.newPage({viewport:{width,height:900}});
+   await page.route('**/*',route=>route.abort());
+   await page.setContent(markup);
+   const group=page.locator(sel), panel=group.locator('.co_submenu_container'), column=group.locator('.column_wrapper > .co_column');
+   assert.deepEqual(await column.locator(':scope > a.item').evaluateAll(as=>as.map(a=>a.dataset.aid)),expected);
+   assert.equal(await panel.evaluate(e=>getComputedStyle(e).display),'none','closed vendor display');
+   if(width<=1024){
+    assert.equal(await column.evaluate(e=>getComputedStyle(e).display)==='grid',false,'desktop grid not active on mobile');
+    assert.notEqual(await column.evaluate(e=>getComputedStyle(e,'::before').content),'"Jewish Living"');
+   }else{
+    await panel.evaluate(e=>{e.style.display='block';e.style.clip='auto';e.style.opacity='1'});
+    const result=await group.evaluate(g=>{
+      const p=g.querySelector('.co_submenu_container'),c=p.querySelector('.column_wrapper > .co_column'),w=c.parentElement;
+      const rect=e=>{const r=e.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width}};
+      return {panel:rect(p),parent:rect(g),heads:[getComputedStyle(c,'::before').content,getComputedStyle(c,'::after').content,getComputedStyle(w,'::before').content],links:[...c.querySelectorAll(':scope > a.item')].map(a=>({rect:rect(a),text:rect(a.querySelector('span')),white:getComputedStyle(a.querySelector('span')).whiteSpace})),grid:getComputedStyle(c).gridTemplateColumns};
+    });
+    assert.deepEqual(result.heads,['"Jewish Living"','"Lifecycle"','"Community & Care"']);
+    assert.ok(result.panel.left>=0 && result.panel.right<=width+1,JSON.stringify(result.panel));
+    assert.ok(Math.abs(result.panel.right-result.parent.right)<3,'right aligned '+JSON.stringify(result));
+    assert.equal(result.grid.split(' ').length,3);
+    for(const link of result.links){assert.equal(link.white,'normal');assert.ok(link.text.left>=link.rect.left-1&&link.text.right<=link.rect.right+1,'link text clipped');}
+    assert.equal(result.links[0].rect.left,result.links[3].rect.left);
+    assert.equal(result.links[4].rect.left,result.links[8].rect.left);
+    assert.equal(result.links[9].rect.left,result.links[14].rect.left);
+    const fly=group.locator('#menu_child5-4');
+    await fly.evaluate(e=>e.classList.add('selected'));
+    const fr=await fly.boundingBox();
+    assert.ok(fr&&fr.x>=0&&fr.x+fr.width<=result.panel.left+2,'left flyout fits '+JSON.stringify({fr,panel:result.panel}));
+    await fly.evaluate(e=>e.classList.remove('selected'));
+    await panel.evaluate(e=>e.style.display='none');
+    const parent=group.locator('span.parent a.parent');
+    await parent.focus();await parent.press('ArrowDown');
+    assert.equal(await panel.evaluate(e=>getComputedStyle(e).display),'block');
+    assert.equal(await page.evaluate(()=>document.activeElement.dataset.aid),expected[0]);
+    assert.ok(await group.locator('.tc-subpages').isVisible());
+    await page.keyboard.press('Escape');
+    assert.ok(await group.evaluate(e=>e.classList.contains('tc-key-closed')));
+    assert.equal(await group.locator('.co_menu_content').evaluate(e=>getComputedStyle(e).display),'none');
+    // Stale menu order must not acquire grid treatment.
+    await column.evaluate(e=>{const a=e.querySelector(':scope > a.item[data-aid="7425496"]');e.append(a)});
+    assert.notEqual(await column.evaluate(e=>getComputedStyle(e,'::before').content),'"Jewish Living"');
+   }
+   console.log('Menu fixture passed at '+width+'px');
+   await page.close();
+  }
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});
