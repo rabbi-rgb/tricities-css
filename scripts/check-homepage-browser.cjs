@@ -8,14 +8,14 @@ const markup = read('deployment/chabadone-homepage-native.html');
 const header = read('deployment/chabadone-header.html');
 const shared = header.match(/site-shared-design-[a-f0-9]+\.css/)?.[0];
 assert.ok(shared, 'shared stylesheet pin must resolve');
-const css = ['site-shell.css',shared,'homepage-v3.css'].map(read).join('\n');
+const css = ['site-shell.css',shared,'homepage-v3.css'].map(path=>'<style>'+read(path)+'</style>').join('');
 const source = read('homepage-v3.js');
 const widths = [320,390,768,820,1024,1280];
-const nativeSource = '<div class="hp-row hp-row-first"><div class="promo_slider"></div></div><div class="hp-row"><div class="hp_subscribe"><div id="formContainer"><form action="/subscribe" method="post"><label for="Fname">First name</label><input name="Fname" id="Fname"><label for="Lname">Last name</label><input name="Lname" id="Lname"><label for="Email">Email</label><input type="email" name="Email" id="Email"><input type="submit" value="Subscribe"></form></div><small id="response"></small></div></div>';
+const nativeSource = '<div class="hp-row hp-row-first"><div class="promo_slider"></div></div><div class="hp-row"><div class="hp_subscribe"><div id="formContainer"><form action="/subscribe" method="post"><fieldset><label for="Fname">First name</label><input name="Fname" id="Fname"><label for="Lname">Last name</label><input name="Lname" id="Lname"><label for="Email">Email</label><input type="email" name="Email" id="Email"><input type="submit" id="submit" value="Subscribe"></fieldset></form></div><small id="response"></small></div></div>';
 const heroGuard=header.match(/<style id="tc-home-first-paint">([\s\S]*?)<\/style>/)?.[1];
 const guard=header.match(/<script id="tc-home-first-paint-runtime">([\s\S]*?)<\/script>/)?.[1];
 assert.ok(heroGuard && guard,'legacy first paint guard required');
-const html=(script)=>'<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;}'+css+'\n'+heroGuard+'</style><script>'+guard+'</script></head><body class="cco_body home"><div id="BodyContainer"><div class="body_wrapper"><div class="hp-table">'+markup+nativeSource+'</div></div></div>'+ (script?'<script>window.originalRoot=document.querySelector("#tc-home-v3");window.originalForm=document.querySelector("form");window.originalForm.querySelector("input").value="Fixture";</script><script src="/homepage-v3.js" defer></script>':'')+'</body></html>';
+const html=(script)=>'<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;}</style>'+css+'<style>'+heroGuard+'</style><script>'+guard+'</script></head><body class="cco_body home"><div id="BodyContainer"><div class="body_wrapper"><div class="hp-table"><div class="hp-row"><div class="hp_content_wrapper"><div class="widget_content">'+markup+'</div></div></div>'+nativeSource+'</div></div></div>'+ (script?'<script>window.originalRoot=document.querySelector("#tc-home-v3");window.originalForm=document.querySelector("form");window.originalForm.querySelector("input").value="Fixture";</script><script src="/homepage-v3.js" defer></script>':'')+'</body></html>';
 async function fixture(browser,width,{js=true,fail=false}={}){
  const context=await browser.newContext({viewport:{width,height:900},javaScriptEnabled:js,reducedMotion:'reduce'});
  const page=await context.newPage(), errors=[], requests=[];
@@ -53,6 +53,7 @@ async function layout(page,width){
     assert.equal(await page.evaluate(()=>window.originalRoot===document.querySelector('#tc-home-v3')&&window.originalForm===document.querySelector('#tc-home-v3 form')&&window.originalForm.querySelector('input').value==='Fixture'),true,'root or native form replaced');
     assert.equal(requests.length,1,'calendar request budget');
     const range=new URL(requests[0]).searchParams;
+    assert.ok(range.has('startDate')&&range.has('endDate'),'calendar range parameters missing');
     const [start,end]=['startDate','endDate'].map(key=>new Date(range.get(key)));
     assert.ok(!isNaN(start)&&!isNaN(end),'calendar range parameters missing');
     assert.ok((end-start)/86400000>=89&&(end-start)/86400000<=93,'homepage calendar must cover three months');
