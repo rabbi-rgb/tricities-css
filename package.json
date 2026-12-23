@@ -5,7 +5,7 @@
     "test": "node --test tests/*.test.cjs",
     "check:markup": "node tests/check-chai-markup.cjs",
     "test:release": "node --test tests/chabadone-performance.test.cjs tests/calendar-range.test.cjs tests/homepage-native.test.cjs tests/homepage-v3-images.test.cjs tests/shared-css-cleanup.test.cjs tests/polish-bundle.test.cjs tests/chai.test.cjs",
-    "test:browser": "node scripts/check-homepage-browser.cjs"
+    "test:browser": "node scripts/check-homepage-browser.cjs && node scripts/check-menu-browser.cjs"
   },
   "devDependencies": {
     "jsdom": "26.1.0",
