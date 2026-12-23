@@ -1,0 +1,716 @@
+/* Original inline block: tc-lightup-repair-style */
+
+/*<![CDATA[*/
+/* Both Light Up events only. Consolidated layout; remove with fixed-events.js to roll back. */
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage{box-sizing:border-box!important;width:calc(100% - 40px)!important;max-width:920px!important;margin:28px auto 48px!important;padding:36px!important;border:0!important;border-radius:18px!important;background:#fff!important;box-shadow:none!important}
+html.tc-lightup-2026 body.cco_body #RegisterBody{width:100%!important;max-width:680px!important;margin:0 auto!important;padding:0!important;font:400 16px/1.5 system-ui,-apple-system,Arial,sans-serif!important;color:#25292d!important}
+html.tc-lightup-2026 body.cco_body #SecondaryFormItems{display:block!important;border:0!important;margin:0!important;padding:0!important}
+html.tc-lightup-2026 body.cco_body #RegisterBody :is(#Performances,#ReserversInformation,#Summary,#tc-lightup-donation){border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;padding:0!important;margin:0!important;order:initial!important}
+html.tc-lightup-2026 body.cco_body #RegisterBody :is(#ReserversInformation,#Summary,#tc-lightup-donation){margin-top:32px!important}
+html.tc-lightup-2026 body.cco_body #RegisterBody :is(#ReserversInformation,#Summary) > .large_top_padding{padding:0!important}
+html.tc-lightup-2026 body.cco_body #RegisterBody .separator{border:0!important}
+html.tc-lightup-2026 body.cco_body #RegisterBody :is(.title.large,h2){font:700 24px/1.3 system-ui,-apple-system,Arial,sans-serif!important;color:#193452!important;letter-spacing:normal!important;text-transform:none!important}
+html.tc-lightup-2026 body.cco_body #RegisterBody :is(.regular,p){font-family:system-ui,-apple-system,Arial,sans-serif!important;font-size:16px!important;line-height:1.5!important}
+html.tc-lightup-2026 body.cco_body #RegisterBody .tc-lightup-step-number{width:30px!important;height:30px!important;flex:0 0 30px!important;font-size:17px!important;box-shadow:none!important}
+html.tc-lightup-2026 body.cco_body #RegisterBody .tc-lightup-step-heading{gap:10px!important;align-items:center!important;flex-wrap:wrap!important}
+html.tc-lightup-2026 body.cco_body #RegisterBody .tc-lightup-step-optional{font-size:14px!important;font-weight:400!important}
+html.tc-lightup-2026 body.cco_body #ReserversInformation .tc-lightup-field-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:18px 16px!important;padding:0!important;margin:16px 0 0!important}
+html.tc-lightup-2026 body.cco_body #ReserversInformation .tc-lightup-field-grid::before,html.tc-lightup-2026 body.cco_body #ReserversInformation .tc-lightup-field-grid::after{display:none!important}
+html.tc-lightup-2026 body.cco_body #ReserversInformation .tc-lightup-field-grid > *{grid-column:1/-1!important;min-width:0!important;margin:0!important;padding:0!important;float:none!important;clear:none!important}
+html.tc-lightup-2026 body.cco_body #ReserversInformation .tc-lightup-field-grid > .tc-lightup-half{grid-column:auto!important}
+html.tc-lightup-2026 body.cco_body #ReserversInformation .tc-lightup-field{display:block!important;width:auto!important;border:0!important}
+html.tc-lightup-2026 body.cco_body #ReserversInformation .tc-lightup-field > :is(.label,.float_left){display:block!important;float:none!important;clear:none!important;width:100%!important;max-width:100%!important;margin:0!important;padding:0!important;text-align:left!important;box-sizing:border-box!important}
+html.tc-lightup-2026 body.cco_body #ReserversInformation .tc-lightup-field > .label{margin-bottom:6px!important;font:600 15px/1.4 system-ui,-apple-system,Arial,sans-serif!important;color:#25292d!important}
+html.tc-lightup-2026 body.cco_body #ReserversInformation .tc-lightup-field :is(input,select){display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;height:50px!important;min-height:50px!important;margin:0!important;padding:10px 12px!important;border:1px solid #b8c2c8!important;border-radius:8px!important;box-shadow:none!important;font:400 16px/1.3 system-ui,-apple-system,Arial,sans-serif!important;box-sizing:border-box!important;text-align:left!important}
+html.tc-lightup-2026 body.cco_body #ReserversInformation .tc-lightup-field :is(.g240,.no_margin){width:100%!important;margin:0!important}
+html.tc-lightup-2026 body.cco_body #ReserversInformation .tc-lightup-field-grid > .regular{display:none!important}
+html.tc-lightup-2026 body.cco_body #ReserversInformation .tc-lightup-field-grid > .tc-lightup-hidden-title{display:none!important}
+html.tc-lightup-2026 body.cco_body #tc-lightup-details-copy{margin:8px 0 0!important;font-size:15px!important;color:#536169!important}
+html.tc-lightup-2026 body.cco_body #tc-lightup-address-intro{border:0!important;padding:8px 0 0!important;font-size:14px!important;color:#536169!important}
+html.tc-lightup-2026 body.cco_body #Performances .performance{border:0!important;border-radius:0!important;padding:16px 0 0!important;background:transparent!important;box-shadow:none!important}
+html.tc-lightup-2026 body.cco_body #Performances .toggle_options{display:grid!important;grid-template-columns:minmax(0,1fr) 140px!important;gap:14px 16px!important;width:100%!important;margin:0!important;padding:0!important;box-sizing:border-box!important}
+html.tc-lightup-2026 body.cco_body #Performances .toggle_options::before,html.tc-lightup-2026 body.cco_body #Performances .toggle_options::after{display:none!important}
+html.tc-lightup-2026 body.cco_body #Performances .toggle_options > .inline_block{display:block!important;width:auto!important;float:none!important;margin:0!important;padding:0!important;min-width:0!important;text-align:left!important}
+html.tc-lightup-2026 body.cco_body #Performances .toggle_options > .inline_block:nth-child(3){grid-column:1/-1!important}
+html.tc-lightup-2026 body.cco_body #Performances .toggle_options > .inline_block:nth-child(4){display:none!important}
+html.tc-lightup-2026 body.cco_body #Performances .toggle_options > .inline_block > div:first-child:not(.co_global_button){font:600 15px/1.4 system-ui,sans-serif!important;text-transform:none!important;letter-spacing:normal!important;margin-bottom:6px!important;color:#25292d!important}
+html.tc-lightup-2026 body.cco_body #Performances .toggle_options select{width:100%!important;max-width:100%!important;min-height:50px!important;margin:0!important;border:1px solid #b8c2c8!important;border-radius:8px!important;font-size:16px!important;box-sizing:border-box!important}
+html.tc-lightup-2026 body.cco_body #Performances .toggle_options > .regular.float_right{grid-column:1/-1;float:none!important;margin:0!important}
+html.tc-lightup-2026 body.cco_body #RegisterBody :is(#SubmitButton,.add_attendee){min-height:50px!important;margin:0!important;padding:12px 20px!important;background:#006973!important;color:#fff!important;border:0!important;border-radius:8px!important;box-shadow:none!important;font:600 16px/1.4 system-ui,sans-serif!important;letter-spacing:normal!important;text-transform:none!important}
+html.tc-lightup-2026 body.cco_body #RegisterBody :is(#SubmitButton,.add_attendee):disabled{background:#e1e7e9!important;color:#52616a!important;opacity:1!important}
+html.tc-lightup-2026 body.cco_body #RegisterBody :is(input,select,textarea,button):focus-visible{outline:2px solid #006973!important;outline-offset:3px!important}
+html.tc-lightup-2026 body.cco_body #RegisterBody #Buttons{margin:20px 0 0!important;padding:0!important;order:initial!important}
+html.tc-lightup-2026 body.cco_body #RegisterBody #SubmitButton{width:100%!important}
+html.tc-lightup-2026 body.cco_body #ReserversInformation :is(.optin_checkbox,.optin_label){font-size:14px!important;line-height:1.5!important;text-align:left!important}
+html.tc-lightup-2026 body.cco_body #tc-lightup-donation .tc-lightup-donation__intro{margin:8px 0 16px!important;color:#536169!important;font-size:15px!important}
+html.tc-lightup-2026 body.cco_body #tc-lightup-donation .tc-lightup-donation-toggle{min-height:52px!important;border:1px solid #d3dce0!important;border-radius:9px!important;background:#f7faf9!important;box-shadow:none!important;padding:12px!important;font:600 16px/1.4 system-ui,sans-serif!important}
+html.tc-lightup-2026 body.cco_body #tc-lightup-donation-options[hidden],html.tc-lightup-2026 body.cco_body #tc-lightup-custom-donation[hidden]{display:none!important}
+html.tc-lightup-2026 body.cco_body #tc-lightup-donation-options:not([hidden]){padding:0!important;border:0!important}
+html.tc-lightup-2026 body.cco_body #Summary.tc-lightup-summary-empty{display:none!important}
+html.tc-lightup-2026 body.cco_body #Summary.tc-lightup-free-summary #Totals{display:none!important}
+html.tc-lightup-2026 body.cco_body #tc-lightup-guest-review{padding:14px!important;border-radius:9px!important;background:#eef6f5!important;color:#193452!important;font:600 16px/1.5 system-ui,sans-serif!important;margin-bottom:12px!important}
+html.tc-lightup-2026 body.cco_body #Summary .title.large{margin:0 0 12px!important}
+html.tc-lightup-2026 body.cco_body #Summary > .large_top_padding > .clearfix.separator{display:none!important}
+@media(max-width:600px){
+html.tc-lightup-2026 body.cco_body #tc-lightup-hero .tc-lightup-art{display:none!important}
+html.tc-lightup-2026 body.cco_body #tc-lightup-hero{width:calc(100% - 24px)!important;margin:20px auto!important;box-shadow:none!important;border-radius:16px!important}
+html.tc-lightup-2026 body.cco_body #tc-lightup-hero .tc-lightup-hero__inner{padding:24px 20px!important;display:block!important}
+html.tc-lightup-2026 body.cco_body #tc-lightup-hero .tc-lightup-highlights li{border:0!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage{width:calc(100% - 24px)!important;margin:20px auto 32px!important;padding:24px 18px!important;border-radius:14px!important}
+html.tc-lightup-2026 body.cco_body #ReserversInformation .tc-lightup-field-grid{grid-template-columns:minmax(0,1fr)!important;gap:16px!important}
+html.tc-lightup-2026 body.cco_body #ReserversInformation .tc-lightup-field-grid > .tc-lightup-half{grid-column:1/-1!important}
+html.tc-lightup-2026 body.cco_body #Performances .toggle_options{grid-template-columns:minmax(0,1fr)!important}
+html.tc-lightup-2026 body.cco_body #Performances .toggle_options > .inline_block:nth-child(3){grid-column:1!important}
+html.tc-lightup-2026 body.cco_body #Performances .add_attendee{width:100%!important}
+html.tc-lightup-2026 body.cco_body #RegisterBody :is(.title.large,h2){font-size:22px!important}
+html.tc-lightup-2026 body.cco_body #tc-lightup-donation .tc-lightup-donation__choices{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+html.tc-lightup-2026 body.cco_body #ReserversInformation div:has(> .optin_checkbox){display:flex!important;align-items:flex-start!important;gap:10px!important;margin-top:8px!important;width:100%!important}
+html.tc-lightup-2026 body.cco_body #ReserversInformation .optin_checkbox{float:none!important;width:20px!important;flex:0 0 20px!important;margin:2px 0 0!important;padding:0!important}
+html.tc-lightup-2026 body.cco_body #ReserversInformation #ReserversOptIn{width:20px!important;height:20px!important;min-height:20px!important;margin:0!important;appearance:auto!important;accent-color:#006973}
+html.tc-lightup-2026 body.cco_body #ReserversInformation .optin_message_text{float:none!important;width:auto!important;flex:1!important;margin:0!important;padding:0!important}
+html.tc-lightup-2026 body.cco_body #ReserversInformation .optin_message_text label{margin:0!important;font:400 14px/1.5 system-ui,sans-serif!important;text-align:left!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage #RegisterBody #Buttons #SubmitButton{width:100%!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage #RegisterBody #Performances .additionals_toggle{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage #RegisterBody .tc-lightup-form-intro{border:0!important;padding-bottom:8px!important;margin-bottom:16px!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage #RegisterBody #Performances .co_global_button{display:block!important;text-align:left!important;margin:0!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage #RegisterBody{padding:0!important;width:100%!important;max-width:680px!important;box-sizing:border-box!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage #RegisterBody #SecondaryFormItems{padding:0!important;width:100%!important;margin:0!important;box-sizing:border-box!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage #RegisterBody #Performances .performance{border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage #RegisterBody #Buttons #SubmitButton_wrapper{display:block!important;width:100%!important;margin:0!important;padding:0!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage #RegisterBody #Buttons > .align_center{padding:0!important;margin:0!important}
+html.tc-lightup-2026 body.cco_body #tc-lightup-hero{box-shadow:none!important}
+html.tc-lightup-2026 body.cco_body #tc-lightup-hero .tc-lightup-highlights li{border:0!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage:has(#Performances) #RegisterBody{padding:0!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage #RegisterBody #tc-lightup-donation-title{display:grid!important;grid-template-columns:30px minmax(0,1fr)!important;column-gap:10px!important;row-gap:2px!important;align-items:start!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage #RegisterBody #tc-lightup-donation-title > .tc-lightup-step-number{grid-column:1!important;grid-row:1/3!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage #RegisterBody #tc-lightup-donation-title > span:nth-child(2){grid-column:2!important;grid-row:1!important;text-align:left!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage #RegisterBody #tc-lightup-donation-title > .tc-lightup-step-optional{grid-column:2!important;grid-row:2!important;text-align:left!important;font-size:13px!important}
+
+/*]]>*/
+
+
+/* Original inline block: tc-lightup-survey-style */
+
+html.tc-lightup-2026 #RegisterSinglePage #RegisterBody #AdditionalInformation.tc-lightup-survey {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  margin: 0 0 16px !important;
+  padding: 32px !important;
+  border: 1px solid #dce0df !important;
+  border-radius: 8px !important;
+  background: #fff !important;
+  box-shadow: none !important;
+}
+html.tc-lightup-2026 #RegisterSinglePage #AdditionalInformation.tc-lightup-survey .form-line > :is(.form-label-left,.form-label-top) {
+  color: #19344d !important;
+  margin: 0 0 14px !important;
+  font: 400 26px/1.2 Georgia, serif !important;
+}
+html.tc-lightup-2026 #RegisterSinglePage #AdditionalInformation.tc-lightup-survey .form-line > :is(.form-label-left,.form-label-top)::after {
+  content: 'Optional';
+  display: inline-block;
+  margin-inline-start: 10px;
+  color: #64727b;
+  font: 400 13px/1.5 Inter, Arial, sans-serif;
+  vertical-align: middle;
+}
+html.tc-lightup-2026 #RegisterSinglePage #AdditionalInformation.tc-lightup-survey .form-single-column {
+  display: grid !important;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 8px 10px;
+}
+html.tc-lightup-2026 #RegisterSinglePage #AdditionalInformation.tc-lightup-survey .form-single-column > .clearfix {
+  display: none !important;
+}
+html.tc-lightup-2026 #RegisterSinglePage #AdditionalInformation.tc-lightup-survey .form-radio-item {
+  box-sizing: border-box !important;
+  width: auto !important;
+  max-width: 100% !important;
+  min-height: 44px;
+  margin: 0 !important;
+  border-color: #dce0df !important;
+  border-radius: 6px !important;
+  box-shadow: none !important;
+}
+html.tc-lightup-2026 #RegisterSinglePage #AdditionalInformation.tc-lightup-survey .form-radio-item label {
+  flex: 1;
+  cursor: pointer;
+}
+@media(max-width: 600px) {
+  html.tc-lightup-2026 #RegisterSinglePage #RegisterBody #AdditionalInformation.tc-lightup-survey { padding: 24px 18px !important; margin-bottom: 14px !important; }
+  html.tc-lightup-2026 #RegisterSinglePage #AdditionalInformation.tc-lightup-survey .form-single-column { grid-template-columns: minmax(0,1fr); }
+}
+
+
+/* Original inline block: tc-lightup-visual-polish */
+
+/*<![CDATA[*/
+/* Visual polish only, both Light Up events; no field or payment behavior changes. */
+html.tc-lightup-2026 body.cco_body #tc-lightup-hero,html.tc-lightup-2026 body.cco_body #RegisterSinglePage{width:calc(100% - 40px)!important;max-width:1000px!important;margin-left:auto!important;margin-right:auto!important;border-radius:18px!important;box-sizing:border-box!important;box-shadow:none!important}
+html.tc-lightup-2026 body.cco_body #tc-lightup-hero{margin-top:24px!important;margin-bottom:28px!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage{margin-top:0!important;padding:40px!important;background:#fffefa!important;border:1px solid #e7e6df!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage #RegisterBody{max-width:720px!important;color:#193452!important}
+html.tc-lightup-2026 body.cco_body #tc-lightup-hero .tc-lightup-facts{gap:10px!important;margin-top:24px!important}
+html.tc-lightup-2026 body.cco_body #tc-lightup-hero .tc-lightup-facts li{font:600 15px/1.4 system-ui,sans-serif!important;padding:9px 13px!important;border-color:rgba(255,217,114,.3)!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage #RegisterBody :is(.title.large,h2){color:#193452!important;font-family:system-ui,-apple-system,Arial,sans-serif!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage #RegisterBody :is(#ReserversInformation,#tc-lightup-donation,#Payment,#Summary){margin-top:32px!important}
+html.tc-lightup-2026 body.cco_body #tc-lightup-hero .tc-lightup-cta,html.tc-lightup-2026 body.cco_body #RegisterSinglePage #RegisterBody #Buttons #SubmitButton{background:#ffcd58!important;color:#193452!important;border:1px solid #efbd45!important;border-radius:10px!important;min-height:52px!important;padding:14px 24px!important;font:700 16px/1.4 system-ui,-apple-system,Arial,sans-serif!important;text-transform:none!important;letter-spacing:0!important;box-shadow:none!important;text-align:center!important;box-sizing:border-box!important}
+html.tc-lightup-2026 body.cco_body #tc-lightup-hero .tc-lightup-cta:hover,html.tc-lightup-2026 body.cco_body #RegisterSinglePage #RegisterBody #Buttons #SubmitButton:enabled:hover{background:#ffda7b!important;border-color:#d8a630!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage #RegisterBody #Buttons #SubmitButton:disabled,html.tc-lightup-2026 body.cco_body #RegisterSinglePage #RegisterBody #Buttons #SubmitButton_wrapper.disabled #SubmitButton{background:#e7e8e5!important;color:#626e73!important;border-color:#d8dcd9!important;cursor:not-allowed!important}
+html.tc-lightup-2026 body.cco_body #tc-lightup-hero .tc-lightup-cta:focus-visible,html.tc-lightup-2026 body.cco_body #RegisterSinglePage #RegisterBody #Buttons #SubmitButton:focus-visible{outline:3px solid #006973!important;outline-offset:4px!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage #RegisterBody #Payment{border:0!important;background:transparent!important;padding:0!important;box-shadow:none!important;border-radius:0!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage #RegisterBody #Payment > .large_top_padding{padding:0!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage #RegisterBody #Payment .small_vertical_padding{display:block!important;float:none!important;width:100%!important;padding:0!important;margin:18px 0 0!important;box-sizing:border-box!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage #RegisterBody #Payment .small_vertical_padding > :is(.label,.float_left){display:block!important;float:none!important;width:100%!important;min-width:0!important;max-width:100%!important;margin:0!important;padding:0!important;text-align:left!important;box-sizing:border-box!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage #RegisterBody #Payment .small_vertical_padding > .label{margin-bottom:6px!important;font:600 15px/1.4 system-ui,sans-serif!important;color:#25292d!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage #RegisterBody #Payment .float_left > .inline_block[data-count]{display:block!important;width:100%!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage #RegisterBody #Payment :is(input,select,textarea){width:100%!important;max-width:100%!important;min-width:0!important;min-height:50px!important;height:50px!important;margin:0!important;padding:11px 13px!important;border:1px solid #b8c2c8!important;border-radius:8px!important;background:#fff!important;color:#25292d!important;font:400 16px/1.4 system-ui,-apple-system,Arial,sans-serif!important;box-shadow:none!important;box-sizing:border-box!important;text-indent:0!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage #RegisterBody #Payment select{padding-right:38px!important;white-space:normal!important;text-overflow:clip!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage #RegisterBody #Payment textarea{height:100px!important;resize:vertical!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage #RegisterBody #Payment .small_vertical_padding:has(#PaymentCardExpirationMonth){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:0 12px!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage #RegisterBody #Payment .small_vertical_padding:has(#PaymentCardExpirationMonth) > .label{grid-column:1/-1!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage #RegisterBody #Payment .selected_value{font:400 15px/1.4 system-ui,sans-serif!important;white-space:normal!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage #RegisterBody #Buttons #ValidationNotice{background:transparent!important;border:0!important;border-left:3px solid #a2342f!important;border-radius:0!important;color:#8e2c27!important;padding:8px 12px!important;margin:0 0 16px!important;font:400 14px/1.5 system-ui,sans-serif!important;box-shadow:none!important;text-align:left!important;width:100%!important;box-sizing:border-box!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage #RegisterBody #Buttons #ValidationNotice::before{content:none!important}
+@media(min-width:760px){
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage #ReserversInformation .tc-lightup-field-grid{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage #ReserversInformation .tc-lightup-half{grid-column:span 3!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage #ReserversInformation .tc-lightup-field:has(:is(#ReserversBillingCity,#ReserversBillingState,#ReserversBillingPostCode)){grid-column:span 2!important}
+}
+@media(max-width:600px){
+html.tc-lightup-2026 body.cco_body #content{margin-top:52px!important;padding-top:0!important}
+html.tc-lightup-2026 body.cco_body #BodyContainer .master-content-wrapper{margin:0!important;padding:0!important;min-height:0!important}
+html.tc-lightup-2026 body.cco_body #co_content_container > .clearfix > .bh{height:0!important;line-height:0!important;margin:0!important;padding:0!important;position:relative;z-index:1}
+html.tc-lightup-2026 body.cco_body #tc-lightup-hero,html.tc-lightup-2026 body.cco_body #RegisterSinglePage{width:calc(100% - 24px)!important;border-radius:16px!important}
+html.tc-lightup-2026 body.cco_body #tc-lightup-hero{margin-top:12px!important;margin-bottom:20px!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage{padding:24px 18px!important}
+html.tc-lightup-2026 body.cco_body #tc-lightup-hero .tc-lightup-highlights{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important;margin-top:20px!important}
+html.tc-lightup-2026 body.cco_body #tc-lightup-hero .tc-lightup-highlights li{padding:0!important;margin:0!important;font-size:14px!important;line-height:1.45!important}
+html.tc-lightup-2026 body.cco_body #tc-lightup-hero .tc-lightup-facts li{padding:9px 12px!important}
+}
+@media(max-width:600px){html.tc-lightup-2026 body.cco_body #content{margin-top:0!important}}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage #RegisterBody #Buttons #SubmitButton span{color:inherit!important;font:inherit!important;background:transparent!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage #RegisterBody .reservations > .medium_top_margin,html.tc-lightup-2026 body.cco_body #RegisterSinglePage #RegisterBody .reservation > .medium_vertical_padding{display:grid!important;grid-template-columns:24px minmax(0,1fr) minmax(0,1fr) 64px 28px!important;gap:12px!important;align-items:center!important;padding:12px 0!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage #RegisterBody .reservation > .medium_vertical_padding > div,html.tc-lightup-2026 body.cco_body #RegisterSinglePage #RegisterBody .reservations > .medium_top_margin > div{float:none!important;width:auto!important;min-width:0!important;margin:0!important;padding:0!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage #RegisterBody .reservation [id$='_index']{grid-column:1!important;grid-row:1!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage #RegisterBody .reservation div:has(>input[name^='firstname']){grid-column:2!important;grid-row:1!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage #RegisterBody .reservation div:has(>input[name^='lastname']){grid-column:3!important;grid-row:1!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage #RegisterBody .reservation .g100{grid-column:4!important;grid-row:1!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage #RegisterBody .reservation .float_right{grid-column:5!important;grid-row:1!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage #RegisterBody .reservation input{display:block!important;width:100%!important;min-width:0!important;height:50px!important;border:1px solid #b8c2c8!important;border-radius:8px!important;padding:11px 13px!important;font:400 16px/1.4 system-ui,sans-serif!important;box-sizing:border-box!important}
+@media(max-width:600px){
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage #RegisterBody .reservation > .medium_vertical_padding{grid-template-columns:22px minmax(0,1fr) 28px!important;gap:10px!important;align-items:start!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage #RegisterBody .reservation .float_right{grid-column:2/4!important;grid-row:1!important;justify-self:end!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage #RegisterBody .reservation .small_horizontal_padding:not(.price-display){grid-column:2/4!important;grid-row:2!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage #RegisterBody .reservation .small_horizontal_padding:not(.price-display) > .inline_block{display:block!important;width:100%!important;margin:0!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage #RegisterBody .reservation div:has(>input[name^='firstname']){grid-column:2/4!important;grid-row:2!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage #RegisterBody .reservation div:has(>input[name^='lastname']){grid-column:2/4!important;grid-row:3!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage #RegisterBody .reservation .small_horizontal_padding:not(.price-display) > div:has(>input){grid-column:1!important;grid-row:auto!important}
+}
+
+/*]]>*/
+
+
+/* Original inline block: tc-lightup-finishing-spacing */
+
+/*<![CDATA[*/
+@media(min-width:601px){html.tc-lightup-2026 body.cco_body #header#header#header{margin-top:0!important}}
+html.tc-lightup-2026 body.cco_body #tc-lightup-hero .tc-lightup-facts{margin-top:18px!important;margin-bottom:18px!important}
+html.tc-lightup-2026 body.cco_body #tc-lightup-hero .tc-lightup-tagline{margin-top:0!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage #RegisterBody #Payment{margin-top:24px!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage #RegisterBody #Payment > div > .title{margin-bottom:0!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage #RegisterBody #Payment .small_vertical_padding{margin-top:14px!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage #RegisterBody #Payment .small_vertical_padding > .float_left{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:0!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage #RegisterBody #Payment .inline_block:has(> #CreditCardIcon){display:flex!important;align-items:center!important;gap:8px!important;margin:0!important;padding:0!important;line-height:0!important;font-size:0!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage #RegisterBody #Payment textarea{display:block!important}
+/*]]>*/
+
+
+/* Original inline block: tc-chanukah-shabbat-style */
+
+/*<![CDATA[*/
+body.tc-chanukah-shabbat { --sn-page: #f5f3ee; --sn-page-2: #e5eaf0; --sn-card: #fffdf8; --sn-card-soft: #f4f5f6; --sn-ink: #142b43; --sn-text: #46596c; --sn-muted: #667787; --sn-accent: #244969; --sn-accent-dark: #16344f; --sn-gold: #bd9148; --sn-gold-dark: #8b652c; --sn-border: rgba(20, 43, 67, 0.12); --sn-gold-border: rgba(189, 145, 72, 0.24); --sn-shadow: none; --sn-soft-shadow: none; min-height: 100vh !important; background: radial-gradient(circle at 8% 12%, rgba(189, 145, 72, 0.13) 0%, transparent 31%),
+    radial-gradient(circle at 91% 18%, rgba(36, 73, 105, 0.15) 0%, transparent 30%),
+    linear-gradient(180deg, var(--sn-page) 0%, var(--sn-page-2) 100%) !important; }
+body.tc-chanukah-shabbat,
+body.tc-chanukah-shabbat * { box-sizing: border-box !important; }
+body.tc-chanukah-shabbat #BodyContainer,
+body.tc-chanukah-shabbat .body_wrapper,
+body.tc-chanukah-shabbat #ContentBody,
+body.tc-chanukah-shabbat .content_full_width,
+body.tc-chanukah-shabbat .master-content-wrapper { background: transparent !important; }
+body.tc-chanukah-shabbat .master-content-wrapper.g960:has(header.article-header),
+body.tc-chanukah-shabbat .master-content-wrapper.g960:has(.article-header__title),
+body.tc-chanukah-shabbat header.article-header,
+body.tc-chanukah-shabbat .article-header,
+body.tc-chanukah-shabbat .article-header__title,
+body.tc-chanukah-shabbat #RegisterHeader,
+body.tc-chanukah-shabbat #tcShabbatIntro,
+body.tc-chanukah-shabbat #tcShabbatNightIntro,
+body.tc-chanukah-shabbat #tcShabbatNightIntroV3,
+body.tc-chanukah-shabbat #tcShabbatNightIntroV4,
+body.tc-chanukah-shabbat #tcShabbatNightIntroV5 { display: none !important; }
+body.tc-chanukah-shabbat #RegisterSinglePage { display: block !important; float: none !important; width: 100% !important; max-width: 1060px !important; margin: 38px auto 72px !important; padding: 0 22px !important; color: var(--sn-ink) !important; background: transparent !important; font-family: Inter, Arial, Helvetica, sans-serif !important; }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+body.tc-chanukah-shabbat #RegisterBody { display: block !important; float: none !important; width: 100% !important; max-width: 1000px !important; margin: 0 auto !important; padding: 0 !important; color: var(--sn-ink) !important; background: transparent !important; border: 0 !important; box-shadow: none !important; font-family: Inter, Arial, Helvetica, sans-serif !important; }
+body.tc-chanukah-shabbat #Performances,
+body.tc-chanukah-shabbat #AdditionalInformation,
+body.tc-chanukah-shabbat #Summary,
+body.tc-chanukah-shabbat #ReserversInformation,
+body.tc-chanukah-shabbat #Payment,
+body.tc-chanukah-shabbat #Buttons { display: block !important; float: none !important; clear: both !important; width: 100% !important; max-width: 1000px !important; margin: 0 auto 16px !important; padding: 32px !important; overflow: hidden !important; background: rgba(255, 253, 248, 0.98) !important; border: 1px solid rgba(255, 255, 255, 0.74) !important; border-radius: 24px !important; box-shadow: var(--sn-soft-shadow) !important; }
+body.tc-chanukah-shabbat #RegisterBody #Summary { display: block !important; }
+body.tc-chanukah-shabbat #RegisterBody .separator,
+body.tc-chanukah-shabbat #RegisterBody .performance > .title,
+body.tc-chanukah-shabbat #Performances .performance > .clearfix.medium_top_margin,
+body.tc-chanukah-shabbat #Performances .medium_top_margin.clearfix,
+body.tc-chanukah-shabbat #performance_32927_reservations > .clearfix.medium_top_margin { display: none !important; }
+body.tc-chanukah-shabbat #RegisterBody .large_top_padding,
+body.tc-chanukah-shabbat #RegisterBody .medium_bottom_padding,
+body.tc-chanukah-shabbat #RegisterBody .top_padding,
+body.tc-chanukah-shabbat #RegisterBody .bottom_padding { padding-top: 0 !important; padding-bottom: 0 !important; }
+body.tc-chanukah-shabbat #RegisterBody .title.large { margin: 0 0 20px !important; font-size: 0 !important; text-align: center !important; }
+body.tc-chanukah-shabbat #RegisterBody .title.large span.bold { display: none !important; }
+body.tc-chanukah-shabbat #Performances > .title.large::before { content: "Reserve your seats"; }
+body.tc-chanukah-shabbat #AdditionalInformation .title.large::before { content: "Sponsorship"; }
+body.tc-chanukah-shabbat #Summary .title.large::before { content: "Your contribution"; }
+body.tc-chanukah-shabbat #ReserversInformation .title.large::before { content: "Your information"; }
+body.tc-chanukah-shabbat #Payment .title.large::before { content: "Payment"; }
+body.tc-chanukah-shabbat #RegisterBody .title.large::before { display: block !important; color: var(--sn-ink) !important; font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif !important; font-size: 32px !important; line-height: 1.18 !important; font-weight: 600 !important; letter-spacing: -0.45px !important; }
+body.tc-chanukah-shabbat #RegisterBody .title.large::after { content: "" !important; display: block !important; width: 52px !important; height: 1px !important; margin: 12px auto 0 !important; background: var(--sn-gold) !important; }
+body.tc-chanukah-shabbat #RegisterBody .performance,
+body.tc-chanukah-shabbat #performance_32927_reservations { width: 100% !important; max-width: 100% !important; margin: 0 !important; padding: 0 !important; overflow: visible !important; background: transparent !important; border: 0 !important; border-radius: 0 !important; }
+body.tc-chanukah-shabbat #performance_32927_reservations:empty,
+body.tc-chanukah-shabbat #RegisterBody .toggle_options[style*="display: none"],
+body.tc-chanukah-shabbat #RegisterBody .toggle_options[style*="display:none"] { display: none !important; }
+body.tc-chanukah-shabbat #Performances > .regular { margin: 0 0 20px !important; color: var(--sn-muted) !important; font-size: 15px !important; line-height: 1.6 !important; }
+body.tc-chanukah-shabbat #RegisterBody .additionals_toggle { background: transparent !important; border: 0 !important; box-shadow: none !important; }
+body.tc-chanukah-shabbat #RegisterBody .toggle_options { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(130px, 150px) 180px !important; gap: 18px !important; align-items: end !important; width: 100% !important; padding: 22px !important; background: var(--sn-card-soft) !important; border: 1px solid rgba(189, 145, 72, 0.2) !important; border-radius: 16px !important; }
+body.tc-chanukah-shabbat #RegisterBody .toggle_options::before,
+body.tc-chanukah-shabbat #RegisterBody .toggle_options::after { display: none !important; }
+body.tc-chanukah-shabbat #RegisterBody .toggle_options > .inline_block { min-width: 0 !important; margin: 0 !important; padding: 0 !important; }
+body.tc-chanukah-shabbat #RegisterBody .toggle_options > .inline_block > div:first-child { margin: 0 0 8px !important; color: var(--sn-ink) !important; font-size: 13px !important; line-height: 1.4 !important; font-weight: 600 !important; text-align: left !important; }
+body.tc-chanukah-shabbat #RegisterBody .toggle_options > .inline_block:nth-child(4),
+body.tc-chanukah-shabbat #RegisterBody .toggle_options > .float_right { grid-column: 1 / -1 !important; }
+body.tc-chanukah-shabbat #RegisterBody .toggle_options > .float_right { justify-self: end !important; margin: 0 !important; }
+body.tc-chanukah-shabbat .performance:has(.reservations:empty) .toggle_options > .float_right { display: none !important; }
+body.tc-chanukah-shabbat #RegisterBody .toggle_options select { width: 100% !important; height: 48px !important; min-height: 48px !important; padding: 10px 12px !important; }
+body.tc-chanukah-shabbat #RegisterBody .toggle_options > .inline_block:nth-child(3) > .co_global_button { float: none !important; width: 100% !important; margin: 0 !important; }
+body.tc-chanukah-shabbat input.co_form_input,
+body.tc-chanukah-shabbat select.co_form_input,
+body.tc-chanukah-shabbat textarea.co_form_input,
+body.tc-chanukah-shabbat .form-textbox { width: 100% !important; max-width: 100% !important; min-width: 0 !important; min-height: 46px !important; padding: 9px 12px !important; color: var(--sn-ink) !important; background: #fff !important; border: 1px solid rgba(189, 145, 72, 0.28) !important; border-radius: 10px !important; box-shadow: none !important; outline: 0 !important; font-size: 16px !important; }
+body.tc-chanukah-shabbat input.co_form_input:focus,
+body.tc-chanukah-shabbat select.co_form_input:focus,
+body.tc-chanukah-shabbat textarea.co_form_input:focus,
+body.tc-chanukah-shabbat .form-textbox:focus { border-color: var(--sn-accent) !important; box-shadow: 0 0 0 3px rgba(36, 73, 105, 0.14) !important; }
+body.tc-chanukah-shabbat textarea.co_form_input { min-height: 88px !important; }
+body.tc-chanukah-shabbat #RegisterBody .co_global_button button.button,
+body.tc-chanukah-shabbat #RegisterBody .co_global_button button.button span { color: #fff !important; font-family: Inter, Arial, sans-serif !important; font-size: 15px !important; font-weight: 700 !important; letter-spacing: 0 !important; text-transform: none !important; }
+body.tc-chanukah-shabbat #RegisterBody .co_global_button button.button { min-height: 44px !important; padding: 12px 24px !important; background: var(--sn-accent) !important; border: 0 !important; border-radius: 10px !important; box-shadow: none !important; }
+body.tc-chanukah-shabbat #RegisterBody .toggle_options .co_global_button button.button { width: 100% !important; height: 48px !important; padding: 10px 18px !important; }
+body.tc-chanukah-shabbat #RegisterBody .co_global_button button.button:hover:not(:disabled) { background: var(--sn-accent-dark) !important; }
+body.tc-chanukah-shabbat #RegisterBody .co_global_button button.button:disabled { background: #94a2ae !important; opacity: 1 !important; cursor: not-allowed !important; }
+body.tc-chanukah-shabbat #RegisterBody .toggle_message { margin-top: 12px !important; padding: 14px 16px !important; color: var(--sn-accent-dark) !important; background: var(--sn-card-soft) !important; border: 1px dashed rgba(36, 73, 105, 0.3) !important; border-radius: 12px !important; font-size: 14px !important; font-weight: 600 !important; cursor: pointer !important; }
+body.tc-chanukah-shabbat #RegisterBody .reservation { width: 100% !important; max-width: 100% !important; margin: 0 0 12px !important; padding: 14px !important; overflow: hidden !important; background: var(--sn-card-soft) !important; border: 1px solid rgba(189, 145, 72, 0.22) !important; border-radius: 16px !important; box-shadow: none !important; }
+body.tc-chanukah-shabbat #RegisterBody .reservation > .clearfix { display: grid !important; grid-template-columns: 26px minmax(0, 1fr) minmax(0, 1fr) minmax(115px, 0.8fr) 36px !important; gap: 12px !important; align-items: center !important; width: 100% !important; max-width: 100% !important; padding: 0 !important; }
+body.tc-chanukah-shabbat #RegisterBody .reservation > .clearfix > *,
+body.tc-chanukah-shabbat #RegisterBody .g20,
+body.tc-chanukah-shabbat #RegisterBody .g40,
+body.tc-chanukah-shabbat #RegisterBody .g100,
+body.tc-chanukah-shabbat #RegisterBody .g120,
+body.tc-chanukah-shabbat #RegisterBody .g140,
+body.tc-chanukah-shabbat #RegisterBody .g220,
+body.tc-chanukah-shabbat #RegisterBody .g240,
+body.tc-chanukah-shabbat #RegisterBody .g400,
+body.tc-chanukah-shabbat #RegisterBody .ml140,
+body.tc-chanukah-shabbat #RegisterBody .float_left { float: none !important; width: auto !important; max-width: 100% !important; min-width: 0 !important; margin-left: 0 !important; }
+body.tc-chanukah-shabbat #RegisterBody .reservation input::placeholder { color: var(--sn-muted) !important; }
+body.tc-chanukah-shabbat #RegisterBody .reservation .price-display,
+body.tc-chanukah-shabbat #RegisterBody .subtotal,
+body.tc-chanukah-shabbat #performance_32927_priceInfo,
+body.tc-chanukah-shabbat .tc-native-donation-row { display: none !important; }
+body.tc-chanukah-shabbat #RegisterBody .remove_reservation,
+body.tc-chanukah-shabbat #RegisterBody .cancel { width: 36px !important; min-width: 36px !important; height: 36px !important; min-height: 36px !important; color: var(--sn-gold-dark) !important; background: #e8edf2 !important; border: 0 !important; border-radius: 50% !important; cursor: pointer !important; }
+body.tc-chanukah-shabbat #AdditionalInformation .form-all,
+body.tc-chanukah-shabbat #AdditionalInformation .form-section { width: 100% !important; max-width: 100% !important; margin: 0 !important; padding: 0 !important; background: transparent !important; border: 0 !important; box-shadow: none !important; }
+body.tc-chanukah-shabbat #AdditionalInformation .form-line { margin: 0 0 14px !important; padding: 0 !important; border: 0 !important; }
+body.tc-chanukah-shabbat #AdditionalInformation .form-label-left,
+body.tc-chanukah-shabbat #AdditionalInformation .form-input,
+body.tc-chanukah-shabbat #AdditionalInformation .form-input-wide { display: block !important; float: none !important; width: 100% !important; }
+body.tc-chanukah-shabbat #AdditionalInformation .form-label-left { margin: 0 0 12px !important; color: var(--sn-ink) !important; font-size: 15px !important; font-weight: 700 !important; }
+body.tc-chanukah-shabbat #AdditionalInformation .form-multiple-column { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 12px !important; width: 100% !important; }
+body.tc-chanukah-shabbat #AdditionalInformation .form-multiple-column > .clearfix { display: none !important; }
+body.tc-chanukah-shabbat #AdditionalInformation .form-checkbox-item,
+body.tc-chanukah-shabbat #AdditionalInformation .form-checkbox-item.clear-left { display: flex !important; clear: none !important; align-items: center !important; gap: 8px !important; width: 100% !important; min-height: 68px !important; margin: 0 !important; padding: 16px !important; color: var(--sn-ink) !important; background: var(--sn-card-soft) !important; border: 1px solid rgba(189, 145, 72, 0.2) !important; border-radius: 13px !important; font-size: 14px !important; line-height: 1.45 !important; font-weight: 600 !important; }
+body.tc-chanukah-shabbat #AdditionalInformation .form-checkbox-item:has(input:checked) { background: #e6edf4 !important; border-color: var(--sn-accent) !important; }
+body.tc-chanukah-shabbat #RegisterBody input[type="checkbox"] { accent-color: var(--sn-accent) !important; }
+body.tc-chanukah-shabbat #Summary #AdditionalInformation { width: 100% !important; margin: 0 !important; padding: 18px 0 0 !important; background: transparent !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
+body.tc-chanukah-shabbat #Summary #AdditionalInformation .title.large { display: none !important; }
+body.tc-chanukah-shabbat #Summary #AdditionalInformation .large_top_padding { padding-top: 0 !important; }
+body.tc-chanukah-shabbat #Summary #AdditionalInformation .form-html { color: var(--sn-muted) !important; font-size: 14px !important; line-height: 1.6 !important; }
+body.tc-chanukah-shabbat #tcContributionChoice { margin: 0 0 22px !important; color: var(--sn-text) !important; font-size: 15px !important; line-height: 1.6 !important; }
+body.tc-chanukah-shabbat #tcContributionChoice p { margin: 0 0 16px !important; }
+body.tc-chanukah-shabbat .tc-contribution-option { display: flex !important; align-items: flex-start !important; gap: 12px !important; margin: 10px 0 !important; padding: 16px 18px !important; background: var(--sn-card-soft) !important; border: 1px solid rgba(189, 145, 72, 0.22) !important; border-radius: 13px !important; cursor: pointer !important; }
+body.tc-chanukah-shabbat .tc-contribution-option:has(input:checked) { background: #e6edf4 !important; border-color: var(--sn-accent) !important; }
+body.tc-chanukah-shabbat .tc-contribution-option input[type="radio"] { flex: 0 0 18px !important; width: 18px !important; height: 18px !important; margin: 3px 0 0 !important; accent-color: var(--sn-accent) !important; }
+body.tc-chanukah-shabbat .tc-contribution-option strong,
+body.tc-chanukah-shabbat .tc-contribution-option small { display: block !important; }
+body.tc-chanukah-shabbat .tc-contribution-option strong { color: var(--sn-ink) !important; font-size: 16px !important; }
+body.tc-chanukah-shabbat .tc-contribution-option small,
+body.tc-chanukah-shabbat #tcContributionReassurance { color: var(--sn-muted) !important; font-size: 14px !important; }
+body.tc-chanukah-shabbat #tcCustomContributionWrap { max-width: 320px !important; margin: 16px 0 !important; }
+body.tc-chanukah-shabbat #tcCustomContributionWrap label { display: block !important; margin-bottom: 8px !important; font-size: 14px !important; font-weight: 600 !important; }
+body.tc-chanukah-shabbat .tc-amount-input { display: flex !important; align-items: center !important; gap: 10px !important; }
+body.tc-chanukah-shabbat #tcContributionError { color: #8c2e1b !important; font-size: 14px !important; }
+body.tc-chanukah-shabbat #tcMoreSponsorship { margin-top: 22px !important; padding-top: 18px !important; border-top: 1px solid rgba(189, 145, 72, 0.22) !important; }
+body.tc-chanukah-shabbat #tcMoreSponsorship > summary { color: var(--sn-accent) !important; font-size: 15px !important; line-height: 1.6 !important; font-weight: 600 !important; cursor: pointer !important; }
+body.tc-chanukah-shabbat #Summary #Totals { width: 100% !important; padding: 18px !important; color: var(--sn-ink) !important; background: var(--sn-card-soft) !important; border: 1px solid rgba(189, 145, 72, 0.2) !important; border-radius: 14px !important; font-size: 15px !important; line-height: 1.6 !important; font-weight: 700 !important; }
+body.tc-chanukah-shabbat #Summary #Totals .clearfix { display: flex !important; justify-content: space-between !important; gap: 16px !important; }
+body.tc-chanukah-shabbat #Summary #Totals .clearfix::before,
+body.tc-chanukah-shabbat #Summary #Totals .clearfix::after { display: none !important; }
+body.tc-chanukah-shabbat #ReserversInformation .clearfix.small_vertical_padding,
+body.tc-chanukah-shabbat #Payment .clearfix.small_vertical_padding { display: grid !important; grid-template-columns: 180px minmax(0, 1fr) !important; gap: 14px !important; align-items: center !important; padding: 8px 0 !important; }
+body.tc-chanukah-shabbat #ReserversInformation .label,
+body.tc-chanukah-shabbat #Payment .label { display: block !important; margin: 0 !important; color: var(--sn-ink) !important; font-size: 14px !important; line-height: 1.45 !important; font-weight: 700 !important; }
+body.tc-chanukah-shabbat #Payment .clearfix:has(> .float_left > #PaymentCardExpirationMonth) { display: grid !important; grid-template-columns: 180px minmax(0, 1fr) minmax(0, 1fr) !important; gap: 18px !important; align-items: center !important; }
+body.tc-chanukah-shabbat #Payment .clearfix:has(> .float_left > #PaymentCardExpirationMonth) > div { float: none !important; width: auto !important; min-width: 0 !important; margin: 0 !important; }
+body.tc-chanukah-shabbat #PaymentCardExpirationMonth,
+body.tc-chanukah-shabbat #PaymentCardExpirationYear { width: 100% !important; max-width: 100% !important; min-width: 0 !important; }
+body.tc-chanukah-shabbat #Payment[style*="display: none"],
+body.tc-chanukah-shabbat #Payment[style*="display:none"] { display: none !important; }
+body.tc-chanukah-shabbat #Buttons { text-align: center !important; }
+body.tc-chanukah-shabbat #SubmitButton,
+body.tc-chanukah-shabbat #SubmitButton_wrapper button { padding: 15px 38px !important; color: #fff !important; background: var(--sn-accent) !important; border: 0 !important; border-radius: 999px !important; box-shadow: none !important; font-size: 15px !important; line-height: 1.2 !important; font-weight: 800 !important; }
+body.tc-chanukah-shabbat #ValidationNotice,
+body.tc-chanukah-shabbat #tcBankTransferInfo { margin: 0 0 14px !important; padding: 14px 16px !important; color: var(--sn-ink) !important; background: var(--sn-card-soft) !important; border: 1px solid rgba(189, 145, 72, 0.24) !important; border-radius: 14px !important; font-size: 14px !important; line-height: 1.65 !important; }
+body.tc-chanukah-shabbat .tc-hide-original-transfer-note { display: none !important; }
+body.tc-chanukah-shabbat #tcBankTransferInfo { display: none !important; margin-top: 16px !important; text-align: left !important; }
+body.tc-chanukah-shabbat #RegisterBody input:focus-visible,
+body.tc-chanukah-shabbat #RegisterBody select:focus-visible,
+body.tc-chanukah-shabbat #RegisterBody textarea:focus-visible,
+body.tc-chanukah-shabbat #RegisterBody button:focus-visible { outline: 2px solid var(--sn-accent) !important; outline-offset: 3px !important; }
+@media (max-width: 900px) {
+body.tc-chanukah-shabbat #RegisterSinglePage { width: calc(100% - 24px) !important; max-width: 100% !important; margin: 24px auto 48px !important; padding: 0 !important; }
+body.tc-chanukah-shabbat #Performances,
+  body.tc-chanukah-shabbat #AdditionalInformation,
+  body.tc-chanukah-shabbat #Summary,
+  body.tc-chanukah-shabbat #ReserversInformation,
+  body.tc-chanukah-shabbat #Payment,
+  body.tc-chanukah-shabbat #Buttons { max-width: 100% !important; }
+body.tc-chanukah-shabbat #RegisterBody .toggle_options { grid-template-columns: minmax(0, 1fr) minmax(120px, 150px) !important; }
+body.tc-chanukah-shabbat #RegisterBody .toggle_options > .inline_block:nth-child(3) { grid-column: 1 / -1 !important; }
+body.tc-chanukah-shabbat #RegisterBody .reservation > .clearfix,
+  body.tc-chanukah-shabbat #ReserversInformation .clearfix.small_vertical_padding,
+  body.tc-chanukah-shabbat #Payment .clearfix.small_vertical_padding { grid-template-columns: 1fr !important; }
+body.tc-chanukah-shabbat #Payment .clearfix:has(> .float_left > #PaymentCardExpirationMonth) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; gap: 12px !important; }
+body.tc-chanukah-shabbat #Payment .clearfix:has(> .float_left > #PaymentCardExpirationMonth) > .label { grid-column: 1 / -1 !important; }
+body.tc-chanukah-shabbat #AdditionalInformation .form-multiple-column { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+
+@media (max-width: 560px) {
+body.tc-chanukah-shabbat #RegisterSinglePage { width: calc(100% - 18px) !important; margin-top: 18px !important; }
+
+
+
+
+
+body.tc-chanukah-shabbat #Performances,
+  body.tc-chanukah-shabbat #AdditionalInformation,
+  body.tc-chanukah-shabbat #Summary,
+  body.tc-chanukah-shabbat #ReserversInformation,
+  body.tc-chanukah-shabbat #Payment,
+  body.tc-chanukah-shabbat #Buttons { margin-bottom: 12px !important; padding: 20px !important; border-radius: 18px !important; }
+body.tc-chanukah-shabbat #RegisterBody .toggle_options { grid-template-columns: 1fr !important; gap: 16px !important; padding: 16px !important; }
+body.tc-chanukah-shabbat #RegisterBody .toggle_options > .inline_block:nth-child(3) { grid-column: auto !important; }
+body.tc-chanukah-shabbat #RegisterBody .reservation { padding: 12px !important; }
+body.tc-chanukah-shabbat #RegisterBody .reservation > .clearfix { display: block !important; }
+body.tc-chanukah-shabbat #RegisterBody .reservation > .clearfix > * { display: block !important; width: 100% !important; max-width: 100% !important; margin: 0 0 11px !important; text-align: left !important; }
+body.tc-chanukah-shabbat #AdditionalInformation .form-multiple-column { grid-template-columns: 1fr !important; }
+body.tc-chanukah-shabbat #RegisterBody .title.large::before { font-size: 27px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+
+  body.tc-chanukah-shabbat #RegisterBody * { scroll-behavior: auto !important; transition: none !important; }
+}
+
+
+
+
+
+
+body.tc-chanukah-shabbat #RegisterBody .toggle_options > .inline_block:has(> #performance_32927_quantityOfAttendees) > div:first-child { text-align: center !important; }
+body.tc-chanukah-shabbat #tcCustomContributionWrap[hidden],
+body.tc-chanukah-shabbat #tcContributionError[hidden] { display: none !important; }
+
+body.tc-chanukah-shabbat { overflow-x: clip !important; }
+body.tc-chanukah-shabbat #RegisterBody .reservation > .clearfix > .price-display,
+body.tc-chanukah-shabbat #RegisterBody .reservation > .clearfix > .seat_selection:not(:has(*)) { display: none !important; }
+/* A simple community invitation. No photo overlays or decorative headline treatments. */
+body.tc-chanukah-shabbat {background:#f4f3ef!important;}
+body.tc-chanukah-shabbat #tcChanukahShabbatIntro {max-width:1000px!important;margin:0 auto 24px!important;background:#fff!important;border:1px solid #dce0df!important;border-radius:8px!important;overflow:hidden!important;box-shadow:none!important;}
+body.tc-chanukah-shabbat #tcChanukahShabbatIntro .tc-hero-main {display:grid!important;grid-template-columns:1.3fr 1fr!important;min-height:340px!important;background:#fff!important;}
+body.tc-chanukah-shabbat #tcChanukahShabbatIntro .tc-hero-copy {padding:48px 46px!important;align-self:center!important;}
+body.tc-chanukah-shabbat #tcChanukahShabbatIntro .tc-kicker {margin:0 0 20px!important;font:500 14px/1.4 Inter,Arial,sans-serif!important;color:#536678!important;text-transform:none!important;letter-spacing:0!important;}
+body.tc-chanukah-shabbat #tcChanukahShabbatIntro h1 {margin:0 0 22px!important;color:#19344d!important;font:400 54px/1.06 Georgia,serif!important;letter-spacing:-1.5px!important;text-shadow:none!important;}
+body.tc-chanukah-shabbat #tcChanukahShabbatIntro .tc-copy {max-width:410px!important;color:#40505d!important;font:400 17px/1.65 Inter,Arial,sans-serif!important;}
+body.tc-chanukah-shabbat #tcChanukahShabbatIntro .tc-hero-art {display:flex!important;align-items:center!important;justify-content:center!important;min-width:0!important;padding:36px!important;color:#31536d!important;background:#e8eef1!important;}
+body.tc-chanukah-shabbat #tcChanukahShabbatIntro svg {display:block!important;width:100%!important;max-width:280px!important;height:auto!important;}
+body.tc-chanukah-shabbat #tcChanukahShabbatIntro .tc-flame {fill:#bf8f42!important;stroke:none!important;}
+body.tc-chanukah-shabbat #tcChanukahShabbatIntro .tc-detail-row {display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;border-top:1px solid #dce0df!important;background:#fff!important;}
+body.tc-chanukah-shabbat #tcChanukahShabbatIntro .tc-detail {padding:25px 28px!important;text-align:left!important;}
+body.tc-chanukah-shabbat #tcChanukahShabbatIntro .tc-detail + .tc-detail {border-left:1px solid #e4e6e4!important;}
+body.tc-chanukah-shabbat #tcChanukahShabbatIntro .tc-detail-label {display:block!important;margin-bottom:9px!important;color:#64727b!important;font:600 12px/1.4 Inter,Arial,sans-serif!important;letter-spacing:0!important;text-transform:none!important;}
+body.tc-chanukah-shabbat #tcChanukahShabbatIntro .tc-detail-main {color:#243b4e!important;font:400 15px/1.65 Inter,Arial,sans-serif!important;}
+body.tc-chanukah-shabbat #tcChanukahShabbatIntro .tc-help-note {padding:17px 28px!important;border-top:1px solid #e4e6e4!important;color:#5b6871!important;background:#fafaf8!important;font:400 14px/1.5 Inter,Arial,sans-serif!important;text-align:left!important;}
+body.tc-chanukah-shabbat #Performances,
+body.tc-chanukah-shabbat #AdditionalInformation,
+body.tc-chanukah-shabbat #Summary,
+body.tc-chanukah-shabbat #ReserversInformation,
+body.tc-chanukah-shabbat #Payment,
+body.tc-chanukah-shabbat #Buttons {border-radius:8px!important;border-color:#dce0df!important;background:#fff!important;box-shadow:none!important;}
+body.tc-chanukah-shabbat #RegisterBody .title.large::before {font-family:Georgia,serif!important;font-size:26px!important;}
+body.tc-chanukah-shabbat #RegisterBody .title.large::after {display:none!important;}
+@media(max-width:760px){
+body.tc-chanukah-shabbat #tcChanukahShabbatIntro .tc-hero-copy {padding:32px 28px!important;}
+body.tc-chanukah-shabbat #tcChanukahShabbatIntro h1 {font-size:44px!important;}
+body.tc-chanukah-shabbat #tcChanukahShabbatIntro .tc-hero-art {padding:20px!important;}
+body.tc-chanukah-shabbat #tcChanukahShabbatIntro .tc-detail-row {grid-template-columns:1fr!important;}
+body.tc-chanukah-shabbat #tcChanukahShabbatIntro .tc-detail {padding:17px 28px!important;}
+body.tc-chanukah-shabbat #tcChanukahShabbatIntro .tc-detail + .tc-detail {border-left:0!important;border-top:1px solid #e4e6e4!important;}
+}
+@media(max-width:560px){
+body.tc-chanukah-shabbat #tcChanukahShabbatIntro .tc-hero-main {grid-template-columns:1fr!important;min-height:0!important;}
+body.tc-chanukah-shabbat #tcChanukahShabbatIntro .tc-hero-copy {padding:30px 24px!important;}
+body.tc-chanukah-shabbat #tcChanukahShabbatIntro .tc-kicker {margin-bottom:14px!important;}
+body.tc-chanukah-shabbat #tcChanukahShabbatIntro h1 {font-size:43px!important;line-height:1.08!important;margin-bottom:18px!important;}
+body.tc-chanukah-shabbat #tcChanukahShabbatIntro .tc-copy {font-size:16px!important;}
+body.tc-chanukah-shabbat #tcChanukahShabbatIntro .tc-hero-art {padding:10px!important;min-height:150px!important;}
+body.tc-chanukah-shabbat #tcChanukahShabbatIntro svg {max-width:145px!important;}
+body.tc-chanukah-shabbat #tcChanukahShabbatIntro .tc-detail {padding:16px 24px!important;}
+body.tc-chanukah-shabbat #tcChanukahShabbatIntro .tc-help-note {padding:16px 24px!important;}
+}
+
+/*]]>*/
+
+
+/* Original inline block: tc-lightup-readability */
+
+/*<![CDATA[*/
+/* Readability refinements for the two Light Up registration pages only. */
+html.tc-lightup-2026 body.cco_body #tc-lightup-hero .tc-lightup-facts li{font-size:16px!important;line-height:1.4!important;min-height:44px!important;padding:10px 13px!important;max-width:100%!important;box-sizing:border-box!important;white-space:normal!important;overflow-wrap:break-word!important}
+html.tc-lightup-2026 body.cco_body #tc-lightup-hero .tc-lightup-highlights li{font-size:14px!important;line-height:1.5!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage #RegisterBody .tc-lightup-step-number{width:34px!important;height:34px!important;flex:0 0 34px!important;font-size:18px!important;line-height:1!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage #RegisterBody #tc-lightup-donation-title{grid-template-columns:34px minmax(0,1fr)!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage #RegisterBody #tc-lightup-donation .tc-lightup-donation__intro{font-size:16px!important;line-height:1.55!important}
+@media(max-width:640px){html.tc-lightup-2026 body.cco_body #tc-lightup-hero .tc-lightup-art{display:none!important}html.tc-lightup-2026 body.cco_body #tc-lightup-hero .tc-lightup-highlights{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:11px!important}}
+@media(prefers-reduced-motion:reduce){
+html.tc-lightup-2026{scroll-behavior:auto!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage :is(input,select,textarea,button),html.tc-lightup-2026 body.cco_body #tc-lightup-hero,html.tc-lightup-2026 body.cco_body #tc-lightup-hero::before,html.tc-lightup-2026 body.cco_body #tc-lightup-hero::after,html.tc-lightup-2026 body.cco_body #tc-lightup-hero .tc-lightup-cta,html.tc-lightup-2026 body.cco_body #tc-lightup-hero .tc-lightup-menorah{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+
+@media(max-width:600px){html.tc-lightup-2026 body.cco_body #header#header#header{position:relative!important;top:0!important;margin-top:0!important}html.tc-lightup-2026 body.cco_body #content{margin-top:0!important;padding-top:0!important}}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage #RegisterBody .add_attendee span{color:inherit!important;font:inherit!important}
+/*]]>*/
+
+
+/* Original inline block: tc-lightup-shabbat-clean */
+
+/*<![CDATA[*/
+/* Presentation only: the two Light Up events, using the Chanukah Shabbat design system. */
+html.tc-lightup-2026 body.cco_body{background:#f4f3ef!important;color:#142b43!important}
+html.tc-lightup-2026 body.cco_body :is(#BodyContainer,.body_wrapper,#ContentBody,.content_full_width,.master-content-wrapper){background:transparent!important}
+html.tc-lightup-2026 body.cco_body #tc-lightup-hero#tc-lightup-hero{width:calc(100% - 40px)!important;max-width:1000px!important;margin:32px auto 24px!important;padding:0!important;background:#fff!important;border:1px solid #dce0df!important;border-radius:8px!important;overflow:hidden!important;box-shadow:none!important;color:#19344d!important}
+html.tc-lightup-2026 body.cco_body #tc-lightup-hero#tc-lightup-hero::before,html.tc-lightup-2026 body.cco_body #tc-lightup-hero#tc-lightup-hero::after{display:none!important;content:none!important}
+html.tc-lightup-2026 body.cco_body #tc-lightup-hero#tc-lightup-hero .tc-lightup-hero__inner{display:grid!important;grid-template-columns:1.3fr 1fr!important;gap:0!important;min-height:340px!important;padding:0!important;background:#fff!important}
+html.tc-lightup-2026 body.cco_body #tc-lightup-hero#tc-lightup-hero .tc-lightup-hero__content{display:block!important;padding:42px 46px!important;align-self:center!important;min-width:0!important}
+html.tc-lightup-2026 body.cco_body #tc-lightup-hero#tc-lightup-hero .tc-lightup-eyebrow{margin:0 0 18px!important;color:#536678!important;font:500 14px/1.5 Inter,Arial,sans-serif!important;text-transform:none!important;letter-spacing:0!important;text-shadow:none!important}
+html.tc-lightup-2026 body.cco_body #tc-lightup-hero#tc-lightup-hero .tc-lightup-title{margin:0 0 20px!important;padding:0!important;color:#19344d!important;font:400 54px/1.06 Georgia,serif!important;letter-spacing:-1.5px!important;text-shadow:none!important}
+html.tc-lightup-2026 body.cco_body #tc-lightup-hero#tc-lightup-hero .tc-lightup-title em{display:block!important;color:inherit!important;font:inherit!important;letter-spacing:inherit!important;text-shadow:none!important;background:none!important}
+html.tc-lightup-2026 body.cco_body #tc-lightup-hero#tc-lightup-hero .tc-lightup-tagline{max-width:420px!important;margin:0!important;color:#40505d!important;font:400 17px/1.65 Inter,Arial,sans-serif!important;text-shadow:none!important}
+html.tc-lightup-2026 body.cco_body #tc-lightup-hero#tc-lightup-hero .tc-lightup-art{display:flex!important;align-items:center!important;justify-content:center!important;align-self:stretch!important;width:auto!important;min-width:0!important;min-height:0!important;height:auto!important;margin:0!important;padding:36px!important;border:0!important;border-radius:0!important;background:#e8eef1!important;box-shadow:none!important;overflow:hidden!important}
+html.tc-lightup-2026 body.cco_body #tc-lightup-hero#tc-lightup-hero .tc-lightup-menorah{display:block!important;position:relative!important;inset:auto!important;width:auto!important;height:230px!important;max-width:100%!important;max-height:260px!important;object-fit:contain!important;margin:0!important;transform:none!important;filter:none!important;animation:none!important}
+html.tc-lightup-2026 body.cco_body #tc-lightup-hero#tc-lightup-hero .tc-lightup-event-details{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;background:#fff!important;border-top:1px solid #dce0df!important}
+html.tc-lightup-2026 body.cco_body #tc-lightup-hero#tc-lightup-hero .tc-lightup-event-details > div{padding:22px 28px!important;min-width:0!important;text-align:left!important}
+html.tc-lightup-2026 body.cco_body #tc-lightup-hero#tc-lightup-hero .tc-lightup-event-details > div + div{border-left:1px solid #e4e6e4!important}
+html.tc-lightup-2026 body.cco_body #tc-lightup-hero#tc-lightup-hero .tc-lightup-detail-label{display:block!important;margin-bottom:8px!important;color:#64727b!important;font:600 12px/1.4 Inter,Arial,sans-serif!important}
+html.tc-lightup-2026 body.cco_body #tc-lightup-hero#tc-lightup-hero .tc-lightup-detail-main{display:block!important;color:#243b4e!important;font:400 15px/1.65 Inter,Arial,sans-serif!important;overflow-wrap:break-word!important}
+html.tc-lightup-2026 body.cco_body #tc-lightup-hero#tc-lightup-hero .tc-lightup-event-program{padding:20px 28px!important;border-top:1px solid #e4e6e4!important;background:#fafaf8!important}
+html.tc-lightup-2026 body.cco_body #tc-lightup-hero#tc-lightup-hero .tc-lightup-highlights{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px 24px!important;margin:0!important;padding:0!important;list-style:none!important}
+html.tc-lightup-2026 body.cco_body #tc-lightup-hero#tc-lightup-hero .tc-lightup-highlights li{margin:0!important;padding:0!important;border:0!important;color:#40505d!important;font:400 14px/1.5 Inter,Arial,sans-serif!important;list-style:none!important;text-shadow:none!important}
+html.tc-lightup-2026 body.cco_body #tc-lightup-hero#tc-lightup-hero .tc-lightup-highlights li::before{display:none!important;content:none!important}
+html.tc-lightup-2026 body.cco_body #tc-lightup-hero#tc-lightup-hero .tc-lightup-warm-note{margin:14px 0 0!important;color:#5b6871!important;font:400 14px/1.5 Inter,Arial,sans-serif!important;text-shadow:none!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage{width:calc(100% - 40px)!important;max-width:1000px!important;margin:0 auto 48px!important;padding:0!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage #RegisterBody{width:100%!important;max-width:1000px!important;margin:0!important;padding:0!important;box-sizing:border-box!important;font-family:Inter,Arial,sans-serif!important;color:#142b43!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage #RegisterBody :is(#Performances,#ReserversInformation,#tc-lightup-donation,#Payment){width:100%!important;max-width:100%!important;box-sizing:border-box!important;margin:0 0 16px!important;padding:32px!important;background:#fff!important;border:1px solid #dce0df!important;border-radius:8px!important;box-shadow:none!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage #RegisterBody #SecondaryFormItems{margin:0!important;padding:0!important;border:0!important;background:transparent!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage #RegisterBody .tc-lightup-form-intro{display:none!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage #RegisterBody :is(.title.large,h2){margin:0 0 18px!important;color:#19344d!important;font:400 26px/1.2 Georgia,serif!important;letter-spacing:0!important;text-align:left!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage #RegisterBody .tc-lightup-step-heading{display:flex!important;align-items:center!important;gap:10px!important;color:#19344d!important;font:400 26px/1.2 Georgia,serif!important;letter-spacing:0!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage #RegisterBody .tc-lightup-step-number{width:22px!important;height:30px!important;flex:0 0 22px!important;margin:0!important;padding:0!important;background:transparent!important;border:0!important;border-radius:0!important;color:#64727b!important;font:500 15px/30px Inter,Arial,sans-serif!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage #RegisterBody #tc-lightup-donation-title{display:grid!important;grid-template-columns:22px minmax(0,1fr)!important;column-gap:10px!important;row-gap:3px!important;align-items:start!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage #RegisterBody .tc-lightup-step-optional{color:#64727b!important;font:400 13px/1.5 Inter,Arial,sans-serif!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage #RegisterBody #Performances > .regular{margin:0 0 20px!important;color:#5b6871!important;font:400 15px/1.6 Inter,Arial,sans-serif!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage #RegisterBody #Performances .performance{margin:0!important;padding:0!important;border:0!important;background:transparent!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage #RegisterBody #Performances .toggle_options{grid-template-columns:minmax(0,1fr) 150px 190px!important;gap:16px!important;align-items:end!important;padding:0!important;background:transparent!important;border:0!important;border-radius:0!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage #RegisterBody #Performances .toggle_options > .inline_block:nth-child(3){grid-column:auto!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage #RegisterBody #Performances .co_global_button{width:100%!important;margin:0!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage #RegisterBody :is(input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),select,textarea){border-color:#c4cdd3!important;border-radius:6px!important;background:#fff!important;color:#243b4e!important;font-family:Inter,Arial,sans-serif!important;font-size:16px!important;box-shadow:none!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage #RegisterBody :is(.tc-lightup-field > .label,#Payment .small_vertical_padding > .label){font:500 15px/1.4 Inter,Arial,sans-serif!important;color:#243b4e!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage #RegisterBody .tc-lightup-address-intro{font:400 14px/1.5 Inter,Arial,sans-serif!important;color:#64727b!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage #RegisterBody #tc-lightup-donation .tc-lightup-donation__intro{margin:0 0 16px!important;color:#5b6871!important;font:400 15px/1.6 Inter,Arial,sans-serif!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage #RegisterBody #tc-lightup-donation .tc-lightup-donation-toggle{min-height:50px!important;padding:12px 14px!important;background:#fafaf8!important;border:1px solid #dce0df!important;border-radius:6px!important;color:#243b4e!important;font:500 15px/1.5 Inter,Arial,sans-serif!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage #RegisterBody #tc-lightup-donation .tc-lightup-donation__choices{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage #RegisterBody #tc-lightup-donation .tc-lightup-donation__choice{min-height:72px!important;margin:0!important;padding:12px!important;gap:10px!important;background:#fff!important;border:1px solid #dce0df!important;border-radius:6px!important;box-shadow:none!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage #RegisterBody #tc-lightup-donation .tc-lightup-donation__choice:has(input:checked){border-color:#31536d!important;background:#edf2f5!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage #RegisterBody #tc-lightup-donation .tc-lightup-donation__choice strong{color:#243b4e!important;font:500 14px/1.4 Inter,Arial,sans-serif!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage #RegisterBody #tc-lightup-donation .tc-lightup-donation__choice small{color:#64727b!important;font:400 13px/1.4 Inter,Arial,sans-serif!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage #RegisterBody :is(input[type="checkbox"],input[type="radio"]){accent-color:#244969!important}
+html.tc-lightup-2026 body.cco_body #tc-lightup-hero#tc-lightup-hero .tc-lightup-cta,html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage #RegisterBody :is(.add_attendee,#Buttons #SubmitButton){display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:50px!important;height:auto!important;margin:0!important;padding:13px 22px!important;background:#244969!important;border:1px solid #244969!important;border-radius:6px!important;color:#fff!important;font:600 15px/1.4 Inter,Arial,sans-serif!important;letter-spacing:0!important;text-transform:none!important;text-decoration:none!important;box-shadow:none!important;box-sizing:border-box!important}
+html.tc-lightup-2026 body.cco_body #tc-lightup-hero#tc-lightup-hero .tc-lightup-cta{margin-top:24px!important}
+html.tc-lightup-2026 body.cco_body #tc-lightup-hero#tc-lightup-hero .tc-lightup-cta:hover,html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage #RegisterBody :is(.add_attendee,#Buttons #SubmitButton):enabled:hover{background:#16344f!important;border-color:#16344f!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage #RegisterBody :is(.add_attendee,#Buttons #SubmitButton) span{color:inherit!important;font:inherit!important;background:transparent!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage #RegisterBody :is(.add_attendee,#Buttons #SubmitButton):disabled,html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage #RegisterBody #Buttons #SubmitButton_wrapper.disabled #SubmitButton{background:#e4e8eb!important;border-color:#dce0df!important;color:#607080!important;cursor:not-allowed!important;opacity:1!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage #RegisterBody .add_attendee{width:100%!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage #RegisterBody .remove_reservation{width:28px!important;min-height:28px!important;height:28px!important;background:#f4f5f6!important;border:1px solid #dce0df!important;border-radius:5px!important;color:#536678!important;box-shadow:none!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage #RegisterBody #Summary{margin:16px 0!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage #RegisterBody #tc-lightup-guest-review{margin:0!important;padding:16px!important;border:1px solid #dce0df!important;border-radius:6px!important;background:#fff!important;color:#243b4e!important;font:500 15px/1.5 Inter,Arial,sans-serif!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage #RegisterBody #Buttons{margin:16px 0 0!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage #RegisterBody :is(input,select,textarea,button):focus-visible,html.tc-lightup-2026 body.cco_body #tc-lightup-hero#tc-lightup-hero .tc-lightup-cta:focus-visible{outline:2px solid #31536d!important;outline-offset:3px!important}
+@media(max-width:760px){
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage #RegisterBody #Performances .toggle_options{grid-template-columns:minmax(0,1fr) 140px!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage #RegisterBody #Performances .toggle_options > .inline_block:nth-child(3){grid-column:1/-1!important}
+html.tc-lightup-2026 body.cco_body #tc-lightup-hero#tc-lightup-hero .tc-lightup-title{font-size:46px!important}
+html.tc-lightup-2026 body.cco_body #tc-lightup-hero#tc-lightup-hero .tc-lightup-hero__content{padding:32px 28px!important}
+}
+@media(max-width:640px){
+html.tc-lightup-2026 body.cco_body #tc-lightup-hero#tc-lightup-hero .tc-lightup-hero__inner{display:block!important;min-height:0!important}
+html.tc-lightup-2026 body.cco_body #tc-lightup-hero#tc-lightup-hero .tc-lightup-art{display:none!important}
+html.tc-lightup-2026 body.cco_body #tc-lightup-hero#tc-lightup-hero .tc-lightup-hero__content{padding:28px 24px!important}
+html.tc-lightup-2026 body.cco_body #tc-lightup-hero#tc-lightup-hero .tc-lightup-title{font-size:42px!important;line-height:1.08!important;letter-spacing:-1px!important}
+html.tc-lightup-2026 body.cco_body #tc-lightup-hero#tc-lightup-hero .tc-lightup-eyebrow{margin-bottom:14px!important}
+html.tc-lightup-2026 body.cco_body #tc-lightup-hero#tc-lightup-hero .tc-lightup-tagline{font-size:16px!important}
+html.tc-lightup-2026 body.cco_body #tc-lightup-hero#tc-lightup-hero .tc-lightup-event-details{grid-template-columns:minmax(0,1fr)!important}
+html.tc-lightup-2026 body.cco_body #tc-lightup-hero#tc-lightup-hero .tc-lightup-event-details > div{padding:16px 24px!important}
+html.tc-lightup-2026 body.cco_body #tc-lightup-hero#tc-lightup-hero .tc-lightup-event-details > div + div{border-left:0!important;border-top:1px solid #e4e6e4!important}
+html.tc-lightup-2026 body.cco_body #tc-lightup-hero#tc-lightup-hero .tc-lightup-event-program{padding:18px 24px!important}
+html.tc-lightup-2026 body.cco_body #tc-lightup-hero#tc-lightup-hero .tc-lightup-highlights{grid-template-columns:minmax(0,1fr)!important;gap:8px!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage #RegisterBody #tc-lightup-donation .tc-lightup-donation__choices{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:600px){
+html.tc-lightup-2026 body.cco_body #tc-lightup-hero#tc-lightup-hero,html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage{width:calc(100% - 24px)!important}
+html.tc-lightup-2026 body.cco_body #tc-lightup-hero#tc-lightup-hero{margin-top:12px!important;margin-bottom:16px!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage #RegisterBody :is(#Performances,#ReserversInformation,#tc-lightup-donation,#Payment){padding:24px 18px!important;margin-bottom:14px!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage #RegisterBody :is(.title.large,h2,.tc-lightup-step-heading){font-size:24px!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage #RegisterBody #Performances .toggle_options{grid-template-columns:minmax(0,1fr)!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage #RegisterBody #Performances .toggle_options > .inline_block:nth-child(3){grid-column:1!important}
+}
+
+html.tc-lightup-2026 body.cco_body #tc-lightup-hero#tc-lightup-hero .tc-lightup-title em{color:#9c6b24!important;font-style:italic!important}
+html.tc-lightup-2026 body.cco_body #tc-lightup-hero#tc-lightup-hero .tc-lightup-cta,html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage #RegisterBody #Buttons #SubmitButton:enabled{background:#f5ce79!important;border-color:#dfb55c!important;color:#19344d!important}
+html.tc-lightup-2026 body.cco_body #tc-lightup-hero#tc-lightup-hero .tc-lightup-cta:hover,html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage #RegisterBody #Buttons #SubmitButton:enabled:hover{background:#f8d995!important;border-color:#cfa550!important}
+
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage #RegisterBody select{appearance:auto!important;-webkit-appearance:menulist!important;background-image:none!important;padding-right:32px!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage #RegisterBody #Summary #Totals{width:100%!important;box-sizing:border-box!important;margin:12px 0 0!important;padding:16px!important;background:#fff!important;border:1px solid #dce0df!important;border-radius:6px!important;color:#243b4e!important;font:400 14px/1.6 Inter,Arial,sans-serif!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage #RegisterBody #Summary #Totals > .clearfix{display:flex!important;justify-content:space-between!important;gap:20px!important;align-items:baseline!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage #RegisterBody #Summary #Totals > .clearfix::before,html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage #RegisterBody #Summary #Totals > .clearfix::after{display:none!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage #RegisterBody #Summary #Totals .float_left,html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage #RegisterBody #Summary #Totals .float_right{float:none!important;min-width:0!important;width:auto!important;margin-left:0!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage #RegisterBody #Summary #Totals > .small_top_margin{border-top:1px solid #e4e6e4!important;margin-top:10px!important;padding-top:10px!important}
+
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage #RegisterBody .tc-lightup-guest-field-label{display:none!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage #RegisterBody :is(#Buttons,#SubmitButton_wrapper),html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage #RegisterBody #Buttons > .align_center{overflow:visible!important}
+@media(max-width:600px){
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage #RegisterBody .reservations > .medium_top_margin{display:none!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage #RegisterBody .reservation > .medium_vertical_padding{grid-template-columns:22px minmax(0,1fr) 28px!important;gap:10px!important;align-items:center!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage #RegisterBody .reservation .g100{grid-column:2!important;grid-row:1!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage #RegisterBody .reservation .float_right{grid-column:3!important;grid-row:1!important;justify-self:end!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage #RegisterBody .reservation div:has(> input[name^="firstname"]){grid-column:1/-1!important;grid-row:2!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage #RegisterBody .reservation div:has(> input[name^="lastname"]){grid-column:1/-1!important;grid-row:3!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage #RegisterBody .reservation .small_horizontal_padding:not(.price-display){grid-column:1/-1!important;grid-row:2!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage #RegisterBody .reservation .small_horizontal_padding:not(.price-display) > div:has(> input){grid-column:1!important;grid-row:auto!important;width:100%!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage #RegisterBody .tc-lightup-guest-field-label{display:block!important;margin:0 0 6px!important;color:#243b4e!important;font:500 14px/1.4 Inter,Arial,sans-serif!important}
+}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage #RegisterBody .title.large > .bold{font:inherit!important}
+html.tc-lightup-2026 #RegisterSinglePage #Summary .inline_block:has(> #Totals){display:block!important;width:100%!important;text-align:left!important}
+html.tc-lightup-2026 #RegisterSinglePage #Payment select{white-space:nowrap!important}
+/*]]>*/
+
+
+/* Original inline block: tc-lightup-festive-accents */
+
+/*<![CDATA[*/
+/* Small festive accents, keeping the clean event and native registration layout. */
+html.tc-lightup-2026 body.cco_body #tc-lightup-hero#tc-lightup-hero .tc-lightup-art{background:radial-gradient(ellipse at 50% 43%,#fff2cf 0%,#f2eee3 37%,#e4edf0 78%)!important}
+html.tc-lightup-2026 body.cco_body #tc-lightup-hero#tc-lightup-hero .tc-lightup-title em{color:#a7701e!important}
+html.tc-lightup-2026 body.cco_body #tc-lightup-hero#tc-lightup-hero .tc-lightup-event-program{background:#fffcf5!important}
+html.tc-lightup-2026 body.cco_body #tc-lightup-hero#tc-lightup-hero .tc-lightup-highlights{gap:12px 24px!important}
+html.tc-lightup-2026 body.cco_body #tc-lightup-hero#tc-lightup-hero .tc-lightup-highlights li{display:flex!important;align-items:center!important;gap:10px!important;min-width:0!important}
+html.tc-lightup-2026 body.cco_body #tc-lightup-hero#tc-lightup-hero .tc-lightup-highlights li::before{content:""!important;display:block!important;position:static!important;transform:none!important;flex:0 0 30px!important;width:30px!important;height:30px!important;margin:0!important;padding:0!important;border:0!important;border-radius:50%!important;background-position:center!important;background-size:21px 21px!important;background-repeat:no-repeat!important;box-shadow:none!important}
+html.tc-lightup-2026 body.cco_body #tc-lightup-hero#tc-lightup-hero .tc-lightup-highlights li:nth-child(1)::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%238c5a1f%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m12%203%202.2%206.8L21%2012l-6.8%202.2L12%2021l-2.2-6.8L3%2012l6.8-2.2Z%22%2F%3E%3Cpath%20d%3D%22M20%203v4m-2-2h4%22%2F%3E%3C%2Fsvg%3E")!important;background-color:#fff0c7!important}
+html.tc-lightup-2026 body.cco_body #tc-lightup-hero#tc-lightup-hero .tc-lightup-highlights li:nth-child(2)::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%238c5a1f%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%222.5%22%2F%3E%3Cpath%20d%3D%22m8%207%201%201m6-1%201%201M7%2013l1%201m7%202%201%201m1-6%201-1%22%2F%3E%3C%2Fsvg%3E")!important;background-color:#fce6d8!important}
+html.tc-lightup-2026 body.cco_body #tc-lightup-hero#tc-lightup-hero .tc-lightup-highlights li:nth-child(3)::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%238c5a1f%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M13%203c1%205-3%205-1%209%201-1%202-2%202-4%204%204%205%206%203%2010-2%204-9%204-11%200-2-4%201-7%203-9-1%204%201%205%202%204-2-4%200-6%202-10Z%22%2F%3E%3C%2Fsvg%3E")!important;background-color:#ffead8!important}
+html.tc-lightup-2026 body.cco_body #tc-lightup-hero#tc-lightup-hero .tc-lightup-highlights li:nth-child(4)::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%238c5a1f%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9%2017V6l11-2v11M9%209l11-2%22%2F%3E%3Cellipse%20cx%3D%226%22%20cy%3D%2218%22%20rx%3D%223%22%20ry%3D%222%22%2F%3E%3Cellipse%20cx%3D%2217%22%20cy%3D%2216%22%20rx%3D%223%22%20ry%3D%222%22%2F%3E%3C%2Fsvg%3E")!important;background-color:#e0efec!important}
+html.tc-lightup-2026 body.cco_body #tc-lightup-hero#tc-lightup-hero .tc-lightup-cta,html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage #RegisterBody #Buttons #SubmitButton:enabled{background:#ffd36b!important;border-color:#e3b552!important;color:#19344d!important}
+html.tc-lightup-2026 body.cco_body #tc-lightup-hero#tc-lightup-hero .tc-lightup-cta:hover,html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage #RegisterBody #Buttons #SubmitButton:enabled:hover{background:#ffdf91!important;border-color:#d6a33b!important}
+/*]]>*/
+
+
+/* Original inline block: tc-lightup-form-ease-style */
+
+/*<![CDATA[*/
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage #tc-lightup-form-route{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;margin:0 0 16px!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage #tc-lightup-form-route a{display:flex!important;align-items:center!important;gap:8px!important;min-height:44px!important;padding:8px 10px!important;box-sizing:border-box!important;color:#31536d!important;background:#fffdf7!important;border:1px solid #e4dfd1!important;border-radius:6px!important;font:500 14px/1.4 Inter,Arial,sans-serif!important;text-decoration:none!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage #tc-lightup-form-route a:hover{background:#fff2ce!important;border-color:#d6b970!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage #tc-lightup-form-route a:focus-visible{outline:2px solid #31536d!important;outline-offset:3px!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage #tc-lightup-form-route .tc-lightup-route-number{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 24px!important;width:24px!important;height:24px!important;background:#ffe7a9!important;color:#19344d!important;border-radius:50%!important;font:600 12px/1 Inter,Arial,sans-serif!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage :is(#Performances,#ReserversInformation,#tc-lightup-donation){scroll-margin-top:150px!important}
+html.tc-lightup-2026 body.cco_body .tc-lightup-scroll-arrived{animation:tc-lightup-section-arrive 360ms cubic-bezier(.2,.7,.3,1)!important}
+html.tc-lightup-2026 body.cco_body .tc-lightup-scroll-arrived:focus-within{animation:none!important}
+@keyframes tc-lightup-section-arrive{from{opacity:.75;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(max-width:600px){
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage #tc-lightup-form-route{gap:6px!important;margin-bottom:12px!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage #tc-lightup-form-route a{gap:6px!important;padding:8px!important;font-size:12px!important;align-items:flex-start!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage #tc-lightup-form-route .tc-lightup-route-number{flex-basis:20px!important;width:20px!important;height:20px!important;font-size:11px!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage :is(#Performances,#ReserversInformation,#tc-lightup-donation){scroll-margin-top:16px!important}
+}
+@media(prefers-reduced-motion:reduce){html.tc-lightup-2026 body.cco_body .tc-lightup-scroll-arrived{animation:none!important}html.tc-lightup-2026{scroll-behavior:auto!important}}
+/*]]>*/
+
+
+/* Original inline block: tc-lightup-required-note-style */
+
+/*<![CDATA[*/
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage #RegisterBody :is(#ReserversInformation,#Payment) .title.large:has(+ .tc-lightup-required-note){margin-bottom:6px!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage #RegisterBody .tc-lightup-required-note{display:block!important;float:none!important;width:auto!important;margin:0 0 16px!important;padding:0!important;color:#64727b!important;font:400 13px/1.5 Inter,Arial,sans-serif!important;text-align:left!important}
+html.tc-lightup-2026 body.cco_body #RegisterSinglePage#RegisterSinglePage #RegisterBody #ReserversInformation .tc-lightup-required-note + .tc-lightup-field-grid{margin-top:0!important}
+/*]]>*/
+
+
+/* Original inline block: tc-lightup-multiple-choice */
+
+:is(#AdditionalInformation #id_tran7609191-1, #formContainer form[id="7609191"] #id_1) { display: none !important; }
+:is(#AdditionalInformation #id_tran7609191-3, #formContainer form[id="7609191"] #id_3) { gap: 0 !important; padding: 0 !important; }
+:is(#AdditionalInformation #id_tran7609191-3, #formContainer form[id="7609191"] #id_3) :is(.form-label-left,.form-label-top)::after { content: none !important; }
+:is(#AdditionalInformation #id_tran7609191-3, #formContainer form[id="7609191"] #id_3) .label-message { display: block !important; margin: 8px 0 0 !important; color: #526477 !important; font: 400 15px/1.6 Inter, Arial, sans-serif !important; }
+:is(#AdditionalInformation #id_tran7609191-3, #formContainer form[id="7609191"] #id_3) .form-single-column { display: grid !important; grid-template-columns: repeat(2,minmax(0,1fr)) !important; gap: 8px 10px !important; width: 100% !important; }
+:is(#AdditionalInformation #id_tran7609191-3, #formContainer form[id="7609191"] #id_3) .form-single-column > .clearfix { display: none !important; }
+:is(#AdditionalInformation #id_tran7609191-3, #formContainer form[id="7609191"] #id_3) .form-checkbox-item { display: flex !important; align-items: center !important; box-sizing: border-box !important; clear: none !important; width: 100% !important; min-width: 0 !important; min-height: 48px !important; margin: 0 !important; padding: 0 !important; border: 1px solid #dce0df !important; border-radius: 6px !important; background: #fff !important; box-shadow: none !important; }
+:is(#AdditionalInformation #id_tran7609191-3, #formContainer form[id="7609191"] #id_3) .form-checkbox-item > label { flex: 1; align-self: stretch; display: flex !important; align-items: center; min-width: 0; margin: 0 !important; padding: 11px 12px !important; color: #243b4e !important; font: 500 15px/1.4 Inter, Arial, sans-serif !important; cursor: pointer; white-space: normal !important; }
+:is(#AdditionalInformation #id_tran7609191-3, #formContainer form[id="7609191"] #id_3) .form-checkbox-item:has(input:checked) { border-color: #31536d !important; background: #edf2f5 !important; }
+:is(#AdditionalInformation #id_tran7609191-3, #formContainer form[id="7609191"] #id_3) .form-checkbox-item:has(input:focus-visible) { outline: 2px solid #31536d; outline-offset: 2px; }
+@media(max-width:600px) { :is(#AdditionalInformation #id_tran7609191-3, #formContainer form[id="7609191"] #id_3) .form-single-column { grid-template-columns: minmax(0, 1fr) !important; } }
