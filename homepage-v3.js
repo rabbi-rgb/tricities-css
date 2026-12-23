@@ -320,7 +320,6 @@
       updateArrows();
     }
 
-    const calendarPath = '/templates/events.htm';
     const nativeEvents = [...table.querySelectorAll('.upcoming_events li')].flatMap((row) => {
       const link = row.querySelector('h6 a');
       return link ? [{ title: link.textContent.trim(), date: row.querySelector('small')?.textContent.trim(), link: link.href }] : [];
@@ -333,6 +332,11 @@
     });
     const now = Object.fromEntries(pacificDate.formatToParts(new Date()).map(part => [part.type, part.value]));
     const today = Number(now.year + now.month + now.day);
+    const end = new Date(Number(now.year), Number(now.month) - 1 + 3, 1);
+    end.setDate(Math.min(Number(now.day), new Date(end.getFullYear(), end.getMonth() + 1, 0).getDate()));
+    const endDay = end.getFullYear() * 10000 + (end.getMonth() + 1) * 100 + end.getDate();
+    const formatDateParam = (y, m, d) => encodeURIComponent(`${m}/${d}/${y}`);
+    const calendarPath = `/templates/events.asp?startDate=${formatDateParam(Number(now.year), Number(now.month), Number(now.day))}&endDate=${formatDateParam(end.getFullYear(), end.getMonth() + 1, end.getDate())}`;
     const knownRegistrationPages = new Map([
       ["torah and tea - a ladies' gathering", '/7605692'],
       ['hebrew school', '/6326564'],
@@ -349,7 +353,9 @@
         const date = group.querySelector('.date')?.textContent.trim().replace(/\s+/g, ' ') || '';
         const match = date.match(/,\s*(\w+)\s+(\d+),\s*(\d+)/);
         const month = match ? calendarMonths.indexOf(match[1]) + 1 : 0;
-        if (!month || Number(match[3]) * 10000 + month * 100 + Number(match[2]) < today) return [];
+        if (!month) return [];
+        const eventDay = Number(match[3]) * 10000 + month * 100 + Number(match[2]);
+        if (eventDay < today || eventDay > endDay) return [];
         const dayLink = `/calendar/view/day.asp?tdate=${month}/${match[2]}/${match[3]}`;
         return [...group.querySelectorAll('.category_item')].flatMap((item) => {
           const title = item.querySelector('.event_name')?.textContent.trim();
