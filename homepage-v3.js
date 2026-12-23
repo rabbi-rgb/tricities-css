@@ -133,7 +133,8 @@
     previous.addEventListener('click', function () { move(-1); });
     next.addEventListener('click', function () { move(1); });
     track.addEventListener('scroll', updateArrows, { passive: true });
-    new ResizeObserver(updateArrows).observe(track);
+    if ('ResizeObserver' in window) new ResizeObserver(updateArrows).observe(track);
+    else window.addEventListener('resize', updateArrows);
     new MutationObserver(refresh).observe(track, { childList: true });
     refresh();
   }

@@ -188,13 +188,13 @@ h3 { font-size: clamp(22px, 2.2vw, 28px); }
 }
 body.tc-home-v3-active:not(.tc-home-native-ready) #BodyContainer > .body_wrapper { display: none !important; }
 body.tc-home-v3-active #BodyContainer { width: 100% !important; max-width: none !important; }
-html body.cco_body:is(.tc-home-v3-active,:has(#tc-home-v3.tc-home-native)) #footer#footer, html body.cco_body:is(.tc-home-v3-active,:has(#tc-home-v3.tc-home-native)) #footer#footer > .wrapper { background: #115a6b !important; }
-html body.cco_body:is(.tc-home-v3-active,:has(#tc-home-v3.tc-home-native)) #footer#footer .footer_text,
-html body.cco_body:is(.tc-home-v3-active,:has(#tc-home-v3.tc-home-native)) #footer#footer .footer_text a,
-html body.cco_body:is(.tc-home-v3-active,:has(#tc-home-v3.tc-home-native)) #footer#footer .cs-f-social-icons a { color: white !important; }
-html body.cco_body:is(.tc-home-v3-active,:has(#tc-home-v3.tc-home-native)) #header#header .donate_link span.parent { background: transparent !important; }
-html body.cco_body:is(.tc-home-v3-active,:has(#tc-home-v3.tc-home-native)) #header#header .donate_link a.parent,
-html body.cco_body:is(.tc-home-v3-active,:has(#tc-home-v3.tc-home-native)) #header#header .donate_link > a:not(.bg_extension) {
+html body.cco_body:is(.tc-home-v3-active,:has(#tc-home-v3.tc-home-native:not([hidden]))) #footer#footer, html body.cco_body:is(.tc-home-v3-active,:has(#tc-home-v3.tc-home-native:not([hidden]))) #footer#footer > .wrapper { background: #115a6b !important; }
+html body.cco_body:is(.tc-home-v3-active,:has(#tc-home-v3.tc-home-native:not([hidden]))) #footer#footer .footer_text,
+html body.cco_body:is(.tc-home-v3-active,:has(#tc-home-v3.tc-home-native:not([hidden]))) #footer#footer .footer_text a,
+html body.cco_body:is(.tc-home-v3-active,:has(#tc-home-v3.tc-home-native:not([hidden]))) #footer#footer .cs-f-social-icons a { color: white !important; }
+html body.cco_body:is(.tc-home-v3-active,:has(#tc-home-v3.tc-home-native:not([hidden]))) #header#header .donate_link span.parent { background: transparent !important; }
+html body.cco_body:is(.tc-home-v3-active,:has(#tc-home-v3.tc-home-native:not([hidden]))) #header#header .donate_link a.parent,
+html body.cco_body:is(.tc-home-v3-active,:has(#tc-home-v3.tc-home-native:not([hidden]))) #header#header .donate_link > a:not(.bg_extension) {
   display: inline-flex !important;
   align-items: center;
   justify-content: center;
@@ -207,8 +207,8 @@ html body.cco_body:is(.tc-home-v3-active,:has(#tc-home-v3.tc-home-native)) #head
   font: 600 14px/1.25 'Plus Jakarta Sans', system-ui, sans-serif !important;
   text-transform: none !important;
 }
-html body.cco_body:is(.tc-home-v3-active,:has(#tc-home-v3.tc-home-native)) #header#header .donate_link a.parent:hover,
-html body.cco_body:is(.tc-home-v3-active,:has(#tc-home-v3.tc-home-native)) #header#header .donate_link > a:not(.bg_extension):hover { background: #385f22 !important; border-color: #385f22 !important; }
+html body.cco_body:is(.tc-home-v3-active,:has(#tc-home-v3.tc-home-native:not([hidden]))) #header#header .donate_link a.parent:hover,
+html body.cco_body:is(.tc-home-v3-active,:has(#tc-home-v3.tc-home-native:not([hidden]))) #header#header .donate_link > a:not(.bg_extension):hover { background: #385f22 !important; border-color: #385f22 !important; }
 #tc-home-v3 { width: 100%; min-width: 0; text-align: left; }
 #tc-home-v3 :is(#tc-v3-top, #programs, #events) { scroll-margin-top: 100px; }
 #tc-home-v3 :is(h1, h2, h3, p) { text-transform: none; }
@@ -304,11 +304,11 @@ html body.cco_body #tc-home-v3 .hero .hero-actions > a { margin: 0 !important; }
     padding-top: calc(54px + var(--tc-v3-header-space));
   }
 }
-html body.cco_body:is(.tc-home-v3-active,:has(#tc-home-v3.tc-home-native)) #header .donate_link a.parent:hover {
+html body.cco_body:is(.tc-home-v3-active,:has(#tc-home-v3.tc-home-native:not([hidden]))) #header .donate_link a.parent:hover {
   --tc-v3-donate-fill: #385f22;
 }
-html body.cco_body:is(.tc-home-v3-active,:has(#tc-home-v3.tc-home-native)) #footer#footer .footer_inner_container,
-html body.cco_body:is(.tc-home-v3-active,:has(#tc-home-v3.tc-home-native)) #footer#footer .footer_inner_container a {
+html body.cco_body:is(.tc-home-v3-active,:has(#tc-home-v3.tc-home-native:not([hidden]))) #footer#footer .footer_inner_container,
+html body.cco_body:is(.tc-home-v3-active,:has(#tc-home-v3.tc-home-native:not([hidden]))) #footer#footer .footer_inner_container a {
   color: #fff !important;
   opacity: 1 !important;
 }
@@ -666,11 +666,11 @@ html body.cco_body #tc-home-v3[data-tc-design] {
 #tc-home-v3 .tc-v3-learning-controls button:disabled { color: #97aaa9; cursor: default; }
 
 /* Native Custom HTML host: preserve the actual CMS node and native source widgets. */
-#BodyContainer:has(#tc-home-v3.tc-home-native),
-#BodyContainer :is(.body_wrapper,.master-content-wrapper,.g960,.hp-table,.hp-row,.hp_content_wrapper,.widget_content):has(#tc-home-v3.tc-home-native) {
+#BodyContainer:has(#tc-home-v3.tc-home-native:not([hidden])),
+#BodyContainer :is(.body_wrapper,.master-content-wrapper,.g960,.hp-table,.hp-row,.hp_content_wrapper,.widget_content):has(#tc-home-v3.tc-home-native:not([hidden])) {
   width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;padding:0!important;
 }
-#BodyContainer .hp-row:has(#tc-home-v3.tc-home-native) {background:none!important;display:block!important}
+#BodyContainer .hp-row:has(#tc-home-v3.tc-home-native:not([hidden])) {background:none!important;display:block!important}
 body.tc-home-native-ready .hp-table > :not(:has(#tc-home-v3)):not(#tc-home-v3) {display:none!important}
 #tc-home-v3.tc-home-native .hero-slide:first-child .hero-copy {animation:none!important}
 #tc-home-v3.tc-home-native:not(.tc-home-hydrated) .hero-slide:not(:first-child),
