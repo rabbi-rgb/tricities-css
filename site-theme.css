@@ -5845,12 +5845,27 @@ html body.cco_body #header.on-scroll {
       margin-top:4px;
     }
     & .column_wrapper > .co_column > a.item[data-aid="7425496"]::after {transform:rotate(225deg)}
-    & .column_wrapper > .menu_child.selected:not(.empty) {
-      box-sizing:border-box;position:absolute!important;left:auto!important;right:100%!important;
-      top:24px!important;width:174px!important;min-width:0!important;height:auto!important;
-      margin:0!important;overflow:visible!important;
+    /* Native selection can miss the reordered Upcoming Events anchor. Keep a
+       pointer-only fallback on its exact native flyout; keyboard retains the
+       existing accessible inline clone. The bridge spans the panel padding. */
+    &:not(.tc-key-open) .column_wrapper > .co_column > a.item[data-aid="7425496"] {
+      position:relative!important;
     }
-    & .column_wrapper > .menu_child.selected:not(.empty) table {
+    &:not(.tc-key-open) .column_wrapper > .co_column > a.item[data-aid="7425496"]::before {
+      content:""!important;display:block!important;position:absolute!important;
+      top:0!important;bottom:0!important;left:-26px!important;width:27px!important;
+      height:auto!important;background:transparent!important;border:0!important;
+    }
+    &:not(.tc-key-open) .column_wrapper > .menu_child.selected:not(.empty),
+    &:not(.tc-key-open) .column_wrapper:has(> .co_column > a.item[data-aid="7425496"]:hover, > #menu_child5-4:hover) > #menu_child5-4 {
+      box-sizing:border-box;position:absolute!important;left:auto!important;right:100%!important;
+      top:174px!important;width:174px!important;min-width:0!important;height:auto!important;
+      margin:0!important;overflow:visible!important;display:block!important;visibility:visible!important;
+      opacity:1!important;clip:auto!important;pointer-events:auto!important;z-index:2!important;
+      background:#fff!important;border:1px solid #dce8e9!important;border-radius:12px!important;
+      box-shadow:0 10px 28px rgba(12,53,66,.10)!important;
+    }
+    & .column_wrapper > #menu_child5-4 table {
       width:100%!important;height:auto!important;
     }
     &.tc-key-open .column_wrapper > .co_column > .tc-subpages {

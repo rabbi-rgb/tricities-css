@@ -43,6 +43,19 @@ const sel='td.co_menu_item[aid="7769683"]';
     const fr=await fly.boundingBox();
     assert.ok(fr&&fr.x>=0&&fr.x+fr.width<=result.panel.left+2,'left flyout fits '+JSON.stringify({fr,panel:result.panel}));
     await fly.evaluate(e=>e.classList.remove('selected'));
+    // Real mouse hover must expose the native flyout even if the platform
+    // does not mark it selected after a folder reorder.
+    const event=column.locator('a.item[data-aid="7425496"]');
+    await event.hover();
+    assert.equal(await fly.evaluate(e=>getComputedStyle(e).visibility),'visible','pointer flyout visible');
+    const hoverRect=await fly.boundingBox(), eventRect=await event.boundingBox();
+    assert.ok(hoverRect&&hoverRect.x>=0&&hoverRect.x+hoverRect.width<=result.panel.left+2,'pointer flyout left');
+    assert.ok(hoverRect.y<eventRect.y+eventRect.height&&hoverRect.y+hoverRect.height>eventRect.y,'flyout aligns to event');
+    const crossingY=Math.round(Math.max(hoverRect.y,eventRect.y)+8);
+    await page.mouse.move(eventRect.x+2,crossingY);
+    await page.mouse.move(Math.round(hoverRect.x+hoverRect.width-2),crossingY,{steps:8});
+    assert.equal(await fly.evaluate(e=>getComputedStyle(e).visibility),'visible','pointer can cross into flyout');
+    await page.mouse.move(10,700);
     await panel.evaluate(e=>e.style.display='none');
     const parent=group.locator('span.parent a.parent');
     await parent.focus();await parent.press('ArrowDown');
