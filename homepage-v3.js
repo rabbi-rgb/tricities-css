@@ -1,3 +1,210 @@
+/* Consolidated homepage runtime. Original source blocks retained in repository history. */
+(function () {
+  'use strict';
+  function start() {
+    // The theme can assign body.home after this deferred script runs.
+    // The parsed homepage structure is available without that timing dependency.
+    if (!document.querySelector('.hp-table')) return;
+    var signupNote = document.querySelector('.hp_subscribe fieldset > small');
+    if (signupNote) signupNote.textContent = 'Stay in the know about what’s happening in our community.';
+    var mission = Array.from(document.querySelectorAll('.hp-table .message')).find(function (el) {
+      var heading = el.querySelector('h5');
+      return heading && heading.textContent.trim().toLowerCase() === 'our mission';
+    });
+    if (mission) {
+      var copy = mission.querySelector('.message_format > .bottom_padding');
+      if (copy) {
+        copy.textContent = 'A welcoming Jewish home for Coquitlam, Port Coquitlam, and Port Moody. Wherever you are on your Jewish journey, join us to celebrate, learn, connect, and discover the joy of Jewish life.';
+        mission.classList.add('tc-home-mission');
+      }
+    }
+    var hero = document.querySelector('.hp-row-first .promo_slider');
+    if (!hero) return;
+    var shortCopy = {
+      'WELCOME TO CHABAD OF THE TRI-CITIES!': 'Judaism with joy! Your Jewish home for discovery, learning, and connection in the Tri-Cities.',
+      'KABBALAH AND THE HIDDEN ARCHITECTURE OF YOU': 'Explore Kabbalah’s map of the soul in a practical course on clarity, purpose, and self-understanding.',
+      'SHABBAT MORNING SERVICE': 'Join us for prayer, community, and a warm Shabbat morning. Everyone is welcome.',
+      'HEBREW SCHOOL': 'Joyful Jewish learning, Hebrew, and holidays in a warm, welcoming community. Discover a Hebrew School your children will love.'
+    };
+    function wrap(span) {
+      if (!span || span.querySelector('.tc-hero-full-copy')) return;
+      var title = span.querySelector('big');
+      if (!title) return;
+      var text = shortCopy[title.textContent.trim().toUpperCase()];
+      if (!text) return;
+      var full = document.createElement('span');
+      full.className = 'tc-hero-full-copy';
+      while (title.nextSibling) full.appendChild(title.nextSibling);
+      var brief = document.createElement('span');
+      brief.className = 'tc-hero-short-copy';
+      brief.textContent = text;
+      span.appendChild(full);
+      span.appendChild(brief);
+    }
+    hero.querySelectorAll('.captionList > li > span').forEach(wrap);
+    function updateCaption() {
+      hero.querySelectorAll('.captionList > li > span').forEach(wrap);
+      var caption = hero.querySelector('.cycle-caption');
+      if (caption) wrap(caption.querySelector('p > span'));
+    }
+    function enhanceControls() {
+      document.querySelectorAll('.hp-table .cycle-directionNav a').forEach(function (link) {
+      if (link.dataset.tcKeyboard) return;
+      link.dataset.tcKeyboard = 'true';
+      link.setAttribute('role', 'button');
+      link.setAttribute('tabindex', '0');
+      link.setAttribute('aria-label', link.classList.contains('cycle-prevNav') ? 'Previous slide' : 'Next slide');
+      link.addEventListener('keydown', function (event) {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          link.click();
+        }
+      });
+      });
+    }
+    updateCaption();
+    enhanceControls();
+    new MutationObserver(function () {
+      updateCaption();
+      enhanceControls();
+    }).observe(hero, { childList: true, subtree: true });
+    window.addEventListener('load', enhanceControls, { once: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
+})();
+
+(function () {
+  'use strict';
+
+  function initLearningCarousel(track) {
+    var controls = document.createElement('div');
+    controls.className = 'tc-v3-learning-controls';
+    controls.setAttribute('role', 'group');
+    controls.setAttribute('aria-label', 'Browse Learning & Inspiration');
+
+    function arrow(label) {
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.setAttribute('aria-label', label);
+      controls.appendChild(button);
+      return button;
+    }
+
+    var previous = arrow('Previous article');
+    var next = arrow('Next article');
+    var cards = [];
+
+    var style = document.createElement('style');
+    style.textContent = [
+      '#tc-home-v3 .tc-v3-learning-grid.tc-v3-learning-carousel {',
+      '  grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 100%;',
+      '  overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;',
+      '  scrollbar-width: thin; padding-bottom: 12px;',
+      '}',
+      '#tc-home-v3 .tc-v3-learning-carousel > .tc-v3-learning-card {',
+      '  min-width: 0; scroll-snap-align: start;',
+      '}',
+      '#tc-home-v3 .tc-v3-learning-controls:not([hidden]) {',
+      '  display: flex; width: max-content; margin: 0 0 14px auto;',
+      '  overflow: hidden; border: 1px solid #dce6e4; border-radius: 999px;',
+      '  background: #f6f9f8; box-shadow: 0 2px 6px rgba(23, 78, 81, .07);',
+      '}',
+      '#tc-home-v3 .tc-v3-learning-controls button {',
+      '  display: grid; place-items: center; width: 46px; height: 44px; padding: 0;',
+      '  border: 0; border-radius: 0; background: transparent; color: #196a78; cursor: pointer;',
+      '}',
+      '#tc-home-v3 .tc-v3-learning-controls button + button { border-left: 1px solid #dce6e4; }',
+      '#tc-home-v3 .tc-v3-learning-controls button::before {',
+      '  content: ""; width: 8px; height: 8px; border: solid currentColor; border-width: 0 1.5px 1.5px 0;',
+      '  transform: translateX(-2px) rotate(-45deg);',
+      '}',
+      '#tc-home-v3 .tc-v3-learning-controls button:first-child::before {',
+      '  transform: translateX(2px) rotate(135deg);',
+      '}',
+      '#tc-home-v3 .tc-v3-learning-controls button:enabled:hover { background: #e7f0ee; }',
+      '#tc-home-v3 .tc-v3-learning-controls button:focus-visible { outline: 2px solid #196a78; outline-offset: -4px; }',
+      '#tc-home-v3 .tc-v3-learning-controls button:disabled { color: #97aaa9; cursor: default; }'
+    ].join('\n');
+    document.head.appendChild(style);
+
+    controls.hidden = true;
+    track.before(controls);
+
+    function updateArrows() {
+      previous.disabled = track.scrollLeft <= 1;
+      next.disabled = track.scrollLeft >= track.scrollWidth - track.clientWidth - 1;
+    }
+
+    function move(direction) {
+      var start = track.getBoundingClientRect().left;
+      var nearest = cards.reduce(function (best, card, index) {
+        return Math.abs(card.getBoundingClientRect().left - start) <
+          Math.abs(cards[best].getBoundingClientRect().left - start) ? index : best;
+      }, 0);
+      var target = cards[nearest + direction];
+      if (!target) return;
+      track.scrollTo({
+        left: track.scrollLeft + target.getBoundingClientRect().left - start,
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+      });
+    }
+
+    function refresh() {
+      cards = Array.from(track.children).filter(function (card) {
+        return card.matches('.tc-v3-learning-card');
+      });
+      var multiple = cards.length > 1;
+      track.classList.toggle('tc-v3-learning-carousel', multiple);
+      controls.hidden = !multiple;
+      updateArrows();
+    }
+
+    previous.addEventListener('click', function () { move(-1); });
+    next.addEventListener('click', function () { move(1); });
+    track.addEventListener('scroll', updateArrows, { passive: true });
+    new ResizeObserver(updateArrows).observe(track);
+    new MutationObserver(refresh).observe(track, { childList: true });
+    refresh();
+  }
+
+  function findTrack() {
+    return document.querySelector('#tc-home-v3 .tc-v3-learning-grid');
+  }
+
+  var track = findTrack();
+  if (track) {
+    initLearningCarousel(track);
+  } else {
+    var observer = new MutationObserver(function () {
+      var track = findTrack();
+      if (!track) return;
+      observer.disconnect();
+      initLearningCarousel(track);
+    });
+    observer.observe(document.documentElement, { childList: true, subtree: true });
+    window.addEventListener('load', function () { observer.disconnect(); }, { once: true });
+  }
+})();
+;
+(function () {
+  'use strict';
+  function start() {
+    var signup = document.querySelector('.hp-table .hp_subscribe');
+    if (!signup) return;
+    var wrapper = signup.querySelector('.wrapper');
+    var content = signup.querySelector('.widget_content');
+    var note = signup.querySelector('fieldset > small:not(#response)');
+    if (!wrapper || !content || !note) return;
+    note.classList.add('tc-home-signup-note');
+    note.textContent = 'Stay connected with what’s happening in our community.';
+    wrapper.insertBefore(note, content);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
+})();
+
+;
 (() => {
   'use strict';
 
@@ -384,4 +591,529 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
   else start();
   window.addEventListener('load', start, { once: true });
+})();
+
+;
+/* Native signup accessibility, without retired carousel observer or CSS. */
+(function(){
+function enhance(){
+  const signup=document.querySelector('#tc-home-v3 .tc-v3-signup') || document.querySelector('.hp-table .hp_subscribe');
+  if(!signup)return;
+  for(const [name,label,autocomplete] of [['fname','First Name','given-name'],['lname','Last Name','family-name'],['email','Email Address','email']]){
+    const input=signup.querySelector('input[name="'+name+'" i]');
+    if(!input)continue;
+    input.setAttribute('aria-label',label);
+    input.setAttribute('autocomplete',autocomplete);
+    if(input.dataset.tcLabelReady)continue;
+    input.dataset.tcLabelReady='true';
+    for(const el of signup.querySelectorAll('label')){
+      if(el.htmlFor!==input.id)continue;
+      el.removeAttribute('for');
+      el.addEventListener('click',()=>{if(!input.disabled)input.focus();});
+    }
+  }
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',enhance,{once:true});else enhance();
+window.addEventListener('load',enhance,{once:true});
+})();
+
+;
+/* Homepage-only design, image synchronization and event-card refinements. */
+(function applyHomepageDesign(){
+'use strict';
+  // ChabadOne keeps the original program widgets in the hidden homepage table.
+  // Read those on every visit. Never map by position or edit CMS links.
+  function connectProgramImages(root) {
+    const table = document.querySelector('.hp-table');
+    const tiles = [...root.querySelectorAll('#programs a.program[href]')];
+    if (!table || !tiles.length) return;
+    const label = node => node?.textContent.trim().replace(/\s+/g,' ').toLowerCase();
+    function articleId(link) {
+      if (!link) return;
+      let url;
+      try { url = new URL(link.href, document.baseURI); } catch { return; }
+      return url.pathname.match(/(?:^\/|\/aid\/)(\d{5,})(?:\/|$)/i)?.[1]
+        || url.searchParams.get('aid') || url.searchParams.get('AID');
+    }
+    function photo(widget) {
+      const img = widget.querySelector('.thumbnail img, img.thumbnail') || widget.querySelector('img[data-src]') || widget.querySelector('img');
+      const nodes = [img, widget.querySelector('.thumbnail'), widget.querySelector('.thumbnail span'), widget.querySelector('.widget_content')];
+      const backgrounds = nodes.map(node=>node?.style.backgroundImage.match(/^url\(["']?(.*?)["']?\)$/)?.[1]);
+      for (const raw of [img?.dataset.original, img?.dataset.src, ...backgrounds, img?.getAttribute('src')]) {
+        if (!raw) continue;
+        let url;
+        try { url = new URL(raw,document.baseURI); } catch { continue; }
+        if (!/^https?:$/.test(url.protocol) || !/\/media\/images\//i.test(url.pathname)) continue;
+        if (url.hostname !== location.hostname && !/(^|\.)(chabad\.org|jewishtricities\.com)$/i.test(url.hostname)) continue;
+        url.protocol = 'https:';
+        return url.href;
+      }
+    }
+    // Use the full-resolution originals for these specific CMS thumbnails only.
+    // A later CMS photo selection automatically takes precedence.
+    const highRes = {
+      '6326564:/media/images/1402/hZjB14026951.png': 'https://rabbi-rgb.github.io/tricities-css/images/program-hebrew-school.webp',
+      '6488377:/media/images/1402/OaeF14026884.png': 'https://rabbi-rgb.github.io/tricities-css/images/program-shabbat.webp',
+      '5917093:/media/images/1402/iWdP14026938.png': 'https://rabbi-rgb.github.io/tricities-css/images/program-adult-education.webp',
+      '5917310:/media/images/1402/mQnu14026939.png': 'https://rabbi-rgb.github.io/tricities-css/images/program-holidays.webp',
+      '5917337:/media/images/1402/GtBJ14026942.png': 'https://rabbi-rgb.github.io/tricities-css/images/program-community.webp',
+      '6140139:/media/images/1402/jqQF14026941.png': 'https://rabbi-rgb.github.io/tricities-css/images/program-teen.webp'
+    };
+    const originals = new WeakMap();
+    function sync() {
+      const sources = [...table.querySelectorAll('.sneak_peek')].map(widget=>({
+        id: articleId(widget.querySelector('h6 a[href]') || widget.querySelector('a.thumbnail[href]') || widget.querySelector('a[href]')),
+        name: label(widget.querySelector('h6')),
+        src: photo(widget)
+      }));
+      for (const tile of tiles) {
+        const id = articleId(tile);
+        const name = label(tile.querySelector('span'));
+        const matches = sources.filter(s=>id && s.id === id);
+        const choices = matches.length ? matches : sources.filter(s=>!s.id && name && s.name === name);
+        const img = tile.querySelector('img');
+        if (!img || choices.length !== 1 || !choices[0].src) continue;
+        const src = choices[0].src;
+        const displaySrc = highRes[id + ':' + new URL(src).pathname] || src;
+        if (img.src === displaySrc || img.dataset.tcProgramSource === src) continue;
+        if (!originals.has(img)) originals.set(img,img.src);
+        img.dataset.tcProgramSource = src;
+        img.onerror = () => {
+          if (img.src === displaySrc && displaySrc !== src) {
+            img.src = src;
+            return;
+          }
+          img.onerror = null;
+          img.src = originals.get(img);
+        };
+        img.src = displaySrc;
+      }
+    }
+    sync();
+    const observer = new MutationObserver(changes=>{
+      if (changes.some(c=>c.target.closest?.('.sneak_peek, .sneak-peek-container') ||
+          [...c.addedNodes].some(n=>n.matches?.('.sneak_peek') || n.querySelector?.('.sneak_peek')))) sync();
+    });
+    observer.observe(table,{subtree:true,childList:true,attributes:true,attributeFilter:['src','href','data-original','data-src','style']});
+  }
+  function install() {
+    const root = document.getElementById('tc-home-v3');
+    if (!root || root.dataset.tcDesign || !root.querySelector('.hero-slide h1')) return;
+    root.dataset.tcDesign = 'sections-5';
+    const style = document.createElement('style');
+    style.id = 'tc-home-split';
+    style.textContent = `
+/* Give the homepage hero CTA priority on mobile; keep solid Donate on white headers. */
+@media (max-width:1024px) {
+  html body.cco_body:has(#tc-home-v3 .hero-slide) #header:not(.on-scroll) .header-wrapper a.tc-mobile-gift {
+    position:relative!important;
+    min-height:44px!important;
+    padding:0 12px!important;
+    border:0!important;
+    border-radius:22px!important;
+    background:transparent!important;
+    color:#fff!important;
+    -webkit-text-fill-color:#fff!important;
+  }
+  html body.cco_body:has(#tc-home-v3 .hero-slide) #header:not(.on-scroll) .header-wrapper a.tc-mobile-gift::before {
+    content:"";
+    position:absolute;
+    inset:5px 0;
+    border:1px solid rgba(255,255,255,.9);
+    border-radius:20px;
+    pointer-events:none;
+  }
+  html body.cco_body:has(#tc-home-v3 .hero-slide) #header:not(.on-scroll) .header-wrapper a.tc-mobile-gift:hover::before {
+    background:rgba(255,255,255,.12);
+  }
+}
+/* Match the mobile Donate pill on the desktop homepage. */
+@media (min-width:1025px) {
+  html body.cco_body:has(#tc-home-v3 .hero-slide) #header#header #tabContentMain .donate_link span.parent a.parent {
+    position:relative!important;
+    border-radius:999px!important;
+    min-height:44px!important;
+    padding:0 16px!important;
+    align-items:center!important;
+    justify-content:center!important;
+  }
+  html body.cco_body:has(#tc-home-v3 .hero-slide) #header:not(.on-scroll) #tabContentMain .donate_link span.parent a.parent {
+    --tc-v3-donate-fill:transparent!important;
+  }
+  html body.cco_body:has(#tc-home-v3 .hero-slide) #header:not(.on-scroll) #tabContentMain .donate_link span.parent a.parent::before {
+    content:"";
+    position:absolute;
+    inset:4px 0;
+    border:1px solid rgba(255,255,255,.9);
+    border-radius:999px;
+    pointer-events:none;
+  }
+  html body.cco_body:has(#tc-home-v3 .hero-slide) #header:not(.on-scroll) #tabContentMain .donate_link span.parent a.parent:hover::before {
+    background:rgba(255,255,255,.12);
+  }
+}
+html body.cco_body #tc-home-v3[data-tc-design] {
+  & > .section {
+  --display:'Cormorant Garamond',Georgia,serif;
+  --body:Inter,system-ui,sans-serif;
+  --radius:14px; --shadow:none; --teal:#174e57; --green-dark:#486b2d;
+  --tc-mist:#f0f6f5;
+  font-family:var(--body);
+  }
+  & .section .pill {border-radius:9px;font:500 14px/1.4 var(--body);letter-spacing:0;text-transform:none}
+  & .event-copy .pill {background:transparent;color:#195964;border:1px solid #35717a}
+  & .event-copy .pill:hover {background:#174e57;color:white;border-color:#174e57}
+  & .section {padding-block:clamp(42px,5vw,74px);background:white}
+  & :is(#events,.mission,.quick-section,.subscribe) {background:white}
+  @media(min-width:901px) { & #event-track {--event-width:calc((100% - 2 * var(--event-gap)) / 3)} }
+  & :is(#programs,.photos,.tc-v3-learning) {background:var(--tc-mist)}
+  & .section-head, & .section-head.centered {text-align:left;justify-content:space-between}
+  & .section-head h2::after {display:none}
+  & .events-head {display:grid;grid-template-columns:minmax(0,1fr) auto}
+  & .events-head h2 {grid-column:1;text-align:left}
+  & .photos .section-head {justify-content:flex-start}
+  & .section h2 {font:600 clamp(34px,3.6vw,46px)/1.1 var(--display);color:#164e57;letter-spacing:-.025em}
+  & .feed h2 {font-size:32px}
+  & .event-card, & .feed {border:1px solid #dce7e6;box-shadow:none;border-radius:14px}
+  & .event-media {aspect-ratio:2/1;height:auto;width:100%;overflow:hidden;background:#edf4f4}
+  & .event-media .event-flyer {width:100%;height:100%;object-fit:cover;object-position:center;min-width:0;min-height:0}
+  & .event-card:has(.event-copy a[href*="24537"],.event-copy a[href*="SM27" i]) .event-flyer {object-position:50% 85%}
+  & .event-media .event-flyer[data-tc-photo="school"] {object-position:50% 40%}
+  & .event-copy h3 {font:600 28px/1.08 var(--display);color:#164e57}
+  & .event-copy p {-webkit-line-clamp:3}
+  & .event-copy time {font:500 13px/1.5 var(--body);letter-spacing:0;text-transform:none;color:#44636b}
+  & .tc-calendar {position:relative;margin:-38px 0 12px;display:grid;text-align:center;min-width:58px;background:white;border:1px solid #dae5e5;border-radius:10px;padding:7px;color:#174e57;font:600 28px/1 var(--display)}
+  & .tc-calendar span {font:600 11px/1.6 var(--body);text-transform:uppercase;letter-spacing:.1em}
+  & .program {aspect-ratio:4/3;border-radius:14px}
+  & .program::after {background:linear-gradient(transparent 34%,rgba(8,32,40,.86))}
+  & .gallery a {aspect-ratio:1;border-radius:14px}
+  & .mission p {max-width:680px;font-size:clamp(17px,1.6vw,20px)}
+  & .section :focus-visible {outline:3px solid #217484;outline-offset:2px}
+  @media(min-width:901px) { & .feeds {grid-template-columns:minmax(0,55fr) minmax(0,45fr)} }
+  @media(min-width:701px) and (max-width:900px) { & #event-track {--event-width:calc((100% - var(--event-gap)) / 2)} }
+  @media(max-width:900px) {
+    & .program-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media(max-width:560px) {
+    & .tc-v3-learning-card {grid-template-columns:minmax(0,1fr)}
+    & .tc-v3-learning-card img {height:170px;min-height:0}
+    & .section-head h2 {font-size:31px}
+    & .events-head {column-gap:6px}
+  }
+  & .mission {padding-block:clamp(48px,6vw,88px)}
+  & .mission h2::after {display:none}
+  & .mission p {margin:18px auto 25px;line-height:1.65;color:#465d63}
+  & .mission .pill {background:white;border:1px solid #35717a;color:#185762}
+  & .mission .pill:hover {background:#174e57;color:white}
+  & .photos .section-head {display:flex;align-items:center;justify-content:space-between;gap:12px}
+  & .photos-foot {margin:0;text-align:left}
+  & :is(.photos-foot a,.feed p a,.tc-v3-learning-card a,.tc-gallery-toggle) {
+    color:#185d69;font:500 15px/1.5 var(--body);text-decoration:none;text-underline-offset:4px;
+  }
+  & :is(.photos-foot a,.feed p a,.tc-v3-learning-card a,.tc-gallery-toggle):hover {text-decoration:underline}
+  & :is(.photos-foot a,.feed p a)::after {content:' →'}
+  & .gallery {gap:12px}
+  & .gallery a:focus-visible {outline-offset:-4px;outline-color:white}
+  & .feeds {gap:24px;align-items:stretch}
+  & .feeds .feed {padding:clamp(20px,2.5vw,32px);min-width:0;overflow-wrap:anywhere}
+  & .feeds .feed:only-child, & .feeds .feed:first-child:has(+ [hidden]) {grid-column:1/-1}
+  & .feed h2 {margin:0 0 16px}
+  & .feed h3 {font:600 24px/1.2 var(--display);color:#273e43;margin:0 0 6px}
+  & .feed p {font-size:15px;line-height:1.6}
+  & .feed dl {grid-template-columns:auto minmax(0,1fr);gap:0;font:400 14px/1.5 var(--body)}
+  & .feed :is(dt,dd) {margin:0;padding:11px 0;border-top:1px solid #e0e9e8}
+  & .feed dt {font-weight:400;color:#516368;padding-right:14px}
+  & .feed dd {text-align:right}
+  & .feed dd a {color:#175864;font-weight:500;text-decoration:none}
+  & .feed dd a:hover {text-decoration:underline}
+  & .feed [data-thought-summary] {font:500 clamp(22px,1.85vw,27px)/1.38 var(--display)!important;color:#284951;margin:14px 0 20px}
+  & .quick-section {padding-top:0;text-align:left}
+  & .quick {max-width:none;gap:18px;margin:28px 0 0}
+  & .tc-v3-learning .wrap {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 14px;align-items:center}
+  & .tc-v3-learning .section-head, & .tc-v3-learning-controls:not([hidden]) {margin:0}
+  & .tc-v3-learning-controls button:focus-visible {outline-offset:-4px}
+  & .tc-v3-learning-grid {grid-column:1/-1;min-width:0}
+  & .tc-v3-learning-card h3 {font:600 clamp(26px,2.25vw,34px)/1.15 var(--display);color:#174e57}
+  & .tc-v3-learning-card > div {justify-content:center}
+  & .tc-v3-learning-card a {margin-top:0}
+  & .subscribe .wrap {display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr);column-gap:6%;align-content:center}
+  & .subscribe h2 {align-self:end}
+  & .subscribe p {margin:12px 0 0;color:#485f65;max-width:40ch}
+  & .tc-v3-signup {grid-column:2;grid-row:1/3;min-width:0;align-self:center}
+  & .tc-v3-signup fieldset {grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  & .tc-v3-signup .tc-v3-field input {font-size:16px;border-radius:10px!important;min-height:48px}
+  & .tc-v3-signup #submit {border-radius:10px!important;width:100%!important;min-height:48px;cursor:pointer}
+  & .tc-v3-signup #submit:hover {background:#365821!important}
+  & .tc-v3-signup :is(input,button):focus-visible {outline:2px solid #186978!important;outline-offset:2px}
+  & :is(.event-card,.tc-v3-learning-card) a:focus-visible {outline-offset:1px}
+  & :is(.program,.event-card-all):focus-visible {outline:3px solid white;outline-offset:-6px;box-shadow:inset 0 0 0 4px #155967}
+  @media(min-width:901px) { & .feeds {grid-template-columns:minmax(0,3fr) minmax(0,2fr)} }
+  @media(max-width:900px) {
+    & .feeds, & .subscribe .wrap {grid-template-columns:minmax(0,1fr)}
+    & .tc-v3-signup {grid-column:1;grid-row:auto;margin-top:22px}
+    & .subscribe p {max-width:none}
+  }
+  @media(max-width:700px) {
+    & .quick {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    & .gallery {grid-template-columns:repeat(2,minmax(0,1fr))}
+    & .tc-v3-learning .wrap {gap:18px 8px}
+    & .tc-v3-signup .tc-v3-field:has(input[type=email]), & .tc-v3-signup #submit {grid-column:1/-1}
+  }
+  @media(max-width:560px) {
+    & .feed dl {grid-template-columns:minmax(0,1fr)}
+    & .feed dt {padding:9px 0 2px}
+    & .feed dd {text-align:left;border-top:0;padding:0 0 9px}
+    & .quick-section h2 {font-size:32px}
+    & .tc-v3-learning .section-head h2 {font-size:clamp(26px,7vw,31px)}
+    & .tc-v3-signup fieldset {gap:12px 8px}
+    & .photos .section-head {margin-bottom:18px}
+  }
+  @media(max-width:370px) { & .tc-v3-signup fieldset {grid-template-columns:minmax(0,1fr)} }
+  & .hero-slide::after {
+    background:linear-gradient(180deg,rgba(8,38,49,.56),rgba(8,38,49,.4) 43%,rgba(8,38,49,.67));
+  }
+  & .hero-slide:not(:has(h1))::after {background:linear-gradient(180deg,rgba(8,38,49,.6),rgba(8,38,49,.57) 45%,rgba(8,38,49,.7))}
+  & .hero-copy {text-shadow:0 2px 12px rgba(0,24,31,.56)}
+  & .hero-copy :is(h1,h2,p) {text-wrap:balance}
+  & .hero-slide:has(h1) .eyebrow, & .hero-controls .dots, & .program b[aria-hidden] {display:none}
+  & .hero-controls {bottom:14px}
+  & .hero-controls .wrap {justify-content:flex-end}
+  & .hero-controls .controls {display:flex;gap:2px}
+  & .hero-controls .arrow {background:transparent;border:0;color:white}
+  & .hero-controls .arrow:hover {background:rgba(0,30,40,.35)}
+  & .hero .pill {border-radius:9px;text-shadow:none}
+  & .hero .ghost {background:rgba(6,40,48,.36)}
+  & .hero .ghost:hover {background:#174e57}
+  & .hero :focus-visible {outline:2px solid white;outline-offset:2px}
+  & :is(.event-track,.tc-v3-learning-grid) {scrollbar-width:none}
+  & :is(.event-track,.tc-v3-learning-grid)::-webkit-scrollbar {display:none}
+  & .program-grid {gap:18px}
+  & .program span {text-wrap:balance}
+  & .quick a {
+    display:flex;align-items:center;text-align:left;justify-content:flex-start;
+    padding:18px;border:1px solid #d4e4e3;border-radius:14px;color:#184e56;
+    font:500 16px/1.35 var(--body);gap:13px;background:white;
+  }
+  & .quick a:hover {border-color:#25747d;text-decoration:none}
+  & .quick .badge {width:42px;height:42px;flex:none;background:#edf5f1;color:#24615c}
+  & .quick svg {width:23px;height:23px}
+  & .quick a:is(:hover,:focus-visible) .badge {color:white;background:#175965}
+  & .tc-gallery-toggle {display:block;cursor:pointer;border:1px solid #34717b;border-radius:9px;background:white;margin:22px auto 0;padding:11px 20px}
+  & .tc-gallery-toggle:hover {color:white;background:#174e57;text-decoration:none}
+  @media(max-width:1024px) {
+    & .quick {grid-template-columns:repeat(2,minmax(0,1fr))}
+    & .hero-slide {min-height:0;padding:calc(var(--tc-v3-header-space) + 42px) 0 82px}
+  }
+  @media(max-width:700px) {
+    & .hero-slide {padding:calc(var(--tc-v3-header-space) + 28px) 0 68px}
+    & .hero-copy :is(h1,h2) {font-size:clamp(32px,8.8vw,45px);line-height:1.1}
+    & .hero .hero-copy p:not(.eyebrow) {margin-top:14px;line-height:1.45;font-size:16px}
+    & .hero .hero-actions {margin-top:20px;gap:8px!important}
+    & .hero .hero-actions .pill {font-size:clamp(12px,3.5vw,14px);padding:10px 12px;min-height:44px}
+    & .hero-controls {bottom:8px}
+    & .hero-controls .wrap {justify-content:center}
+    & .program-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    & .program {aspect-ratio:1.28;min-height:112px;padding:12px;font-size:clamp(18px,4.8vw,24px);overflow-wrap:anywhere}
+    & .program::after {background:linear-gradient(transparent 12%,rgba(6,32,40,.92))}
+    & .photos .section-head {display:grid;gap:6px;justify-items:start}
+    & .photos-foot a {display:inline-block;padding:6px 0}
+    & .quick {gap:10px;margin-top:18px}
+    & .quick a {padding:13px 10px;gap:8px;font-size:14px}
+    & .quick .badge {width:32px;height:32px}
+    & .quick svg {width:19px;height:19px}
+  }
+  @media(max-width:365px) {
+    & .hero .hero-actions .pill {padding-inline:8px}
+    & .quick a {padding:12px 8px;gap:6px;font-size:13px}
+    & .program {padding:9px}
+  }
+  & .hero .hero-actions {gap:12px!important}
+  & .hero-controls .dots {display:flex;gap:6px}
+  /* Keep each illustration at its own proportions, independent of copy length. */
+  & .tc-v3-learning-card {
+    grid-template-columns:minmax(0,1.24fr) minmax(0,1fr);align-items:center;
+    background:transparent;border:0;box-shadow:none;gap:clamp(24px,3.2vw,48px);
+    overflow:visible;border-radius:0;
+  }
+  & .tc-v3-learning-card img {
+    display:block;width:auto;max-width:100%;height:auto!important;min-height:0!important;
+    aspect-ratio:auto;object-fit:contain!important;justify-self:center;align-self:center;
+    background:transparent;border-radius:14px;
+  }
+  & .tc-v3-learning-card > div {padding:0}
+  & #event-track .tc-later-class {display:none!important}
+  & #event-track .tc-weekly-label {
+    display:inline-block;font:600 12px/1.5 var(--body);color:#165b61;
+    padding:2px 9px;background:#eaf5f2;border-radius:999px;margin:0 0 9px;
+  }
+  & .tc-v3-learning-grid {align-items:start}
+  & #event-track .event-card-all {
+    display:inline-flex;flex-direction:row;gap:8px;align-items:center;justify-content:center;
+    place-self:center;width:fit-content;min-height:44px;height:auto;padding:11px 22px;
+    background:#fff;color:#15697c;border:1px solid currentColor;border-radius:999px;font:500 15px/1.4 Inter,sans-serif;
+  }
+  & .hero .primary,& .tc-v3-signup button {background:#457229}
+  @media(max-width:700px) {
+    & #event-track {align-items:start}
+    & .event-copy a {margin-top:12px}
+    & .tc-v3-learning-card {display:flex;flex-direction:column;gap:17px;align-items:stretch}
+    & .tc-v3-learning-card > div {padding:0 2px}
+  }
+  @media(max-width:700px) {
+    & .hero .hero-actions {display:flex;justify-content:center;align-items:center}
+    & .hero .hero-actions .pill {
+      flex:0 1 auto;width:fit-content!important;max-width:100%!important;
+      padding-inline:24px;min-height:44px;justify-content:center;
+    }
+  }
+  @media(prefers-reduced-motion:reduce) { & *, & *::after {animation:none!important;transition:none!important;scroll-behavior:auto!important} }
+}
+`;
+    document.head.append(style);
+    const photos = root.querySelector('.photos');
+    const heading = photos?.querySelector('.section-head');
+    const more = photos?.querySelector('.photos-foot');
+    const gallery = photos?.querySelector('.gallery');
+    if (heading && more && gallery) {
+      more.querySelector('a')?.classList.remove('pill');
+      heading.append(more);
+      const extra = Array.from(gallery.children).slice(4);
+      if (extra.length) {
+        const toggle = document.createElement('button');
+        toggle.type = 'button';
+        toggle.className = 'tc-gallery-toggle';
+        function expand(open) {
+          extra.forEach(photo => { photo.hidden = !open; });
+          toggle.setAttribute('aria-expanded', String(open));
+          toggle.textContent = open ? 'Show fewer photos' : 'Show more photos';
+        }
+        toggle.addEventListener('click', () => {
+          const open = toggle.getAttribute('aria-expanded') !== 'true';
+          expand(open);
+          if (open) extra[0].focus({preventScroll:true});
+        });
+        gallery.after(toggle);
+        expand(false);
+      }
+    }
+    const title = root.querySelector('.hero-slide h1');
+    title.closest('.hero-slide').querySelector('.hero-actions a[href="#events"]')?.remove();
+    if (!title.children.length) title.textContent = title.textContent.replace('Tri-Cities','Tri‑Cities');
+    const candleTitle = root.querySelector('.feeds .feed:first-child h3');
+    if (candleTitle?.textContent.trim() === 'Candle Lighting Times' && candleTitle.previousElementSibling?.matches('h2')) {
+      candleTitle.previousElementSibling.textContent = candleTitle.textContent;
+      candleTitle.remove();
+    }
+    for (const image of root.querySelectorAll('.program img,.gallery img,.tc-v3-learning-card img')) {
+      image.decoding = 'async';
+      image.loading = 'lazy';
+    }
+
+    // Match the original asset, not the event name. New artwork stays with its event.
+    const crops = new Map([
+      ['/media/images/1387/eluE13876768.png',['school','Children taking part in Hebrew School activities']],
+      ['/media/images/1378/CeXQ13786743.png',['coffee','A cup of coffee for Torah study']],
+      ['/media/images/1377/Frfj13772339.png',['shabbat','Shabbat challah cover and pastries']]
+    ]);
+    const prepared = new WeakSet();
+    function prepareImage(image) {
+      if (prepared.has(image)) return;
+      prepared.add(image);
+      image.decoding = 'async';
+      image.loading = 'lazy';
+      const original = image.getAttribute('src');
+      if (!original) return;
+      let url;
+      try { url = new URL(original,document.baseURI); } catch { return; }
+      if (!/(^|\.)(jewishtricities\.com|chabad\.org)$/i.test(url.hostname)) return;
+      const crop = crops.get(url.pathname);
+      if (!crop) return;
+      const alt = image.alt;
+      const source = 'https://rabbi-rgb.github.io/tricities-css/images/home-' + crop[0] + '-1.webp?v=e38bab6';
+      image.addEventListener('error', () => {
+        if (image.src !== source) return;
+        image.removeAttribute('data-tc-photo');
+        image.alt = alt;
+        image.src = original;
+      }, {once:true});
+      image.dataset.tcPhoto = crop[0];
+      image.alt = crop[1];
+      image.src = source;
+    }
+    document.title = 'Tri-Cities Chabad | Jewish Life in the Tri-Cities, BC';
+    for (const [name,value] of Object.entries({fname:'given-name',lname:'family-name',email:'email'})) {
+      root.querySelector('input[name="'+name+'" i], .tc-v3-signup input[id="'+name+'" i]')?.setAttribute('autocomplete',value);
+    }
+    connectProgramImages(root);
+    let first;
+    const track = root.querySelector('#event-track');
+    if (!track) return;
+    function decorate() {
+      // ChabadOne supplies upcoming dates in calendar order. Only collapse this
+      // series on the homepage. Do not discard cards or group special signups.
+      let nextClass = null;
+      for (const card of track.querySelectorAll('article.event-card')) {
+        const copy = card.querySelector('.event-copy');
+        const title = copy?.querySelector('h3');
+        const link = copy?.querySelector('a[href]');
+        const time = copy?.querySelector('time');
+        // The native fallback links to calendar days when the richer feed is unavailable.
+        const classPage = link && /^\/(?:6736121|templates\/articlecco_cdo\/aid\/6736121(?:\/jewish\/Weekly-Torah-Class\.htm)?)\/?$/i.test(link.pathname)
+          && !link.search;
+        const calendarDay = link && link.pathname === '/calendar/view/day.asp'
+          && /^\?tdate=\d{1,2}\/\d{1,2}\/\d{4}$/i.test(link.search);
+        const series = !!time?.textContent.trim() && title?.textContent.trim() === 'Weekly Torah Class'
+          && link && link.origin === location.origin && !link.hash && (classPage || calendarDay);
+        const later = !!series && !!nextClass;
+        card.classList.toggle('tc-later-class',later);
+        const label = card.querySelector('.tc-weekly-label');
+        if (!series || later) { label?.remove(); continue; }
+        nextClass = card;
+        if (!label) {
+          const tag = document.createElement('span');
+          tag.className = 'tc-weekly-label';
+          tag.textContent = 'Weekly';
+          title.after(tag);
+        }
+      }
+      // The native arrows measure scroll width before this observer runs.
+      track.dispatchEvent(new Event('scroll'));
+      const all = track.querySelector('.event-card-all span');
+      if (all) all.textContent = 'See all events';
+      if (first !== track.firstElementChild) {
+        first = track.firstElementChild;
+        track.scrollLeft = 0;
+      }
+      track.querySelectorAll('.event-media img').forEach(prepareImage);
+      for (const time of track.querySelectorAll('.event-copy time')) {
+        const card = time.closest('.event-card');
+        if (!card?.querySelector('.event-media') || card.querySelector('.tc-calendar')) continue;
+        const full = time.textContent.trim();
+        const parts = full.match(/^([A-Za-z]+), (January|February|March|April|May|June|July|August|September|October|November|December) (\d{1,2}), (\d{4})\s*·\s*(.+)$/);
+        if (!parts) continue;
+        const badge = document.createElement('div');
+        badge.className = 'tc-calendar';
+        badge.setAttribute('aria-hidden','true');
+        const month = document.createElement('span');
+        month.textContent = parts[2].slice(0,3);
+        badge.append(parts[3],month);
+        time.before(badge);
+        time.setAttribute('aria-label',full);
+        time.title = full;
+        time.textContent = parts[1] + ' · ' + parts[5];
+      }
+    }
+    decorate();
+    new MutationObserver(decorate).observe(track,{childList:true});
+  }
+  install();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',install,{once:true});
+  if (document.readyState !== 'complete') window.addEventListener('load',install,{once:true});
+  if (!document.getElementById('tc-home-v3') && document.querySelector('.hp-table')) {
+    const watch = new MutationObserver(() => {
+      if (document.getElementById('tc-home-v3')) { watch.disconnect(); install(); }
+    });
+    watch.observe(document.body,{childList:true,subtree:true});
+    window.addEventListener('load',()=>watch.disconnect(),{once:true});
+  }
 })();
