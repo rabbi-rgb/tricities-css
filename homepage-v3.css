@@ -572,13 +572,30 @@ html body.cco_body #tc-home-v3[data-tc-design] {
     & .hero-slide {min-height:0;padding:calc(var(--tc-v3-header-space) + 42px) 0 82px}
   }
   @media(max-width:700px) {
-    & .hero-slide {padding:calc(var(--tc-v3-header-space) + 28px) 0 68px}
+    & .hero-slide {
+      min-height:76vh;min-height:76svh;
+      padding:calc(var(--tc-v3-header-space) + 64px) 0 86px;
+    }
+    & .hero-slide::after, & .hero-slide:not(:has(h1))::after {
+      background:linear-gradient(180deg,rgba(8,30,39,.78),rgba(8,30,39,.64) 28%,rgba(8,30,39,.72) 54%,rgba(8,30,39,.56) 67%,rgba(8,30,39,.04) 100%);
+    }
+    & .hero-copy{text-align:center}
+    & .hero .hero-slide:has(h1) .hero-actions .primary {
+      padding-inline:24px;border-radius:999px;border-color:#F3E3BC;
+      background:#F3E3BC;color:#173F47;
+    }
+    & .hero .hero-slide:has(h1) .hero-actions .primary:hover {background:#fff2d4}
     & .hero-copy :is(h1,h2) {font-size:clamp(32px,8.8vw,45px);line-height:1.1}
     & .hero .hero-copy p:not(.eyebrow) {margin-top:14px;line-height:1.45;font-size:16px}
     & .hero .hero-actions {margin-top:20px;gap:8px!important}
     & .hero .hero-actions .pill {font-size:clamp(12px,3.5vw,14px);padding:10px 12px;min-height:44px}
-    & .hero-controls {bottom:8px}
+    & .hero-controls {bottom:12px}
     & .hero-controls .wrap {justify-content:center}
+    &[data-tc-hydration="ready"] .hero-controls .controls {display:none}
+    &[data-tc-hydration="ready"] .hero-controls .dots {display:flex;gap:0}
+    & .hero-controls .dot {width:44px;min-height:44px;filter:drop-shadow(0 1px 2px #173F47)}
+    & .hero-controls .dot::after {opacity:1;background:rgba(255,255,255,.68)}
+    & .hero-controls .dot[aria-current="true"]::after {background:#fff}
     & .program-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
     & .program {aspect-ratio:1.28;min-height:112px;padding:12px;font-size:clamp(18px,4.8vw,24px);overflow-wrap:anywhere}
     & .program::after {background:linear-gradient(transparent 12%,rgba(6,32,40,.92))}
@@ -691,3 +708,11 @@ body.tc-home-native-ready .hp-table > :not(:has(#tc-home-v3)):not(#tc-home-v3) {
 #tc-home-v3.tc-home-native .quick .badge {font-size:0}
 
 #tc-home-v3.tc-home-native[hidden]{display:none!important}
+
+@media (max-width:700px) {
+  /* Restyle the vendor's existing Hebrew mark; don't create a second one. */
+  html body.cco_body #BodyContainer > .body_wrapper:has(#tc-home-v3 .hero-slide)::before {
+    background:transparent!important;padding:0!important;border-radius:0!important;
+    font-size:12px!important;text-shadow:0 1px 4px #173F47;
+  }
+}
