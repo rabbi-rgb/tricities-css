@@ -51,6 +51,8 @@ async function mobileHero(browser,width,height){
   assert.ok((await hero.boundingBox()).height>=height*.76-1);
   if(height>=800)assert.ok((await page.locator('#events-heading').boundingBox()).y<height,'start of Upcoming Events still visible');
   assert.ok((await dot.boundingBox()).width>=44&&(await dot.boundingBox()).height>=44);
+  const button=hero.getByRole('link',{name:'Get to Know Us',exact:true});
+  assert.deepEqual(await button.evaluate(e=>{const css=getComputedStyle(e);return [css.backgroundColor,css.color,css.borderTopLeftRadius]}),['rgb(69, 114, 41)','rgb(255, 255, 255)','999px']);
   assert.equal(await hero.locator('[data-step="1"]').isVisible(),false);
   const cdp=await context.newCDPSession(page);
   const swipe=async (x,y,endX,endY)=>{

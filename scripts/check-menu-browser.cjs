@@ -18,9 +18,6 @@ async function checkMobileDrawer(browser,width,height){
  const page=await browser.newPage({viewport:{width,height},isMobile:true,hasTouch:true});
  try{
   await page.route('**/*',r=>r.abort());
-  await page.route('https://www.jewishtricities.com/__drawer-fixture',r=>r.fulfill({contentType:'text/html',body:'<html></html>'}));
-  await page.goto('https://www.jewishtricities.com/__drawer-fixture');
-  await page.clock.setFixedTime(new Date("2026-12-24T00:00:00Z"));
   await page.setContent(mobileMarkup());
   const opener=page.getByRole('button',{name:'Open menu'}), drawer=page.getByRole('dialog',{name:'Site menu'});
   await opener.tap();
@@ -58,12 +55,10 @@ async function checkMobileDrawer(browser,width,height){
   const quick=drawer.locator('.tc-drawer-utilities a:visible');
   const polish=width<=700;
   assert.deepEqual(await quick.evaluateAll(as=>as.map(a=>a.getAttribute('href'))),polish?['/search','/tools/feedback.asp']:['/5827405','/search','/tools/feedback.asp']);
-  const card=drawer.locator('.tc-drawer-shabbat');
-  assert.equal(await card.isVisible(),polish);
+  assert.equal(await drawer.getByText('This Shabbat',{exact:true}).count(),0,'no Shabbat card, even when a native candle widget is present');
+  assert.equal(await page.locator('.candlelighting').count(),1,'native candle widget is not removed');
   if(polish){
    assert.equal(await drawer.locator('.tc-drawer-title').innerText(),'Tri-Cities Chabad');
-   assert.ok(await card.getByText('Candle lighting: Friday, December 25 at 4:59 PM',{exact:true}).isVisible());
-   assert.match(await card.getByRole('link',{name:'Join us for Shabbat'}).getAttribute('href'),/\/aid\/6488376\//);
    assert.ok(Math.abs((await drawer.locator('.tc-drawer-panel').boundingBox()).width-width*.88)<1);
    for(const p of await drawer.locator('.tc-drawer-parent').all())assert.ok((await p.boundingBox()).height>=60);
   }
@@ -107,34 +102,6 @@ async function checkMobileDrawer(browser,width,height){
   await opener.tap(); await drawer.getByRole('button',{name:'Expand Programs submenu'}).tap();
   assert.equal(await programsList.count(),0);
   assert.ok(await drawer.getByRole('link',{name:'Mezuzah',exact:true}).isVisible());
-  if(width===390&&height===844){
-   for(const feed of [candleFeed.replace('Tri-Cities, British Columbia, Canada','Toronto, Ontario, Canada'),candleFeed.replace('Friday, December 25','Friday, December 18'),'']){
-    await page.setContent(mobileMarkup(css,feed));await opener.tap();assert.equal(await card.count(),0,'wrong city, stale date, or no feed must not show a card');
-   }
-   const flexibleFeed=candleFeed.replaceAll('href="/calendar/candlelighting.htm"','href="https://www.jewishtricities.com/calendar/candlelighting.htm"').replace(/<div><small class="when_to_light">Shabbat Ends<\/small>.*?<\/div>/,'');
-   await page.setContent(mobileMarkup(css,flexibleFeed));await opener.tap();
-   assert.ok(await card.isVisible(),'verified same-origin URL can be absolute and Shabbat Ends is unnecessary');
-   // Resolve Vancouver 23:59:40 Saturday in the browser's own time-zone data.
-   // Older tzdata uses UTC-08 in December; newer releases use UTC-07.
-   const localSaturday = await page.evaluate(()=>{
-    const local = new Intl.DateTimeFormat('en-CA',{timeZone:'America/Vancouver',day:'numeric',hour:'numeric',hourCycle:'h23',minute:'numeric',second:'numeric'});
-    return ['2026-12-27T06:59:40Z','2026-12-27T07:59:40Z'].find(value=>{
-     const parts = Object.fromEntries(local.formatToParts(new Date(value)).map(({type,value})=>[type,value]));
-     return parts.day==='26'&&parts.hour==='23'&&parts.minute==='59'&&parts.second==='40';
-    });
-   });
-   assert.ok(localSaturday,'browser can resolve Saturday 23:59:40 Vancouver');
-   await page.clock.install({time:new Date(localSaturday)});
-   await page.setContent(mobileMarkup(css));await opener.tap();
-   assert.ok(await card.isVisible(),'still Saturday in Vancouver after midnight UTC');
-   const join=card.getByRole('link',{name:'Join us for Shabbat'});await join.focus();
-   await page.locator('.candlelighting .times_wrapper .large').first().evaluate(e=>e.textContent='5:00 PM');
-   await card.getByText(/5:00 PM/).waitFor();
-   assert.ok(await join.evaluate(e=>document.activeElement===e),'update keeps the focused link');
-   await page.clock.runFor(25000);
-   assert.equal(await card.count(),0,'a drawer kept open cannot display last Shabbat after local rollover');
-   assert.ok(await drawer.getByRole('button',{name:'Close menu'}).evaluate(e=>document.activeElement===e));
-  }
   await page.setContent(mobileMarkup(''));
   await opener.tap();
   assert.ok(!await drawer.isVisible(),'missing CSS keeps native menu usable');
