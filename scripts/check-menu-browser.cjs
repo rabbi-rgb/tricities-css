@@ -24,34 +24,32 @@ async function checkMobileDrawer(browser,width,height){
   const viewportValues=()=>viewportMeta.evaluateAll(es=>es.map(e=>e.content));
   const initialViewport=await viewportValues();
   const polish=width<=700;
+  assert.equal(await opener.evaluate(e=>getComputedStyle(e).webkitTapHighlightColor),'rgba(0, 0, 0, 0)','opening tap must not paint a square beneath the new close button');
   await opener.tap();
   assert.ok(await drawer.isVisible(),'the real button opened the custom modal');
   assert.ok(!await page.locator('body').evaluate(e=>e.classList.contains('menu-open')),'vendor click did not also open a second drawer');
   const close=drawer.getByRole('button',{name:'Close menu'});
   assert.equal(await page.evaluate(()=>document.activeElement.getAttribute('aria-label')),'Close menu');
-  if(polish){
+  {
    assert.equal(await close.evaluate(e=>getComputedStyle(e).outlineStyle),'none','tap and native focus do not show a white ring');
    assert.equal(await close.evaluate(e=>getComputedStyle(e).backgroundColor),'rgba(0, 0, 0, 0)');
    assert.equal(await theme.first().getAttribute('content'),'#050b0d');
    assert.deepEqual(await viewportValues(),['width=device-width,initial-scale=1,viewport-fit=cover','width=device-width,initial-scale=1,viewport-fit=cover'],'all native viewport tags agree while open');
    assert.deepEqual(await drawer.evaluate(e=>[getComputedStyle(e).backgroundColor,getComputedStyle(e,'::backdrop').backgroundColor,getComputedStyle(document.documentElement).backgroundColor]),['rgb(5, 11, 13)','rgb(5, 11, 13)','rgb(5, 11, 13)'],'opaque drawer, backdrop and document edges agree');
    const r=await drawer.boundingBox();assert.ok(r.x===0&&r.y===0&&Math.abs(width-r.width)<2&&Math.abs(height-r.height)<2);
-  }else{
-   assert.deepEqual(await viewportValues(),initialViewport,'tablet viewport metadata stays unchanged');
-   assert.equal(await theme.count(),1);
   }
-  const expectedLinks=await page.locator('#tabContentMain > td.co_menu_item:not(.donate_link)').evaluateAll((groups,polish)=>groups.flatMap(g=>{
+  const expectedLinks=await page.locator('#tabContentMain > td.co_menu_item:not(.donate_link)').evaluateAll(groups=>groups.flatMap(g=>{
    const tuple=a=>[a.textContent.trim().replace(/\s+/g,' '),a.getAttribute('href')];
    const out=[tuple(g.querySelector('span.parent a.parent'))];
    const entries=[...g.querySelectorAll('.column_wrapper > .co_column > a.item')];
-   if(polish&&g.getAttribute('aid')==='7769683')entries.push(...entries.splice(entries.findIndex(a=>a.dataset.aid==='7425496'),1));
+   if(g.getAttribute('aid')==='7769683')entries.push(...entries.splice(entries.findIndex(a=>a.dataset.aid==='7425496'),1));
    for(const a of entries){
     out.push(tuple(a));
     const nest=document.getElementById(a.id.replace('menu_item','menu_child'));
     if(nest)for(const n of nest.querySelectorAll('a.child_item[href]:not([href=""])'))if(!n.getAttribute('href').includes('/templates/photogallery_cdo/'))out.push(tuple(n));
    }
    return out;
-  }),polish);
+  }));
   assert.deepEqual(await drawer.locator('.tc-drawer-main a').evaluateAll(as=>as.map(a=>[a.textContent,a.getAttribute('href')])),expectedLinks,'same native destinations, only the requested mobile item moves');
   for(const heading of ['Shabbat & Synagogue','Children & Youth','Programs']){
    const toggle=drawer.getByRole('button',{name:`Expand ${heading} submenu`,exact:true});
@@ -69,13 +67,11 @@ async function checkMobileDrawer(browser,width,height){
   const tea=drawer.getByRole('link',{name:'Torah and Tea',exact:true});
   assert.equal(await tea.evaluate(a=>a.closest('ul').parentNode.firstElementChild.textContent),'Upcoming Events');
   const order=()=>tea.evaluate(a=>a.closest('.tc-drawer-list').classList.contains('tc-drawer-programs-tail'));
-  assert.equal(await order(),polish);
+  assert.equal(await order(),true);
   if(width===700){
    await page.setViewportSize({width:701,height});
-   await page.waitForFunction(()=>document.querySelector('.tc-drawer-programs-living .tc-drawer-upcoming-row'));
-   assert.equal(await order(),false,'normal tablet order restored while the drawer remains open');
+   assert.equal(await order(),true,'same custom drawer order remains through the portrait breakpoint');
    await page.setViewportSize({width,height});
-   await page.waitForFunction(()=>document.querySelector('.tc-drawer-programs-tail .tc-drawer-upcoming-row'));
    assert.equal(await order(),true,'phone-only reorder is restored across the breakpoint');
   }
   assert.ok((await tea.boundingBox()).x>(await drawer.getByRole('link',{name:'Upcoming Events',exact:true}).boundingBox()).x,'nested destination visibly indented');
@@ -87,9 +83,9 @@ async function checkMobileDrawer(browser,width,height){
    assert.equal(await drawer.locator('.tc-drawer-title').innerText(),'Tri-Cities Chabad');
    assert.ok(Math.abs((await drawer.locator('.tc-drawer-panel').boundingBox()).width-width*.88)<1);
    for(const p of await drawer.locator('.tc-drawer-parent').all())assert.ok((await p.boundingBox()).height>=60);
-   for(const a of await drawer.locator('.tc-drawer-children a:visible').all()){
-    assert.equal(await a.evaluate(e=>getComputedStyle(e).minHeight),'46px','only submenu targets get the 46px floor');
-   }
+  }
+  for(const a of await drawer.locator('.tc-drawer-children a:visible').all()){
+   assert.equal(await a.evaluate(e=>getComputedStyle(e).minHeight),'46px','only submenu targets get the 46px floor');
   }
   assert.equal(await drawer.getByRole('link',{name:'Donate',exact:true}).getAttribute('href'),'/4970020');
   async function measure(){return drawer.evaluate(d=>{
@@ -124,8 +120,10 @@ async function checkMobileDrawer(browser,width,height){
   await page.waitForFunction(()=>document.activeElement.matches('.js-mobile-menu-open')&&!document.documentElement.classList.contains('tc-mobile-drawer-open'));
   assert.deepEqual(await viewportValues(),initialViewport,'Escape restores the exact viewport metadata');
   assert.deepEqual(await theme.evaluateAll(es=>es.map(e=>e.content)),['#ffffff'],'original theme restored');
-  if(polish){
-   await opener.focus(); await page.keyboard.press('Enter'); await drawer.waitFor({state:'visible'});
+  {
+   await opener.focus();
+   assert.equal(await opener.evaluate(e=>e.matches(':focus-visible') && getComputedStyle(e).outlineStyle!=='none'),true,'hamburger still has a visible keyboard focus outline');
+   await page.keyboard.press('Enter'); await drawer.waitFor({state:'visible'});
    assert.equal(await close.evaluate(e=>getComputedStyle(e).outlineStyle),'solid','keyboard opening keeps a visible close outline');
    await page.keyboard.press('Escape'); await drawer.waitFor({state:'hidden'});
   }
@@ -259,6 +257,6 @@ async function checkMobileDrawer(browser,width,height){
    console.log('Menu fixture passed at '+width+'px');
    await page.close();
   }
-  for(const [width,height] of [[320,568],[360,800],[390,844],[430,932],[360,460],[700,800],[701,800],[768,900],[820,1180],[1024,768]])await checkMobileDrawer(browser,width,height);
+  for(const [width,height] of [[320,568],[360,800],[390,844],[430,932],[360,460],[700,800],[701,800],[768,390],[768,900],[820,1180],[844,390],[932,430],[1024,768]])await checkMobileDrawer(browser,width,height);
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
