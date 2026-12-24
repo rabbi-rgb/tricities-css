@@ -370,36 +370,6 @@ html body.cco_body:is(.tc-home-v3-active,:has(#tc-home-v3.tc-home-native:not([hi
 }
 
 
-/* Use one 44px Donate target and one 34px pill at the top and on scroll. */
-@media (max-width:1024px) {
-  html body.cco_body:has(#tc-home-v3 .hero-slide) #header .header-wrapper a.tc-mobile-gift {
-    position:relative!important;
-    isolation:isolate;
-    min-height:44px!important;
-    padding:0 12px!important;
-    border:0!important;
-    border-radius:22px!important;
-    background:transparent!important;
-    color:#fff!important;
-    -webkit-text-fill-color:#fff!important;
-  }
-  html body.cco_body:has(#tc-home-v3 .hero-slide) #header .header-wrapper a.tc-mobile-gift::before {
-    content:"";
-    position:absolute;
-    inset:5px 0;
-    z-index:-1;
-    border:1px solid rgba(255,255,255,.9);
-    border-radius:999px;
-    pointer-events:none;
-  }
-  html body.cco_body:has(#tc-home-v3 .hero-slide) #header.on-scroll .header-wrapper a.tc-mobile-gift::before {
-    border-color:#457229;
-    background:#457229;
-  }
-  html body.cco_body:has(#tc-home-v3 .hero-slide) #header:not(.on-scroll) .header-wrapper a.tc-mobile-gift:hover::before {
-    background:rgba(255,255,255,.12);
-  }
-}
 /* Match the mobile Donate pill on the desktop homepage. */
 @media (min-width:1025px) {
   html body.cco_body:has(#tc-home-v3 .hero-slide) #header#header #tabContentMain .donate_link span.parent a.parent {

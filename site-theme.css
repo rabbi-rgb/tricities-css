@@ -5604,8 +5604,7 @@ html body.cco_body #header {
     &.on-scroll .header-wrapper:has(.tc-mobile-gift) {grid-template-areas:"b gift menu"!important;grid-template-rows:58px;height:58px!important}
     & .header-wrapper .tc-mobile-gift {
       grid-area:gift;display:inline-flex!important;justify-content:center;align-items:center;
-      box-sizing:border-box;min-height:40px;padding:8px 14px;border-radius:8px;
-      background:#466c2b!important;color:white!important;-webkit-text-fill-color:white!important;
+      box-sizing:border-box;
       font:600 14px/1.3 Inter,Arial,sans-serif!important;text-decoration:none!important;
     }
     & .header-wrapper .cs-mobile-menu-open {
@@ -5621,7 +5620,7 @@ html body.cco_body #header {
   }
   @media(max-width:700px) {
     & .header-wrapper:has(.tc-mobile-gift) {height:64px!important;grid-template-areas:"b gift menu"!important;grid-template-rows:64px;padding:0 10px 0 15px!important;column-gap:4px}
-    & .header-wrapper .tc-mobile-gift {padding:8px 12px;font-size:13px!important}
+    & .header-wrapper .tc-mobile-gift {font-size:13px!important}
   }
   & #header_branding a.site_title {
     font-family:'Cormorant Garamond',Georgia,serif!important;
@@ -5682,9 +5681,40 @@ html body.cco_body #header {
   & #header_container :is(.topBarLink>a,#HeaderSubscribe) {
     text-transform:none!important;font:400 12px/1.4 var(--tc-nav-sans)!important;letter-spacing:.035em!important;
   }
-  & #tabContentMain .donate_link span.parent a.parent, & .header-wrapper a.tc-mobile-gift {
+  & #tabContentMain .donate_link span.parent a.parent {
     background:var(--tc-nav-green)!important;border-color:var(--tc-nav-green)!important;
     color:white!important;-webkit-text-fill-color:white!important;
+  }
+}
+/* Match top and sticky mobile Donate on every template that has the shared header. */
+@media (max-width:1024px) {
+  html body.cco_body #header .header-wrapper a.tc-mobile-gift {
+    position:relative!important;
+    isolation:isolate;
+    min-height:44px!important;
+    padding:0 12px!important;
+    border:0!important;
+    border-radius:22px!important;
+    background:transparent!important;
+    color:#fff!important;
+    -webkit-text-fill-color:#fff!important;
+  }
+  html body.cco_body #header .header-wrapper a.tc-mobile-gift::before {
+    content:"";
+    position:absolute;
+    inset:5px 0;
+    z-index:-1;
+    border:1px solid var(--tc-nav-green);
+    border-radius:999px;
+    background:var(--tc-nav-green);
+    pointer-events:none;
+  }
+  html body.cco_body:has(#tc-home-v3 .hero-slide) #header:not(.on-scroll) .header-wrapper a.tc-mobile-gift::before {
+    border-color:rgba(255,255,255,.9);
+    background:transparent;
+  }
+  html body.cco_body:has(#tc-home-v3 .hero-slide) #header:not(.on-scroll) .header-wrapper a.tc-mobile-gift:hover::before {
+    background:rgba(255,255,255,.12);
   }
 }
 /* Chabad.org sections also use .home. Only the actual photo hero gets a transparent header. */
