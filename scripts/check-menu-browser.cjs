@@ -13,29 +13,46 @@ const markup='<!doctype html><html><head><base href="https://www.jewishtricities
 const sel='td.co_menu_item[aid="7769683"]';
 const welcome='<td class="co_menu_item" aid="5827405"><span class="parent"><a class="parent" href="/templates/articlecco_cdo/aid/5827405/jewish/Welcome.htm">Welcome</a></span></td>';
 const candleFeed='<div class="hp-table"><div class="candlelighting"><div class="candlelighting_content"><div class="section_subheading">Tri-Cities, British Columbia, Canada</div><div class="times_wrapper"><div><small class="when_to_light">Light Candles at</small><a href="/calendar/candlelighting.htm"><span class="bold large">4:59 PM</span> - Friday, December 25</a></div><div><small class="when_to_light">Shabbat Ends</small><a href="/calendar/candlelighting.htm"><span class="bold large">6:13 PM</span> - Shabbat, December 26</a></div></div></div></div></div>';
-const mobileMarkup=(styles=css,feed=candleFeed)=>`<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><base href="https://www.jewishtricities.com/"><style>body{margin:0} .site-nav-wrapper{display:none} .cs-mobile-menu-open{display:block;margin-inline-start:auto} main{height:2000px}</style>${styles}</head><body class="cco_body"><div id="header"><div class="header-wrapper"><button type="button" class="cs-mobile-menu-open js-mobile-menu-open">Open menu</button><div class="site-nav-wrapper"><div id="co_menu_container_wrapper"><div id="co_menu_container"><table><tbody><tr id="tabContentMain">${welcome}${fixture}<td class="co_menu_item donate_link"><span class="parent"><a class="parent" href="/4970020">Donate</a></span></td></tr></tbody></table></div></div><div class="mobile-menu-bottom-links"><a href="/5827405">About</a><a href="/search">Search</a><a href="/tools/feedback.asp">Contact</a></div></div></div></div><main><button>Outside drawer</button>${feed}</main><script>document.querySelector('.js-mobile-menu-open').addEventListener('click',()=>document.body.classList.add('menu-open'))</script><script>${read('site-shared-navigation.js')}</script></body></html>`;
+const mobileMarkup=(styles=css,feed=candleFeed)=>`<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=auto"><meta name="theme-color" content="#ffffff"><base href="https://www.jewishtricities.com/"><style>body{margin:0} .site-nav-wrapper{display:none} .cs-mobile-menu-open{display:block;margin-inline-start:auto} main{height:2000px}</style>${styles}</head><body class="cco_body"><div id="header"><div class="header-wrapper"><button type="button" class="cs-mobile-menu-open js-mobile-menu-open">Open menu</button><div class="site-nav-wrapper"><div id="co_menu_container_wrapper"><div id="co_menu_container"><table><tbody><tr id="tabContentMain">${welcome}${fixture}<td class="co_menu_item donate_link"><span class="parent"><a class="parent" href="/4970020">Donate</a></span></td></tr></tbody></table></div></div><div class="mobile-menu-bottom-links"><a href="/5827405">About</a><a href="/search">Search</a><a href="/tools/feedback.asp">Contact</a></div></div></div></div><main><button>Outside drawer</button>${feed}</main><script>document.querySelector('.js-mobile-menu-open').addEventListener('click',()=>document.body.classList.add('menu-open'))</script><script>${read('site-shared-navigation.js')}</script></body></html>`;
 async function checkMobileDrawer(browser,width,height){
  const page=await browser.newPage({viewport:{width,height},isMobile:true,hasTouch:true});
  try{
   await page.route('**/*',r=>r.abort());
   await page.setContent(mobileMarkup());
   const opener=page.getByRole('button',{name:'Open menu'}), drawer=page.getByRole('dialog',{name:'Site menu'});
+  const viewportMeta=page.locator('meta[name="viewport"]'), theme=page.locator('meta[name="theme-color"]');
+  const viewportValues=()=>viewportMeta.evaluateAll(es=>es.map(e=>e.content));
+  const initialViewport=await viewportValues();
+  const polish=width<=700;
   await opener.tap();
   assert.ok(await drawer.isVisible(),'the real button opened the custom modal');
   assert.ok(!await page.locator('body').evaluate(e=>e.classList.contains('menu-open')),'vendor click did not also open a second drawer');
   const close=drawer.getByRole('button',{name:'Close menu'});
   assert.equal(await page.evaluate(()=>document.activeElement.getAttribute('aria-label')),'Close menu');
-  const expectedLinks=await page.locator('#tabContentMain > td.co_menu_item:not(.donate_link)').evaluateAll(groups=>groups.flatMap(g=>{
+  if(polish){
+   assert.equal(await close.evaluate(e=>getComputedStyle(e).outlineStyle),'none','tap and native focus do not show a white ring');
+   assert.equal(await close.evaluate(e=>getComputedStyle(e).backgroundColor),'rgba(0, 0, 0, 0)');
+   assert.equal(await theme.first().getAttribute('content'),'#050b0d');
+   assert.deepEqual(await viewportValues(),['width=device-width,initial-scale=1,viewport-fit=cover','width=device-width,initial-scale=1,viewport-fit=cover'],'all native viewport tags agree while open');
+   assert.deepEqual(await drawer.evaluate(e=>[getComputedStyle(e).backgroundColor,getComputedStyle(e,'::backdrop').backgroundColor,getComputedStyle(document.documentElement).backgroundColor]),['rgb(5, 11, 13)','rgb(5, 11, 13)','rgb(5, 11, 13)'],'opaque drawer, backdrop and document edges agree');
+   const r=await drawer.boundingBox();assert.ok(r.x===0&&r.y===0&&Math.abs(width-r.width)<2&&Math.abs(height-r.height)<2);
+  }else{
+   assert.deepEqual(await viewportValues(),initialViewport,'tablet viewport metadata stays unchanged');
+   assert.equal(await theme.count(),1);
+  }
+  const expectedLinks=await page.locator('#tabContentMain > td.co_menu_item:not(.donate_link)').evaluateAll((groups,polish)=>groups.flatMap(g=>{
    const tuple=a=>[a.textContent.trim().replace(/\s+/g,' '),a.getAttribute('href')];
    const out=[tuple(g.querySelector('span.parent a.parent'))];
-   for(const a of g.querySelectorAll('.column_wrapper > .co_column > a.item')){
+   const entries=[...g.querySelectorAll('.column_wrapper > .co_column > a.item')];
+   if(polish&&g.getAttribute('aid')==='7769683')entries.push(...entries.splice(entries.findIndex(a=>a.dataset.aid==='7425496'),1));
+   for(const a of entries){
     out.push(tuple(a));
     const nest=document.getElementById(a.id.replace('menu_item','menu_child'));
     if(nest)for(const n of nest.querySelectorAll('a.child_item[href]:not([href=""])'))if(!n.getAttribute('href').includes('/templates/photogallery_cdo/'))out.push(tuple(n));
    }
    return out;
-  }));
-  assert.deepEqual(await drawer.locator('.tc-drawer-main a').evaluateAll(as=>as.map(a=>[a.textContent,a.getAttribute('href')])),expectedLinks,'native titles, ordering and destinations carried over');
+  }),polish);
+  assert.deepEqual(await drawer.locator('.tc-drawer-main a').evaluateAll(as=>as.map(a=>[a.textContent,a.getAttribute('href')])),expectedLinks,'same native destinations, only the requested mobile item moves');
   for(const heading of ['Shabbat & Synagogue','Children & Youth','Programs']){
    const toggle=drawer.getByRole('button',{name:`Expand ${heading} submenu`,exact:true});
    assert.equal(await toggle.getAttribute('aria-expanded'),'false');
@@ -51,9 +68,18 @@ async function checkMobileDrawer(browser,width,height){
   assert.deepEqual(await programsList.allTextContents(),['Jewish Living','Lifecycle','Community & Care']);
   const tea=drawer.getByRole('link',{name:'Torah and Tea',exact:true});
   assert.equal(await tea.evaluate(a=>a.closest('ul').parentNode.firstElementChild.textContent),'Upcoming Events');
+  const order=()=>tea.evaluate(a=>a.closest('.tc-drawer-list').classList.contains('tc-drawer-programs-tail'));
+  assert.equal(await order(),polish);
+  if(width===700){
+   await page.setViewportSize({width:701,height});
+   await page.waitForFunction(()=>document.querySelector('.tc-drawer-programs-living .tc-drawer-upcoming-row'));
+   assert.equal(await order(),false,'normal tablet order restored while the drawer remains open');
+   await page.setViewportSize({width,height});
+   await page.waitForFunction(()=>document.querySelector('.tc-drawer-programs-tail .tc-drawer-upcoming-row'));
+   assert.equal(await order(),true,'phone-only reorder is restored across the breakpoint');
+  }
   assert.ok((await tea.boundingBox()).x>(await drawer.getByRole('link',{name:'Upcoming Events',exact:true}).boundingBox()).x,'nested destination visibly indented');
   const quick=drawer.locator('.tc-drawer-utilities a:visible');
-  const polish=width<=700;
   assert.deepEqual(await quick.evaluateAll(as=>as.map(a=>a.getAttribute('href'))),polish?['/search','/tools/feedback.asp']:['/5827405','/search','/tools/feedback.asp']);
   assert.equal(await drawer.getByText('This Shabbat',{exact:true}).count(),0,'no Shabbat card, even when a native candle widget is present');
   assert.equal(await page.locator('.candlelighting').count(),1,'native candle widget is not removed');
@@ -61,6 +87,9 @@ async function checkMobileDrawer(browser,width,height){
    assert.equal(await drawer.locator('.tc-drawer-title').innerText(),'Tri-Cities Chabad');
    assert.ok(Math.abs((await drawer.locator('.tc-drawer-panel').boundingBox()).width-width*.88)<1);
    for(const p of await drawer.locator('.tc-drawer-parent').all())assert.ok((await p.boundingBox()).height>=60);
+   for(const a of await drawer.locator('.tc-drawer-children a:visible').all()){
+    assert.equal(await a.evaluate(e=>getComputedStyle(e).minHeight),'46px','only submenu targets get the 46px floor');
+   }
   }
   assert.equal(await drawer.getByRole('link',{name:'Donate',exact:true}).getAttribute('href'),'/4970020');
   async function measure(){return drawer.evaluate(d=>{
@@ -93,6 +122,13 @@ async function checkMobileDrawer(browser,width,height){
   await page.keyboard.press('Escape');
   await drawer.waitFor({state:'hidden'});
   await page.waitForFunction(()=>document.activeElement.matches('.js-mobile-menu-open')&&!document.documentElement.classList.contains('tc-mobile-drawer-open'));
+  assert.deepEqual(await viewportValues(),initialViewport,'Escape restores the exact viewport metadata');
+  assert.deepEqual(await theme.evaluateAll(es=>es.map(e=>e.content)),['#ffffff'],'original theme restored');
+  if(polish){
+   await opener.focus(); await page.keyboard.press('Enter'); await drawer.waitFor({state:'visible'});
+   assert.equal(await close.evaluate(e=>getComputedStyle(e).outlineStyle),'solid','keyboard opening keeps a visible close outline');
+   await page.keyboard.press('Escape'); await drawer.waitFor({state:'hidden'});
+  }
   await opener.tap(); await close.tap(); await drawer.waitFor({state:'hidden'});
   await opener.tap(); await page.touchscreen.tap(10,height/2); await drawer.waitFor({state:'hidden'});
   await opener.tap(); await page.setViewportSize({width:1280,height}); await drawer.waitFor({state:'hidden'});

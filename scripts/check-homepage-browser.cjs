@@ -18,7 +18,7 @@ const nativeSource = '<div class="hp-row hp-row-first"><div class="promo_slider"
 const heroGuard=header.match(/<style id="tc-home-first-paint">([\s\S]*?)<\/style>/)?.[1];
 const guard=header.match(/<script id="tc-home-first-paint-runtime">([\s\S]*?)<\/script>/)?.[1];
 assert.ok(heroGuard && guard,'legacy first paint guard required');
-const html=(script)=>'<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;} .hp_subscribe input{box-sizing:border-box;} </style>'+css+'<style>'+heroGuard+'</style><script>'+guard+'</script></head><body class="cco_body home"><div id="BodyContainer"><div class="body_wrapper"><div class="hp-table"><div class="hp-row"><div class="hp_content_wrapper"><div class="widget_content">'+markup+'</div></div></div>'+nativeSource+'</div></div></div>'+ (script?'<script>window.originalRoot=document.querySelector("#tc-home-v3");window.originalForm=document.querySelector("form");window.originalForm.querySelector("input").value="Fixture";</script><script src="/homepage-v3.js" defer></script>':'')+'</body></html>';
+const html=(script)=>'<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;} #BodyContainer>.body_wrapper::before{content:"Hebrew mark";position:absolute} .hp_subscribe input{box-sizing:border-box;} </style>'+css+'<style>'+heroGuard+'</style><script>'+guard+'</script></head><body class="cco_body home"><div id="BodyContainer"><div class="body_wrapper"><div class="hp-table"><div class="hp-row"><div class="hp_content_wrapper"><div class="widget_content">'+markup+'</div></div></div>'+nativeSource+'</div></div></div>'+ (script?'<script>window.originalRoot=document.querySelector("#tc-home-v3");window.originalForm=document.querySelector("form");window.originalForm.querySelector("input").value="Fixture";</script><script src="/homepage-v3.js" defer></script>':'')+'</body></html>';
 async function fixture(browser,width,{js=true,fail=false,height=900,touch=false}={}){
  const context=await browser.newContext({viewport:{width,height},javaScriptEnabled:js,reducedMotion:'reduce',...(touch?{isMobile:true,hasTouch:true}:{})});
  const page=await context.newPage(), errors=[], requests=[];
@@ -40,6 +40,12 @@ async function layout(page,width){
  assert.ok(result.documentWidth<=width+1, 'horizontal overflow '+JSON.stringify(result));
  assert.ok(result.rootWidth<=width+1&&result.rootWidth>=width*.9,'native root width '+JSON.stringify(result));
  assert.equal(result.visible,'visible');
+ assert.deepEqual(await page.locator('#BodyContainer > .body_wrapper').evaluate(e=>{
+  const mark=getComputedStyle(e,'::before');return [mark.content,mark.display];
+ }),['none','none'],'native Hebrew pseudo-element absent with or without JS');
+ assert.deepEqual(await page.locator('.hero-slide').first().getByRole('link',{name:'Get to Know Us'}).evaluate(e=>{
+  const c=getComputedStyle(e);return [c.backgroundColor,c.color];
+ }),['rgb(243, 227, 188)','rgb(23, 63, 71)'],'cream welcome CTA at all widths');
  assert.ok(result.heading.height>0&&result.heading.left>=-1&&result.heading.right<=width+1,'hero heading clips '+JSON.stringify(result));
  assert.ok(result.heroHeight>100&&result.heroHeight<1300,'unexpected hero height '+JSON.stringify(result));
 }
@@ -52,7 +58,7 @@ async function mobileHero(browser,width,height){
   if(height>=800)assert.ok((await page.locator('#events-heading').boundingBox()).y<height,'start of Upcoming Events still visible');
   assert.ok((await dot.boundingBox()).width>=44&&(await dot.boundingBox()).height>=44);
   const button=hero.getByRole('link',{name:'Get to Know Us',exact:true});
-  assert.deepEqual(await button.evaluate(e=>{const css=getComputedStyle(e);return [css.backgroundColor,css.color,css.borderTopLeftRadius]}),['rgb(69, 114, 41)','rgb(255, 255, 255)','999px']);
+  assert.deepEqual(await button.evaluate(e=>{const css=getComputedStyle(e);return [css.backgroundColor,css.color,css.borderTopLeftRadius]}),['rgb(243, 227, 188)','rgb(23, 63, 71)','999px']);
   assert.equal(await hero.locator('[data-step="1"]').isVisible(),false);
   const cdp=await context.newCDPSession(page);
   const swipe=async (x,y,endX,endY)=>{
