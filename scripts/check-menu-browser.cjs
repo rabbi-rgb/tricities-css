@@ -14,6 +14,33 @@ const sel='td.co_menu_item[aid="7769683"]';
 const welcome='<td class="co_menu_item" aid="5827405"><span class="parent"><a class="parent" href="/templates/articlecco_cdo/aid/5827405/jewish/Welcome.htm">Welcome</a></span></td>';
 const candleFeed='<div class="hp-table"><div class="candlelighting"><div class="candlelighting_content"><div class="section_subheading">Tri-Cities, British Columbia, Canada</div><div class="times_wrapper"><div><small class="when_to_light">Light Candles at</small><a href="/calendar/candlelighting.htm"><span class="bold large">4:59 PM</span> - Friday, December 25</a></div><div><small class="when_to_light">Shabbat Ends</small><a href="/calendar/candlelighting.htm"><span class="bold large">6:13 PM</span> - Shabbat, December 26</a></div></div></div></div></div>';
 const mobileMarkup=(styles=css,feed=candleFeed)=>`<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=auto"><meta name="theme-color" content="#ffffff"><base href="https://www.jewishtricities.com/"><style>body{margin:0} .site-nav-wrapper{display:none} .cs-mobile-menu-open{display:block;margin-inline-start:auto} main{height:2000px}</style>${styles}</head><body class="cco_body"><div id="header"><div class="header-wrapper"><button type="button" class="cs-mobile-menu-open js-mobile-menu-open">Open menu</button><div class="site-nav-wrapper"><div id="co_menu_container_wrapper"><div id="co_menu_container"><table><tbody><tr id="tabContentMain">${welcome}${fixture}<td class="co_menu_item donate_link"><span class="parent"><a class="parent" href="/4970020">Donate</a></span></td></tr></tbody></table></div></div><div class="mobile-menu-bottom-links"><a href="/5827405">About</a><a href="/search">Search</a><a href="/tools/feedback.asp">Contact</a></div></div></div></div><main><button>Outside drawer</button>${feed}</main><script>document.querySelector('.js-mobile-menu-open').addEventListener('click',()=>document.body.classList.add('menu-open'))</script><script>${read('site-shared-navigation.js')}</script></body></html>`;
+async function checkMobileDonate(browser,width){
+ const page=await browser.newPage({viewport:{width,height:900},isMobile:true,hasTouch:true});
+ try{
+  await page.route('**/*',r=>r.abort());
+  for(const [template,body,extra,style] of [
+   ['article','sites-article','<article><h1>Welcome</h1></article>',css],
+   ['calendar','home','<div class="hp-table"><h1>Calendar</h1></div>',css],
+   ['photo gallery','sites-article','<div id="photos"></div>',css],
+   ['Chai','sites-article','<div class="tc-chai"><form id="5995797"></form></div>',css],
+   ['event registration','sites-article','<form id="RegisterBody"></form>',css],
+   ['legacy registration/receipt','sites-article','<form id="RegisterSinglePage"></form>',['site-shell.css','site-polish-bundle.4e48c0370e624e0d.css','site-theme.css'].map(f=>'<style>'+read(f)+'</style>').join('')],
+  ]){
+   await page.setContent(mobileMarkup(style,extra).replace('<body class="cco_body">',`<body class="cco_body ${body}">`));
+   const gift=page.locator('#header a.tc-mobile-gift');
+   const measure=()=>gift.evaluate(e=>{
+    const {width,height}=e.getBoundingClientRect(),p=getComputedStyle(e,'::before');
+    return [width,height,p.top,p.bottom,p.borderRadius,p.backgroundColor,e.getAttribute('href')];
+   });
+   const top=await measure();
+   await page.locator('#header').evaluate(e=>e.classList.add('on-scroll'));
+   assert.deepEqual(await measure(),top,`${template} ${width}px: same Donate before and during sticky state`);
+   assert.ok(top[0]>=44);
+   assert.deepEqual(top.slice(1),[44,'5px','5px','999px','rgb(69, 114, 41)','https://www.jewishtricities.com/4970020'],`${template} ${width}px: green 34px pill in a 44px target`);
+  }
+  console.log(`Mobile Donate top/sticky passed for 6 template variants at ${width}px`);
+ }finally{await page.close()}
+}
 async function checkMobileDrawer(browser,width,height){
  const page=await browser.newPage({viewport:{width,height},isMobile:true,hasTouch:true});
  try{
@@ -156,6 +183,7 @@ async function checkMobileDrawer(browser,width,height){
  const mobileOnlyWebKit=process.env.TC_MENU_WEBKIT==='1';
  const browser=mobileOnlyWebKit ? await webkit.launch() : await chromium.launch(process.env.PLAYWRIGHT_EXECUTABLE_PATH?{executablePath:process.env.PLAYWRIGHT_EXECUTABLE_PATH,args:['--no-sandbox']}:{});
  try{
+  for(const width of [320,390,700,701,820,1024])await checkMobileDonate(browser,width);
   if(!mobileOnlyWebKit)for(const width of [320,390,768,820,1024,1025,1280,1440]){
    const page=await browser.newPage({viewport:{width,height:900}});
    await page.route('**/*',route=>route.abort());
