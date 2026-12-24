@@ -69,9 +69,9 @@ async function checkMobileDrawer(browser,width,height){
     const panel=getComputedStyle(e.querySelector('.tc-drawer-panel'));
     return [getComputedStyle(e).backgroundColor,backdrop.backgroundColor,backdrop.backdropFilter||backdrop.webkitBackdropFilter,
      backdrop.animationName,backdrop.animationDuration,panel.animationName,panel.animationDuration,
-     panel.borderTopLeftRadius,panel.borderBottomLeftRadius,panel.borderTopRightRadius,panel.borderBottomRightRadius];
-   }),polish?['rgba(0, 0, 0, 0)','rgba(23, 63, 71, 0.55)','blur(6px)','tc-drawer-fade-in','0.25s','tc-drawer-slide-in','0.25s','16px','16px','0px','0px']:
-   ['rgba(0, 0, 0, 0)','rgba(0, 0, 0, 0)','none','none','0s','none','0s','0px','0px','0px','0px'],'frost, motion and left corners apply only at 700px and below');
+     panel.borderTopLeftRadius,panel.borderBottomLeftRadius,panel.borderTopRightRadius,panel.borderBottomRightRadius,panel.boxShadow];
+   }),polish?['rgba(0, 0, 0, 0)','rgba(8, 28, 32, 0.65)','blur(6px)','tc-drawer-fade-in','0.25s','tc-drawer-slide-in','0.25s','16px','16px','0px','0px','rgba(0, 0, 0, 0.35) -8px 0px 28px 0px']:
+   ['rgba(0, 0, 0, 0)','rgba(0, 0, 0, 0)','none','none','0s','none','0s','0px','0px','0px','0px','none'],'frost, motion, shadow and left corners apply only at 700px and below');
    assert.deepEqual(await pageColors(),originalColors,'page colors stay unchanged with menu open');
    const r=await drawer.boundingBox();assert.ok(r.x===0&&r.y===0&&Math.abs(width-r.width)<2&&Math.abs(height-r.height)<2);
   }
@@ -182,7 +182,7 @@ async function checkMobileDrawer(browser,width,height){
    assert.deepEqual(await drawer.evaluate(e=>{
     const b=getComputedStyle(e,'::backdrop'),p=getComputedStyle(e.querySelector('.tc-drawer-panel'));
     return [b.animationName,p.animationName,b.backgroundColor,b.backdropFilter||b.webkitBackdropFilter];
-   }),['none','none','rgba(23, 63, 71, 0.55)','blur(6px)'],'reduced motion keeps frost but skips the slide and fade');
+   }),['none','none','rgba(8, 28, 32, 0.65)','blur(6px)'],'reduced motion keeps frost but skips the slide and fade');
   }else await opener.tap();
   await close.tap(); await drawer.waitFor({state:'hidden'});
   await page.emulateMedia({reducedMotion:'no-preference'});
