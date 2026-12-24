@@ -6830,7 +6830,7 @@ html body.cco_body #co_content_container.content:has(.tc-welcome-nav) {
 /* Mobile navigation. The modal owns three layout rows; only the link list scrolls. */
 body.cco_body > .tc-mobile-drawer:not([open]) {display:none!important}
 @media screen and (max-width:1024px) {
-  /* Keep the full-screen hit area without shading the visible page. */
+  /* The full-screen dialog is also the tap-to-dismiss hit area. */
   html.tc-mobile-drawer-open {overflow:hidden!important;overscroll-behavior:none}
   body.cco_body > .tc-mobile-drawer {
     --tc-drawer-ready:1;
@@ -6910,7 +6910,23 @@ body.cco_body > .tc-mobile-drawer:not([open]) {display:none!important}
 
 @media screen and (max-width:700px) {
   .tc-mobile-drawer :is(.tc-drawer-panel,.tc-drawer-bottom) {background:#173F47}
-  .tc-mobile-drawer .tc-drawer-panel {width:88%}
+  .tc-mobile-drawer[open]::backdrop {
+    background:rgba(23,63,71,.55);
+    -webkit-backdrop-filter:blur(6px);
+    backdrop-filter:blur(6px);
+  }
+  .tc-mobile-drawer .tc-drawer-panel {
+    width:88%;border-radius:16px 0 0 16px;overflow:hidden;
+  }
+  .tc-mobile-drawer .tc-drawer-row:has(> .tc-drawer-toggle[aria-expanded="true"]) > .tc-drawer-parent {
+    color:#F3E3BC!important;-webkit-text-fill-color:#F3E3BC!important;
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    .tc-mobile-drawer[open] .tc-drawer-panel {animation:tc-drawer-slide-in .25s ease-out}
+    .tc-mobile-drawer[open]::backdrop {animation:tc-drawer-fade-in .25s ease-out}
+    @keyframes tc-drawer-slide-in {from {transform:translateX(100%)} to {transform:translateX(0)}}
+    @keyframes tc-drawer-fade-in {from {opacity:0} to {opacity:1}}
+  }
   .tc-mobile-drawer .tc-drawer-top {padding-inline:20px 12px}
   .tc-mobile-drawer .tc-drawer-title {font:600 22px/1.2 'Cormorant Garamond',Georgia,serif}
   .tc-mobile-drawer .tc-drawer-title-default {display:none}
