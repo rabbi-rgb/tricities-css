@@ -64,7 +64,14 @@ async function checkMobileDrawer(browser,width,height){
    assert.equal(await close.evaluate(e=>getComputedStyle(e).backgroundColor),'rgba(0, 0, 0, 0)');
    assert.deepEqual(await theme.evaluateAll(es=>es.map(e=>e.content)),['#ffffff'],'opening the drawer does not force a browser tint');
    assert.deepEqual(await viewportValues(),['width=device-width,initial-scale=1,viewport-fit=cover','width=device-width,initial-scale=1,viewport-fit=cover'],'all native viewport tags agree while open');
-   assert.deepEqual(await drawer.evaluate(e=>[getComputedStyle(e).backgroundColor,getComputedStyle(e,'::backdrop').backgroundColor]),['rgba(0, 0, 0, 0)','rgba(0, 0, 0, 0)'],'page shows normally outside the still-active modal hit area');
+   assert.deepEqual(await drawer.evaluate(e=>{
+    const backdrop=getComputedStyle(e,'::backdrop');
+    const panel=getComputedStyle(e.querySelector('.tc-drawer-panel'));
+    return [getComputedStyle(e).backgroundColor,backdrop.backgroundColor,backdrop.backdropFilter||backdrop.webkitBackdropFilter,
+     backdrop.animationName,backdrop.animationDuration,panel.animationName,panel.animationDuration,
+     panel.borderTopLeftRadius,panel.borderBottomLeftRadius,panel.borderTopRightRadius,panel.borderBottomRightRadius];
+   }),polish?['rgba(0, 0, 0, 0)','rgba(23, 63, 71, 0.55)','blur(6px)','tc-drawer-fade-in','0.25s','tc-drawer-slide-in','0.25s','16px','16px','0px','0px']:
+   ['rgba(0, 0, 0, 0)','rgba(0, 0, 0, 0)','none','none','0s','none','0s','0px','0px','0px','0px'],'frost, motion and left corners apply only at 700px and below');
    assert.deepEqual(await pageColors(),originalColors,'page colors stay unchanged with menu open');
    const r=await drawer.boundingBox();assert.ok(r.x===0&&r.y===0&&Math.abs(width-r.width)<2&&Math.abs(height-r.height)<2);
   }
@@ -84,13 +91,23 @@ async function checkMobileDrawer(browser,width,height){
   for(const heading of ['Shabbat & Synagogue','Children & Youth','Programs']){
    const toggle=drawer.getByRole('button',{name:`Expand ${heading} submenu`,exact:true});
    assert.equal(await toggle.getAttribute('aria-expanded'),'false');
-   assert.ok(await drawer.getByRole('link',{name:heading,exact:true}).isVisible(),'parent is a separate usable link');
+   const parent=drawer.getByRole('link',{name:heading,exact:true});
+   const titleColors=()=>parent.evaluate(e=>[getComputedStyle(e).color,getComputedStyle(e).webkitTextFillColor]);
+   const white=['rgb(255, 255, 255)','rgb(255, 255, 255)'];
+   assert.ok(await parent.isVisible(),'parent is a separate usable link');
+   assert.deepEqual(await titleColors(),white);
    await toggle.tap();
    const collapse=drawer.getByRole('button',{name:`Collapse ${heading} submenu`,exact:true});
    const controls=await collapse.getAttribute('aria-controls');
    assert.equal(await collapse.getAttribute('aria-expanded'),'true');
    assert.ok(await drawer.locator('#'+controls).isVisible());
-   if(heading!=='Programs'){await collapse.tap();assert.ok(!await drawer.locator('#'+controls).isVisible());await toggle.tap();}
+   const cream=['rgb(243, 227, 188)','rgb(243, 227, 188)'];
+   assert.deepEqual(await titleColors(),polish?cream:white,'only an expanded title turns cream on narrow phones');
+   if(heading!=='Programs'){
+    await collapse.tap();assert.ok(!await drawer.locator('#'+controls).isVisible());
+    assert.deepEqual(await titleColors(),white,'collapsed title returns to white');
+    await toggle.tap();
+   }
   }
   const programsList=drawer.locator('.tc-drawer-group');
   assert.deepEqual(await programsList.allTextContents(),['Jewish Living','Lifecycle','Community & Care']);
@@ -118,6 +135,8 @@ async function checkMobileDrawer(browser,width,height){
    assert.equal(await a.evaluate(e=>getComputedStyle(e).minHeight),'46px','only submenu targets get the 46px floor');
   }
   assert.equal(await drawer.getByRole('link',{name:'Donate',exact:true}).getAttribute('href'),'/4970020');
+  // Returning from 701px can restart the phone-only animation. Measure at rest.
+  await page.waitForFunction(()=>!document.querySelector('.tc-drawer-panel').getAnimations().some(a=>a.playState==='running'));
   async function measure(){return drawer.evaluate(d=>{
    const rect=e=>e.getBoundingClientRect().toJSON();
    const s=d.querySelector('.tc-drawer-scroll'),t=d.querySelector('.tc-drawer-top'),b=d.querySelector('.tc-drawer-bottom');
@@ -157,7 +176,16 @@ async function checkMobileDrawer(browser,width,height){
    assert.equal(await close.evaluate(e=>getComputedStyle(e).outlineStyle),'solid','keyboard opening keeps a visible close outline');
    await page.keyboard.press('Escape'); await drawer.waitFor({state:'hidden'});
   }
-  await opener.tap(); await close.tap(); await drawer.waitFor({state:'hidden'});
+  if(polish){
+   await page.emulateMedia({reducedMotion:'reduce'});
+   await opener.tap();
+   assert.deepEqual(await drawer.evaluate(e=>{
+    const b=getComputedStyle(e,'::backdrop'),p=getComputedStyle(e.querySelector('.tc-drawer-panel'));
+    return [b.animationName,p.animationName,b.backgroundColor,b.backdropFilter||b.webkitBackdropFilter];
+   }),['none','none','rgba(23, 63, 71, 0.55)','blur(6px)'],'reduced motion keeps frost but skips the slide and fade');
+  }else await opener.tap();
+  await close.tap(); await drawer.waitFor({state:'hidden'});
+  await page.emulateMedia({reducedMotion:'no-preference'});
   await page.getByRole('button',{name:'Outside drawer'}).evaluate(e=>{
    e.style.cssText='position:fixed;left:0;top:45%;width:45px;height:10vh';
    e.addEventListener('click',()=>{e.dataset.activated='true'});
