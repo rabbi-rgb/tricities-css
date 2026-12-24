@@ -13,10 +13,10 @@
     drawer.id = 'tc-mobile-drawer';
     drawer.setAttribute('aria-label', 'Site menu');
     const html = document.documentElement;
-    let focusBefore, chrome;
-    function syncDrawerChrome() {
+    let focusBefore, restoreViewport;
+    function syncDrawerViewport() {
       if (drawer.open && mobile.matches) {
-        if (chrome) return;
+        if (restoreViewport) return;
         // Some native article pages emit more than one viewport tag.
         const viewports = [...document.querySelectorAll('meta[name="viewport"]')].map(element => {
           const previous = element.content;
@@ -24,22 +24,14 @@
           element.content = expanded;
           return {element, previous, expanded};
         });
-        // Older Safari releases tint browser chrome through this metadata.
-        // Newer releases sample the solid CSS background instead. Keep the
-        // existing metadata intact and restore everything once the drawer closes.
-        const tint = document.createElement('meta');
-        tint.name = 'theme-color';
-        tint.content = '#050b0d';
-        document.head.prepend(tint);
-        chrome = () => {
-          tint.remove();
+        restoreViewport = () => {
           for (const {element,previous,expanded} of viewports) {
             if (element.content === expanded) element.content = previous;
           }
         };
-      } else if (chrome) {
-        chrome();
-        chrome = null;
+      } else if (restoreViewport) {
+        restoreViewport();
+        restoreViewport = null;
       }
     }
     const el = (tag, cls, label) => {
@@ -178,7 +170,7 @@
     drawer.addEventListener('click', e => { if (e.target === drawer) drawer.close(); });
     drawer.addEventListener('close', () => {
       if (drawer.open) return;
-      syncDrawerChrome();
+      syncDrawerViewport();
       delete drawer.dataset.tcPointerOpen;
       html.classList.remove('tc-mobile-drawer-open');
       if (mobile.matches && !document.hidden) focusBefore?.focus({preventScroll:true});
@@ -211,7 +203,7 @@
       e.preventDefault();
       e.stopImmediatePropagation();
       html.classList.add('tc-mobile-drawer-open');
-      syncDrawerChrome();
+      syncDrawerViewport();
       panel.querySelector('.tc-drawer-close').focus({preventScroll:true});
     }, true);
   }

@@ -6800,19 +6800,17 @@ html body.cco_body #co_content_container.content:has(.tc-welcome-nav) {
 /* Mobile navigation. The modal owns three layout rows; only the link list scrolls. */
 body.cco_body > .tc-mobile-drawer:not([open]) {display:none!important}
 @media screen and (max-width:1024px) {
-  /* Opaque viewport and native backdrop let Safari sample the same shade at both edges. */
+  /* Keep the full-screen hit area without shading the visible page. */
   html.tc-mobile-drawer-open {overflow:hidden!important;overscroll-behavior:none}
-  html.tc-mobile-drawer-open,
-  html.tc-mobile-drawer-open body.cco_body {background-color:#050b0d!important}
   body.cco_body > .tc-mobile-drawer {
     --tc-drawer-ready:1;
     --tc-drawer-font:Inter,Arial,sans-serif;
     box-sizing:border-box;position:fixed;inset:0;
     width:100%;max-width:none;height:100vh;height:100dvh;max-height:none;
-    margin:0;padding:0;border:0;background:#050b0d;color:#fff;overflow:hidden;
+    margin:0;padding:0;border:0;background:transparent;color:#fff;overflow:hidden;
     font-family:var(--tc-drawer-font);overscroll-behavior:none;
   }
-  .tc-mobile-drawer::backdrop {background:#050b0d}
+  .tc-mobile-drawer::backdrop {background:transparent}
   .tc-mobile-drawer .tc-drawer-panel {
     display:grid;grid-template-rows:auto minmax(0,1fr) auto;
     box-sizing:border-box;width:min(100%,clamp(270px,75vw,416px));height:100%;margin-inline-start:auto;

@@ -370,10 +370,11 @@ html body.cco_body:is(.tc-home-v3-active,:has(#tc-home-v3.tc-home-native:not([hi
 }
 
 
-/* Give the homepage hero CTA priority on mobile; keep solid Donate on white headers. */
+/* Use one 44px Donate target and one 34px pill at the top and on scroll. */
 @media (max-width:1024px) {
-  html body.cco_body:has(#tc-home-v3 .hero-slide) #header:not(.on-scroll) .header-wrapper a.tc-mobile-gift {
+  html body.cco_body:has(#tc-home-v3 .hero-slide) #header .header-wrapper a.tc-mobile-gift {
     position:relative!important;
+    isolation:isolate;
     min-height:44px!important;
     padding:0 12px!important;
     border:0!important;
@@ -382,13 +383,18 @@ html body.cco_body:is(.tc-home-v3-active,:has(#tc-home-v3.tc-home-native:not([hi
     color:#fff!important;
     -webkit-text-fill-color:#fff!important;
   }
-  html body.cco_body:has(#tc-home-v3 .hero-slide) #header:not(.on-scroll) .header-wrapper a.tc-mobile-gift::before {
+  html body.cco_body:has(#tc-home-v3 .hero-slide) #header .header-wrapper a.tc-mobile-gift::before {
     content:"";
     position:absolute;
     inset:5px 0;
+    z-index:-1;
     border:1px solid rgba(255,255,255,.9);
-    border-radius:20px;
+    border-radius:999px;
     pointer-events:none;
+  }
+  html body.cco_body:has(#tc-home-v3 .hero-slide) #header.on-scroll .header-wrapper a.tc-mobile-gift::before {
+    border-color:#457229;
+    background:#457229;
   }
   html body.cco_body:has(#tc-home-v3 .hero-slide) #header:not(.on-scroll) .header-wrapper a.tc-mobile-gift:hover::before {
     background:rgba(255,255,255,.12);
@@ -716,8 +722,8 @@ html body.cco_body:is(.home,:has(#tc-home-v3)) #BodyContainer > .body_wrapper::b
   }
 }
 html body.cco_body #tc-home-v3 .hero .hero-slide:has(h1) .hero-actions .primary {
-  background:#F3E3BC;border-color:#F3E3BC;color:#173F47;
+  background:#457229;border-color:#457229;color:#fff;
 }
 html body.cco_body #tc-home-v3 .hero .hero-slide:has(h1) .hero-actions .primary:hover {
-  background:#FFF2D4;border-color:#FFF2D4;color:#173F47;
+  background:#385f22;border-color:#385f22;color:#fff;
 }
