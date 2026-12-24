@@ -23,6 +23,8 @@ async function checkMobileDrawer(browser,width,height){
   const viewportMeta=page.locator('meta[name="viewport"]'), theme=page.locator('meta[name="theme-color"]');
   const viewportValues=()=>viewportMeta.evaluateAll(es=>es.map(e=>e.content));
   const initialViewport=await viewportValues();
+  const pageColors=()=>page.evaluate(()=>[getComputedStyle(document.documentElement).backgroundColor,getComputedStyle(document.body).backgroundColor]);
+  const originalColors=await pageColors();
   const polish=width<=700;
   assert.equal(await opener.evaluate(e=>getComputedStyle(e).webkitTapHighlightColor),'rgba(0, 0, 0, 0)','opening tap must not paint a square beneath the new close button');
   await opener.tap();
@@ -33,9 +35,10 @@ async function checkMobileDrawer(browser,width,height){
   {
    assert.equal(await close.evaluate(e=>getComputedStyle(e).outlineStyle),'none','tap and native focus do not show a white ring');
    assert.equal(await close.evaluate(e=>getComputedStyle(e).backgroundColor),'rgba(0, 0, 0, 0)');
-   assert.equal(await theme.first().getAttribute('content'),'#050b0d');
+   assert.deepEqual(await theme.evaluateAll(es=>es.map(e=>e.content)),['#ffffff'],'opening the drawer does not force a browser tint');
    assert.deepEqual(await viewportValues(),['width=device-width,initial-scale=1,viewport-fit=cover','width=device-width,initial-scale=1,viewport-fit=cover'],'all native viewport tags agree while open');
-   assert.deepEqual(await drawer.evaluate(e=>[getComputedStyle(e).backgroundColor,getComputedStyle(e,'::backdrop').backgroundColor,getComputedStyle(document.documentElement).backgroundColor]),['rgb(5, 11, 13)','rgb(5, 11, 13)','rgb(5, 11, 13)'],'opaque drawer, backdrop and document edges agree');
+   assert.deepEqual(await drawer.evaluate(e=>[getComputedStyle(e).backgroundColor,getComputedStyle(e,'::backdrop').backgroundColor]),['rgba(0, 0, 0, 0)','rgba(0, 0, 0, 0)'],'page shows normally outside the still-active modal hit area');
+   assert.deepEqual(await pageColors(),originalColors,'page colors stay unchanged with menu open');
    const r=await drawer.boundingBox();assert.ok(r.x===0&&r.y===0&&Math.abs(width-r.width)<2&&Math.abs(height-r.height)<2);
   }
   const expectedLinks=await page.locator('#tabContentMain > td.co_menu_item:not(.donate_link)').evaluateAll(groups=>groups.flatMap(g=>{
@@ -128,7 +131,12 @@ async function checkMobileDrawer(browser,width,height){
    await page.keyboard.press('Escape'); await drawer.waitFor({state:'hidden'});
   }
   await opener.tap(); await close.tap(); await drawer.waitFor({state:'hidden'});
+  await page.getByRole('button',{name:'Outside drawer'}).evaluate(e=>{
+   e.style.cssText='position:fixed;left:0;top:45%;width:45px;height:10vh';
+   e.addEventListener('click',()=>{e.dataset.activated='true'});
+  });
   await opener.tap(); await page.touchscreen.tap(10,height/2); await drawer.waitFor({state:'hidden'});
+  assert.equal(await page.getByRole('button',{name:'Outside drawer'}).getAttribute('data-activated'),null,'tap to dismiss must not click through');
   await opener.tap(); await page.setViewportSize({width:1280,height}); await drawer.waitFor({state:'hidden'});
   await page.setViewportSize({width,height});
   // Moved/added CMS links stay accessible without misleading group labels.

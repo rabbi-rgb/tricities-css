@@ -45,7 +45,7 @@ async function layout(page,width){
  }),['none','none'],'native Hebrew pseudo-element absent with or without JS');
  assert.deepEqual(await page.locator('.hero-slide').first().getByRole('link',{name:'Get to Know Us'}).evaluate(e=>{
   const c=getComputedStyle(e);return [c.backgroundColor,c.color];
- }),['rgb(243, 227, 188)','rgb(23, 63, 71)'],'cream welcome CTA at all widths');
+ }),['rgb(69, 114, 41)','rgb(255, 255, 255)'],'green welcome CTA at all widths');
  assert.ok(result.heading.height>0&&result.heading.left>=-1&&result.heading.right<=width+1,'hero heading clips '+JSON.stringify(result));
  assert.ok(result.heroHeight>100&&result.heroHeight<1300,'unexpected hero height '+JSON.stringify(result));
 }
@@ -58,7 +58,7 @@ async function mobileHero(browser,width,height){
   if(height>=800)assert.ok((await page.locator('#events-heading').boundingBox()).y<height,'start of Upcoming Events still visible');
   assert.ok((await dot.boundingBox()).width>=44&&(await dot.boundingBox()).height>=44);
   const button=hero.getByRole('link',{name:'Get to Know Us',exact:true});
-  assert.deepEqual(await button.evaluate(e=>{const css=getComputedStyle(e);return [css.backgroundColor,css.color,css.borderTopLeftRadius]}),['rgb(243, 227, 188)','rgb(23, 63, 71)','999px']);
+  assert.deepEqual(await button.evaluate(e=>{const css=getComputedStyle(e);return [css.backgroundColor,css.color,css.borderTopLeftRadius]}),['rgb(69, 114, 41)','rgb(255, 255, 255)','999px']);
   assert.equal(await hero.locator('[data-step="1"]').isVisible(),false);
   const cdp=await context.newCDPSession(page);
   const swipe=async (x,y,endX,endY)=>{
@@ -76,6 +76,28 @@ async function mobileHero(browser,width,height){
   await other.focus(); await page.keyboard.press('Enter');
   assert.equal(await other.getAttribute('aria-current'),'true','carousel can be operated with the keyboard');
   console.log(`PASS mobile swipe, keyboard and hero height ${width}×${height}`);
+ }finally{await context.close();}
+}
+async function stickyDonateGeometry(browser,width){
+ const {page,context}=await fixture(browser,width,{touch:true});
+ try{
+  await page.evaluate(()=>{
+   const header=document.createElement('header');header.id='header';
+   header.innerHTML='<div class="header-wrapper"><div class="branding-search"><div id="header_branding"><a class="site_title" href="/">Tri-Cities Chabad</a></div></div><a class="tc-mobile-gift" href="/4970020">Donate</a><button class="cs-mobile-menu-open js-mobile-menu-open" aria-label="Open menu"></button></div>';
+   document.body.prepend(header);
+  });
+  const button=page.getByRole('link',{name:'Donate',exact:true}).filter({visible:true}).first();
+  const measure=()=>button.evaluate(a=>{
+   const r=a.getBoundingClientRect(),paint=getComputedStyle(a,'::before');
+   return {w:r.width,h:r.height,radius:paint.borderRadius,top:paint.top,bottom:paint.bottom,bg:paint.backgroundColor,href:a.getAttribute('href')};
+  });
+  const top=await measure();
+  await page.locator('#header').evaluate(el=>el.classList.add('on-scroll'));
+  const sticky=await measure();
+  assert.ok(top.w>=44&&top.h===44);
+  assert.deepEqual({...sticky,bg:top.bg},top,'sticky and top donate target and pill paint have the same geometry and href');
+  assert.deepEqual([top.radius,top.top,top.bottom,top.bg,sticky.bg,sticky.href],['999px','5px','5px','rgba(0, 0, 0, 0)','rgb(69, 114, 41)','/4970020']);
+  console.log(`PASS same-size sticky and top Donate pills ${width}px`);
  }finally{await context.close();}
 }
 async function footerLayout(browser,width){
@@ -112,6 +134,7 @@ async function footerLayout(browser,width){
   for(const width of widths){
    const {context,page,errors,requests}=await fixture(browser,width);
    try{
+  for(const w of [320,390,768,1024])await stickyDonateGeometry(browser,w);
     await page.waitForFunction(()=>document.querySelector('#tc-home-v3')?.dataset.tcHydration==='ready');
     await page.waitForFunction(()=>document.querySelector('#event-track')?.getAttribute('aria-busy')!=='true');
     await layout(page,width);
