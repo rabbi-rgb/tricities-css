@@ -19,8 +19,8 @@ const heroGuard=header.match(/<style id="tc-home-first-paint">([\s\S]*?)<\/style
 const guard=header.match(/<script id="tc-home-first-paint-runtime">([\s\S]*?)<\/script>/)?.[1];
 assert.ok(heroGuard && guard,'legacy first paint guard required');
 const html=(script)=>'<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;} .hp_subscribe input{box-sizing:border-box;} </style>'+css+'<style>'+heroGuard+'</style><script>'+guard+'</script></head><body class="cco_body home"><div id="BodyContainer"><div class="body_wrapper"><div class="hp-table"><div class="hp-row"><div class="hp_content_wrapper"><div class="widget_content">'+markup+'</div></div></div>'+nativeSource+'</div></div></div>'+ (script?'<script>window.originalRoot=document.querySelector("#tc-home-v3");window.originalForm=document.querySelector("form");window.originalForm.querySelector("input").value="Fixture";</script><script src="/homepage-v3.js" defer></script>':'')+'</body></html>';
-async function fixture(browser,width,{js=true,fail=false}={}){
- const context=await browser.newContext({viewport:{width,height:900},javaScriptEnabled:js,reducedMotion:'reduce'});
+async function fixture(browser,width,{js=true,fail=false,height=900,touch=false}={}){
+ const context=await browser.newContext({viewport:{width,height},javaScriptEnabled:js,reducedMotion:'reduce',...(touch?{isMobile:true,hasTouch:true}:{})});
  const page=await context.newPage(), errors=[], requests=[];
  page.on('pageerror',e=>errors.push(e.message));
  await page.route('**/*', async route=>{
@@ -42,6 +42,33 @@ async function layout(page,width){
  assert.equal(result.visible,'visible');
  assert.ok(result.heading.height>0&&result.heading.left>=-1&&result.heading.right<=width+1,'hero heading clips '+JSON.stringify(result));
  assert.ok(result.heroHeight>100&&result.heroHeight<1300,'unexpected hero height '+JSON.stringify(result));
+}
+async function mobileHero(browser,width,height){
+ const {page,context}=await fixture(browser,width,{height,touch:true});
+ try {
+  await page.waitForFunction(()=>document.querySelector('#tc-home-v3')?.dataset.tcDesign);
+  const hero=page.locator('#tc-v3-top'), dot=hero.locator('[data-go="0"]');
+  assert.ok((await hero.boundingBox()).height>=height*.76-1);
+  if(height>=800)assert.ok((await page.locator('#events-heading').boundingBox()).y<height,'start of Upcoming Events still visible');
+  assert.ok((await dot.boundingBox()).width>=44&&(await dot.boundingBox()).height>=44);
+  assert.equal(await hero.locator('[data-step="1"]').isVisible(),false);
+  const cdp=await context.newCDPSession(page);
+  const swipe=async (x,y,endX,endY)=>{
+   await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});
+   for(let i=1;i<=6;i++)await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x+(endX-x)*i/6,y:y+(endY-y)*i/6}]});
+   await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+  };
+  await swipe(width-28,115,25,118);
+  await page.waitForFunction(()=>document.querySelector('[data-go="1"]').getAttribute('aria-current')==='true');
+  await swipe(25,115,width-28,118);
+  await page.waitForFunction(()=>document.querySelector('[data-go="0"]').getAttribute('aria-current')==='true');
+  await swipe(27,205,27,65);
+  assert.equal(await dot.getAttribute('aria-current'),'true','vertical scroll does not change slide');
+  const other=hero.locator('[data-go="2"]');
+  await other.focus(); await page.keyboard.press('Enter');
+  assert.equal(await other.getAttribute('aria-current'),'true','carousel can be operated with the keyboard');
+  console.log(`PASS mobile swipe, keyboard and hero height ${width}×${height}`);
+ }finally{await context.close();}
 }
 async function footerLayout(browser,width){
  const context=await browser.newContext({viewport:{width,height:900}});
@@ -100,6 +127,7 @@ async function footerLayout(browser,width){
     console.log('PASS hydrated homepage '+width+'px');
    }finally{await context.close();}
   }
+  for(const [width,height] of [[360,800],[390,844],[430,932],[360,460]]) await mobileHero(browser,width,height);
   for(const width of widths) await footerLayout(browser,width);
   const nojs=await fixture(browser,390,{js:false});
   try{await layout(nojs.page,390);assert.equal(await nojs.page.locator('#tc-home-v3 h1').isVisible(),true);assert.equal(await nojs.page.locator('.hp_subscribe form').isVisible(),true);assert.equal(nojs.requests.length,0);console.log('PASS JavaScript disabled: native hero and signup visible');}finally{await nojs.context.close();}

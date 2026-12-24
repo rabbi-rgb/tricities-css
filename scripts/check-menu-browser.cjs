@@ -11,11 +11,16 @@ const shabbatSel='td.co_menu_item[aid="6488377"]';
 const expected=['7769685','7769691','7769692','7425496','7769693','7769694','7769695','7769696','7769698','7769712','7769714','7769710','7769707','7769701','7769703'];
 const markup='<!doctype html><html><head><base href="https://www.jewishtricities.com/"><style>body{margin:0}#header{position:relative;width:100%;height:80px} #co_menu_container{position:relative;margin-left:auto;margin-right:164px;width:max-content} #tabContentMain td.co_menu_item{position:relative;height:56px;width:120px} .co_menu_content{position:absolute;top:100%;left:0}.co_submenu_container{position:relative}.menu_child{display:none}.menu_child table{position:absolute}.menu_child.selected:not(.empty){display:block;position:absolute}.co_column a.item{display:block}.menu_child.empty{display:none!important}</style>'+css+'</head><body class="cco_body sites-article"><div id="header"><div id="co_menu_container"><table><tbody><tr id="tabContentMain">'+fixture+'</tr></tbody></table></div></div><script>'+read('site-shared-navigation.js')+'</script></body></html>';
 const sel='td.co_menu_item[aid="7769683"]';
-const mobileMarkup=(styles=css)=>`<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><base href="https://www.jewishtricities.com/"><style>body{margin:0} .site-nav-wrapper{display:none} .cs-mobile-menu-open{display:block;margin-inline-start:auto} main{height:2000px}</style>${styles}</head><body class="cco_body"><div id="header"><div class="header-wrapper"><button type="button" class="cs-mobile-menu-open js-mobile-menu-open">Open menu</button><div class="site-nav-wrapper"><div id="co_menu_container_wrapper"><div id="co_menu_container"><table><tbody><tr id="tabContentMain">${fixture}<td class="co_menu_item donate_link"><span class="parent"><a class="parent" href="/4970020">Donate</a></span></td></tr></tbody></table></div></div><div class="mobile-menu-bottom-links"><a href="/5827405">About</a><a href="/search">Search</a><a href="/tools/feedback.asp">Contact</a></div></div></div></div><main><button>Outside drawer</button></main><script>document.querySelector('.js-mobile-menu-open').addEventListener('click',()=>document.body.classList.add('menu-open'))</script><script>${read('site-shared-navigation.js')}</script></body></html>`;
+const welcome='<td class="co_menu_item" aid="5827405"><span class="parent"><a class="parent" href="/templates/articlecco_cdo/aid/5827405/jewish/Welcome.htm">Welcome</a></span></td>';
+const candleFeed='<div class="hp-table"><div class="candlelighting"><div class="candlelighting_content"><div class="section_subheading">Tri-Cities, British Columbia, Canada</div><div class="times_wrapper"><div><small class="when_to_light">Light Candles at</small><a href="/calendar/candlelighting.htm"><span class="bold large">4:59 PM</span> - Friday, December 25</a></div><div><small class="when_to_light">Shabbat Ends</small><a href="/calendar/candlelighting.htm"><span class="bold large">6:13 PM</span> - Shabbat, December 26</a></div></div></div></div></div>';
+const mobileMarkup=(styles=css,feed=candleFeed)=>`<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><base href="https://www.jewishtricities.com/"><style>body{margin:0} .site-nav-wrapper{display:none} .cs-mobile-menu-open{display:block;margin-inline-start:auto} main{height:2000px}</style>${styles}</head><body class="cco_body"><div id="header"><div class="header-wrapper"><button type="button" class="cs-mobile-menu-open js-mobile-menu-open">Open menu</button><div class="site-nav-wrapper"><div id="co_menu_container_wrapper"><div id="co_menu_container"><table><tbody><tr id="tabContentMain">${welcome}${fixture}<td class="co_menu_item donate_link"><span class="parent"><a class="parent" href="/4970020">Donate</a></span></td></tr></tbody></table></div></div><div class="mobile-menu-bottom-links"><a href="/5827405">About</a><a href="/search">Search</a><a href="/tools/feedback.asp">Contact</a></div></div></div></div><main><button>Outside drawer</button>${feed}</main><script>document.querySelector('.js-mobile-menu-open').addEventListener('click',()=>document.body.classList.add('menu-open'))</script><script>${read('site-shared-navigation.js')}</script></body></html>`;
 async function checkMobileDrawer(browser,width,height){
  const page=await browser.newPage({viewport:{width,height},isMobile:true,hasTouch:true});
  try{
   await page.route('**/*',r=>r.abort());
+  await page.route('https://www.jewishtricities.com/__drawer-fixture',r=>r.fulfill({contentType:'text/html',body:'<html></html>'}));
+  await page.goto('https://www.jewishtricities.com/__drawer-fixture');
+  await page.clock.setFixedTime(new Date("2026-12-24T00:00:00Z"));
   await page.setContent(mobileMarkup());
   const opener=page.getByRole('button',{name:'Open menu'}), drawer=page.getByRole('dialog',{name:'Site menu'});
   await opener.tap();
@@ -33,8 +38,7 @@ async function checkMobileDrawer(browser,width,height){
    }
    return out;
   }));
-  const allLinks=drawer.locator('.tc-drawer-scroll a');
-  assert.deepEqual(await allLinks.evaluateAll(as=>as.map(a=>[a.textContent,a.getAttribute('href')])),expectedLinks,'native titles, ordering and destinations carried over');
+  assert.deepEqual(await drawer.locator('.tc-drawer-main a').evaluateAll(as=>as.map(a=>[a.textContent,a.getAttribute('href')])),expectedLinks,'native titles, ordering and destinations carried over');
   for(const heading of ['Shabbat & Synagogue','Children & Youth','Programs']){
    const toggle=drawer.getByRole('button',{name:`Expand ${heading} submenu`,exact:true});
    assert.equal(await toggle.getAttribute('aria-expanded'),'false');
@@ -51,8 +55,18 @@ async function checkMobileDrawer(browser,width,height){
   const tea=drawer.getByRole('link',{name:'Torah and Tea',exact:true});
   assert.equal(await tea.evaluate(a=>a.closest('ul').parentNode.firstElementChild.textContent),'Upcoming Events');
   assert.ok((await tea.boundingBox()).x>(await drawer.getByRole('link',{name:'Upcoming Events',exact:true}).boundingBox()).x,'nested destination visibly indented');
-  const quick=drawer.locator('.tc-drawer-utilities a');
-  assert.deepEqual(await quick.evaluateAll(as=>as.map(a=>a.getAttribute('href'))),['/5827405','/search','/tools/feedback.asp']);
+  const quick=drawer.locator('.tc-drawer-utilities a:visible');
+  const polish=width<=700;
+  assert.deepEqual(await quick.evaluateAll(as=>as.map(a=>a.getAttribute('href'))),polish?['/search','/tools/feedback.asp']:['/5827405','/search','/tools/feedback.asp']);
+  const card=drawer.locator('.tc-drawer-shabbat');
+  assert.equal(await card.isVisible(),polish);
+  if(polish){
+   assert.equal(await drawer.locator('.tc-drawer-title').innerText(),'Tri-Cities Chabad');
+   assert.ok(await card.getByText('Candle lighting: Friday, December 25 at 4:59 PM',{exact:true}).isVisible());
+   assert.match(await card.getByRole('link',{name:'Join us for Shabbat'}).getAttribute('href'),/\/aid\/6488376\//);
+   assert.ok(Math.abs((await drawer.locator('.tc-drawer-panel').boundingBox()).width-width*.88)<1);
+   for(const p of await drawer.locator('.tc-drawer-parent').all())assert.ok((await p.boundingBox()).height>=60);
+  }
   assert.equal(await drawer.getByRole('link',{name:'Donate',exact:true}).getAttribute('href'),'/4970020');
   async function measure(){return drawer.evaluate(d=>{
    const rect=e=>e.getBoundingClientRect().toJSON();
@@ -60,7 +74,7 @@ async function checkMobileDrawer(browser,width,height){
    const bars=[t,s,b].map(rect), hit=(e)=>{const r=rect(e);return e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))};
    const actions=[...d.querySelectorAll('a,button')].filter(a=>a.getClientRects().length);
    return {bars,scroll:s.scrollTop,full:s.scrollHeight-s.clientHeight,viewport:window.innerHeight,width:window.innerWidth,
-     bottom:[...b.querySelectorAll('a')].map(e=>({hit:hit(e),rect:rect(e)})),closeHit:hit(t.querySelector('button')),
+     bottom:[...b.querySelectorAll('a')].filter(e=>e.getClientRects().length).map(e=>({hit:hit(e),rect:rect(e)})),closeHit:hit(t.querySelector('button')),
      small:actions.filter(x=>rect(x).height<44||rect(x).width<44).map(x=>x.textContent),overflow:s.scrollWidth>s.clientWidth};
   });}
   const start=await measure();
@@ -73,7 +87,7 @@ async function checkMobileDrawer(browser,width,height){
    assert.ok(m.bars[0].bottom<=m.bars[1].top && m.bars[1].bottom<=m.bars[2].top,'three non-overlapping rows');
    assert.ok(Math.abs(m.bars[2].bottom-m.viewport)<2,'footer occupies the actual viewport bottom');
    assert.ok(!m.overflow&&m.closeHit&&m.bottom.every(x=>x.hit),'no clipping or lost targets');
-   assert.ok(m.bottom[0].rect.bottom<=m.bottom[2].rect.top,'Donate and Search occupy separate tap areas');
+   assert.ok(m.bottom[0].rect.bottom<=m.bottom[1].rect.top,'Donate and quick links occupy separate tap areas');
    assert.deepEqual(m.small,[],'all visible drawer controls at least 44 by 44');
   }
   const last=drawer.getByRole('link',{name:'Contact',exact:true});
@@ -93,6 +107,34 @@ async function checkMobileDrawer(browser,width,height){
   await opener.tap(); await drawer.getByRole('button',{name:'Expand Programs submenu'}).tap();
   assert.equal(await programsList.count(),0);
   assert.ok(await drawer.getByRole('link',{name:'Mezuzah',exact:true}).isVisible());
+  if(width===390&&height===844){
+   for(const feed of [candleFeed.replace('Tri-Cities, British Columbia, Canada','Toronto, Ontario, Canada'),candleFeed.replace('Friday, December 25','Friday, December 18'),'']){
+    await page.setContent(mobileMarkup(css,feed));await opener.tap();assert.equal(await card.count(),0,'wrong city, stale date, or no feed must not show a card');
+   }
+   const flexibleFeed=candleFeed.replaceAll('href="/calendar/candlelighting.htm"','href="https://www.jewishtricities.com/calendar/candlelighting.htm"').replace(/<div><small class="when_to_light">Shabbat Ends<\/small>.*?<\/div>/,'');
+   await page.setContent(mobileMarkup(css,flexibleFeed));await opener.tap();
+   assert.ok(await card.isVisible(),'verified same-origin URL can be absolute and Shabbat Ends is unnecessary');
+   // Resolve Vancouver 23:59:40 Saturday in the browser's own time-zone data.
+   // Older tzdata uses UTC-08 in December; newer releases use UTC-07.
+   const localSaturday = await page.evaluate(()=>{
+    const local = new Intl.DateTimeFormat('en-CA',{timeZone:'America/Vancouver',day:'numeric',hour:'numeric',hourCycle:'h23',minute:'numeric',second:'numeric'});
+    return ['2026-12-27T06:59:40Z','2026-12-27T07:59:40Z'].find(value=>{
+     const parts = Object.fromEntries(local.formatToParts(new Date(value)).map(({type,value})=>[type,value]));
+     return parts.day==='26'&&parts.hour==='23'&&parts.minute==='59'&&parts.second==='40';
+    });
+   });
+   assert.ok(localSaturday,'browser can resolve Saturday 23:59:40 Vancouver');
+   await page.clock.install({time:new Date(localSaturday)});
+   await page.setContent(mobileMarkup(css));await opener.tap();
+   assert.ok(await card.isVisible(),'still Saturday in Vancouver after midnight UTC');
+   const join=card.getByRole('link',{name:'Join us for Shabbat'});await join.focus();
+   await page.locator('.candlelighting .times_wrapper .large').first().evaluate(e=>e.textContent='5:00 PM');
+   await card.getByText(/5:00 PM/).waitFor();
+   assert.ok(await join.evaluate(e=>document.activeElement===e),'update keeps the focused link');
+   await page.clock.runFor(25000);
+   assert.equal(await card.count(),0,'a drawer kept open cannot display last Shabbat after local rollover');
+   assert.ok(await drawer.getByRole('button',{name:'Close menu'}).evaluate(e=>document.activeElement===e));
+  }
   await page.setContent(mobileMarkup(''));
   await opener.tap();
   assert.ok(!await drawer.isVisible(),'missing CSS keeps native menu usable');
@@ -214,6 +256,6 @@ async function checkMobileDrawer(browser,width,height){
    console.log('Menu fixture passed at '+width+'px');
    await page.close();
   }
-  for(const [width,height] of [[320,568],[390,844],[390,640],[768,900],[820,1180],[1024,768]])await checkMobileDrawer(browser,width,height);
+  for(const [width,height] of [[320,568],[360,800],[390,844],[430,932],[360,460],[700,800],[701,800],[768,900],[820,1180],[1024,768]])await checkMobileDrawer(browser,width,height);
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
