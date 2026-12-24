@@ -6850,6 +6850,7 @@ body.cco_body > .tc-mobile-drawer:not([open]) {display:none!important}
     margin-top:4px;padding:8px 6px 2px;color:#edf7e8;
     font:700 12px/1.4 var(--tc-drawer-font);letter-spacing:.045em;
   }
+  .tc-mobile-drawer .tc-drawer-programs-tail[hidden] {display:none!important}
   .tc-mobile-drawer .tc-drawer-list + .tc-drawer-group {margin-top:7px;border-top:1px solid rgba(255,255,255,.23)}
   .tc-mobile-drawer .tc-drawer-nested {padding-left:12px;border-left:1px solid rgba(255,255,255,.32);margin-left:6px}
   .tc-mobile-drawer .tc-drawer-bottom {
@@ -6868,6 +6869,11 @@ body.cco_body > .tc-mobile-drawer:not([open]) {display:none!important}
 }
 
 @media screen and (max-width:700px) {
+  /* Use an opaque viewport surface as well as the native backdrop so Safari
+     can sample the drawer color even where it owns the browser bars. */
+  html.tc-mobile-drawer-open,
+  html.tc-mobile-drawer-open body.cco_body {background-color:#050b0d!important}
+  body.cco_body > .tc-mobile-drawer[open] {inset:0;background:#050b0d}
   .tc-mobile-drawer::backdrop {background:#050b0d}
   .tc-mobile-drawer :is(.tc-drawer-panel,.tc-drawer-bottom) {background:#173F47}
   .tc-mobile-drawer .tc-drawer-panel {width:88%}
@@ -6884,7 +6890,15 @@ body.cco_body > .tc-mobile-drawer:not([open]) {display:none!important}
     color:#173F47!important;-webkit-text-fill-color:#173F47!important;
   }
   .tc-mobile-drawer .tc-drawer-donate:focus-visible {outline-color:#173F47!important}
-  .tc-mobile-drawer button:is(:focus,:active) {background:#244e56;color:#fff!important;-webkit-text-fill-color:#fff!important}
+  .tc-mobile-drawer .tc-drawer-children a {min-height:46px}
+  .tc-mobile-drawer .tc-drawer-children .tc-drawer-programs-tail {
+    margin-top:7px;border-top:1px solid rgba(255,255,255,.23);padding-top:4px;
+  }
+  .tc-mobile-drawer .tc-drawer-toggle:is(:focus-visible,:active) {background:#244e56}
+  .tc-mobile-drawer .tc-drawer-close {-webkit-tap-highlight-color:transparent}
+  .tc-mobile-drawer .tc-drawer-close:not(:focus-visible),
+  .tc-mobile-drawer[data-tc-pointer-open] .tc-drawer-close {outline:none!important}
+  .tc-mobile-drawer .tc-drawer-close {background:none;box-shadow:none!important;text-decoration:none}
   .tc-mobile-drawer .tc-drawer-utilities:has(.tc-drawer-duplicate-about) {grid-template-columns:repeat(2,minmax(0,1fr))}
   .tc-mobile-drawer .tc-drawer-duplicate-about {display:none}
   @media (hover:hover) {

@@ -7,13 +7,58 @@
     const opener = header.querySelector('.header-wrapper > button.js-mobile-menu-open');
     const native = header.querySelector('.site-nav-wrapper');
     const mobile = window.matchMedia?.('(max-width: 1024px)');
+    const phone = window.matchMedia?.('(max-width: 700px)');
     if (!opener || !native || !mobile || !window.HTMLDialogElement?.prototype.showModal) return;
     const drawer = document.createElement('dialog');
     drawer.className = 'tc-mobile-drawer';
     drawer.id = 'tc-mobile-drawer';
     drawer.setAttribute('aria-label', 'Site menu');
     const html = document.documentElement;
-    let focusBefore;
+    let focusBefore, chrome;
+    function syncProgramsOrder() {
+      if (!drawer.open) return;
+      const row = drawer.querySelector('.tc-drawer-upcoming-row');
+      if (!row) return; // Unknown CMS structures remain untouched in native order.
+      const living = drawer.querySelector('.tc-drawer-programs-living');
+      const tail = drawer.querySelector('.tc-drawer-programs-tail');
+      const isPhone = Boolean(phone?.matches);
+      const target = isPhone ? tail : living;
+      const focused = row.contains(document.activeElement) ? document.activeElement : null;
+      if (isPhone) tail.hidden = false;
+      if (row.parentElement !== target) {
+        target.append(row);
+        focused?.focus({preventScroll:true});
+      }
+      tail.hidden = !isPhone;
+    }
+    function syncDrawerChrome() {
+      if (drawer.open && phone?.matches) {
+        if (chrome) return;
+        // Some native article pages emit more than one viewport tag.
+        const viewports = [...document.querySelectorAll('meta[name="viewport"]')].map(element => {
+          const previous = element.content;
+          const expanded = previous.split(/[,;]/).filter(part => !/^\s*viewport-fit\s*=/i.test(part)).concat('viewport-fit=cover').join(',');
+          element.content = expanded;
+          return {element, previous, expanded};
+        });
+        // Older Safari releases tint browser chrome through this metadata.
+        // Newer releases sample the solid CSS background instead. Keep the
+        // existing metadata intact and restore everything once the drawer closes.
+        const tint = document.createElement('meta');
+        tint.name = 'theme-color';
+        tint.content = '#050b0d';
+        document.head.prepend(tint);
+        chrome = () => {
+          tint.remove();
+          for (const {element,previous,expanded} of viewports) {
+            if (element.content === expanded) element.content = previous;
+          }
+        };
+      } else if (chrome) {
+        chrome();
+        chrome = null;
+      }
+    }
     const el = (tag, cls, label) => {
       const node = document.createElement(tag);
       if (cls) node.className = cls;
@@ -118,13 +163,21 @@
           }
           list.append(...links);
           children.append(list);
+          return list;
         };
         if (group.getAttribute('aid') === '7769683' && sources.map(a => a.dataset.aid).join(' ') === knownProgramOrder) {
           let offset = 0;
           for (const [heading, aids] of programGroups) {
-            addList(heading, rows.slice(offset, offset + aids.length));
+            const list = addList(heading, rows.slice(offset, offset + aids.length));
+            if (aids.includes('7425496')) {
+              list.classList.add('tc-drawer-programs-living');
+              rows[offset + aids.indexOf('7425496')].classList.add('tc-drawer-upcoming-row');
+            }
             offset += aids.length;
           }
+          const tail = addList(null, []);
+          tail.classList.add('tc-drawer-programs-tail');
+          tail.hidden = true;
         } else {
           // A later CMS reorder/addition keeps every link in native order.
           addList(null, rows);
@@ -145,11 +198,15 @@
     document.body.append(drawer);
     drawer.addEventListener('click', e => { if (e.target === drawer) drawer.close(); });
     drawer.addEventListener('close', () => {
+      if (drawer.open) return;
+      syncDrawerChrome();
+      delete drawer.dataset.tcPointerOpen;
       html.classList.remove('tc-mobile-drawer-open');
       if (mobile.matches && !document.hidden) focusBefore?.focus({preventScroll:true});
       focusBefore = null;
     });
     drawer.addEventListener('keydown', e => {
+      if (!['Shift','Alt','Control','Meta'].includes(e.key)) delete drawer.dataset.tcPointerOpen;
       if (e.key !== 'Tab') return;
       const actions = [...drawer.querySelectorAll('a[href],button')].filter(n => n.getClientRects().length);
       const first = actions[0], last = actions.at(-1);
@@ -159,6 +216,7 @@
       }
     });
     mobile.addEventListener('change', e => { if (!e.matches && drawer.open) drawer.close(); });
+    phone?.addEventListener('change', () => { syncProgramsOrder(); syncDrawerChrome(); });
     window.addEventListener('pagehide', () => { if (drawer.open) drawer.close(); });
     opener.addEventListener('click', e => {
       if (!mobile.matches || drawer.open || document.body.classList.contains('menu-open') ||
@@ -167,10 +225,16 @@
       if (!panel) return;
       drawer.replaceChildren(panel);
       focusBefore = opener;
-      try { drawer.showModal(); } catch { focusBefore = null; return; }
+      // Safari may focus the dialog button without focusing a tapped opener.
+      // Keep native focus, but don't show its keyboard ring for this tap.
+      if (e.detail > 0) drawer.dataset.tcPointerOpen = '';
+      else delete drawer.dataset.tcPointerOpen;
+      try { drawer.showModal(); } catch { focusBefore = null; delete drawer.dataset.tcPointerOpen; return; }
       e.preventDefault();
       e.stopImmediatePropagation();
       html.classList.add('tc-mobile-drawer-open');
+      syncProgramsOrder();
+      syncDrawerChrome();
       panel.querySelector('.tc-drawer-close').focus({preventScroll:true});
     }, true);
   }

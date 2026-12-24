@@ -705,10 +705,19 @@ body.tc-home-native-ready .hp-table > :not(:has(#tc-home-v3)):not(#tc-home-v3) {
 
 #tc-home-v3.tc-home-native[hidden]{display:none!important}
 
-@media (max-width:700px) {
-  /* Restyle the vendor's existing Hebrew mark; don't create a second one. */
-  html body.cco_body #BodyContainer > .body_wrapper:has(#tc-home-v3 .hero-slide)::before {
-    background:transparent!important;padding:0!important;border-radius:0!important;
-    font-size:12px!important;text-shadow:0 1px 4px #173F47;
+/* The Hebrew mark is a native decorative pseudo-element, not part of the header grid. */
+html body.cco_body:is(.home,:has(#tc-home-v3)) #BodyContainer > .body_wrapper::before {
+  content:none!important;display:none!important;
+}
+@media (max-width:1024px) {
+  /* Remove the vendor's extra top margin; all three header controls share one baseline. */
+  html body.cco_body:is(.home,:has(#tc-home-v3)) #header .header-wrapper #header_branding {
+    margin-block-start:0!important;
   }
+}
+html body.cco_body #tc-home-v3 .hero .hero-slide:has(h1) .hero-actions .primary {
+  background:#F3E3BC;border-color:#F3E3BC;color:#173F47;
+}
+html body.cco_body #tc-home-v3 .hero .hero-slide:has(h1) .hero-actions .primary:hover {
+  background:#FFF2D4;border-color:#FFF2D4;color:#173F47;
 }
