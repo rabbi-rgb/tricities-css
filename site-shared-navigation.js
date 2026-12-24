@@ -7,14 +7,13 @@
     const opener = header.querySelector('.header-wrapper > button.js-mobile-menu-open');
     const native = header.querySelector('.site-nav-wrapper');
     const mobile = window.matchMedia?.('(max-width: 1024px)');
-    const polish = window.matchMedia?.('(max-width: 700px)');
     if (!opener || !native || !mobile || !window.HTMLDialogElement?.prototype.showModal) return;
     const drawer = document.createElement('dialog');
     drawer.className = 'tc-mobile-drawer';
     drawer.id = 'tc-mobile-drawer';
     drawer.setAttribute('aria-label', 'Site menu');
     const html = document.documentElement;
-    let focusBefore, clock, feedObserver;
+    let focusBefore;
     const el = (tag, cls, label) => {
       const node = document.createElement(tag);
       if (cls) node.className = cls;
@@ -30,86 +29,6 @@
       }
       return dest;
     };
-    // Use the provider's native local homepage feed, not the static homepage
-    // fallback or the visitor's device time zone. Interior pages without the
-    // feed, or a missing, stale or changed feed, get no card.
-    const findFeed = () => document.querySelector('.hp-table .candlelighting .candlelighting_content');
-    function shabbatDetails(widget) {
-      const locationName = widget?.querySelector('.section_subheading')?.textContent.trim().replace(/\s+/g,' ').toLowerCase();
-      if (locationName !== 'tri-cities, british columbia, canada') return null;
-      const candidates = [];
-      for (const row of widget.querySelectorAll('.times_wrapper > div')) {
-        const label = row.querySelector('small.when_to_light')?.textContent.trim();
-        if (label?.replace(/\s+/g,' ').toLowerCase() !== 'light candles at') continue;
-        const anchor = row.querySelector('a[href]');
-        if (anchor?.origin !== location.origin || anchor.pathname.toLowerCase() !== '/calendar/candlelighting.htm') continue;
-        const time = anchor?.querySelector('span.bold.large')?.textContent.trim();
-        const date = anchor?.textContent.trim().replace(/^.*?\s+-\s+/, '');
-        if (!time || !/^(?:[1-9]|1[0-2]):[0-5]\d [AP]M$/.test(time) || !date) continue;
-        candidates.push({time,date});
-      }
-      // Match the next local Friday/Saturday pair, including the current
-      // weekend on Friday or Saturday. Compare source text across year ends.
-      const local = new Intl.DateTimeFormat('en-CA',{timeZone:'America/Vancouver',year:'numeric',month:'numeric',day:'numeric'});
-      const today = Object.fromEntries(local.formatToParts(new Date()).map(({type,value}) => [type,value]));
-      const friday = new Date(Date.UTC(Number(today.year),Number(today.month)-1,Number(today.day)));
-      friday.setUTCDate(friday.getUTCDate() + (friday.getUTCDay() === 6 ? -1 : 5-friday.getUTCDay()));
-      const saturday = new Date(friday.valueOf()+86400000);
-      const format = new Intl.DateTimeFormat('en-US',{timeZone:'UTC',month:'long',day:'numeric'});
-      const lighting = candidates.filter(row => row.date === 'Friday, ' + format.format(friday));
-      return lighting.length === 1 ? {friday,saturday,time:lighting[0].time,format} : null;
-    }
-    function refreshShabbat() {
-      const scroll = drawer.querySelector('.tc-drawer-scroll');
-      if (!scroll) return;
-      const previous = scroll.querySelector('.tc-drawer-shabbat');
-      const join = scroll.querySelector('.tc-drawer-main a[href^="/templates/articlecco_cdo/aid/6488376/"]');
-      const shabbat = polish.matches && join && shabbatDetails(findFeed());
-      if (!shabbat) {
-        if (previous?.contains(document.activeElement)) drawer.querySelector('.tc-drawer-close').focus({preventScroll:true});
-        previous?.remove();
-        return;
-      }
-      const day = 'Saturday, ' + shabbat.format.format(shabbat.saturday);
-      const lighting = 'Candle lighting: Friday, ' + shabbat.format.format(shabbat.friday) + ' at ' + shabbat.time;
-      if (previous) {
-        const [date,time] = previous.querySelectorAll('p');
-        if (date.textContent !== day) date.textContent = day;
-        if (time.textContent !== lighting) time.textContent = lighting;
-        return;
-      }
-      const card = el('section', 'tc-drawer-shabbat');
-      const joinLink = link(join);
-      joinLink.textContent = 'Join us for Shabbat';
-      joinLink.removeAttribute('aria-label');
-      joinLink.removeAttribute('aria-current');
-      card.append(el('h2', '', 'This Shabbat'),el('p', '', day),el('p', '', lighting),joinLink);
-      scroll.append(card);
-    }
-    function stopShabbatWatch() {
-      clearTimeout(clock);
-      feedObserver?.disconnect();
-      document.removeEventListener('visibilitychange', refreshShabbat);
-    }
-    function watchShabbat() {
-      stopShabbatWatch();
-      refreshShabbat();
-      const feed = findFeed();
-      if (!polish.matches || !feed) return;
-      if ('MutationObserver' in window) {
-        feedObserver = new MutationObserver(refreshShabbat);
-        feedObserver.observe(feed.closest('.candlelighting'),{childList:true,subtree:true,characterData:true});
-      }
-      // The minute boundary catches local date rollover on tabs left open.
-      // No polling requests: every check reads the page's native widget.
-      function tick() {
-        if (!drawer.open) return;
-        refreshShabbat();
-        clock = setTimeout(tick, 60000 - Date.now() % 60000 + 25);
-      }
-      clock = setTimeout(tick, 60000 - Date.now() % 60000 + 25);
-      document.addEventListener('visibilitychange', refreshShabbat);
-    }
     const programGroups = [
       ['Jewish Living', ['7769685','7769691','7769692','7425496']],
       ['Lifecycle', ['7769693','7769694','7769695','7769696','7769698']],
@@ -226,7 +145,6 @@
     document.body.append(drawer);
     drawer.addEventListener('click', e => { if (e.target === drawer) drawer.close(); });
     drawer.addEventListener('close', () => {
-      stopShabbatWatch();
       html.classList.remove('tc-mobile-drawer-open');
       if (mobile.matches && !document.hidden) focusBefore?.focus({preventScroll:true});
       focusBefore = null;
@@ -240,7 +158,6 @@
         (e.shiftKey ? last : first)?.focus();
       }
     });
-    polish.addEventListener('change', () => { if (drawer.open) watchShabbat(); });
     mobile.addEventListener('change', e => { if (!e.matches && drawer.open) drawer.close(); });
     window.addEventListener('pagehide', () => { if (drawer.open) drawer.close(); });
     opener.addEventListener('click', e => {
@@ -255,7 +172,6 @@
       e.stopImmediatePropagation();
       html.classList.add('tc-mobile-drawer-open');
       panel.querySelector('.tc-drawer-close').focus({preventScroll:true});
-      watchShabbat();
     }, true);
   }
 

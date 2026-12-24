@@ -580,11 +580,7 @@ html body.cco_body #tc-home-v3[data-tc-design] {
       background:linear-gradient(180deg,rgba(8,30,39,.78),rgba(8,30,39,.64) 28%,rgba(8,30,39,.72) 54%,rgba(8,30,39,.56) 67%,rgba(8,30,39,.04) 100%);
     }
     & .hero-copy{text-align:center}
-    & .hero .hero-slide:has(h1) .hero-actions .primary {
-      padding-inline:24px;border-radius:999px;border-color:#F3E3BC;
-      background:#F3E3BC;color:#173F47;
-    }
-    & .hero .hero-slide:has(h1) .hero-actions .primary:hover {background:#fff2d4}
+    & .hero .hero-slide:has(h1) .hero-actions .primary {padding-inline:24px;border-radius:999px}
     & .hero-copy :is(h1,h2) {font-size:clamp(32px,8.8vw,45px);line-height:1.1}
     & .hero .hero-copy p:not(.eyebrow) {margin-top:14px;line-height:1.45;font-size:16px}
     & .hero .hero-actions {margin-top:20px;gap:8px!important}

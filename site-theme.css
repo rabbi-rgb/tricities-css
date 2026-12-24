@@ -6822,7 +6822,7 @@ body.cco_body > .tc-mobile-drawer:not([open]) {display:none!important}
     border-bottom:1px solid rgba(255,255,255,.24);
   }
   .tc-mobile-drawer .tc-drawer-title {font:600 17px/1.3 var(--tc-drawer-font)}
-  .tc-mobile-drawer :is(.tc-drawer-title-brand,.tc-drawer-shabbat) {display:none}
+  .tc-mobile-drawer .tc-drawer-title-brand {display:none}
   .tc-mobile-drawer .tc-drawer-scroll {
     min-width:0;min-height:0;padding:6px 12px 10px;
     overflow:auto;overscroll-behavior:contain;scroll-padding:6px 0;-webkit-overflow-scrolling:touch;
@@ -6887,13 +6887,6 @@ body.cco_body > .tc-mobile-drawer:not([open]) {display:none!important}
   .tc-mobile-drawer button:is(:focus,:active) {background:#244e56;color:#fff!important;-webkit-text-fill-color:#fff!important}
   .tc-mobile-drawer .tc-drawer-utilities:has(.tc-drawer-duplicate-about) {grid-template-columns:repeat(2,minmax(0,1fr))}
   .tc-mobile-drawer .tc-drawer-duplicate-about {display:none}
-  .tc-mobile-drawer .tc-drawer-scroll .tc-drawer-shabbat {
-    display:block;margin:18px 0 0;padding:12px 14px 4px;border:1px solid rgba(255,255,255,.3);
-    border-radius:10px;background:rgba(255,255,255,.04);
-  }
-  .tc-mobile-drawer .tc-drawer-shabbat h2 {margin:0 0 4px;color:#F3E3BC;font:600 22px/1.2 'Cormorant Garamond',Georgia,serif;font-family:'Cormorant Garamond',Georgia,serif!important}
-  .tc-mobile-drawer .tc-drawer-shabbat p {margin:0 0 4px;color:#fff;font:400 14px/1.5 var(--tc-drawer-font)}
-  .tc-mobile-drawer .tc-drawer-shabbat a {padding-inline:0;text-decoration:underline;text-underline-offset:3px}
   @media (hover:hover) {
     .tc-mobile-drawer .tc-drawer-donate:hover {background:#fff2d4}
   }
