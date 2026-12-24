@@ -6800,16 +6800,19 @@ html body.cco_body #co_content_container.content:has(.tc-welcome-nav) {
 /* Mobile navigation. The modal owns three layout rows; only the link list scrolls. */
 body.cco_body > .tc-mobile-drawer:not([open]) {display:none!important}
 @media screen and (max-width:1024px) {
+  /* Opaque viewport and native backdrop let Safari sample the same shade at both edges. */
   html.tc-mobile-drawer-open {overflow:hidden!important;overscroll-behavior:none}
+  html.tc-mobile-drawer-open,
+  html.tc-mobile-drawer-open body.cco_body {background-color:#050b0d!important}
   body.cco_body > .tc-mobile-drawer {
     --tc-drawer-ready:1;
     --tc-drawer-font:Inter,Arial,sans-serif;
-    box-sizing:border-box;position:fixed;inset:0 auto auto 0;
+    box-sizing:border-box;position:fixed;inset:0;
     width:100%;max-width:none;height:100vh;height:100dvh;max-height:none;
-    margin:0;padding:0;border:0;background:transparent;color:#fff;overflow:hidden;
+    margin:0;padding:0;border:0;background:#050b0d;color:#fff;overflow:hidden;
     font-family:var(--tc-drawer-font);overscroll-behavior:none;
   }
-  .tc-mobile-drawer::backdrop {background:rgba(4,23,28,.64)}
+  .tc-mobile-drawer::backdrop {background:#050b0d}
   .tc-mobile-drawer .tc-drawer-panel {
     display:grid;grid-template-rows:auto minmax(0,1fr) auto;
     box-sizing:border-box;width:min(100%,clamp(270px,75vw,416px));height:100%;margin-inline-start:auto;
@@ -6850,7 +6853,6 @@ body.cco_body > .tc-mobile-drawer:not([open]) {display:none!important}
     margin-top:4px;padding:8px 6px 2px;color:#edf7e8;
     font:700 12px/1.4 var(--tc-drawer-font);letter-spacing:.045em;
   }
-  .tc-mobile-drawer .tc-drawer-programs-tail[hidden] {display:none!important}
   .tc-mobile-drawer .tc-drawer-list + .tc-drawer-group {margin-top:7px;border-top:1px solid rgba(255,255,255,.23)}
   .tc-mobile-drawer .tc-drawer-nested {padding-left:12px;border-left:1px solid rgba(255,255,255,.32);margin-left:6px}
   .tc-mobile-drawer .tc-drawer-bottom {
@@ -6866,15 +6868,19 @@ body.cco_body > .tc-mobile-drawer:not([open]) {display:none!important}
     .tc-mobile-drawer :is(a,button):hover {background-color:rgba(255,255,255,.15);text-decoration:underline}
     .tc-mobile-drawer .tc-drawer-donate:hover {background-color:#385d22}
   }
+  .tc-mobile-drawer .tc-drawer-children a {min-height:46px}
+  .tc-mobile-drawer .tc-drawer-children .tc-drawer-programs-tail {
+    margin-top:7px;border-top:1px solid rgba(255,255,255,.23);padding-top:4px;
+  }
+  /* The native hamburger and the modal close button can occupy the same pixels. */
+  html body.cco_body #header .header-wrapper button.js-mobile-menu-open,
+  .tc-mobile-drawer .tc-drawer-close {-webkit-tap-highlight-color:transparent}
+  .tc-mobile-drawer .tc-drawer-close:not(:focus-visible),
+  .tc-mobile-drawer[data-tc-pointer-open] .tc-drawer-close {outline:none!important}
+  .tc-mobile-drawer .tc-drawer-close {background:none;box-shadow:none!important;text-decoration:none}
 }
 
 @media screen and (max-width:700px) {
-  /* Use an opaque viewport surface as well as the native backdrop so Safari
-     can sample the drawer color even where it owns the browser bars. */
-  html.tc-mobile-drawer-open,
-  html.tc-mobile-drawer-open body.cco_body {background-color:#050b0d!important}
-  body.cco_body > .tc-mobile-drawer[open] {inset:0;background:#050b0d}
-  .tc-mobile-drawer::backdrop {background:#050b0d}
   .tc-mobile-drawer :is(.tc-drawer-panel,.tc-drawer-bottom) {background:#173F47}
   .tc-mobile-drawer .tc-drawer-panel {width:88%}
   .tc-mobile-drawer .tc-drawer-top {padding-inline:20px 12px}
@@ -6890,15 +6896,7 @@ body.cco_body > .tc-mobile-drawer:not([open]) {display:none!important}
     color:#173F47!important;-webkit-text-fill-color:#173F47!important;
   }
   .tc-mobile-drawer .tc-drawer-donate:focus-visible {outline-color:#173F47!important}
-  .tc-mobile-drawer .tc-drawer-children a {min-height:46px}
-  .tc-mobile-drawer .tc-drawer-children .tc-drawer-programs-tail {
-    margin-top:7px;border-top:1px solid rgba(255,255,255,.23);padding-top:4px;
-  }
   .tc-mobile-drawer .tc-drawer-toggle:is(:focus-visible,:active) {background:#244e56}
-  .tc-mobile-drawer .tc-drawer-close {-webkit-tap-highlight-color:transparent}
-  .tc-mobile-drawer .tc-drawer-close:not(:focus-visible),
-  .tc-mobile-drawer[data-tc-pointer-open] .tc-drawer-close {outline:none!important}
-  .tc-mobile-drawer .tc-drawer-close {background:none;box-shadow:none!important;text-decoration:none}
   .tc-mobile-drawer .tc-drawer-utilities:has(.tc-drawer-duplicate-about) {grid-template-columns:repeat(2,minmax(0,1fr))}
   .tc-mobile-drawer .tc-drawer-duplicate-about {display:none}
   @media (hover:hover) {
