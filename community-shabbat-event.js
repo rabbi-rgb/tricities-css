@@ -405,10 +405,62 @@
     w.addEventListener('pageshow', refresh);
     refresh();
   }
+  // A /code/ URL identifies a private receipt, not an event. Use only the vendor's
+  // native rebooking link inside that receipt, never the receipt code or guest data.
+  function receiptForm(doc) {
+    if (!/^\/tools\/events\/register_cdo\/code\/[a-f0-9]{64}\/?$/i.test(doc.location.pathname)) return null;
+    const form = doc.querySelector('form#RegisterSinglePage.view_receipt');
+    const body = form?.querySelector(':scope > #RegisterBody');
+    if (!body?.querySelector('#ReservationSummary .item-table')) return null;
+    const links = body.querySelectorAll(':scope > .clearfix > a[href]:has(> #AnotherReservationButton_wrapper > button#AnotherReservationButton)');
+    if (links.length !== 1) return null;
+    let url;
+    try { url = new URL(links[0].getAttribute('href'), doc.location.href); } catch { return null; }
+    if (!/^https?:$/.test(url.protocol) || !/^(?:www\.)?jewishtricities\.com$/i.test(url.host) || url.username || url.password ||
+        url.pathname.toLowerCase() !== '/tools/events/register.asp') return null;
+    const ids = url.searchParams.getAll('eventid');
+    const fresh = url.searchParams.getAll('new');
+    return ids.length === 1 && ids[0] === january.id && fresh.length === 1 && fresh[0] === 'true' ? form : null;
+  }
+  function mountReceipt(doc) {
+    const form = receiptForm(doc);
+    if (!form || doc.getElementById('tc-community-shabbat-receipt')) return;
+    const hero = make(doc, 'div', 'tc-shabbat-receipt-hero');
+    hero.id = 'tc-community-shabbat-receipt';
+    hero.hidden = true; // CSS reveals the hero; without it, the native receipt stays as-is.
+    const copy = make(doc, 'div', 'tc-shabbat-receipt-copy');
+    copy.append(make(doc, 'p', 'tc-shabbat-receipt-kicker', 'Reservation confirmed'), make(doc, 'h1', null, january.title));
+    const photo = make(doc, 'img', 'tc-shabbat-receipt-photo');
+    photo.alt = ''; // Decorative repeat of the invitation photo.
+    photo.width = january.image.width;
+    photo.height = january.image.height;
+    photo.referrerPolicy = 'no-referrer';
+    photo.decoding = 'async';
+    photo.sizes = '(max-width: 700px) 100vw, 420px';
+    photo.srcset = january.image.srcset;
+    photo.src = january.image.src;
+    photo.addEventListener('error', () => { photo.hidden = true; }, {once:true});
+    hero.append(copy, photo);
+    // Mark only the existing title, not its wrapper or any adjacent page tools.
+    const titles = form.closest('#co_content_container')?.querySelectorAll('header.article-header > h1.js-page-title');
+    if (titles?.length === 1 && titles[0].textContent.trim() === january.title && !titles[0].childElementCount) {
+      const title = titles[0];
+      title.classList.add('tc-shabbat-receipt-native-title');
+      const header = title.parentElement;
+      // The known empty title bar is safe to collapse; retain any adjacent widgets.
+      if ([...header.childNodes].every(node => node === title || node.nodeType === 8 ||
+          (node.nodeType === 3 && !node.textContent.trim()) ||
+          (node.nodeType === 1 && node.matches('div:empty') && !node.attributes.length))) {
+        header.classList.add('tc-shabbat-receipt-native-title');
+      }
+    }
+    form.before(hero);
+  }
   function init(doc) {
     const model = events.get(eventId(doc.location.href));
-    if (!model) return;
+    if (!model && !/^\/tools\/events\/register_cdo\/code\//i.test(doc.location.pathname)) return;
     function start() {
+      if (!model) { mountReceipt(doc); return; }
       const region = mount(doc, model);
       if (region?.nextElementSibling?.matches('form#RegisterSinglePage') && !region.dataset.presentationReady) {
         region.dataset.presentationReady = 'true';
@@ -419,6 +471,6 @@
     if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', start, { once: true });
     else start();
   }
-  if (typeof module !== 'undefined' && module.exports) module.exports = { eventId, init, mount };
+  if (typeof module !== 'undefined' && module.exports) module.exports = { eventId, init, mount, receiptForm, mountReceipt };
   else init(document);
 })();
