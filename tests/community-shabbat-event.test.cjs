@@ -189,3 +189,30 @@ test('polished registration layout leaves conditional controls to the native pag
   assert.ok(scoped.some(r => r.selectorText.includes('#Totals > .clearfix') && r.style.getPropertyValue('display') === 'grid'));
   assert.ok(scoped.some(r => r.selectorText.includes('#Payment.credit_card #CreditCard')));
 });
+
+test('the native contact note clears the float without hiding real content in either column', () => {
+  const css = require('node:fs').readFileSync(require('node:path').join(__dirname, '../community-shabbat-event.css'), 'utf8');
+  const contactRow = `<div class="clearfix small_vertical_padding">
+    <div class="g140 ml140">&nbsp;</div>
+    <div class="float_left left_margin"><div class="small small_top_margin"><span class="regular">*&nbsp;</span>Indicates a required field.</div></div>
+  </div>`;
+  const populatedRow = contactRow.replace('&nbsp;', '<label for="native-note-choice">Vendor option*</label><select id="native-note-choice" required><option>Yes</option></select>');
+  const markup = `<style>${css}</style>` + fixture.replace('<div id="Payment">', `<div id="ReserversInformation">${contactRow}${populatedRow}</div><div id="Payment">${contactRow}`);
+  for (const id of ['24617', '24379']) {
+    const d = openPage(`/tools/events/register_cdo/eventid/${id}`, markup);
+    const form = d.getElementById('RegisterSinglePage');
+    const html = form.outerHTML;
+    if (id === '24617') assert.ok(mount(d, {...proposed, id}));
+    const selector = '#tc-community-shabbat-intro + form#RegisterSinglePage #ReserversInformation .small_vertical_padding > .left_margin:has(> .small.small_top_margin)';
+    const rule = [...d.styleSheets[0].cssRules].find(r => r.selectorText === selector);
+    assert.ok(rule);
+    assert.deepEqual(Array.from(rule.style), ['clear']);
+    assert.equal(rule.style.getPropertyValue('clear'), 'both');
+    const matched = [...d.querySelectorAll(rule.selectorText)];
+    assert.deepEqual(matched, id === '24617' ? [...d.querySelectorAll('#ReserversInformation .left_margin')] : []);
+    assert.equal(matched.some(node => node.contains(d.querySelector('#native-note-choice'))), false);
+    assert.equal(d.querySelector('#native-note-choice').required, true);
+    assert.equal(matched.includes(d.querySelector('#Payment .left_margin')), false);
+    assert.equal(form.outerHTML, html);
+  }
+});
