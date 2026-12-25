@@ -98,10 +98,29 @@ html:has(link[rel="canonical"][href*="/aid/5917337/"]) #co_content_container > .
     var ids = new URLSearchParams(location.search).getAll('eventid');
     matches = ids.length === 1 && ids[0] === '24617';
   }
-  if (!matches || typeof window.tcLoadPageAsset !== 'function') return;
-  var base = 'https://cdn.jsdelivr.net/gh/rabbi-rgb/tricities-css@b1059bec7153a2c57b2460e5a02688fb3bb72b02/';
-  window.tcLoadPageAsset('event:24617', 'link', {id:'tc-community-shabbat-style', rel:'stylesheet', href:base + 'community-shabbat-event.css'});
-  window.tcLoadPageAsset('event:24617', 'script', {id:'tc-community-shabbat-script', src:base + 'community-shabbat-event.js', defer:''});
+  // Do not load the pair on unrecognized receipts or rely on the code as an event ID.
+  var receipt = false;
+  if (!matches && /^\/tools\/events\/register_cdo\/code\/[a-f0-9]{64}\/?$/i.test(path)) {
+    var root = document.querySelector('form#RegisterSinglePage.view_receipt > #RegisterBody');
+    if (root && root.querySelector('#ReservationSummary .item-table')) {
+      var links = root.querySelectorAll(':scope > .clearfix > a[href]:has(> #AnotherReservationButton_wrapper > button#AnotherReservationButton)');
+      if (links.length === 1) {
+        try {
+          var url = new URL(links[0].getAttribute('href'), location.href);
+          var eventIds = url.searchParams.getAll('eventid');
+          var fresh = url.searchParams.getAll('new');
+          receipt = /^https?:$/.test(url.protocol) && /^(?:www\.)?jewishtricities\.com$/i.test(url.host) &&
+            !url.username && !url.password && url.pathname.toLowerCase() === '/tools/events/register.asp' &&
+            eventIds.length === 1 && eventIds[0] === '24617' && fresh.length === 1 && fresh[0] === 'true';
+        } catch (_) { /* Leave unrecognized receipts native. */ }
+      }
+    }
+  }
+  if ((!matches && !receipt) || typeof window.tcLoadPageAsset !== 'function') return;
+  var scope = receipt ? 'receipt' : 'event:24617';
+  var base = 'https://cdn.jsdelivr.net/gh/rabbi-rgb/tricities-css@e66a08e427c4017138d8e25f3f89529e96bcf76c/';
+  window.tcLoadPageAsset(scope, 'link', {id:'tc-community-shabbat-style', rel:'stylesheet', href:base + 'community-shabbat-event.css', referrerpolicy:'no-referrer'});
+  window.tcLoadPageAsset(scope, 'script', {id:'tc-community-shabbat-script', src:base + 'community-shabbat-event.js', defer:'', referrerpolicy:'no-referrer'});
 })();
 </script>
 <!-- END Community Shabbat 24617 -->
