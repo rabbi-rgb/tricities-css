@@ -116,6 +116,95 @@
     if (model.suppressDuplicateTitle) markDuplicateTitle(doc, native, model.title);
     return region;
   }
+  function polishNativeCopy(doc, form) {
+    const list = form.querySelector('#performance_33392_reservations');
+    const reservations = form.querySelector('#Performances > .regular');
+    const picker = form.querySelector('#performance_33392_additionalsToggle');
+    const totals = form.querySelector('#Summary #Totals');
+    // Leave native text containers, fields, handlers and visibility under vendor control.
+    function replaceText(el, before, after) {
+      if (!el || before === after) return;
+      const node = [...el.childNodes].find(n => n.nodeType === 3 && n.textContent.trim() === before);
+      if (node) node.textContent = after;
+    }
+    replaceText(picker?.querySelector('#performance_33392_priceCategory')?.previousElementSibling, 'Select a category', 'Guest category');
+    replaceText(picker?.querySelector('#performance_33392_quantityOfAttendees')?.previousElementSibling, 'Reservations', 'Guests');
+    const pickerButton = picker?.querySelector('button.add_attendee');
+    replaceText(picker?.querySelector('.toggle_message'), 'Add additional reservations', 'Add another guest');
+    replaceText(form.querySelector('#PaymentCreditCardType option[value=""]'), 'Select One', 'Select card type');
+    const comments = form.querySelector('#Comments > .label');
+    replaceText(comments, 'Comments:', 'Comments (optional)');
+    replaceText(comments, 'Comments', 'Comments (optional)');
+    const paidNote = form.querySelector('#Payment .small.small_top_margin');
+    const contactNote = [...form.querySelectorAll('#ReserversInformation .small.small_top_margin')].find(n => /^\*\s*Indicates a required field\.$/.test(n.textContent.trim()));
+    if (contactNote && paidNote && /^\*\s*Indicates a required field\.$/.test(paidNote.textContent.trim()) && !paidNote.querySelector('a, input, button, select, textarea')) paidNote.replaceChildren();
+    function refreshSummary() {
+      for (const name of totals?.querySelectorAll(':scope > .clearfix > .float_left') || []) {
+        const text = name.textContent.trim();
+        if (text === 'Subtotal for Community Friday Night Dinner:') replaceText(name, text, 'Reservations:');
+        if (text === 'Donation:') replaceText(name, text, 'Contribution:');
+        if (text === 'Total:') replaceText(name, text, 'Total (CAD):');
+      }
+    }
+    function refreshGuests() {
+      const rows = list?.querySelectorAll(':scope > .reservation') || [];
+      if (reservations) {
+        replaceText(reservations, "Please select the number of reservations you'd like to make:", rows.length ? "Enter each guest's name." : 'Choose a category and number of guests.');
+        replaceText(reservations, 'Choose a category and number of guests.', rows.length ? "Enter each guest's name." : 'Choose a category and number of guests.');
+        if (!rows.length) replaceText(reservations, "Enter each guest's name.", 'Choose a category and number of guests.');
+      }
+      const buttonText = pickerButton?.querySelector('span');
+      if (buttonText?.firstChild?.nodeType === 3 && /^\s*(Continue|Add|Add guest)\s*»?\s*$/.test(buttonText.firstChild.textContent)) {
+        const caption = rows.length ? 'Add guest' : 'Continue';
+        if (buttonText.firstChild.textContent !== caption) buttonText.firstChild.textContent = caption;
+      }
+      for (const input of list?.querySelectorAll('input[name^="firstname_"], input[name^="lastname_"]') || []) {
+        if (!input.id || input.previousElementSibling?.classList.contains('tc-guest-field-label')) continue;
+        const label = make(doc, 'label', 'tc-guest-field-label', input.name.startsWith('firstname_') ? 'First name' : 'Last name');
+        label.htmlFor = input.id;
+        input.before(label);
+      }
+    }
+    const notice = form.querySelector('#ValidationNotice');
+    let shown = null;
+    function updateGuestNotice() {
+      if (!notice || !list) return;
+      const text = notice.textContent.trim();
+      const match = text.match(/^(First|Last) name for reservation #(\d+) cannot be empty\.\s*Please specify (first|last) name\.$/i);
+      const known = match && match[1].toLowerCase() === match[3].toLowerCase();
+      const row = known ? [...list.querySelectorAll(':scope > .reservation')].find(r => r.querySelector('[id$="_index"]')?.textContent.trim() === match[2]) : null;
+      const field = row?.querySelector('input[name^="'+match[3].toLowerCase()+'name_"]');
+      notice.classList.remove('tc-known-empty-guest-notice');
+      const visible = node => !node.hidden && node.style.display !== 'none' &&
+        (!node.checkVisibility || node.checkVisibility({visibilityProperty:true}));
+      const canMirror = field && !field.value.trim() && !field.closest('[hidden]') && visible(field) && visible(notice);
+      if (shown && (!canMirror || shown.field !== field || !shown.message.isConnected)) {
+        const ids = (shown.field.getAttribute('aria-describedby') || '').split(/\s+/).filter(id => id && id !== shown.message.id);
+        if (ids.length) shown.field.setAttribute('aria-describedby', ids.join(' ')); else shown.field.removeAttribute('aria-describedby');
+        shown.field.classList.remove('tc-guest-field-error');
+        shown.message.remove(); shown = null;
+      }
+      if (canMirror && !shown) {
+        const message = make(doc, 'span', 'tc-guest-error', 'Enter a '+match[3].toLowerCase()+' name for guest '+match[2]+'.');
+        message.id = field.id+'-tc-guest-error';
+        message.setAttribute('role','status');
+        const ids = [field.getAttribute('aria-describedby'), message.id].filter(Boolean);
+        field.setAttribute('aria-describedby', ids.join(' '));
+        field.classList.add('tc-guest-field-error');
+        field.after(message);
+        shown = {field,message};
+      }
+      notice.classList.toggle('tc-known-empty-guest-notice', !!shown?.message.isConnected);
+    }
+    list?.addEventListener('focusout', updateGuestNotice);
+    list?.addEventListener('input', updateGuestNotice);
+    if (doc.defaultView.MutationObserver) {
+      const observer = new doc.defaultView.MutationObserver(() => {refreshGuests(); refreshSummary(); updateGuestNotice();});
+      for (const node of [list, totals, notice, pickerButton].filter(Boolean)) observer.observe(node, {childList:true,subtree:true,characterData:true});
+      if (notice) observer.observe(notice, {childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['style','hidden']});
+    }
+    refreshGuests(); refreshSummary(); updateGuestNotice();
+  }
   const contributionByCategory = new Map([['Adults (12+)', 24], ['Children (3–11)', 15], ['Under 3', 0]]);
   function enhanceContribution(doc, form) {
     const native = form?.querySelector('#Summary #TotalDonation[name="donation"]');
@@ -125,6 +214,9 @@
     if (!row || !list || !totals || !form.contains(row) || row.querySelector('.tc-shabbat-contribution-heading')) return;
     const label = row.querySelector('.label');
     if (!label) return;
+    if (label.textContent.trim() === 'Additional Donation') label.textContent = 'Your contribution';
+    const acknowledgement = native.nextElementSibling;
+    if (acknowledgement?.matches('div.left_padding') && /^Thank you\s*☺$/.test(acknowledgement.textContent.trim())) acknowledgement.replaceChildren();
     const w = doc.defaultView;
     function suggest() {
       const amounts = [...list.querySelectorAll(':scope > .reservation')].map(item => {
@@ -297,7 +389,11 @@
     if (!model) return;
     function start() {
       const region = mount(doc, model);
-      if (region?.nextElementSibling?.matches('form#RegisterSinglePage')) enhanceContribution(doc, region.nextElementSibling);
+      if (region?.nextElementSibling?.matches('form#RegisterSinglePage') && !region.dataset.presentationReady) {
+        region.dataset.presentationReady = 'true';
+        enhanceContribution(doc, region.nextElementSibling);
+        polishNativeCopy(doc, region.nextElementSibling);
+      }
     }
     if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', start, { once: true });
     else start();
