@@ -1,0 +1,85 @@
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const { JSDOM } = require('jsdom');
+const { eventId, init, mount } = require('../community-shabbat-event.js');
+
+const origin = 'https://www.jewishtricities.com';
+const proposed = {id:'10000', title:'Community Friday Night Dinner', date:'Friday, January 8, 2027', tagline:'Good food. Good company. Shabbat together.', intro:['Join us for a Shabbat meal and good conversation with our Jewish community.'], details:[{label:'Where',value:'Coquitlam'},{label:'When',value:''}], image:{src:'/hero.webp',srcset:'/hero-480.webp 480w, /hero.webp 800w',sizes:'(max-width: 700px) 100vw, 50vw',width:800,height:450,alt:'A Shabbat table set with candles'}};
+// Native nesting observed on the public Babka event. IDs and input values below are synthetic.
+const fixture = `<header id="native-header"></header><div id="event"><form id="RegisterSinglePage" action="/native-registration" method="post"><div id="RegisterBody"><div id="Performances"><select name="category" id="native-category"><option value="adult">Adult</option></select><input id="native-name" name="name" required></div></div><div id="SecondaryFormItems"><div id="Summary"><input id="TotalDonation" name="TotalDonation" value="10"></div><div id="Payment"><button id="native-submit">Submit</button></div></div></form></div><footer id="native-footer"></footer>`;
+const openPage = (route = '/tools/events/register_cdo/eventid/10000', html = fixture) => new JSDOM(html,{url:origin+route}).window.document;
+
+test('routing matches only exact event paths or a unique legacy eventid',()=>{
+  assert.equal(eventId(origin+'/tools/events/register_cdo/eventid/10000/?ref=preview'),'10000');
+  assert.equal(eventId(origin+'/tools/events/register.asp?eventid=10000'),'10000');
+  for(const path of ['/ShabbatNight','/tools/events/register.asp?eventid=10000&eventid=24379','/tools/events/register_cdo/code/secret','/tools/events/register_cdo/eventid/10000/receipt','/about?eventid=10000']) assert.equal(eventId(origin+path),null);
+});
+
+test('native form, contact fields, payment controls and listener identity are preserved',()=>{
+ const d=openPage(); const form=d.getElementById('RegisterSinglePage');
+ const before=form.outerHTML; const beforeNodes=[...form.querySelectorAll('*')]; const submit=d.querySelector('#native-submit'); let actions=0;
+ submit.addEventListener('click',e=>{e.preventDefault(); actions++;});
+ const invitation=mount(d,proposed); assert.ok(invitation); assert.equal(invitation.nextElementSibling,form);
+ assert.equal(form.outerHTML,before); assert.deepEqual([...form.querySelectorAll('*')],beforeNodes);
+ assert.equal(form.checkValidity(),false); submit.click(); assert.equal(actions,1);
+ assert.equal(d.querySelector('#TotalDonation').value,'10');
+ assert.equal(d.querySelectorAll('form').length,1);
+ assert.equal(d.querySelector('a').getAttribute('href'),'#RegisterSinglePage');
+ assert.equal(invitation.querySelector('h1').textContent,proposed.title);
+ assert.equal(invitation.querySelector('img').getAttribute('srcset'),proposed.image.srcset);
+ assert.equal(invitation.querySelectorAll('dt').length,1);
+});
+
+test('initialization is idempotent and never changes a user-entered amount',()=>{
+ const d=openPage(); const first=mount(d,proposed); d.querySelector('#TotalDonation').value='17';
+ assert.equal(mount(d,proposed),first); assert.equal(d.querySelectorAll('#tc-community-shabbat-intro').length,1);
+ assert.equal(d.querySelector('#TotalDonation').value,'17');
+});
+
+test('other Shabbat events, generic routes, incomplete form and receipts remain unchanged',()=>{
+ for(const d of [openPage('/tools/events/register_cdo/eventid/24379'),openPage('/tools/events/register_cdo/eventid/23975'),openPage('/ShabbatNight'),openPage('/tools/events/register_cdo/eventid/10000',fixture.replace('id="Performances"','id="closed"')),openPage('/tools/events/register_cdo/eventid/10000',fixture.replace('<form id','<form class="view_receipt" id'))]) {
+  const before=d.body.innerHTML; assert.equal(mount(d,proposed),null); assert.equal(d.body.innerHTML,before);
+ }
+});
+
+test('editable model content does not become markup or alter the native form',()=>{
+ const d=openPage();const host=mount(d,{...proposed,title:'<span>Example</span>',intro:['<script>Do not interpret as HTML</script>']});
+ assert.equal(host.querySelector('h1').textContent,'<span>Example</span>');assert.equal(host.querySelector('h1 > span'),null);assert.equal(host.querySelector('script'),null);
+});
+
+
+test('configured January event initializes itself, but historical events do not', async () => {
+  for (const id of ['24617', '24379', '23975']) {
+    const doc = openPage('/tools/events/register_cdo/eventid/' + id);
+    init(doc);
+    await new Promise(resolve => doc.addEventListener('DOMContentLoaded', resolve, {once:true}));
+    const intro = doc.querySelector('#tc-community-shabbat-intro');
+    if (id === '24617') {
+      assert.ok(intro);
+      assert.match(intro.textContent, /5:00 PM Pacific/);
+      assert.match(intro.textContent, /Contributions are optional/);
+      assert.ok(intro.querySelector('img').src.startsWith('https://cdn.jsdelivr.net/'));
+    } else assert.equal(intro, null);
+  }
+});
+
+
+test('CMS loader adds exactly two immutable-candidate assets on the exact event and none elsewhere', () => {
+  const file = require('node:fs').readFileSync(require('node:path').join(__dirname, '../deployment/chabadone-footer.html'), 'utf8');
+  const block = file.match(/<script id="tc-community-shabbat-loader">([\s\S]*?)<\/script>/)[1];
+  const vm = require('node:vm');
+  function route(pathname, search = '') {
+    const recorded = [];
+    vm.runInNewContext(block, {location:{pathname,search}, URLSearchParams, window:{tcLoadPageAsset:(...args) => recorded.push(args)}});
+    return recorded;
+  }
+  for (const [path, query] of [['/tools/events/register_cdo/eventid/24617'], ['/tools/events/register.asp','?eventid=24617']]) {
+    const results = route(path, query);
+    assert.deepEqual(results.map(x => x[0]), ['event:24617','event:24617']);
+    assert.deepEqual(results.map(x => x[1]), ['link','script']);
+    const [css, js] = [results[0][2].href, results[1][2].src];
+    assert.match(css, /@[a-f0-9]{40}\/community-shabbat-event\.css$/);
+    assert.equal(js, css.replace(/\.css$/, '.js'));
+  }
+  for (const [path, query] of [['/'], ['/ShabbatNight'], ['/tools/events/register_cdo/eventid/23975'], ['/tools/events/register_cdo/eventid/24379'], ['/tools/events/register_cdo/code/24617'], ['/tools/events/register_cdo/eventid/24617/code/test'], ['/tools/events/register.asp','?eventid=24617&eventid=23975'], ['/tools/events/register.asp','?eventid=23975'], ['/tools/events/register.asp'], ['/tools/events/register_cdo/eventid/246170']]) assert.equal(route(path,query).length, 0);
+});
