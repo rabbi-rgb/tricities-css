@@ -38,7 +38,8 @@
 }
 @media (max-width: 700px) {
   #tc-community-shabbat-intro {padding-top: 40px;}
-  .body_wrapper.no-hero-image:has(#tc-community-shabbat-intro + form#RegisterSinglePage)::before {top: 47px; right: 14px; color: #193d35; background: transparent;}
+  /* The shared template pins this mark with !important. Keep the override on the actual event wrapper only. */
+  #BodyContainer > .body_wrapper.no-hero-image:has(#tc-community-shabbat-intro + form#RegisterSinglePage)::before {top: 47px !important; right: 14px !important; color: #193d35; background: transparent;}
 }
 
 /* Carry the invitation's design into the intact native registration, only while the invitation is mounted. */
