@@ -251,3 +251,156 @@ test('attendee layout handles both native phone and desktop row shapes without e
     assert.equal(clicks, 1);
   }
 });
+
+function contributionFixture(route = '/tools/events/register_cdo/eventid/24617', donation = '') {
+  const categoryRow = (text, isPhone = false) => `<div class="reservation"><div class="medium_vertical_padding">${isPhone ? `<div class="float_right medium_horizontal_padding"><div class="inline_block">${text}</div></div>` : `<div class="g100">${text}</div>`}</div></div>`;
+  const d = openPage(route, fixture.replace('<select name="category"', '<div id="performance_33392_reservations"></div><select name="category"').replace('<input id="TotalDonation" name="TotalDonation" value="10">', `<div class="clearfix large_top_margin medium_bottom_margin"><div class="label">Additional Donation</div><div class="left_margin"><input id="TotalDonation" name="donation" onchange="Events.updateDonation(event);" value="${donation}"></div></div><div id="Totals"><div>Total</div></div>`));
+  const form = d.getElementById('RegisterSinglePage');
+  const book = d.getElementById('performance_33392_reservations');
+  const amount = d.getElementById('TotalDonation');
+  const updates = [];
+  const totals = d.getElementById('Totals');
+  const w = d.defaultView;
+  let ready = true;
+  w.Order = { TotalDonation: Number(donation) || 0 };
+  function handler() {
+    if (!ready) return; // The vendor has not cached the input yet.
+    w.Order.TotalDonation = Number(amount.value) || 0;
+    totals.replaceChildren(Object.assign(d.createElement('div'), {textContent: 'Total: ' + amount.value}));
+    updates.push(amount.value);
+  }
+  w.Events = { updateDonation: handler };
+  amount.addEventListener('change', () => w.Events?.updateDonation());
+  const start = () => new Promise(resolve => {
+    init(d);
+    if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', resolve, {once: true});
+    else resolve();
+  });
+  return {d, form, book, amount, updates, categoryRow, start, w, handler, setReady: status => { ready = status; }};
+}
+
+test('only the exact dinner prefills the guest-based suggestion, and custom or zero choices win', async () => {
+  const n = contributionFixture();
+  await n.start();
+  const use = n.form.querySelector('.tc-shabbat-contribution-suggested');
+  const custom = n.form.querySelector('.tc-shabbat-contribution-custom');
+  const none = n.form.querySelector('.tc-shabbat-contribution-zero');
+  assert.equal(use.disabled, true);
+  assert.deepEqual(n.updates, []);
+  n.book.innerHTML = n.categoryRow('Adults (12+)') + n.categoryRow('Children (3–11)', true) + n.categoryRow('Under 3', true);
+  await Promise.resolve();
+  assert.match(use.textContent, /\$39\.00/);
+  assert.equal(use.type, 'button');
+  assert.deepEqual(n.updates, ['39.00']);
+  assert.equal(n.form.querySelector('#TotalDonation'), n.amount);
+  assert.equal(n.amount.name, 'donation');
+  assert.equal(n.amount.getAttribute('onchange'), 'Events.updateDonation(event);');
+  n.book.innerHTML = n.categoryRow('Adults (12+)', true) + n.categoryRow('Adults (12+)');
+  await Promise.resolve();
+  assert.match(use.textContent, /\$48\.00/);
+  assert.equal(n.amount.value, '48.00');
+  custom.click();
+  assert.equal(n.d.activeElement, n.amount);
+  n.amount.value = '10.75';
+  n.amount.dispatchEvent(new n.d.defaultView.Event('input', {bubbles:true}));
+  n.book.innerHTML += n.categoryRow('Children (3–11)');
+  await Promise.resolve();
+  assert.match(use.textContent, /\$63\.00/);
+  assert.equal(n.amount.value, '10.75');
+  none.click();
+  assert.equal(n.amount.value, '0.00');
+  n.book.innerHTML = n.categoryRow('Adults (12+)');
+  await Promise.resolve();
+  assert.equal(n.amount.value, '0.00', 'guest changes never undo opt-out');
+  use.click();
+  assert.equal(n.amount.value, '24.00');
+  assert.equal(use.getAttribute('aria-pressed'), 'true');
+  n.book.innerHTML = '';
+  await Promise.resolve();
+  assert.equal(n.amount.value, '0.00', 'removing the final guest clears the auto-applied suggestion');
+  await n.start();
+  assert.equal(n.form.querySelectorAll('.tc-shabbat-contribution-controls').length, 1);
+  n.book.innerHTML = n.categoryRow('Unrecognized category');
+  await Promise.resolve();
+  assert.equal(use.disabled, true);
+  n.book.innerHTML = n.categoryRow('Under 3');
+  await Promise.resolve();
+  assert.match(use.textContent, /\$0\.00/);
+  assert.equal(n.amount.value, '0.00');
+  assert.equal(n.form.action, origin + '/native-registration');
+});
+
+test('restored gifts remain untouched and the Babka reference, other events, and receipts never get the dinner card', async () => {
+  const n = contributionFixture(undefined, '17.35');
+  n.book.innerHTML = n.categoryRow('Adults (12+)', true);
+  await n.start();
+  assert.equal(n.amount.value, '17.35');
+  assert.deepEqual(n.updates, []);
+  const late = contributionFixture();
+  await late.start();
+  late.amount.value = '12.50';
+  late.book.innerHTML = late.categoryRow('Adults (12+)');
+  await Promise.resolve();
+  assert.equal(late.amount.value, '12.50', 'late native restoration is not overwritten');
+  assert.deepEqual(late.updates, []);
+  for (const route of ['/tools/events/register_cdo/eventid/24525', '/tools/events/register_cdo/eventid/24379', '/tools/events/register_cdo/eventid/24617/jewish/Community-Friday-Night-Dinner.htm', '/tools/events/register_cdo/code/no-receipt']) {
+    const v = contributionFixture(route);
+    const old = v.form.outerHTML;
+    await v.start();
+    assert.equal(v.form.outerHTML, old);
+  }
+});
+
+
+test('late native handler attachment, a pre-init no-op, and an explicit queued zero are safe', async () => {
+  const wait = (w, ms) => new Promise(resolve => w.setTimeout(resolve, ms));
+  const late = contributionFixture();
+  late.book.innerHTML = late.categoryRow('Adults (12+)');
+  late.setReady(false);
+  await late.start();
+  await wait(late.w, 25); // Window loaded; an exposed handler still cannot commit.
+  assert.equal(late.amount.value, '');
+  assert.equal(late.w.Order.TotalDonation, 0);
+  assert.deepEqual(late.updates, []);
+  late.setReady(true); // No row/total DOM mutation and no additional load event.
+  await wait(late.w, 220);
+  assert.equal(late.amount.value, '24.00');
+  assert.equal(late.w.Order.TotalDonation, 24);
+  assert.deepEqual(late.updates, ['24.00']);
+
+  const restored = contributionFixture();
+  restored.book.innerHTML = restored.categoryRow('Adults (12+)');
+  restored.setReady(false);
+  await restored.start();
+  restored.amount.value = '17.25';
+  restored.w.Order.TotalDonation = 17.25;
+  restored.setReady(true);
+  await wait(restored.w, 220);
+  assert.equal(restored.amount.value, '17.25');
+  assert.deepEqual(restored.updates, []);
+
+  const zero = contributionFixture(undefined, '17.00');
+  zero.book.innerHTML = zero.categoryRow('Adults (12+)');
+  delete zero.w.Events;
+  await zero.start();
+  zero.form.querySelector('.tc-shabbat-contribution-zero').click();
+  assert.equal(zero.amount.value, '17.00');
+  assert.deepEqual(zero.updates, []);
+  zero.w.Events = {updateDonation: zero.handler};
+  await wait(zero.w, 220);
+  assert.equal(zero.amount.value, '0.00');
+  assert.deepEqual(zero.updates, ['0.00']);
+  assert.equal(zero.w.Order.TotalDonation, 0);
+
+  const cancel = contributionFixture(undefined, '17.00');
+  cancel.book.innerHTML = cancel.categoryRow('Adults (12+)');
+  delete cancel.w.Events;
+  await cancel.start();
+  cancel.form.querySelector('.tc-shabbat-contribution-zero').click();
+  cancel.amount.value = '11.50';
+  cancel.amount.dispatchEvent(new cancel.w.Event('input', {bubbles:true}));
+  cancel.w.Events = {updateDonation: cancel.handler};
+  await wait(cancel.w, 220);
+  assert.equal(cancel.amount.value, '11.50', 'manual entry cancels queued zero');
+  assert.deepEqual(cancel.updates, []);
+});
