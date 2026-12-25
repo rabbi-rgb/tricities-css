@@ -11,7 +11,7 @@ test('native HTML is editor-compatible and renders before script; images defer e
  const {dom,doc}=fixture();
  const root=doc.querySelector('#tc-home-v3');
  assert.equal(root.children.length,9);
- assert.equal(root.querySelectorAll(':scope > .hero > .hero-slide').length,3);
+ assert.equal(root.querySelectorAll(':scope > .hero > .hero-slide').length,4);
  assert.equal(root.querySelectorAll('.program-grid > .program').length,6);
  assert.equal(root.querySelectorAll('section,article,template,script,style,svg').length,0);
  assert.equal(root.querySelectorAll('.hero-slide img[src]').length,1);
@@ -32,10 +32,16 @@ test('native initialization preserves CMS root and form nodes, fetches calendar 
  assert.equal(form.querySelector('input').value,'Test value');
  assert.equal(requests.length,1);
  assert.match(requests[0],/^\/templates\/events.asp\?startDate=.*&endDate=/);
- assert.equal(root.querySelectorAll('.hero-controls .dot').length,3);
+ assert.deepEqual([...root.querySelectorAll('.hero-controls .dot')].map(button=>button.getAttribute('aria-label')),['Welcome','The Missing Piece','Shabbat Morning Service','Hebrew School']);
  root.querySelector('[data-go="1"]').click();
  assert.equal(root.querySelectorAll('.hero-slide')[1].hidden,false);
  assert.ok(root.querySelectorAll('.hero-slide img')[1].src);
+ assert.equal(root.querySelector('.tc-jli-winter-slide .pill').pathname,'/TMP');
+ assert.deepEqual([...root.querySelectorAll('.hero-slide')].map(slide=>slide.hidden),[true,false,true,true]);
+ root.querySelector('[data-go="2"]').click();
+ assert.match(root.querySelectorAll('.hero-slide img')[2].src,/XlXN7075888/);
+ root.querySelector('[data-go="3"]').click();
+ assert.match(root.querySelectorAll('.hero-slide img')[3].src,/eNxf10965033/);
  root.querySelector('.tc-gallery-toggle').click();
  assert.equal(root.querySelectorAll('.gallery img[src]').length,8);
  win.eval(source);await new Promise(r=>setTimeout(r,30));
@@ -53,4 +59,22 @@ test('malformed CMS layout leaves native source widgets and form accessible',asy
  assert.equal(doc.querySelector('.hp_subscribe form'),form);
  assert.equal(requests.length,0);
  dom.window.close();
+});
+
+test('the pin transition supports the current 3 slides and the CMS-stripped 4-slide markup',async()=>{
+ const stripped=markup.replace(/ data-slide-src="[^"]+"/g,'');
+ const four=fixture(stripped);
+ four.win.eval(source);await new Promise(r=>setTimeout(r,30));
+ four.doc.querySelector('[data-go="1"]').click();
+ const course=four.doc.querySelector('.tc-jli-winter-slide');
+ assert.equal(course.hidden,false); assert.equal(course.querySelector('img').src,'https://jewishtricities.com/media/images/1405/DkOh14050267.jpg');
+ assert.equal(four.doc.querySelector('.tc-native-slide-status').textContent,'The Missing Piece');
+ four.dom.window.close();
+ const three=fixture(stripped.replace(/  <div class="hero-slide tc-jli-winter-slide"[\s\S]*?(?=  <div class="hero-slide")/,''));
+ three.win.eval(source);await new Promise(r=>setTimeout(r,30));
+ assert.equal(three.doc.querySelector('#tc-home-v3').dataset.tcHydration,'ready');
+ assert.deepEqual([...three.doc.querySelectorAll('.dot')].map(button=>button.getAttribute('aria-label')),['Welcome','Shabbat Morning Service','Hebrew School']);
+ three.doc.querySelector('[data-go="1"]').click();
+ assert.match(three.doc.querySelectorAll('.hero-slide img')[1].src,/XlXN7075888/);
+ three.dom.window.close();
 });

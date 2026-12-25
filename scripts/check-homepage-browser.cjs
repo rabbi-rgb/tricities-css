@@ -92,6 +92,13 @@ async function footerLayout(browser,width){
     assert.equal(await page.locator('.gallery img[src]').count(),4);
     await page.locator('[data-go="1"]').click();
     assert.equal(await page.locator('.hero-slide').nth(1).isVisible(),true);
+    assert.deepEqual(await page.locator('.hero-controls .dot').evaluateAll(dots=>dots.map(dot=>dot.getAttribute('aria-label'))),['Welcome','The Missing Piece','Shabbat Morning Service','Hebrew School']);
+    assert.equal(await page.getByRole('heading',{name:'The Missing Piece',exact:true}).isVisible(),true);
+    assert.equal(await page.locator('.tc-jli-winter-slide a').getAttribute('href'),'/TMP');
+    const course=await page.locator('.tc-jli-winter-slide').evaluate(e=>{const image=e.querySelector('img'), c=e.querySelector('.pill').getBoundingClientRect(),h=e.getBoundingClientRect(),dots=e.parentElement.querySelector('.hero-controls').getBoundingClientRect();return {tint:getComputedStyle(e,'::after').backgroundImage,shadow:getComputedStyle(e.querySelector('.hero-copy')).textShadow,cover:getComputedStyle(image).objectFit,imgW:image.getBoundingClientRect().width,heroW:h.width,imgH:image.getBoundingClientRect().height,heroH:h.height,gap:dots.top-c.bottom,ctaHeight:c.height};});
+    assert.match(course.tint,/rgba\(9, 36, 70, 0\.59\)/);
+    assert.match(course.shadow,/rgba\(4, 21, 44, 0\.85\)/);
+    assert.ok(course.cover==='cover'&&course.imgW===course.heroW&&course.imgH===course.heroH&&course.gap>=8&&course.ctaHeight>=44,JSON.stringify(course));
     await page.getByRole('button',{name:'Show more photos',exact:true}).click();
     assert.equal(await page.locator('.gallery img[src]').count(),8);
     await page.getByRole('button',{name:'Show fewer photos',exact:true}).click();
