@@ -89,6 +89,23 @@
 <style id="tc-community-native-title">
 html:has(link[rel="canonical"][href*="/aid/5917337/"]) #co_content_container > .clearfix > :is(.master-content-wrapper:has(> .article-header), .bh.mobile-only) { display: none !important; }
 </style>
+<!-- BEGIN Community Shabbat 24617: remove this block to restore the native page. -->
+<script id="tc-community-shabbat-loader">
+(function () {
+  var path = location.pathname;
+  var matches = /^\/tools\/events\/register_cdo\/eventid\/24617\/?$/i.test(path);
+  if (!matches && path.toLowerCase() === '/tools/events/register.asp') {
+    var ids = new URLSearchParams(location.search).getAll('eventid');
+    matches = ids.length === 1 && ids[0] === '24617';
+  }
+  if (!matches || typeof window.tcLoadPageAsset !== 'function') return;
+  var base = 'https://cdn.jsdelivr.net/gh/rabbi-rgb/tricities-css@3d0d1650c3ffefa75d627531809f19c51e5e25a1/';
+  window.tcLoadPageAsset('event:24617', 'link', {id:'tc-community-shabbat-style', rel:'stylesheet', href:base + 'community-shabbat-event.css'});
+  window.tcLoadPageAsset('event:24617', 'script', {id:'tc-community-shabbat-script', src:base + 'community-shabbat-event.js', defer:''});
+})();
+</script>
+<!-- END Community Shabbat 24617 -->
+
 <!-- SM27 event 24537 only: remove these two references to roll back. -->
 <script>window.tcLoadPageAsset("event:24537","link",{"rel":"stylesheet","href":"https://cdn.jsdelivr.net/gh/rabbi-rgb/tricities-css@ca80ca142ae9abb5467c87bf9bd737f7c0edd7d4/sm27-event.css"});</script><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rabbi-rgb/tricities-css@ca80ca142ae9abb5467c87bf9bd737f7c0edd7d4/sm27-event.css"></noscript>
 <script>window.tcLoadPageAsset("event:24537","script",{"src":"https://cdn.jsdelivr.net/gh/rabbi-rgb/tricities-css@ca80ca142ae9abb5467c87bf9bd737f7c0edd7d4/sm27-event.js","defer":""});</script>
