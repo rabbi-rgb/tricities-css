@@ -83,3 +83,29 @@ test('CMS loader adds exactly two immutable-candidate assets on the exact event 
   }
   for (const [path, query] of [['/'], ['/ShabbatNight'], ['/tools/events/register_cdo/eventid/23975'], ['/tools/events/register_cdo/eventid/24379'], ['/tools/events/register_cdo/code/24617'], ['/tools/events/register_cdo/eventid/24617/code/test'], ['/tools/events/register.asp','?eventid=24617&eventid=23975'], ['/tools/events/register.asp','?eventid=23975'], ['/tools/events/register.asp'], ['/tools/events/register_cdo/eventid/246170']]) assert.equal(route(path,query).length, 0);
 });
+
+
+// The public 24617 form places the interactive iCal link in a sibling column of RegisterHeader.
+test('native calendar control remains in the visible header with its original listener', () => {
+  const fs = require('node:fs');
+  const css = fs.readFileSync(require('node:path').join(__dirname, '../community-shabbat-event.css'), 'utf8');
+  function run(extra = '') {
+    const header = `<div id="RegisterHeader" class="clearfix blue f-small"><div class="clearfix float_left regular column1"><div><div class="medium bold event_name">Community Friday Night Dinner</div><div class="event_description">Welcome to the dinner.${extra}</div></div></div><div class="clearfix float_left medium column2"><div class="clearfix large bold heading">Event Info:</div><div class="clearfix medium medium_vertical_margin"><div class="g100 no_margin float_left bold label">Date</div><div class="clearfix ical_link"><a id="ICalDownload" href="#calendar"><div class="float_left">Jan 8, 2027 5:00PM</div></a></div></div></div></div>`;
+    const d = openPage('/tools/events/register_cdo/eventid/10000', `<style>${css}</style>` + fixture.replace('<div id="RegisterBody">', header + '<div id="RegisterBody">'));
+    const f = d.getElementById('RegisterSinglePage');
+    const before = f.outerHTML;
+    const ical = d.getElementById('ICalDownload');
+    let clicks = 0;
+    ical.addEventListener('click', e => { e.preventDefault(); ++clicks; });
+    assert.ok(mount(d, proposed));
+    assert.equal(f.outerHTML, before);
+    assert.strictEqual(d.getElementById('ICalDownload'), ical);
+    assert.ok(ical.closest('.column2'));
+    for (let node = ical; node; node = node.parentElement) assert.notEqual(d.defaultView.getComputedStyle(node).display, 'none');
+    assert.equal(d.defaultView.getComputedStyle(f.querySelector('.column1')).display, extra ? 'block' : 'none');
+    ical.click();
+    assert.equal(clicks, 1);
+  }
+  run();
+  run('<a href="#extra">Other native action</a>');
+});
