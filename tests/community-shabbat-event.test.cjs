@@ -216,3 +216,38 @@ test('the native contact note clears the float without hiding real content in ei
     assert.equal(form.outerHTML, html);
   }
 });
+
+test('attendee layout handles both native phone and desktop row shapes without editing fields', () => {
+  const css = require('node:fs').readFileSync(require('node:path').join(__dirname, '../community-shabbat-event.css'), 'utf8');
+  const namesPhone = `<div class="clearfix small_top_padding small_horizontal_padding">
+    <div class="inline_block small_bottom_margin"><input class="co_form_input" name="firstname_res1" placeholder="First Name"></div>
+    <div class="inline_block small_bottom_margin"><input class="co_form_input" name="lastname_res1" placeholder="Last Name"></div>
+    <div class="seat_selection inline_block" style="display:none"></div><div class="embedded_form clearfix"></div>
+  </div>`;
+  const phone = `<div class="inline_block" id="reservation_res1_index">1</div><div class="float_right medium_horizontal_padding"><div class="inline_block">Adults (12+)</div><div class="price-display" style="display:none"></div><button class="remove_reservation" type="button" value="res1">×</button></div>${namesPhone}`;
+  const desktop = `<div class="g20" id="reservation_res1_index">1</div><div class="g120"><input class="co_form_input" name="firstname_res1"></div><div class="g140"><input class="co_form_input" name="lastname_res1"></div><div class="seat_selection" style="display:none"></div><div class="g100">Adults (12+)</div><div class="g40"><button class="remove_reservation" type="button" value="res1">×</button></div><div class="price-display" style="display:none"></div>`;
+  for (const [shape, native] of [['phone', phone], ['desktop', desktop]]) {
+    const markup = `<style>${css}</style>` + fixture.replace('<select name="category"', `<div id="performance_33392_reservations"><div class="reservation"><div class="medium_vertical_padding">${native}</div></div></div><select name="category"`);
+    const d = openPage('/tools/events/register_cdo/eventid/24617', markup);
+    const f = d.getElementById('RegisterSinglePage');
+    const before = f.outerHTML;
+    const inputs = [...f.querySelectorAll('.reservation input')];
+    const remove = f.querySelector('.remove_reservation');
+    let clicks = 0;
+    remove.addEventListener('click', () => { clicks++; });
+    assert.ok(mount(d, {...proposed, id:'24617'}));
+    const rules = [...d.styleSheets[0].cssRules];
+    const handset = rules.find(r => r.selectorText?.endsWith(':has(> .clearfix.small_top_padding.small_horizontal_padding)'));
+    const small = rules.find(r => r.conditionText === '(max-width: 699px)');
+    const compactDesktop = [...small.cssRules].find(r => r.selectorText?.endsWith(':has(> .g120 > input)'));
+    assert.equal(d.querySelectorAll(handset.selectorText).length, shape === 'phone' ? 1 : 0);
+    assert.equal(d.querySelectorAll(compactDesktop.selectorText).length, shape === 'desktop' ? 1 : 0);
+    assert.deepEqual(inputs, [...f.querySelectorAll('.reservation input')]);
+    assert.equal(f.querySelector('.remove_reservation'), remove);
+    assert.equal(remove.type, 'button');
+    assert.equal(remove.value, 'res1');
+    assert.equal(f.outerHTML, before);
+    remove.click();
+    assert.equal(clicks, 1);
+  }
+});
