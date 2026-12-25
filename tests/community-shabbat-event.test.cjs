@@ -177,10 +177,14 @@ test('polished registration layout leaves conditional controls to the native pag
   assert.ok(polishStart > 0);
   const flatten = arr => arr.flatMap(r => r.cssRules ? flatten([...r.cssRules]) : [r]);
   for (const rule of flatten(rules.slice(polishStart))) {
-    // Only legacy clearfix pseudo-elements may be hidden. Conditional native controls remain vendor-owned.
+    // The only new hidden items are cosmetic: a blank list's legacy column labels and a decorative icon.
     if (rule.style.getPropertyValue('display') === 'none') {
-      assert.ok(rule.selectorText.split(/,\s*/).every(x => x.trim().endsWith('::after')));
+      const emptyGuestsHeader = rule.selectorText.endsWith('#performance_33392[data-attendees-count="0"] #performance_33392_reservations > .clearfix.medium_top_margin:has(> .g120.bold, > .g140.bold):not(:has(input, select, textarea, button, a))');
+      const decorativeAddIcon = rule.selectorText.endsWith('#performance_33392_additionalsToggle .toggle_message .fa-plus:empty::before');
+      const replacedGuestNotice = rule.selectorText.endsWith('#ValidationNotice.tc-known-empty-guest-notice');
+      assert.ok(emptyGuestsHeader || decorativeAddIcon || replacedGuestNotice || rule.selectorText.split(/,\s*/).every(x => x.trim().endsWith('::after')));
     }
+    if (/\.toggle_options(?:$|:not)/.test(rule.selectorText)) assert.equal(rule.style.getPropertyValue('display'), '', 'leave the animated vendor picker display alone');
     for (const forbidden of ['visibility', 'pointer-events', 'order']) {
       assert.equal(rule.style.getPropertyValue(forbidden), '');
     }
@@ -403,4 +407,60 @@ test('late native handler attachment, a pre-init no-op, and an explicit queued z
   await wait(cancel.w, 220);
   assert.equal(cancel.amount.value, '11.50', 'manual entry cancels queued zero');
   assert.deepEqual(cancel.updates, []);
+});
+
+
+test('Jan 8 clarifies native labels and keeps every recognized native guest warning visible next to its field', async () => {
+  const content = fixture.replace('<select name="category"', `<div class="regular">Please select the number of reservations you'd like to make:</div><div id="performance_33392_reservations"><div class="reservation"><span id="reservation_res1_index">1</span><input id="guestfirst" name="firstname_res1" aria-describedby="other-help"><input id="guestlast" name="lastname_res1"></div></div><div id="performance_33392_additionalsToggle"><div class="toggle_message"><i></i>Add additional reservations</div><div class="toggle_options" style="display:none"><div><div>Select a category</div><select id="performance_33392_priceCategory"></select></div><div><div>Reservations</div><select id="performance_33392_quantityOfAttendees"></select></div><button type="button" class="add_attendee"><span>Continue »</span></button></div></div><select name="category"`).replace('<div id="Payment">','<div id="Payment"><div id="ValidationNotice">First name for reservation #1 cannot be empty.<br>Please specify first name.</div>');
+  const d = openPage('/tools/events/register_cdo/eventid/24617', content);
+  const w = d.defaultView;
+  const form = d.querySelector('form');
+  const input = form.querySelector('#guestfirst');
+  const native = form.querySelector('#ValidationNotice');
+  const picker = form.querySelector('.toggle_options');
+  init(d); init(d);
+  await new Promise(resolve => w.setTimeout(resolve, 0));
+  assert.equal(d.querySelector('form'), form);
+  assert.equal(form.querySelector('#guestfirst'), input);
+  assert.equal(form.querySelectorAll('label[for="guestfirst"]').length, 1);
+  assert.equal(picker.style.display, 'none');
+  assert.equal(picker.querySelector('#performance_33392_priceCategory').previousElementSibling.textContent, 'Guest category');
+  assert.equal(picker.querySelector('#performance_33392_quantityOfAttendees').previousElementSibling.textContent, 'Guests');
+  assert.equal(form.querySelector('#Performances > .regular').textContent, "Enter each guest's name.");
+  const nativeButton = picker.querySelector('button.add_attendee');
+  nativeButton.innerHTML = '<span>Add »</span>';
+  await new Promise(resolve => w.setTimeout(resolve, 0));
+  assert.equal(picker.querySelector('button.add_attendee'), nativeButton);
+  assert.equal(nativeButton.textContent, 'Add guest');
+  assert.equal(form.querySelector('.tc-guest-error')?.textContent, 'Enter a first name for guest 1.');
+  assert.equal(native.classList.contains('tc-known-empty-guest-notice'), true);
+  assert.match(native.textContent, /Please specify first name/);
+  assert.equal(form.querySelector('.tc-guest-error').textContent, 'Enter a first name for guest 1.');
+  assert.equal(input.getAttribute('aria-describedby'),'other-help guestfirst-tc-guest-error');
+  assert.equal(input.classList.contains('tc-guest-field-error'),true);
+  input.value = 'Rivka'; input.dispatchEvent(new w.Event('input', {bubbles:true}));
+  assert.equal(form.querySelector('.tc-guest-error'), null);
+  assert.equal(input.getAttribute('aria-describedby'), 'other-help');
+  assert.equal(native.classList.contains('tc-known-empty-guest-notice'), false);
+  native.innerHTML = 'Last name for reservation #1 cannot be empty.<br>Please specify last name.';
+  await new Promise(resolve => w.setTimeout(resolve, 0));
+  assert.equal(form.querySelector('.tc-guest-error')?.textContent, 'Enter a last name for guest 1.');
+  assert.equal(native.classList.contains('tc-known-empty-guest-notice'), true);
+  native.innerHTML = 'Last name for reservation #1 cannot be empty.<br>Please specify first name.';
+  await new Promise(resolve => w.setTimeout(resolve, 0));
+  assert.equal(form.querySelector('.tc-guest-error'), null);
+  assert.equal(native.classList.contains('tc-known-empty-guest-notice'), false);
+  assert.match(native.textContent, /Please specify first name/);
+  native.innerHTML = 'Last name for reservation #1 cannot be empty.<br>Please specify last name.';
+  await new Promise(resolve => w.setTimeout(resolve, 0));
+  assert.equal(form.querySelector('.tc-guest-error')?.textContent, 'Enter a last name for guest 1.');
+  native.style.display = 'none';
+  await new Promise(resolve => w.setTimeout(resolve, 0));
+  assert.equal(form.querySelector('.tc-guest-error'), null);
+  assert.equal(native.classList.contains('tc-known-empty-guest-notice'), false);
+  native.style.display = '';
+  native.textContent = 'Enter a working email address.';
+  await new Promise(resolve => w.setTimeout(resolve, 0));
+  assert.equal(native.classList.contains('tc-known-empty-guest-notice'),false);
+  assert.equal(native.textContent,'Enter a working email address.');
 });
