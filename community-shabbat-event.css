@@ -453,3 +453,72 @@
 #tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392[data-attendees-count="0"] #performance_33392_reservations > .clearfix.medium_top_margin:has(> .g120.bold, > .g140.bold):not(:has(input, select, textarea, button, a)) {display: none;}
 #tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392_additionalsToggle .toggle_message .fa-plus:empty::before {display: none;}
 #tc-community-shabbat-intro + form#RegisterSinglePage #Payment .inline_block:has(> #PaymentMethod[style*="display: none" i]) > .selected_value {display: inline-block; padding: 0; font-weight: 600;}
+
+/* Confirmation only. The receipt, prices, name-edit controls and links are still native. */
+@media screen {
+  #co_content_container:has(#tc-community-shabbat-receipt + form#RegisterSinglePage.view_receipt) .tc-shabbat-receipt-native-title,
+  #co_content_container:has(#tc-community-shabbat-receipt + form#RegisterSinglePage.view_receipt) .master-content-wrapper:has(> header.tc-shabbat-receipt-native-title:only-child) {display:none!important}
+  #tc-community-shabbat-receipt {
+    position:relative; display:grid!important; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);
+    margin:0 auto 16px; max-width:920px; min-height:236px; overflow:hidden; border-radius:15px;
+    background:#193d35; color:#fffdf6; box-sizing:border-box;
+  }
+  #tc-community-shabbat-receipt:not(:has(img:not([hidden]))) {grid-template-columns:1fr}
+  #tc-community-shabbat-receipt .tc-shabbat-receipt-copy {align-self:center; min-width:0; padding:clamp(24px,4vw,46px)}
+  #tc-community-shabbat-receipt .tc-shabbat-receipt-kicker {
+    margin:0 0 10px; color:#f5dfb7!important; font:700 11px/1.45 Inter,Arial,sans-serif!important;
+    text-transform:uppercase; letter-spacing:.15em;
+  }
+  #tc-community-shabbat-receipt h1 {
+    margin:0; color:#fffdf6!important; font:600 clamp(36px,4.2vw,54px)/.99 'Cormorant Garamond',Georgia,serif!important;
+    letter-spacing:-.032em; text-align:start; text-transform:none; text-wrap:pretty;
+  }
+  #tc-community-shabbat-receipt img:not([hidden]) {position:absolute; top:0; right:0; display:block; width:45.45%; height:100%; object-fit:cover; object-position:50% 57%}
+  #tc-community-shabbat-receipt + form#RegisterSinglePage.view_receipt {
+    --tc-receipt-paper:#fbf8f1; --tc-receipt-text:#203632; --tc-receipt-green:#193d35; --tc-receipt-line:#dbd7ca;
+    width:100%!important; max-width:920px!important; min-width:0; min-height:0!important; margin:0 auto!important;
+    box-sizing:border-box; padding:clamp(13px,3vw,32px)!important; border:1px solid var(--tc-receipt-line)!important;
+    border-radius:14px; background:var(--tc-receipt-paper)!important; color:var(--tc-receipt-text)!important;
+    font:400 15px/1.5 Inter,Arial,sans-serif!important;
+  }
+  #tc-community-shabbat-receipt + form#RegisterSinglePage.view_receipt > :is(#RegisterHeader,#RegisterBody) {
+    box-sizing:border-box; width:100%!important; min-width:0; max-width:none!important; margin:0!important; padding:0!important;
+    background:transparent!important; color:inherit!important; font:inherit!important; border:0!important;
+  }
+  #tc-community-shabbat-receipt + form#RegisterSinglePage.view_receipt > #RegisterHeader > .column1:has(.event_name):has(.event_description):not(:has(a,button,input,select,textarea,[tabindex],[role="link"],[role="button"],[contenteditable],summary)) {display:none!important}
+  #tc-community-shabbat-receipt + form#RegisterSinglePage.view_receipt > #RegisterHeader > .column2 {float:none!important; width:auto!important; margin:0!important; padding:0!important}
+  #tc-community-shabbat-receipt + form#RegisterSinglePage.view_receipt > #RegisterHeader .medium_vertical_margin {margin:0 0 12px!important; padding:8px 12px!important; background:#efede3; border-radius:6px; font-size:14px}
+  #tc-community-shabbat-receipt + form#RegisterSinglePage.view_receipt > #RegisterBody > div:has(> .thank_you) {margin:0 0 16px; padding:0 0 14px; border-bottom:1px solid var(--tc-receipt-line)}
+  #tc-community-shabbat-receipt + form#RegisterSinglePage.view_receipt .thank_you {margin-top:9px; color:var(--tc-receipt-green)!important; font-size:14px}
+  #tc-community-shabbat-receipt + form#RegisterSinglePage.view_receipt #RegisterBody > .medium.center {margin:9px 0 0; text-align:start!important; font:600 clamp(29px,4vw,39px)/1.1 'Cormorant Garamond',Georgia,serif!important; color:var(--tc-receipt-green)!important}
+  #tc-community-shabbat-receipt + form#RegisterSinglePage.view_receipt #RegisterBody :is(#ReservationSummary, .clearfix.large_top_margin > .container.shaded.border) {
+    box-sizing:border-box; background:#fffdf8!important; padding:clamp(11px,1.8vw,20px)!important; margin:0!important;
+    color:inherit!important; border:1px solid var(--tc-receipt-line)!important; border-radius:8px; min-width:0;
+  }
+  #tc-community-shabbat-receipt + form#RegisterSinglePage.view_receipt #RegisterBody .clearfix.large_top_margin > .uppercase {margin:19px 0 7px!important; color:var(--tc-receipt-green)!important}
+  #tc-community-shabbat-receipt + form#RegisterSinglePage.view_receipt #ReservationSummary .item-table {table-layout:auto; width:100%!important; min-width:0!important; margin:9px 0 0}
+  #tc-community-shabbat-receipt + form#RegisterSinglePage.view_receipt #ReservationSummary .item-table > tbody > tr > td {
+    min-width:0!important; overflow-wrap:anywhere; color:inherit!important; padding:8px 7px!important; vertical-align:top;
+  }
+  #tc-community-shabbat-receipt + form#RegisterSinglePage.view_receipt #ReservationSummary .item-table tr:is(.header,.footer) > td {background:#efede3!important}
+  #tc-community-shabbat-receipt + form#RegisterSinglePage.view_receipt #RegisterBody .container .g120 {min-width:0; width:118px; margin-right:0}
+  #tc-community-shabbat-receipt + form#RegisterSinglePage.view_receipt #RegisterBody .container .g120 + .float_left {max-width:100%; overflow-wrap:anywhere}
+  #tc-community-shabbat-receipt + form#RegisterSinglePage.view_receipt #RegisterBody :is(.subtotal_text,.donation_text,.total_text) {font-variant-numeric:tabular-nums}
+  #tc-community-shabbat-receipt + form#RegisterSinglePage.view_receipt #RegisterBody > .clearfix:has(#AnotherReservationButton) {margin-top:14px}
+  #tc-community-shabbat-receipt + form#RegisterSinglePage.view_receipt #AnotherReservationButton_wrapper {width:auto!important; max-width:100%}
+  #tc-community-shabbat-receipt + form#RegisterSinglePage.view_receipt #AnotherReservationButton {
+    width:auto!important; max-width:100%; height:auto!important; min-height:44px; padding:9px 14px!important;
+    background:var(--tc-receipt-green)!important; color:#fffdf6!important; border:1px solid var(--tc-receipt-green)!important;
+    border-radius:6px; font:650 14px/1.25 Inter,Arial,sans-serif!important; text-transform:none!important;
+  }
+  #tc-community-shabbat-receipt + form#RegisterSinglePage.view_receipt #AnotherReservationButton img {filter:brightness(0) invert(1)}
+  #tc-community-shabbat-receipt + form#RegisterSinglePage.view_receipt :is(a,button,input):focus-visible {outline:2px solid #356b58!important; outline-offset:3px}
+}
+@media screen and (max-width:700px) {
+  #BodyContainer > .body_wrapper.no-hero-image:has(#tc-community-shabbat-receipt + form#RegisterSinglePage.view_receipt)::before {top:47px!important; right:14px!important}
+  #tc-community-shabbat-receipt {grid-template-columns:1fr; min-height:0; margin-top:24px; border-radius:11px}
+  #tc-community-shabbat-receipt img:not([hidden]) {position:static; width:100%; height:clamp(112px,32vw,200px)}
+  #tc-community-shabbat-receipt + form#RegisterSinglePage.view_receipt #ReservationSummary .item-table > tbody > tr > td {padding:6px 3px!important; font-size:12px!important}
+  #tc-community-shabbat-receipt + form#RegisterSinglePage.view_receipt #RegisterBody .container .g120 {float:none; width:auto}
+  #tc-community-shabbat-receipt + form#RegisterSinglePage.view_receipt #RegisterBody .container .g120 + .float_left {float:none; padding-inline:0}
+}

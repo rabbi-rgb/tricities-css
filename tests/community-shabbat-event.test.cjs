@@ -1,7 +1,7 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { JSDOM } = require('jsdom');
-const { eventId, init, mount } = require('../community-shabbat-event.js');
+const { eventId, init, mount, mountReceipt } = require('../community-shabbat-event.js');
 
 const origin = 'https://www.jewishtricities.com';
 const proposed = {id:'10000', title:'Community Friday Night Dinner', date:'Friday, January 8, 2027', tagline:'Good food. Good company. Shabbat together.', intro:['Join us for a Shabbat meal and good conversation with our Jewish community.'], details:[{label:'Where',value:'Coquitlam'},{label:'When',value:''}], image:{src:'/hero.webp',srcset:'/hero-480.webp 480w, /hero.webp 800w',sizes:'(max-width: 700px) 100vw, 50vw',width:800,height:450,alt:'A Shabbat table set with candles'}};
@@ -64,13 +64,40 @@ test('configured January event initializes itself, but historical events do not'
 });
 
 
-test('CMS loader adds exactly two immutable-candidate assets on the exact event and none elsewhere', () => {
+const receiptPath = '/tools/events/register_cdo/code/' + 'a'.repeat(64); // Synthetic, not a real receipt URL.
+const rebook = 'http://JewishTriCities.com/tools/events/register.asp?eventid=24617&new=true';
+function receiptFixture(href = rebook) {
+  return `<div id="co_content_container"><header class="article-header cf"><h1 class="js-page-title">Community Friday Night Dinner</h1></header>
+    <form id="RegisterSinglePage" class="view_receipt" method="post"><div id="RegisterHeader"><a id="ICalDownload">Calendar</a></div>
+    <div id="RegisterBody"><div><div class="thank_you">Thank you, your reservation has been received!</div></div>
+    <div class="clearfix"><a id="receipt-print">Print this page</a></div><div id="ReservationSummary"><table class="item-table"><tr><td>Sample Guest</td><td>$0.00</td></tr></table></div>
+    <div class="clearfix"><a href="${href.replaceAll('&','&amp;')}"><div id="AnotherReservationButton_wrapper"><button type="button" id="AnotherReservationButton">Make additional reservations</button></div></a></div></div></form></div>`;
+}
+const excludedReceipts = [
+  [receiptPath, receiptFixture(rebook.replace('24617','24537'))],
+  [receiptPath, receiptFixture(rebook + '&eventid=24617')],
+  [receiptPath, receiptFixture(rebook + '&new=false')],
+  [receiptPath, receiptFixture(rebook.replace('JewishTriCities.com','other.example'))],
+  [receiptPath, receiptFixture(rebook.replace('JewishTriCities.com','other.example@JewishTriCities.com'))],
+  [receiptPath, receiptFixture(rebook.replace('register.asp','calendar.asp'))],
+  [receiptPath, receiptFixture().replace('class="view_receipt"','')],
+  [receiptPath, receiptFixture().replace('class="item-table"','')],
+  [receiptPath, receiptFixture().replace('id="AnotherReservationButton"','')],
+  [receiptPath, receiptFixture().replace('id="AnotherReservationButton_wrapper"','')],
+  [receiptPath, receiptFixture().replace('<form','<a href="/tools/events/register.asp?eventid=24617">Link outside form</a><form').replace('eventid=24617&amp;','eventid=24537&amp;')],
+  [receiptPath, receiptFixture(rebook.replace('24617','246170'))],
+  [receiptPath + '/extra', receiptFixture()],
+  ['/tools/events/register_cdo/code/24617', receiptFixture()]
+];
+
+test('CMS loader adds exactly two pinned assets only on the exact event and its proved receipts', () => {
   const file = require('node:fs').readFileSync(require('node:path').join(__dirname, '../deployment/chabadone-footer.html'), 'utf8');
   const block = file.match(/<script id="tc-community-shabbat-loader">([\s\S]*?)<\/script>/)[1];
   const vm = require('node:vm');
-  function route(pathname, search = '') {
+  function route(pathname, search = '', html = '') {
     const recorded = [];
-    vm.runInNewContext(block, {location:{pathname,search}, URLSearchParams, window:{tcLoadPageAsset:(...args) => recorded.push(args)}});
+    const document = openPage(pathname + search, html);
+    vm.runInNewContext(block, {document, location:document.location, URL, URLSearchParams, window:{tcLoadPageAsset:(...args) => recorded.push(args)}});
     return recorded;
   }
   for (const [path, query] of [['/tools/events/register_cdo/eventid/24617'], ['/tools/events/register.asp','?eventid=24617']]) {
@@ -82,8 +109,48 @@ test('CMS loader adds exactly two immutable-candidate assets on the exact event 
     assert.equal(js, css.replace(/\.css$/, '.js'));
   }
   for (const [path, query] of [['/'], ['/ShabbatNight'], ['/tools/events/register_cdo/eventid/23975'], ['/tools/events/register_cdo/eventid/24379'], ['/tools/events/register_cdo/code/24617'], ['/tools/events/register_cdo/eventid/24617/code/test'], ['/tools/events/register.asp','?eventid=24617&eventid=23975'], ['/tools/events/register.asp','?eventid=23975'], ['/tools/events/register.asp'], ['/tools/events/register_cdo/eventid/246170']]) assert.equal(route(path,query).length, 0);
+  const receipt = route(receiptPath, '', receiptFixture());
+  const registration = route('/tools/events/register_cdo/eventid/24617');
+  assert.equal(receipt.length, 2);
+  assert.deepEqual(receipt.map(x => x[0]), ['receipt', 'receipt']);
+  assert.deepEqual(receipt.map(x => x[2].href || x[2].src), registration.map(x => x[2].href || x[2].src));
+  assert.deepEqual(receipt.map(x => x[2].referrerpolicy), ['no-referrer','no-referrer']);
+  for (const [path, html] of excludedReceipts) assert.equal(route(path, '', html).length, 0);
+
 });
 
+
+test('confirmed receipt gets a single presentation hero and its native receipt and controls are byte-for-byte unchanged', async () => {
+  const d = openPage(receiptPath, receiptFixture());
+  const form = d.querySelector('form');
+  const old = form.outerHTML;
+  const before = [...form.querySelectorAll('*')];
+  let printed = 0;
+  d.querySelector('#receipt-print').addEventListener('click', () => printed++);
+  init(d);
+  await new Promise(resolve => d.addEventListener('DOMContentLoaded', resolve, {once:true}));
+  init(d);
+  const hero = d.querySelector('#tc-community-shabbat-receipt');
+  assert.ok(hero);
+  assert.equal(d.querySelectorAll('#tc-community-shabbat-receipt').length, 1);
+  assert.equal(hero.nextElementSibling, form);
+  assert.equal(hero.hidden, true, 'no stylesheet means the native receipt remains visible instead');
+  assert.equal(hero.querySelector('h1').textContent, 'Community Friday Night Dinner');
+  assert.equal(hero.querySelector('img').referrerPolicy, 'no-referrer');
+  assert.equal(d.querySelector('#tc-community-shabbat-intro'), null);
+  assert.equal(old, form.outerHTML);
+  assert.deepEqual([...form.querySelectorAll('*')], before);
+  d.querySelector('#receipt-print').click();
+  assert.equal(printed, 1);
+  d.defaultView.close();
+  for (const [path, html] of excludedReceipts) {
+    const invalid = openPage(path, html);
+    const htmlBefore = invalid.body.innerHTML;
+    mountReceipt(invalid);
+    assert.equal(invalid.body.innerHTML, htmlBefore);
+    invalid.defaultView.close();
+  }
+});
 
 // The public 24617 form places the interactive iCal link in a sibling column of RegisterHeader.
 test('native calendar control remains in the visible header with its original listener', () => {
@@ -142,7 +209,7 @@ test('native form design uses only the adjacent mounted invitation as its scope'
   const formCSS = src.split('/* Carry the invitation')[1];
   assert.ok(formCSS);
   const d = openPage();
-  const style = d.createElement('style'); style.textContent = src; d.head.append(style);
+  const style = d.createElement('style'); style.textContent = src.split('/* Confirmation only.')[0]; d.head.append(style);
   const offset = Array.from(style.sheet.cssRules).findIndex(r => r.selectorText?.endsWith(' + form#RegisterSinglePage'));
   assert.ok(offset > 0);
   function useScope(r) {
@@ -171,7 +238,7 @@ test('polished registration layout leaves conditional controls to the native pag
   const read = require('node:fs').readFileSync;
   const css = read(require('node:path').join(__dirname, '../community-shabbat-event.css'), 'utf8');
   const d = openPage();
-  const tag = d.createElement('style'); tag.textContent = css; d.head.append(tag);
+  const tag = d.createElement('style'); tag.textContent = css.split('/* Confirmation only.')[0]; d.head.append(tag);
   const rules = [...tag.sheet.cssRules];
   const polishStart = rules.findIndex(r => r.selectorText?.endsWith(' + form#RegisterSinglePage') && r.style?.getPropertyValue('min-height') === '0');
   assert.ok(polishStart > 0);
