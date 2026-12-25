@@ -66,8 +66,18 @@
       const title = el('span', 'tc-drawer-title');
       title.append(el('span', 'tc-drawer-title-default', 'Menu'), el('span', 'tc-drawer-title-brand', 'Tri-Cities Chabad'));
       top.append(title, close);
-      const nav = el('nav', 'tc-drawer-scroll');
-      nav.setAttribute('aria-label', 'Primary navigation');
+      // The Canada Donate template applies fixed positioning to every nav
+      // element. Keep its two drawer landmarks in flow without changing the
+      // native donation form or navigation on other pages.
+      const canadaDonate = /^\/(?:templates\/donate_cdo\/aid\/4970020(?:\/|$)|4970020\/?$)/i.test(location.pathname) &&
+        !!document.querySelector('form#js-donate-form');
+      const landmark = (cls, label) => {
+        const node = el(canadaDonate ? 'div' : 'nav', cls);
+        if (canadaDonate) node.setAttribute('role', 'navigation');
+        node.setAttribute('aria-label', label);
+        return node;
+      };
+      const nav = landmark('tc-drawer-scroll', 'Primary navigation');
       const main = el('ul', 'tc-drawer-main');
       nav.append(main);
       for (const [index, group] of groups.entries()) {
@@ -146,8 +156,7 @@
         utilities.find(a => a.textContent === 'About' && a.getAttribute('href') === '/5827405')?.classList.add('tc-drawer-duplicate-about');
       }
       const bottom = el('div', 'tc-drawer-bottom');
-      const utilityNav = el('nav', 'tc-drawer-utilities');
-      utilityNav.setAttribute('aria-label', 'Quick links');
+      const utilityNav = landmark('tc-drawer-utilities', 'Quick links');
       utilityNav.append(...utilities);
       bottom.append(donate, utilityNav);
       panel.append(top, nav, bottom);
