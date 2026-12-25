@@ -43,6 +43,30 @@
     if (value) node.textContent = value;
     return node;
   }
+  function markDuplicateTitle(doc, native, title) {
+    const normalize = text => text.trim().replace(/\s+/g, ' ');
+    const hasOnlyClass = node => [...node.attributes].every(attr => attr.name === 'class');
+    const childrenOnly = node => [...node.childNodes].every(child => child.nodeType === 1 || child.nodeType === 8 || (child.nodeType === 3 && !child.textContent.trim()));
+    function isTitleOnly(header) {
+      if (!header?.matches('header.article-header') || !hasOnlyClass(header) || !childrenOnly(header)) return false;
+      const [heading, placeholder, ...extra] = header.children;
+      return heading?.matches('h1.js-page-title') && hasOnlyClass(heading) && !heading.children.length &&
+        normalize(heading.textContent) === normalize(title) && !extra.length &&
+        (!placeholder || (placeholder.matches('div') && !placeholder.attributes.length && !placeholder.children.length && childrenOnly(placeholder)));
+    }
+    const root = native.closest('#co_content_container');
+    const outer = root && [...root.querySelectorAll(':scope > .clearfix > .master-content-wrapper')];
+    if (outer?.length) {
+      if (outer.length !== 1) return;
+      const [wrapper] = outer;
+      if (hasOnlyClass(wrapper) && childrenOnly(wrapper) && wrapper.children.length === 1 &&
+          !wrapper.contains(native) && isTitleOnly(wrapper.firstElementChild)) wrapper.classList.add('tc-community-shabbat-suppressed-title');
+      return;
+    }
+    const master = native.closest('.master-content-wrapper');
+    const headers = master && [...master.querySelectorAll(':scope > header.article-header')];
+    if (headers?.length === 1 && isTitleOnly(headers[0])) headers[0].classList.add('tc-community-shabbat-suppressed-title');
+  }
   function mount(doc, model) {
     if (!model || !model.id || eventId(doc.location.href) !== String(model.id)) return null;
     const native = doc.getElementById('RegisterSinglePage');
@@ -89,8 +113,7 @@
     for (const paragraph of model.intro || []) intro.appendChild(make(doc, 'p', null, paragraph));
     if (intro.childElementCount) region.appendChild(intro);
     native.before(region);
-    const master = native.closest('.master-content-wrapper');
-    if (master && model.suppressDuplicateTitle) master.classList.add('tc-community-shabbat-ready');
+    if (model.suppressDuplicateTitle) markDuplicateTitle(doc, native, model.title);
     return region;
   }
   function init(doc) {

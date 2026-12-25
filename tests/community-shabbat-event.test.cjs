@@ -109,3 +109,30 @@ test('native calendar control remains in the visible header with its original li
   run();
   run('<a href="#extra">Other native action</a>');
 });
+
+test('live outer title-only sibling hides only after the invitation mounts', () => {
+  const css = require('node:fs').readFileSync(require('node:path').join(__dirname, '../community-shabbat-event.css'), 'utf8');
+  const wrap = (extra = '') => `<style>${css}</style><div id="co_content_container"><div class="clearfix"><div class="master-content-wrapper g960"><header class="article-header cf"><h1 class="article-header__title js-page-title">Community Friday Night Dinner</h1><div>${extra}</div></header></div><div class="body_wrapper co_body">${fixture}</div></div></div>`;
+  const d = openPage('/tools/events/register_cdo/eventid/10000', wrap());
+  const titledWrapper = d.querySelector('.master-content-wrapper');
+  assert.notEqual(d.defaultView.getComputedStyle(titledWrapper).display, 'none', 'native title is visible with no JavaScript');
+  const model = {...proposed, suppressDuplicateTitle:true};
+  assert.ok(mount(d, model));
+  assert.equal(d.defaultView.getComputedStyle(titledWrapper).display, 'none');
+  assert.notEqual(d.defaultView.getComputedStyle(d.querySelector('.body_wrapper')).display, 'none');
+  for (const markup of ['<a href="#platform">Native action</a>', '<h2>Other native heading</h2>', '<div role="switch" aria-checked="false">Native option</div>', 'Native notice text']) {
+    const unrelated = openPage('/tools/events/register_cdo/eventid/10000', wrap(markup));
+    assert.ok(mount(unrelated, model));
+    assert.notEqual(unrelated.defaultView.getComputedStyle(unrelated.querySelector('.master-content-wrapper')).display, 'none');
+    const legacy = openPage('/tools/events/register_cdo/eventid/10000', `<style>${css}</style><div class="master-content-wrapper"><header class="article-header"><h1 class="js-page-title">Community Friday Night Dinner</h1><div>${markup}</div></header>${fixture}</div>`);
+    assert.ok(mount(legacy, model));
+    assert.notEqual(legacy.defaultView.getComputedStyle(legacy.querySelector('.article-header')).display, 'none');
+  }
+  const legacy = openPage('/tools/events/register_cdo/eventid/10000', `<style>${css}</style><div class="master-content-wrapper"><header class="article-header"><h1 class="js-page-title">Community Friday Night Dinner</h1><div>  </div></header>${fixture}</div>`);
+  assert.ok(mount(legacy, model));
+  assert.equal(legacy.defaultView.getComputedStyle(legacy.querySelector('.article-header')).display, 'none');
+  assert.notEqual(legacy.defaultView.getComputedStyle(legacy.querySelector('form')).display, 'none');
+  const other = openPage('/tools/events/register_cdo/eventid/24379', wrap());
+  assert.equal(mount(other, model), null);
+  assert.notEqual(other.defaultView.getComputedStyle(other.querySelector('.master-content-wrapper')).display, 'none');
+});
