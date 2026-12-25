@@ -10,12 +10,19 @@ const fixture=read('tests/fixtures/programs-nav.html').replace(/ onmouse(?:over|
 const expected=['7769685','7769691','7769692','7425496','7769693','7769694','7769695','7769696','7769698','7769712','7769714','7769710','7769707','7769701','7769703'];
 const markup='<!doctype html><html><head><base href="https://www.jewishtricities.com/"><style>body{margin:0}#header{position:relative;width:100%;height:80px} #co_menu_container{position:relative;margin-left:auto;margin-right:164px;width:max-content} #tabContentMain td.co_menu_item{position:relative;height:56px;width:120px} .co_menu_content{position:absolute;top:100%;left:0}.co_submenu_container{position:relative}.menu_child{display:none}.menu_child table{position:absolute}.menu_child.selected:not(.empty){display:block;position:absolute}.co_column a.item{display:block}.menu_child.empty{display:none!important}</style>'+css+'</head><body class="cco_body sites-article"><div id="header"><div id="co_menu_container"><table><tbody><tr id="tabContentMain">'+fixture+'</tr></tbody></table></div></div><script>'+read('site-shared-navigation.js')+'</script></body></html>';
 const sel='td.co_menu_item[aid="7769683"]';
-async function checkMobileDisclosures(browser, width, reduced, legacy = false) {
+async function checkMobileDisclosures(browser, width, reduced, legacy = false, donation = false) {
  const page = await browser.newPage({viewport:{width,height:844},hasTouch:true,reducedMotion:reduced?'reduce':'no-preference'});
  const styles = legacy ? ['site-shell.css','site-polish-bundle.4e48c0370e624e0d.css','site-theme.css'].map(p=>'<style>'+read(p)+'</style>').join('') : css;
  try {
-  await page.route('**/*', route=>route.abort());
-  await page.setContent(`<!doctype html><html><head><base href="https://www.jewishtricities.com/"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=auto"><style>body{margin:0}.site-nav-wrapper{display:none} .js-mobile-menu-open{display:block} main{min-height:140vh}</style>${styles}</head><body class="cco_body"><div id="header"><div class="header-wrapper"><button class="js-mobile-menu-open cs-mobile-menu-open" type="button" aria-label="Open menu"></button><div class="site-nav-wrapper"><table><tbody><tr id="tabContentMain">${fixture}<td class="co_menu_item donate_link"><span class="parent"><a class="parent" href="https://www.jewishtricities.com/4970020">Donate</a></span></td></tr></tbody></table><div class="mobile-menu-bottom-links"><a href="https://www.jewishtricities.com/5827405">About</a><a href="https://www.jewishtricities.com/search">Search</a><a href="https://www.jewishtricities.com/tools/feedback.asp">Contact</a></div></div></div></div><main><button>Page content</button></main><script>${read('site-shared-navigation.js')}</script></body></html>`);
+  const donateUrl = 'https://www.jewishtricities.com/templates/donate_cdo/aid/4970020/jewish/Donate.htm';
+  // Exact generic nav rule from the public Canada Donate template stylesheet.
+  const vendor = donation ? '<style>nav {width:100%;height:100px;position:fixed;opacity:.9;box-shadow:#000 4px 4px 16px -4px;z-index:1}</style>' : '';
+  const form = donation ? '<form id="js-donate-form" action="/donation-destination"><input name="amount" value="18"></form>' : '';
+  const html = `<!doctype html><html><head><base href="https://www.jewishtricities.com/"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=auto"><style>body{margin:0}.site-nav-wrapper{display:none} .js-mobile-menu-open{display:block} main{min-height:140vh}</style>${styles}${vendor}</head><body class="cco_body"><div id="header"><div class="header-wrapper"><button class="js-mobile-menu-open cs-mobile-menu-open" type="button" aria-label="Open menu"></button><div class="site-nav-wrapper"><table><tbody><tr id="tabContentMain">${fixture}<td class="co_menu_item donate_link"><span class="parent"><a class="parent" href="https://www.jewishtricities.com/4970020">Donate</a></span></td></tr></tbody></table><div class="mobile-menu-bottom-links"><a href="https://www.jewishtricities.com/5827405">About</a><a href="https://www.jewishtricities.com/search">Search</a><a href="https://www.jewishtricities.com/tools/feedback.asp">Contact</a></div></div></div></div><main><button>Page content</button>${form}</main><script>${read('site-shared-navigation.js')}</script></body></html>`;
+  await page.route('**/*', route=>route.request().url() === donateUrl && route.request().isNavigationRequest()
+    ? route.fulfill({contentType:'text/html',body:html}) : route.abort());
+  if (donation) await page.goto(donateUrl); else await page.setContent(html);
+  const nativeForm = donation ? await page.locator('#js-donate-form').elementHandle() : null;
   const open = page.getByRole('button',{name:'Open menu'});
   const drawer = page.locator('.tc-mobile-drawer');
   const viewport = ()=>page.locator('meta[name="viewport"]').evaluateAll(es=>es.map(e=>e.content));
@@ -71,13 +78,32 @@ async function checkMobileDisclosures(browser, width, reduced, legacy = false) {
   await youth.tap();
   assert.equal(await school.getAttribute('aria-expanded'),'false','nested state resets on reopen');
   assert.equal(await reading.isVisible(),false);
-  console.log(`Mobile disclosure fixture passed at ${width}px${reduced?' (reduced motion)':''}${legacy?' (legacy CSS)':''}`);
+  const landmarks = ['Primary navigation','Quick links'];
+  for (const name of landmarks) {
+   const section = drawer.getByRole('navigation',{name,exact:true});
+   assert.equal(await section.evaluate(e=>e.localName),donation?'div':'nav');
+   assert.notEqual(await section.evaluate(e=>getComputedStyle(e).position),'fixed');
+  }
+  if (donation) {
+   const donate = drawer.getByRole('link',{name:'Donate',exact:true});
+   assert.equal(await donate.getAttribute('href'),'https://www.jewishtricities.com/4970020');
+   const pill = await donate.boundingBox();
+   const close = drawer.getByRole('button',{name:'Close menu'});
+   assert.ok(pill.height>=44 && pill.height<=64,`Donate button should not swell: ${pill.height}px`);
+   const button = await close.boundingBox();
+   assert.ok(pill.y>=button.y+button.height,'Donate button must not cover Close');
+   await close.tap();
+   await drawer.waitFor({state:'hidden'});
+   assert.deepEqual(await nativeForm.evaluate(form=>[form===document.getElementById(form.id),form.getAttribute('action'),form.elements.amount.value]),[true,'/donation-destination','18']);
+  }
+  console.log(`Mobile disclosure fixture passed at ${width}px${reduced?' (reduced motion)':''}${legacy?' (legacy CSS)':''}${donation?' (Canada Donate vendor CSS)':''}`);
  } finally { await page.close(); }
 }
 (async()=>{
  const browser=await chromium.launch(process.env.PLAYWRIGHT_EXECUTABLE_PATH?{executablePath:process.env.PLAYWRIGHT_EXECUTABLE_PATH,args:['--no-sandbox']}:{});
  try{
   for(const [width,reduced,legacy] of [[320,false],[390,false],[820,false],[390,true],[390,false,true]]) await checkMobileDisclosures(browser,width,reduced,legacy);
+  for(const width of [320,390,768,820,1024]) await checkMobileDisclosures(browser,width,false,false,true);
   if(process.env.TC_CHECK_WEBKIT==='1') {
    const safari = await webkit.launch();
    try { await checkMobileDisclosures(safari,390,false); } finally { await safari.close(); }
