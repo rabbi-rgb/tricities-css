@@ -5604,8 +5604,7 @@ html body.cco_body #header {
     &.on-scroll .header-wrapper:has(.tc-mobile-gift) {grid-template-areas:"b gift menu"!important;grid-template-rows:58px;height:58px!important}
     & .header-wrapper .tc-mobile-gift {
       grid-area:gift;display:inline-flex!important;justify-content:center;align-items:center;
-      box-sizing:border-box;min-height:40px;padding:8px 14px;border-radius:8px;
-      background:#466c2b!important;color:white!important;-webkit-text-fill-color:white!important;
+      box-sizing:border-box;
       font:600 14px/1.3 Inter,Arial,sans-serif!important;text-decoration:none!important;
     }
     & .header-wrapper .cs-mobile-menu-open {
@@ -5621,7 +5620,7 @@ html body.cco_body #header {
   }
   @media(max-width:700px) {
     & .header-wrapper:has(.tc-mobile-gift) {height:64px!important;grid-template-areas:"b gift menu"!important;grid-template-rows:64px;padding:0 10px 0 15px!important;column-gap:4px}
-    & .header-wrapper .tc-mobile-gift {padding:8px 12px;font-size:13px!important}
+    & .header-wrapper .tc-mobile-gift {font-size:13px!important}
   }
   & #header_branding a.site_title {
     font-family:'Cormorant Garamond',Georgia,serif!important;
@@ -5682,9 +5681,40 @@ html body.cco_body #header {
   & #header_container :is(.topBarLink>a,#HeaderSubscribe) {
     text-transform:none!important;font:400 12px/1.4 var(--tc-nav-sans)!important;letter-spacing:.035em!important;
   }
-  & #tabContentMain .donate_link span.parent a.parent, & .header-wrapper a.tc-mobile-gift {
+  & #tabContentMain .donate_link span.parent a.parent {
     background:var(--tc-nav-green)!important;border-color:var(--tc-nav-green)!important;
     color:white!important;-webkit-text-fill-color:white!important;
+  }
+}
+/* Match top and sticky mobile Donate on every template that has the shared header. */
+@media (max-width:1024px) {
+  html body.cco_body #header .header-wrapper a.tc-mobile-gift {
+    position:relative!important;
+    isolation:isolate;
+    min-height:44px!important;
+    padding:0 12px!important;
+    border:0!important;
+    border-radius:22px!important;
+    background:transparent!important;
+    color:#fff!important;
+    -webkit-text-fill-color:#fff!important;
+  }
+  html body.cco_body #header .header-wrapper a.tc-mobile-gift::before {
+    content:"";
+    position:absolute;
+    inset:5px 0;
+    z-index:-1;
+    border:1px solid var(--tc-nav-green);
+    border-radius:999px;
+    background:var(--tc-nav-green);
+    pointer-events:none;
+  }
+  html body.cco_body:has(#tc-home-v3 .hero-slide) #header:not(.on-scroll) .header-wrapper a.tc-mobile-gift::before {
+    border-color:rgba(255,255,255,.9);
+    background:transparent;
+  }
+  html body.cco_body:has(#tc-home-v3 .hero-slide) #header:not(.on-scroll) .header-wrapper a.tc-mobile-gift:hover::before {
+    background:rgba(255,255,255,.12);
   }
 }
 /* Chabad.org sections also use .home. Only the actual photo hero gets a transparent header. */
@@ -5796,7 +5826,7 @@ html body.cco_body #header.on-scroll {
     & .column_wrapper > .co_column {
       box-sizing:border-box;width:100%!important;min-width:0!important;max-width:100%!important;
       display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));
-      grid-template-rows: auto repeat(6,minmax(40px,auto));
+      grid-template-rows: auto repeat(6,minmax(42px,auto));
       align-items:start;align-content:start;gap:2px 24px;padding:24px!important;
     }
     & .column_wrapper > .co_column::before,
@@ -5815,8 +5845,8 @@ html body.cco_body #header.on-scroll {
       left:calc(66.666667% + 8px);width:calc((100% - 96px) / 3);
     }
     & .co_submenu_container .column_wrapper > .co_column > a.item {
-      min-width:0!important;width:100%!important;min-height:40px!important;
-      height:auto!important;padding:9px 12px!important;gap:8px!important;
+      min-width:0!important;width:100%!important;min-height:42px!important;
+      height:auto!important;padding:0 12px!important;gap:8px!important;
       border-radius:8px!important;white-space:normal!important;
       font:400 15px/1.35 var(--tc-nav-sans)!important;
       align-self:stretch;
@@ -5842,7 +5872,6 @@ html body.cco_body #header.on-scroll {
     & .column_wrapper > .co_column > a.item[data-aid="7769703"] {grid-area:7/3}
     & .column_wrapper > .co_column > a.item[data-aid="7425496"] {
       border-top:1px solid #e3eaec!important;border-radius:0 0 8px 8px!important;
-      margin-top:4px;
     }
     & .column_wrapper > .co_column > a.item[data-aid="7425496"]::after {transform:rotate(225deg)}
     /* Native selection can miss the reordered Upcoming Events anchor. Keep a
@@ -5874,17 +5903,29 @@ html body.cco_body #header.on-scroll {
       grid-area:6/1/span 2;min-width:0;overflow-wrap:anywhere;
     }
   }
-  html body.cco_body #header #tabContentMain .co_menu_item.multi_level[aid="6338510"] {
-    & .co_submenu_container .column_wrapper > .co_column > a.item {
-      padding:9px 12px!important;border-radius:8px!important;font-size:15px!important;
-      line-height:1.35!important;white-space:normal!important;
+  html body.cco_body #header #tabContentMain .co_menu_item.multi_level:is([aid="6338510"],[aid="6488377"]) {
+    /* Match the two adjacent tab panels without changing the other menus. */
+    & .co_submenu_container,
+    & .co_submenu_container > .wrapper,
+    & .co_submenu_container > .wrapper > .column_wrapper,
+    & .co_submenu_container > .wrapper > .column_wrapper > .co_column {
+      box-sizing:border-box;min-width:260px!important;
     }
-    & .co_submenu_container .column_wrapper > .co_column > a.item span {white-space:normal!important}
+    & .co_submenu_container .column_wrapper > .co_column > a.item {
+      box-sizing:border-box;height:auto!important;min-height:42px!important;
+      padding:0 12px!important;gap:8px!important;border-radius:8px!important;
+      font:400 15px/1.35 var(--tc-nav-sans)!important;white-space:nowrap!important;
+    }
+    & .co_submenu_container .column_wrapper > .co_column > a.item span {white-space:nowrap!important}
     & .column_wrapper > .co_column > a.item:is(:hover,.hover,:focus-visible) {background:#eaf3f4!important}
+    & .co_submenu_container .column_wrapper > .co_column > a.item.empty {padding-right:12px!important}
+    & .co_submenu_container.reversed .column_wrapper > .co_column > a.item:not(.empty)::after {transform:rotate(225deg)}
+  }
+  html body.cco_body #header #tabContentMain .co_menu_item.multi_level[aid="6338510"] {
     /* Hebrew School: retain the native selection and side; align the nested
        box with its first parent row and let all six native links size it. */
     &:not(.tc-key-open) .column_wrapper > #menu_child3-1.selected:not(.empty) {
-      top:0!important;height:auto!important;min-height:0!important;
+      top:0!important;width:174px!important;min-width:0!important;height:auto!important;min-height:0!important;
       max-height:calc(100vh - 150px)!important;overflow:auto!important;
     }
     & .column_wrapper > #menu_child3-1 table {
@@ -5892,8 +5933,34 @@ html body.cco_body #header.on-scroll {
     }
     & .column_wrapper > #menu_child3-1 td.co_column {padding:0!important}
   }
-  html body.cco_body #header #tabContentMain .co_menu_item.multi_level:is([aid="7769683"],[aid="6338510"]):is(:hover,.hover,.tc-key-open) span.parent a.parent {
-    text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:6px;
+  html body.cco_body #header #tabContentMain .co_menu_item.multi_level[aid="6488377"]:has(.column_wrapper > .co_column > a.item[data-aid="6488376"]:nth-of-type(2)) {
+    /* Keep the original link and native panel. If its vendor selection never
+       fires, CSS opens it on hover and bridges the panel padding. */
+    &:not(.tc-key-open) .column_wrapper {position:relative!important;overflow:visible!important}
+    &:not(.tc-key-open) .column_wrapper > .co_column > a.item[data-aid="6488376"] {position:relative!important}
+    &:not(.tc-key-open) .column_wrapper > .co_column > a.item[data-aid="6488376"]::after {transform:rotate(45deg)}
+    &:not(.tc-key-open) .column_wrapper > .co_column > a.item[data-aid="6488376"]::before {
+      content:""!important;display:block!important;position:absolute!important;
+      inset:0 -9px 0 auto!important;width:10px!important;height:auto!important;
+      background:transparent!important;border:0!important;
+    }
+    &:not(.tc-key-open) .column_wrapper:has(> .co_column > a.item[data-aid="6488376"]:hover, > #menu_child2-2:hover) > #menu_child2-2,
+    &:not(.tc-key-open) .column_wrapper > #menu_child2-2.selected:not(.empty) {
+      box-sizing:border-box;position:absolute!important;left:100%!important;right:auto!important;top:49px!important;
+      width:174px!important;min-width:0!important;height:auto!important;margin:0!important;
+      overflow:visible!important;display:block!important;visibility:visible!important;
+      opacity:1!important;clip:auto!important;pointer-events:auto!important;z-index:2!important;
+      background:#fff!important;border:1px solid #dce8e9!important;border-radius:12px!important;
+      box-shadow:0 10px 28px rgba(12,53,66,.10)!important;
+    }
+    & .column_wrapper > #menu_child2-2 table {position:static!important;width:100%!important;height:auto!important}
+    & .column_wrapper > #menu_child2-2 td.co_column {padding:0!important}
+  }
+  html body.cco_body #header #tabContentMain .co_menu_item.multi_level:is([aid="7769683"],[aid="6338510"],[aid="6488377"]) {
+    & .co_submenu_container :is(a.child_item,.tc-subpages a):is(:hover,.hover,:focus-visible) {background:#eaf3f4!important}
+    &:is(:hover,.hover,.tc-key-open) span.parent a.parent {
+      text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:6px;
+    }
   }
 }
 
@@ -6758,4 +6825,133 @@ html body.cco_body:has(td.co_menu_item.selected[aid="5827405"]) #co_content_cont
 html body.cco_body #co_content_container.content:has(.tc-welcome-section-nav),
 html body.cco_body #co_content_container.content:has(.tc-welcome-nav) {
   overflow:visible!important;
+}
+
+/* Mobile navigation. The modal owns three layout rows; only the link list scrolls. */
+body.cco_body > .tc-mobile-drawer:not([open]) {display:none!important}
+@media screen and (max-width:1024px) {
+  /* The full-screen dialog is also the tap-to-dismiss hit area. */
+  html.tc-mobile-drawer-open {overflow:hidden!important;overscroll-behavior:none}
+  body.cco_body > .tc-mobile-drawer {
+    --tc-drawer-ready:1;
+    --tc-drawer-font:Inter,Arial,sans-serif;
+    box-sizing:border-box;position:fixed;inset:0;
+    width:100%;max-width:none;height:100vh;height:100dvh;max-height:none;
+    margin:0;padding:0;border:0;background:transparent;color:#fff;overflow:hidden;
+    /* Do not let WebKit scroll the modal to focus a still-sliding button. */
+    overflow:clip;
+    font-family:var(--tc-drawer-font);overscroll-behavior:none;
+  }
+  .tc-mobile-drawer::backdrop {background:transparent}
+  .tc-mobile-drawer .tc-drawer-panel {
+    display:grid;grid-template-rows:auto minmax(0,1fr) auto;
+    box-sizing:border-box;width:min(100%,clamp(270px,75vw,416px));height:100%;margin-inline-start:auto;
+    background:linear-gradient(165deg,#0e6e7b 0%,#176e73 52%,#315f3c 100%);color:#fff;
+    padding-right:env(safe-area-inset-right,0px);
+  }
+  .tc-mobile-drawer .tc-drawer-top {
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    padding:calc(4px + env(safe-area-inset-top,0px)) 12px 4px 18px;
+    border-bottom:1px solid rgba(255,255,255,.24);
+  }
+  .tc-mobile-drawer .tc-drawer-title {font:600 17px/1.3 var(--tc-drawer-font)}
+  .tc-mobile-drawer .tc-drawer-title-brand {display:none}
+  .tc-mobile-drawer .tc-drawer-scroll {
+    min-width:0;min-height:0;padding:6px 12px 10px;
+    overflow:auto;overscroll-behavior:contain;scroll-padding:6px 0;-webkit-overflow-scrolling:touch;
+  }
+  .tc-mobile-drawer :is(ul,li) {display:block;margin:0;padding:0;list-style:none}
+  .tc-mobile-drawer .tc-drawer-row {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:stretch}
+  .tc-mobile-drawer .tc-drawer-main > li + li {border-top:1px solid rgba(255,255,255,.15)}
+  .tc-mobile-drawer :is(a,button) {
+    box-sizing:border-box;display:flex;align-items:center;min-height:44px;max-width:100%;
+    margin:0;padding:6px;border:0;border-radius:5px;background:none;box-shadow:none;
+    color:#fff!important;-webkit-text-fill-color:#fff!important;
+    font:500 15px/1.35 var(--tc-drawer-font);text-transform:none;text-decoration:none;overflow-wrap:anywhere;
+  }
+  .tc-mobile-drawer button {justify-content:center;min-width:44px;cursor:pointer}
+  .tc-mobile-drawer .tc-drawer-close {font-size:28px;font-weight:500;line-height:1}
+  .tc-mobile-drawer .tc-drawer-parent {min-height:48px;font-size:16px;font-weight:600}
+  .tc-mobile-drawer .tc-drawer-toggle::after {
+    content:'';width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;
+    transform:translateY(-2px) rotate(45deg);
+  }
+  .tc-mobile-drawer .tc-drawer-toggle[aria-expanded="true"]::after {transform:translateY(2px) rotate(225deg)}
+  .tc-mobile-drawer .tc-drawer-children {padding:0 0 8px 10px;border-left:1px solid rgba(255,255,255,.27);margin-left:6px}
+  .tc-mobile-drawer :is(.tc-drawer-children,.tc-drawer-nested)[hidden] {display:none!important}
+  .tc-mobile-drawer .tc-drawer-group {
+    margin-top:4px;padding:8px 6px 2px;color:#edf7e8;
+    font:700 12px/1.4 var(--tc-drawer-font);letter-spacing:.045em;
+  }
+  .tc-mobile-drawer .tc-drawer-list + .tc-drawer-group {margin-top:7px;border-top:1px solid rgba(255,255,255,.23)}
+  .tc-mobile-drawer .tc-drawer-nested {padding-left:12px;border-left:1px solid rgba(255,255,255,.32);margin-left:6px}
+  .tc-mobile-drawer .tc-drawer-bottom {
+    display:grid;justify-items:center;gap:3px;min-width:0;
+    padding:7px 12px calc(4px + env(safe-area-inset-bottom,0px));
+    border-top:1px solid rgba(255,255,255,.26);background:#315f3c;
+  }
+  .tc-mobile-drawer .tc-drawer-donate {justify-content:center;min-width:110px;border-radius:100px;background:#457229;font-weight:600}
+  .tc-mobile-drawer .tc-drawer-utilities {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
+  .tc-mobile-drawer .tc-drawer-utilities a {justify-content:center;text-align:center;font-size:14px}
+  .tc-mobile-drawer :is(a,button):focus-visible {outline:2px solid #fff!important;outline-offset:-3px}
+  @media (hover:hover) {
+    .tc-mobile-drawer :is(a,button):hover {background-color:rgba(255,255,255,.15);text-decoration:underline}
+    .tc-mobile-drawer .tc-drawer-donate:hover {background-color:#385d22}
+  }
+  .tc-mobile-drawer .tc-drawer-children a {min-height:46px}
+  .tc-mobile-drawer .tc-drawer-children .tc-drawer-programs-tail {
+    margin-top:7px;border-top:1px solid rgba(255,255,255,.23);padding-top:4px;
+  }
+  /* The native hamburger and the modal close button can occupy the same pixels. */
+  html body.cco_body #header .header-wrapper button.js-mobile-menu-open,
+  .tc-mobile-drawer .tc-drawer-close {-webkit-tap-highlight-color:transparent}
+  .tc-mobile-drawer .tc-drawer-close:not(:focus-visible),
+  .tc-mobile-drawer[data-tc-pointer-open] .tc-drawer-close {outline:none!important}
+  .tc-mobile-drawer .tc-drawer-close {background:none;box-shadow:none!important;text-decoration:none}
+  @media (prefers-reduced-motion:no-preference) {
+    .tc-mobile-drawer[open] .tc-drawer-panel {animation:tc-drawer-slide-in .34s cubic-bezier(.2,.72,.24,1) both}
+    @keyframes tc-drawer-slide-in {
+      from {transform:translate3d(100%,0,0)}
+      to {transform:translate3d(0,0,0)}
+    }
+  }
+}
+
+@media screen and (max-width:700px) {
+  .tc-mobile-drawer :is(.tc-drawer-panel,.tc-drawer-bottom) {background:#173F47}
+  .tc-mobile-drawer[open]::backdrop {
+    background:rgba(8,28,32,.65);
+    -webkit-backdrop-filter:blur(6px);
+    backdrop-filter:blur(6px);
+  }
+  .tc-mobile-drawer .tc-drawer-panel {
+    width:88%;border-radius:16px 0 0 16px;overflow:hidden;
+    box-shadow:-8px 0 28px rgba(0,0,0,.35);
+  }
+  .tc-mobile-drawer .tc-drawer-row:has(> .tc-drawer-toggle[aria-expanded="true"]) > .tc-drawer-parent {
+    color:#F3E3BC!important;-webkit-text-fill-color:#F3E3BC!important;
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    .tc-mobile-drawer[open]::backdrop {animation:tc-drawer-fade-in .24s ease-out both}
+    @keyframes tc-drawer-fade-in {from {opacity:0} to {opacity:1}}
+  }
+  .tc-mobile-drawer .tc-drawer-top {padding-inline:20px 12px}
+  .tc-mobile-drawer .tc-drawer-title {font:600 22px/1.2 'Cormorant Garamond',Georgia,serif}
+  .tc-mobile-drawer .tc-drawer-title-default {display:none}
+  .tc-mobile-drawer .tc-drawer-title .tc-drawer-title-brand {display:inline}
+  .tc-mobile-drawer .tc-drawer-scroll {padding:4px 18px 16px}
+  .tc-mobile-drawer .tc-drawer-parent {min-height:60px;font:600 22px/1.15 'Cormorant Garamond',Georgia,serif;font-family:'Cormorant Garamond',Georgia,serif!important}
+  .tc-mobile-drawer .tc-drawer-main > li + li {border-color:rgba(255,255,255,.22)}
+  .tc-mobile-drawer .tc-drawer-bottom {gap:5px;padding:12px 18px calc(5px + env(safe-area-inset-bottom,0px))}
+  .tc-mobile-drawer .tc-drawer-donate {
+    width:100%;min-height:46px;background:#F3E3BC;
+    color:#173F47!important;-webkit-text-fill-color:#173F47!important;
+  }
+  .tc-mobile-drawer .tc-drawer-donate:focus-visible {outline-color:#173F47!important}
+  .tc-mobile-drawer .tc-drawer-toggle:is(:focus-visible,:active) {background:#244e56}
+  .tc-mobile-drawer .tc-drawer-utilities:has(.tc-drawer-duplicate-about) {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tc-mobile-drawer .tc-drawer-duplicate-about {display:none}
+  @media (hover:hover) {
+    .tc-mobile-drawer .tc-drawer-donate:hover {background:#fff2d4}
+  }
 }
