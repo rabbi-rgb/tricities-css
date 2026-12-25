@@ -168,6 +168,8 @@
 #tc-community-shabbat-intro + form#RegisterSinglePage #Payment.credit_card #CreditCard > .small_vertical_padding:has(#PaymentCardExpirationMonth) {grid-column: 1 / -1;}
 #tc-community-shabbat-intro + form#RegisterSinglePage #ReserversInformation .small_vertical_padding > .float_left > .small .g240 {width: auto; max-width: 100%;}
 #tc-community-shabbat-intro + form#RegisterSinglePage #ReserversInformation .small_vertical_padding:not(:has(> .label)) > .g140:empty {float: none; width: auto; margin: 0; padding: 0;}
+/* Keep the native note below the preceding float without hiding either node. */
+#tc-community-shabbat-intro + form#RegisterSinglePage #ReserversInformation .small_vertical_padding > .left_margin:has(> .small.small_top_margin) {clear: both;}
 #tc-community-shabbat-intro + form#RegisterSinglePage #ReserversInformation .small_vertical_padding:not(:has(> .label)) > .left_margin {float: none; width: auto; margin: 0;}
 #tc-community-shabbat-intro + form#RegisterSinglePage #ReserversInformation .optin_checkbox {flex: 0 0 auto;}
 #tc-community-shabbat-intro + form#RegisterSinglePage #ReserversInformation .small_vertical_padding:has(.optin_message_text) > .g400 > div {display: flex; align-items: flex-start; gap: 8px; width: auto;}
