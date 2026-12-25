@@ -193,9 +193,14 @@
     if (native) {
       // Do not clear or reconstruct the CMS layout. Verify the sanitized contract.
       const required = ['.hero','.hero-slide h1','.hero-controls','.tc-native-event-controls','#events','#event-track','.tc-v3-event-status','#programs','.program-grid','.gallery','.feeds .feed','.tc-v3-learning-grid','.tc-v3-signup','.event-card-all[href]','.tc-native-thought-summary','.feeds .feed + .feed h3','.feeds .feed + .feed a','.tc-v3-learning'];
+      const slides = [...page.querySelectorAll(':scope > .hero > .hero-slide')];
+      const regularSlides = slides.filter(slide => !slide.classList.contains('tc-jli-winter-slide'));
+      const validCourseSlide = slides.length === 3 || (slides.length === 4 &&
+        slides[1].classList.contains('tc-jli-winter-slide') &&
+        slides[1].querySelector('.tc-jli-winter-art') && slides[1].querySelector('a[href]'));
       if (!table.contains(page) || required.some(selector => !page.querySelector(selector)) ||
-          page.querySelectorAll(':scope > .hero > .hero-slide').length !== 3 ||
-          page.querySelectorAll(':scope > .hero > .hero-slide h2').length !== 2 ||
+          !validCourseSlide || regularSlides.length !== 3 ||
+          !slides[0].querySelector('h1') || slides.slice(1).some(slide => !slide.querySelector('h2')) ||
           page.querySelectorAll(':scope > #programs .program-grid > .program').length !== 6 ||
           !page.querySelector(':scope > #events') || !page.querySelector(':scope > #programs')) {
         page.hidden = true; // Leave the original source sections available.
@@ -215,11 +220,29 @@
       const sources = ['','https://w2.chabad.org/media/images/707/XlXN7075888.jpg','https://w2.chabad.org/media/images/1096/eNxf10965033.jpg'];
       hero.querySelectorAll('.hero-slide').forEach((slide,i)=>{
         slide.dataset.slide = ''; slide.hidden = i!==0; slide.inert = i!==0;
-        if (i!==0) { slide.setAttribute('aria-hidden','true'); let img=slide.querySelector('img'); if(!img){img=document.createElement('img');img.alt='';slide.prepend(img);} if(!img.hasAttribute('src')) img.dataset.slideSrc=img.dataset.slideSrc||sources[i]; }
+        if (i===0) return;
+        slide.setAttribute('aria-hidden','true');
+        let img=slide.querySelector('img');
+        if(!img){img=document.createElement('img');img.alt='';slide.prepend(img);}
+        if(img.hasAttribute('src') || img.dataset.slideSrc) return;
+        const isCourse = slide.classList.contains('tc-jli-winter-slide');
+        const coursePresent = hero.querySelector(':scope > .tc-jli-winter-slide');
+        const image = isCourse ? 'https://jewishtricities.com/media/images/1405/DkOh14050267.jpg' : sources[coursePresent ? i - 1 : i];
+        if(image) img.dataset.slideSrc=image;
       });
       hero.querySelector('.tc-native-slide-status')?.setAttribute('data-slide-status','');
       const controls = hero.querySelector('.hero-controls');
-      controls.innerHTML = "<div class=\"wrap\">\n    <div class=\"dots\" aria-label=\"Choose a featured slide\">\n      <button class=\"dot\" type=\"button\" data-go=\"0\" aria-label=\"Welcome\" aria-current=\"true\"></button>\n      <button class=\"dot\" type=\"button\" data-go=\"1\" aria-label=\"Shabbat Morning Service\"></button>\n      <button class=\"dot\" type=\"button\" data-go=\"2\" aria-label=\"Hebrew School\"></button>\n    </div>\n    <div class=\"controls\">\n      <button class=\"arrow\" type=\"button\" data-step=\"-1\" aria-label=\"Previous featured slide\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"m14 5-7 7 7 7\"/></svg></button>\n      <button class=\"arrow\" type=\"button\" data-step=\"1\" aria-label=\"Next featured slide\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"m10 5 7 7-7 7\"/></svg></button>\n    </div>\n  </div>";
+      controls.innerHTML = "<div class=\"wrap\">\n    <div class=\"dots\" aria-label=\"Choose a featured slide\">\n    </div>\n    <div class=\"controls\">\n      <button class=\"arrow\" type=\"button\" data-step=\"-1\" aria-label=\"Previous featured slide\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"m14 5-7 7 7 7\"/></svg></button>\n      <button class=\"arrow\" type=\"button\" data-step=\"1\" aria-label=\"Next featured slide\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"m10 5 7 7-7 7\"/></svg></button>\n    </div>\n  </div>";
+      const dots = controls.querySelector('.dots');
+      hero.querySelectorAll(':scope > .hero-slide').forEach((slide,i) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'dot';
+        button.dataset.go = String(i);
+        button.setAttribute('aria-label', i===0 ? 'Welcome' : slide.querySelector('h2').textContent.trim());
+        if (i===0) button.setAttribute('aria-current','true');
+        dots.append(button);
+      });
       const eventsControls = page.querySelector('.tc-native-event-controls');
       if (eventsControls) eventsControls.innerHTML = "\n        <button class=\"arrow\" type=\"button\" id=\"event-prev\" aria-controls=\"event-track\" aria-label=\"Previous event\" aria-disabled=\"true\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"m14 5-7 7 7 7\"/></svg></button>\n        <button class=\"arrow\" type=\"button\" id=\"event-next\" aria-controls=\"event-track\" aria-label=\"Next event\" aria-disabled=\"true\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"m10 5 7 7-7 7\"/></svg></button>\n      ";
       const thoughtSummary = page.querySelector('.tc-native-thought-summary');
