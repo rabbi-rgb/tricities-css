@@ -112,13 +112,136 @@
 #tc-community-shabbat-intro + form#RegisterSinglePage :is(button.remove_reservation, button.cancel) {color: var(--tc-form-green)}
 #tc-community-shabbat-intro + form#RegisterSinglePage a#ICalDownload {color: var(--tc-form-green)}
 #tc-community-shabbat-intro + form#RegisterSinglePage #ValidationNotice {color: #723d29; background-color: #f8efe4; border-color: #d8c2ae; border-radius: 5px}
-/* Fit the full native option label wherever the vendor default is too narrow. */
-#tc-community-shabbat-intro + form#RegisterSinglePage #Payment .left_margin:has(#PaymentMethod) {max-width: calc(100% - 15px)}
-#tc-community-shabbat-intro + form#RegisterSinglePage #Payment .inline_block:has(> #PaymentMethod) {max-width: 100%}
-#tc-community-shabbat-intro + form#RegisterSinglePage #Payment #PaymentMethod {width: 260px !important; max-width: 100%}
-@media (max-width: 700px) {
-  #tc-community-shabbat-intro + form#RegisterSinglePage {border-radius: 11px}
-  #tc-community-shabbat-intro + form#RegisterSinglePage #ReserversInformation .g400:has(.optin_message_text) {max-width: calc(100% - 1.25rem)}
+/* Use the native DOM in its original order, replacing only the vendor's layout. */
+#tc-community-shabbat-intro + form#RegisterSinglePage {padding: clamp(14px, 3.25vw, 44px); min-height: 0; margin-inline: auto;}
+#tc-community-shabbat-intro + form#RegisterSinglePage > #RegisterHeader,
+#tc-community-shabbat-intro + form#RegisterSinglePage > #RegisterBody {box-sizing: border-box; width: 100%; max-width: 800px; min-height: 0; margin-inline: auto;}
+#tc-community-shabbat-intro + form#RegisterSinglePage > #RegisterHeader {padding: 12px clamp(12px, 2vw, 20px); margin-block: 0 24px;}
+#tc-community-shabbat-intro + form#RegisterSinglePage > #RegisterHeader > .column2 {float: none; width: auto; margin: 0; padding: 0;}
+#tc-community-shabbat-intro + form#RegisterSinglePage > #RegisterHeader > .column2 > .medium_vertical_margin {margin: 0;}
+#tc-community-shabbat-intro + form#RegisterSinglePage > #RegisterHeader > .column2 .label {float: none; display: inline; width: auto; margin-inline-end: 10px;}
+#tc-community-shabbat-intro + form#RegisterSinglePage > #RegisterHeader > .column2 .ical_link {display: inline; overflow: visible;}
+#tc-community-shabbat-intro + form#RegisterSinglePage > #RegisterHeader > .column2 #ICalDownload > div {display: inline; float: none;}
+#tc-community-shabbat-intro + form#RegisterSinglePage > #RegisterBody {padding: 0;}
+#tc-community-shabbat-intro + form#RegisterSinglePage > #RegisterFooter {min-height: 0;}
+#tc-community-shabbat-intro + form#RegisterSinglePage :is(#Performances > .title, #Summary .title, #ReserversInformation .title, #Payment .title) {margin: 0 0 7px; padding: 0;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #Performances > .regular {font-size: 14px; line-height: 1.45; margin: 0 0 14px;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392 {margin: 0; padding: 0;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392_additionalsToggle {border: 1px solid var(--tc-form-line); border-radius: 9px; background: var(--tc-form-white); color: var(--tc-form-ink);}
+#tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392_additionalsToggle .toggle_options {box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr) minmax(86px, .32fr) minmax(108px, .42fr) auto; align-items: end; gap: 10px 12px; padding: 14px;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392_additionalsToggle .toggle_options > .inline_block {min-width: 0;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392_additionalsToggle .toggle_options > .inline_block > div:has(+ select) {font-size: 13px; line-height: 1.25; font-weight: 650; margin-bottom: 6px !important;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392_additionalsToggle .toggle_options > .large_left_padding {grid-column: 1 / -1; grid-row: 2; min-width: 0; padding: 0;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392_additionalsToggle .toggle_options > .large_left_padding:not(:has(#performance_33392_priceInfo > *, #performance_33392_pricingNotices > *)) {font-size: 12px; line-height: 1.25;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392_additionalsToggle .toggle_options > .float_right {grid-row: 1; grid-column: 4; float: none; margin: 0;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392_additionalsToggle .toggle_message {padding: 11px 14px; line-height: 1.4;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392_additionalsToggle .co_global_button:has(> button.add_attendee),
+#tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392_additionalsToggle button.add_attendee {width: 100%;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392_additionalsToggle :is(#performance_33392_priceCategory, #performance_33392_quantityOfAttendees) {width: 100% !important;}
+#tc-community-shabbat-intro + form#RegisterSinglePage :is(#Summary, #ReserversInformation, #Payment) > .large_top_padding {padding: 20px 0 0;}
+#tc-community-shabbat-intro + form#RegisterSinglePage :is(#Summary, #ReserversInformation, #Payment, #Buttons) {margin-block: 22px 0;}
+#tc-community-shabbat-intro + form#RegisterSinglePage :is(#ReserversInformation, #Payment) {border-top: 1px solid var(--tc-form-line);}
+#tc-community-shabbat-intro + form#RegisterSinglePage #Summary {border-top: 1px solid var(--tc-form-line); border-bottom: 0;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #Summary > .separator:empty {border: 0;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #Summary .large_top_padding > .clearfix:has(#TotalDonation) {margin: 14px 0 0;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #Summary .large_top_padding > .clearfix:has(#Totals) {text-align: start; margin: 12px 0 0; padding: 0;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #Summary .large_top_padding > .clearfix:has(#Totals) > .inline_block {width: 100%;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #Summary :is(.label, .float_left):has(+ .left_margin),
+#tc-community-shabbat-intro + form#RegisterSinglePage #Summary > .large_top_padding > .clearfix > .left_margin:has(> #TotalDonation) {float: none; margin: 0;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #Summary #TotalDonation {width: 132px; padding-inline-start: 24px;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #Summary .absolute:has(+ #TotalDonation) {padding-top: 12px !important;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #Totals {margin: 0; padding: 12px 14px; font-variant-numeric: tabular-nums;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #Totals > .clearfix {display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 10px; line-height: 1.38;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #Totals > .clearfix + .clearfix {margin-top: 8px;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #Totals > .clearfix:has(> .bold) {border-top: 1px solid var(--tc-form-line); padding-top: 9px;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #Totals > .clearfix > .float_left {grid-row: 1; grid-column: 1;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #Totals > .clearfix > .float_right {grid-row: 1; grid-column: 2; white-space: nowrap; text-align: end; margin: 0;}
+#tc-community-shabbat-intro + form#RegisterSinglePage :is(#ReserversInformation, #Payment) .small_vertical_padding:is(:has(> .label), :has(.optin_message_text)) {box-sizing: border-box; min-width: 0; padding: 0; margin: 0;}
+#tc-community-shabbat-intro + form#RegisterSinglePage :is(#ReserversInformation, #Payment, #Summary) .small_vertical_padding > .label,
+#tc-community-shabbat-intro + form#RegisterSinglePage #Summary .large_top_padding > .clearfix > .label:has(+ .left_margin) {display: block; float: none; width: auto; margin: 0 0 5px; padding: 0; text-align: start; font-size: 13px; font-weight: 650; line-height: 1.35;}
+#tc-community-shabbat-intro + form#RegisterSinglePage :is(#ReserversInformation, #Payment) .small_vertical_padding > .float_left:has(.co_form_input),
+#tc-community-shabbat-intro + form#RegisterSinglePage #ReserversInformation .small_vertical_padding > .float_left:has(.optin_message_text) {float: none; box-sizing: border-box; width: 100%; max-width: 100%; margin: 0; min-width: 0;}
+#tc-community-shabbat-intro + form#RegisterSinglePage :is(#ReserversInformation, #Payment) .small_vertical_padding .co_form_input {width: 100% !important; min-width: 0; min-height: 44px;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #ReserversInformation > .large_top_padding > .clearfix:has(> div.small_vertical_padding),
+#tc-community-shabbat-intro + form#RegisterSinglePage #Payment.credit_card #CreditCard {display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; row-gap: 12px;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #ReserversInformation > .large_top_padding > .clearfix > :is(.small_vertical_padding:has(#ReserversBillingAddress1, #ReserversEmailAddress, .optin_message_text), .small_vertical_padding:not(:has(> .label))),
+#tc-community-shabbat-intro + form#RegisterSinglePage #Payment.credit_card #CreditCard > .small_vertical_padding:has(#PaymentCardExpirationMonth) {grid-column: 1 / -1;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #ReserversInformation .small_vertical_padding > .float_left > .small .g240 {width: auto; max-width: 100%;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #ReserversInformation .small_vertical_padding:not(:has(> .label)) > .g140:empty {float: none; width: auto; margin: 0; padding: 0;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #ReserversInformation .small_vertical_padding:not(:has(> .label)) > .left_margin {float: none; width: auto; margin: 0;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #ReserversInformation .optin_checkbox {flex: 0 0 auto;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #ReserversInformation .small_vertical_padding:has(.optin_message_text) > .g400 > div {display: flex; align-items: flex-start; gap: 8px; width: auto;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #ReserversInformation :is(.optin_checkbox, .optin_message_text) {float: none; width: auto; max-width: none; margin: 0;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #ReserversInformation .optin_message_text {min-width: 0; line-height: 1.4;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #Payment > .large_top_padding > .small_vertical_padding:has(#PaymentMethod) {margin-block: 12px;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #Payment .left_margin:has(#PaymentMethod) {display: flex; align-items: center; gap: 12px; flex-wrap: wrap;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #Payment .inline_block:has(> #PaymentMethod) {width: min(100%, 392px); min-width: 0;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #Payment .inline_block:has(> #CreditCardIcon, > #PaypalIcon) {margin: 0;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #Payment .inline_block[data-count="1"]:has(> #PaymentMethod) {width: auto;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #Payment .selected_value {width: auto; padding: 7px 0;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #Payment.credit_card #CreditCard > .small_vertical_padding:has(#PaymentCardExpirationMonth) {display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 16px;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #Payment.credit_card #CreditCard > .small_vertical_padding:has(#PaymentCardExpirationMonth) > .label {grid-column: 1 / -1;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #Payment #Comments {margin-top: 12px;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #Payment #Comments textarea {display: block; min-height: 90px; padding: 10px; resize: vertical;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #Buttons > .large_top_padding {padding: 15px 0 0; border-top: 1px solid var(--tc-form-line); text-align: end;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #Buttons > .large_top_padding > .clearfix:has(#ValidationNotice) {text-align: start;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #ValidationNotice {box-sizing: border-box; max-width: 100%; width: 100%; margin-block: 0 12px; padding: 10px 13px; border-inline-start-width: 3px; text-align: start; line-height: 1.45;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #SubmitButton {min-width: min(100%, 182px);}
+#tc-community-shabbat-intro + form#RegisterSinglePage .co_form_input:focus-visible {outline: 2px solid var(--tc-form-focus) !important; outline-offset: 2px;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392_reservations > .medium_top_margin,
+#tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392_reservations > .reservation > .medium_vertical_padding {display: grid; grid-template-columns: 25px minmax(0, 1fr) minmax(0, 1fr) minmax(92px, .65fr) 30px; align-items: center; gap: 7px 10px; padding: 10px 12px; margin: 0;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392_reservations > .medium_top_margin {color: var(--tc-form-muted); font-size: 13px; line-height: 1.2; font-weight: 650; padding-block: 10px 6px; border: 1px solid transparent;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392_reservations > .reservation + .reservation {margin-top: 7px;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392_reservations > .medium_top_margin > div,
+#tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392_reservations .reservation > .medium_vertical_padding > div {float: none; min-width: 0; width: auto; margin: 0; padding: 0; overflow-wrap: anywhere;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392_reservations :is(.g20, .g120, .g140, .g100, .g40) {align-self: center;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392_reservations > .medium_top_margin > .g20,
+#tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392_reservations .reservation > .medium_vertical_padding > .g20 {grid-column: 1;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392_reservations > .medium_top_margin > .g120,
+#tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392_reservations .reservation > .medium_vertical_padding > .g120 {grid-column: 2;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392_reservations > .medium_top_margin > .g140,
+#tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392_reservations .reservation > .medium_vertical_padding > .g140 {grid-column: 3;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392_reservations > .medium_top_margin > .g100,
+#tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392_reservations .reservation > .medium_vertical_padding > .g100 {grid-column: 4; grid-row: 1; overflow-wrap: normal;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392_reservations .reservation > .medium_vertical_padding > .g40 {grid-column: 5; grid-row: 1; justify-self: end;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392_reservations > .medium_top_margin > :is(.seat_selection, .price-header),
+#tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392_reservations .reservation > .medium_vertical_padding > :is(.seat_selection, .price-display) {grid-column: 2 / 5;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392_reservations .reservation input.co_form_input {width: 100% !important; min-width: 0; min-height: 44px;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392 :is(button.remove_reservation, button.cancel) {min-width: 28px; min-height: 30px; border: 1px solid var(--tc-form-line); border-radius: 5px; background: var(--tc-form-white); line-height: 1;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #Totals > .clearfix::after,
+#tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392_additionalsToggle .toggle_options::after,
+#tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392_reservations > .medium_top_margin::after,
+#tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392_reservations > .reservation > .medium_vertical_padding::after,
+#tc-community-shabbat-intro + form#RegisterSinglePage #ReserversInformation > .large_top_padding > .clearfix:has(> div.small_vertical_padding)::after {display: none;}
+
+@media (min-width: 700px) {
+  #tc-community-shabbat-intro + form#RegisterSinglePage #ReserversInformation > .large_top_padding > .clearfix:has(> div.small_vertical_padding) {grid-template-columns: repeat(6, minmax(0, 1fr));}
+  #tc-community-shabbat-intro + form#RegisterSinglePage #ReserversInformation > .large_top_padding > .clearfix > .small_vertical_padding {grid-column: span 3;}
+  #tc-community-shabbat-intro + form#RegisterSinglePage #ReserversInformation > .large_top_padding > .clearfix > .small_vertical_padding:has(:is(#ReserversTitle, #ReserversFirstName, #ReserversLastName, #ReserversBillingCity, #ReserversBillingState, #ReserversBillingPostCode)) {grid-column: span 2;}
+  #tc-community-shabbat-intro + form#RegisterSinglePage #ReserversInformation > .large_top_padding > .clearfix > .small_vertical_padding:has(:is(#ReserversEmailAddress, #ReserversBillingAddress1, .optin_message_text)),
+  #tc-community-shabbat-intro + form#RegisterSinglePage #ReserversInformation > .large_top_padding > .clearfix > .small_vertical_padding:not(:has(> .label)) {grid-column: 1 / -1;}
+}
+
+@media (max-width: 699px) {
+  #tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392_reservations > .medium_top_margin,
+  #tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392_reservations > .reservation > .medium_vertical_padding {grid-template-columns: 13px minmax(0, 1fr) minmax(0, 1fr) 28px; gap: 6px; padding-inline: 8px;}
+  #tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392_reservations .reservation > .medium_vertical_padding {font-size: 12px;}
+  #tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392_reservations > .medium_top_margin > .g100 {position: absolute; inline-size: 1px; block-size: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap;}
+  #tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392_reservations .reservation > .medium_vertical_padding > .g100 {grid-column: 2 / 4; grid-row: 2;}
+  #tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392_reservations .reservation > .medium_vertical_padding > .g40 {grid-column: 4;}
+  #tc-community-shabbat-intro + form#RegisterSinglePage #Payment .inline_block:not([data-count="1"]):has(> #PaymentMethod) {width: 100%;}
+  #tc-community-shabbat-intro + form#RegisterSinglePage > #RegisterHeader {margin-block-end: 18px;}
+  #tc-community-shabbat-intro + form#RegisterSinglePage :is(#Summary, #ReserversInformation, #Payment, #Buttons) {margin-top: 18px;}
+  #tc-community-shabbat-intro + form#RegisterSinglePage :is(#Summary, #ReserversInformation, #Payment) > .large_top_padding {padding-top: 15px;}
+  #tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392_additionalsToggle .toggle_options {grid-template-columns: minmax(0, 1fr) minmax(86px, .4fr); gap: 9px 10px; padding: 11px;}
+  #tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392_additionalsToggle .toggle_options > .inline_block:has(button.add_attendee) {grid-column: 1; grid-row: 2;}
+  #tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392_additionalsToggle .toggle_options > .large_left_padding {grid-row: auto;}
+  #tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392_additionalsToggle .toggle_options > .float_right {grid-column: 2; grid-row: 2; align-self: center; justify-self: end;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #ReserversInformation > .large_top_padding > .clearfix:has(> div.small_vertical_padding),
+  #tc-community-shabbat-intro + form#RegisterSinglePage #Payment.credit_card #CreditCard {grid-template-columns: minmax(0, 1fr);}
+  #tc-community-shabbat-intro + form#RegisterSinglePage #Buttons > .large_top_padding {text-align: center;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #SubmitButton_wrapper,
+  #tc-community-shabbat-intro + form#RegisterSinglePage #SubmitButton {width: 100%;}
 }
 
 @media (prefers-reduced-motion: reduce) {
