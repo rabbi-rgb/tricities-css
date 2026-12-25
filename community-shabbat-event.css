@@ -28,3 +28,99 @@
 /* Only suppress the duplicate copy column. The sibling native date and Add to Calendar remain visible. */
 #tc-community-shabbat-intro + form#RegisterSinglePage > #RegisterHeader > .column1:has(.event_name):has(.event_description):not(:has(a, button, input, select, textarea, summary, [tabindex], [contenteditable], [role="link"], [role="button"])){display:none}
 #tc-community-shabbat-intro .tc-community-shabbat-status{margin-top:16px;color:var(--tc-shabbat-accent);font-size:14px;font-weight:600}
+
+/* Carry the invitation's design into the intact native registration, only while the invitation is mounted. */
+#tc-community-shabbat-intro + form#RegisterSinglePage {
+  --tc-form-paper: #fbf8f1;
+  --tc-form-white: #fffefa;
+  --tc-form-ink: #203632;
+  --tc-form-muted: #485c55;
+  --tc-form-green: #193d35;
+  --tc-form-line: #dbd7ca;
+  --tc-form-focus: #1e5947;
+  --tc-form-amber: #f5dfb7;
+  --tc-form-amber-hover: #edd09a;
+  box-sizing: border-box;
+  max-width: 1120px;
+  color: var(--tc-form-ink);
+  background: var(--tc-form-paper);
+  border: 1px solid var(--tc-form-line);
+  border-radius: 15px;
+  padding: clamp(9px, 2.4vw, 28px);
+  font-family: Inter, Arial, sans-serif !important;
+  font-size: 15px;
+  accent-color: var(--tc-form-focus);
+}
+#tc-community-shabbat-intro + form#RegisterSinglePage > #RegisterHeader {
+  background: var(--tc-form-white);
+  border: 1px solid var(--tc-form-line);
+  border-radius: 9px;
+  color: var(--tc-form-ink);
+}
+#tc-community-shabbat-intro + form#RegisterSinglePage :is(.heading, .title) {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-size: clamp(25px, 3.1vw, 33px);
+  line-height: 1.16;
+  color: var(--tc-form-green);
+}
+#tc-community-shabbat-intro + form#RegisterSinglePage .title > .bold {font-family: inherit !important; font-weight: 600}
+#tc-community-shabbat-intro + form#RegisterSinglePage :is(#Summary, #ReserversInformation, #Payment, .separator) {border-color: var(--tc-form-line)}
+#tc-community-shabbat-intro + form#RegisterSinglePage :is(.label, .reservation_index_title, .reservation_price_title) {color: var(--tc-form-muted)}
+#tc-community-shabbat-intro + form#RegisterSinglePage :is(.reservation, #Totals) {
+  background: var(--tc-form-white);
+  border: 1px solid var(--tc-form-line);
+  border-radius: 8px;
+}
+#tc-community-shabbat-intro + form#RegisterSinglePage #Totals {padding: 9px 12px}
+#tc-community-shabbat-intro + form#RegisterSinglePage .co_form_input {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-height: 38px;
+  color: var(--tc-form-ink);
+  background-color: var(--tc-form-white);
+  border: 1px solid #aeb6a6;
+  border-radius: 5px;
+  font-family: Inter, Arial, sans-serif !important;
+  font-size: 15px;
+}
+#tc-community-shabbat-intro + form#RegisterSinglePage .co_form_input:disabled {background-color: #f0eee7}
+#tc-community-shabbat-intro + form#RegisterSinglePage :is(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid var(--tc-form-focus);
+  outline-offset: 2px;
+}
+#tc-community-shabbat-intro + form#RegisterSinglePage :is(button.add_attendee.button, button#SubmitButton) {
+  box-sizing: border-box;
+  min-height: 46px;
+  max-width: 100%;
+  padding: 10px 17px;
+  color: #1e3029 !important;
+  background-color: var(--tc-form-amber) !important;
+  background-image: none !important;
+  border: 1px solid #dbc695;
+  border-radius: 5px;
+  box-shadow: none;
+  font: 700 14px/1.3 Inter, Arial, sans-serif !important;
+  text-transform: none;
+  white-space: normal;
+  transition: background-color 140ms ease;
+}
+#tc-community-shabbat-intro + form#RegisterSinglePage :is(button.add_attendee.button, button#SubmitButton) > span {color: inherit !important; font: inherit !important}
+#tc-community-shabbat-intro + form#RegisterSinglePage :is(button.add_attendee.button, button#SubmitButton):hover:not(:disabled):not([aria-disabled="true"]) {background-color: var(--tc-form-amber-hover) !important}
+#tc-community-shabbat-intro + form#RegisterSinglePage :is(button.add_attendee.button, button#SubmitButton):disabled,
+#tc-community-shabbat-intro + form#RegisterSinglePage :is(button.add_attendee.button, button#SubmitButton)[aria-disabled="true"],
+#tc-community-shabbat-intro + form#RegisterSinglePage #SubmitButton_wrapper.disabled > #SubmitButton {color: var(--tc-form-muted) !important; background-color: #eeebe2 !important; border-color: var(--tc-form-line)}
+#tc-community-shabbat-intro + form#RegisterSinglePage :is(button.remove_reservation, button.cancel) {color: var(--tc-form-green)}
+#tc-community-shabbat-intro + form#RegisterSinglePage a#ICalDownload {color: var(--tc-form-green)}
+#tc-community-shabbat-intro + form#RegisterSinglePage #ValidationNotice {color: #723d29; background-color: #f8efe4; border-color: #d8c2ae; border-radius: 5px}
+/* Fit the full native option label wherever the vendor default is too narrow. */
+#tc-community-shabbat-intro + form#RegisterSinglePage #Payment .left_margin:has(#PaymentMethod) {max-width: calc(100% - 15px)}
+#tc-community-shabbat-intro + form#RegisterSinglePage #Payment .inline_block:has(> #PaymentMethod) {max-width: 100%}
+#tc-community-shabbat-intro + form#RegisterSinglePage #Payment #PaymentMethod {width: 260px !important; max-width: 100%}
+@media (max-width: 700px) {
+  #tc-community-shabbat-intro + form#RegisterSinglePage {border-radius: 11px}
+  #tc-community-shabbat-intro + form#RegisterSinglePage #ReserversInformation .g400:has(.optin_message_text) {max-width: calc(100% - 1.25rem)}
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #tc-community-shabbat-intro + form#RegisterSinglePage :is(button.add_attendee.button, button#SubmitButton) {transition: none}
+}

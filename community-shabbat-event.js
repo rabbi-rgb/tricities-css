@@ -10,7 +10,7 @@
     tagline: 'Good food. Good company. Shabbat together.',
     suppressDuplicateTitle: true,
     details: [
-      { label: 'When', value: '5:00 PM Pacific' },
+      { label: 'When', value: '5:00 PM' },
       { label: 'Where', value: 'Coquitlam. Address shared upon RSVP.' },
       { label: 'Suggested contribution', value: '$24 ages 12+ · $15 ages 3–11 · Under 3 free. Contributions are optional.' }
     ],
