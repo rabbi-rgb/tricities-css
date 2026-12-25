@@ -56,7 +56,7 @@ test('configured January event initializes itself, but historical events do not'
     const intro = doc.querySelector('#tc-community-shabbat-intro');
     if (id === '24617') {
       assert.ok(intro);
-      assert.match(intro.textContent, /5:00 PM Pacific/);
+      assert.equal([...intro.querySelectorAll('dt')].find(n => n.textContent === 'When').nextElementSibling.textContent, '5:00 PM');
       assert.match(intro.textContent, /Contributions are optional/);
       assert.ok(intro.querySelector('img').src.startsWith('https://cdn.jsdelivr.net/'));
     } else assert.equal(intro, null);
@@ -135,4 +135,34 @@ test('live outer title-only sibling hides only after the invitation mounts', () 
   const other = openPage('/tools/events/register_cdo/eventid/24379', wrap());
   assert.equal(mount(other, model), null);
   assert.notEqual(other.defaultView.getComputedStyle(other.querySelector('.master-content-wrapper')).display, 'none');
+});
+
+test('native form design uses only the adjacent mounted invitation as its scope', () => {
+  const src = require('node:fs').readFileSync(require('node:path').join(__dirname, '../community-shabbat-event.css'), 'utf8');
+  const formCSS = src.split('/* Carry the invitation')[1];
+  assert.ok(formCSS);
+  const d = openPage();
+  const style = d.createElement('style'); style.textContent = src; d.head.append(style);
+  const offset = Array.from(style.sheet.cssRules).findIndex(r => r.selectorText?.endsWith(' + form#RegisterSinglePage'));
+  assert.ok(offset > 0);
+  function useScope(r) {
+    if (r.cssRules) return [...r.cssRules].every(useScope);
+    // Split only top-level commas. Function selector lists stay inside :is().
+    let depth = 0;
+    return r.selectorText.split(/(,|\(|\))/).reduce((b, t) => {
+      if (t === '(') depth++;
+      if (t === ')') depth--;
+      if (t === ',' && depth === 0) b.push(''); else b[b.length-1] += t;
+      return b;
+    }, ['']).every(s => s.trim().startsWith('#tc-community-shabbat-intro + form#RegisterSinglePage'));
+  }
+  assert.ok([...style.sheet.cssRules].slice(offset).every(useScope));
+  assert.match(formCSS, /button\.add_attendee\.button/);
+  assert.match(formCSS, /button#SubmitButton/);
+  const f = d.querySelector('form');
+  assert.equal(d.defaultView.getComputedStyle(f).getPropertyValue('--tc-form-paper'), '');
+  const before = f.outerHTML;
+  assert.ok(mount(d, proposed));
+  assert.equal(d.defaultView.getComputedStyle(f).getPropertyValue('--tc-form-paper'), '#fbf8f1');
+  assert.equal(f.outerHTML, before);
 });
