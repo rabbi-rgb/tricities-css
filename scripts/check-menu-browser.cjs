@@ -2,7 +2,7 @@
  * display and selection signals are simulated, not a test of vendor event code. */
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
-const {chromium}=require('playwright');
+const {chromium,webkit}=require('playwright');
 const read=p=>fs.readFileSync(p,'utf8');
 const shared=read('deployment/chabadone-header.html').match(/site-shared-design-[a-f0-9]+\.css/)[0];
 const css=['site-shell.css',shared].map(p=>'<style>'+read(p)+'</style>').join('');
@@ -10,9 +10,78 @@ const fixture=read('tests/fixtures/programs-nav.html').replace(/ onmouse(?:over|
 const expected=['7769685','7769691','7769692','7425496','7769693','7769694','7769695','7769696','7769698','7769712','7769714','7769710','7769707','7769701','7769703'];
 const markup='<!doctype html><html><head><base href="https://www.jewishtricities.com/"><style>body{margin:0}#header{position:relative;width:100%;height:80px} #co_menu_container{position:relative;margin-left:auto;margin-right:164px;width:max-content} #tabContentMain td.co_menu_item{position:relative;height:56px;width:120px} .co_menu_content{position:absolute;top:100%;left:0}.co_submenu_container{position:relative}.menu_child{display:none}.menu_child table{position:absolute}.menu_child.selected:not(.empty){display:block;position:absolute}.co_column a.item{display:block}.menu_child.empty{display:none!important}</style>'+css+'</head><body class="cco_body sites-article"><div id="header"><div id="co_menu_container"><table><tbody><tr id="tabContentMain">'+fixture+'</tr></tbody></table></div></div><script>'+read('site-shared-navigation.js')+'</script></body></html>';
 const sel='td.co_menu_item[aid="7769683"]';
+async function checkMobileDisclosures(browser, width, reduced, legacy = false) {
+ const page = await browser.newPage({viewport:{width,height:844},hasTouch:true,reducedMotion:reduced?'reduce':'no-preference'});
+ const styles = legacy ? ['site-shell.css','site-polish-bundle.4e48c0370e624e0d.css','site-theme.css'].map(p=>'<style>'+read(p)+'</style>').join('') : css;
+ try {
+  await page.route('**/*', route=>route.abort());
+  await page.setContent(`<!doctype html><html><head><base href="https://www.jewishtricities.com/"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=auto"><style>body{margin:0}.site-nav-wrapper{display:none} .js-mobile-menu-open{display:block} main{min-height:140vh}</style>${styles}</head><body class="cco_body"><div id="header"><div class="header-wrapper"><button class="js-mobile-menu-open cs-mobile-menu-open" type="button" aria-label="Open menu"></button><div class="site-nav-wrapper"><table><tbody><tr id="tabContentMain">${fixture}<td class="co_menu_item donate_link"><span class="parent"><a class="parent" href="https://www.jewishtricities.com/4970020">Donate</a></span></td></tr></tbody></table><div class="mobile-menu-bottom-links"><a href="https://www.jewishtricities.com/5827405">About</a><a href="https://www.jewishtricities.com/search">Search</a><a href="https://www.jewishtricities.com/tools/feedback.asp">Contact</a></div></div></div></div><main><button>Page content</button></main><script>${read('site-shared-navigation.js')}</script></body></html>`);
+  const open = page.getByRole('button',{name:'Open menu'});
+  const drawer = page.locator('.tc-mobile-drawer');
+  const viewport = ()=>page.locator('meta[name="viewport"]').evaluateAll(es=>es.map(e=>e.content));
+  const initialViewport = await viewport();
+  const youth = drawer.getByRole('button',{name:'Expand Children & Youth submenu'});
+  const school = drawer.getByRole('button',{name:'Expand Hebrew School submenu'});
+  const reading = drawer.getByRole('link',{name:'Hebrew Reading Program'});
+  const frames = page.evaluate(()=>new Promise(resolve=>{
+   const modal = document.querySelector('.tc-mobile-drawer');
+   let start;
+   const samples = [];
+   const collect = time => {
+    if (modal.open) {
+     start ??= time;
+     samples.push({left:modal.querySelector('.tc-drawer-panel').getBoundingClientRect().left,scroll:modal.scrollLeft});
+     if (time-start>390) return resolve(samples);
+    }
+    requestAnimationFrame(collect);
+   };
+   requestAnimationFrame(collect);
+  }));
+  await open.tap();
+  assert.ok(await drawer.isVisible());
+  assert.deepEqual(await viewport(),initialViewport,'opening must not reconfigure the viewport');
+  const panel = drawer.locator('.tc-drawer-panel');
+  assert.deepEqual(await panel.evaluate(el=>[getComputedStyle(el).animationName,getComputedStyle(el).animationDuration]),reduced?['none','0s']:['tc-drawer-slide-in','0.34s']);
+  assert.equal(await drawer.evaluate(el=>getComputedStyle(el).overflowX),'clip','the modal must not be a horizontal scroll container');
+  const samples = await frames;
+  const settled = samples.at(-1).left;
+  assert.ok(samples.every(({left,scroll},i)=>scroll===0 && left>=settled-1 && (!i || left<=samples[i-1].left+1)), 'drawer must move monotonically from the right without autofocus scrolling or snapping: '+JSON.stringify(samples));
+  assert.equal(await school.isVisible(),false);
+  await youth.tap();
+  assert.equal(await school.getAttribute('aria-expanded'),'false');
+  assert.equal(await reading.isVisible(),false);
+  assert.match(await drawer.getByRole('link',{name:'Hebrew School',exact:true}).getAttribute('href'),/6326564/);
+  assert.ok((await school.boundingBox()).width>=44);
+  assert.ok((await school.boundingBox()).height>=44);
+  await school.focus();
+  await page.keyboard.press('Enter');
+  const collapse = drawer.getByRole('button',{name:'Collapse Hebrew School submenu'});
+  const controls = await collapse.getAttribute('aria-controls');
+  assert.equal(await collapse.getAttribute('aria-expanded'),'true');
+  assert.ok(await drawer.locator('#'+controls).isVisible());
+  assert.ok(await reading.isVisible());
+  await collapse.tap();
+  assert.equal(await reading.isVisible(),false);
+  await school.tap();
+  await page.keyboard.press('Escape');
+  await drawer.waitFor({state:'hidden'});
+  assert.deepEqual(await viewport(),initialViewport,'closing leaves viewport settings intact');
+  assert.equal(await page.evaluate(()=>document.activeElement.getAttribute('aria-label')),'Open menu');
+  await open.tap();
+  await youth.tap();
+  assert.equal(await school.getAttribute('aria-expanded'),'false','nested state resets on reopen');
+  assert.equal(await reading.isVisible(),false);
+  console.log(`Mobile disclosure fixture passed at ${width}px${reduced?' (reduced motion)':''}${legacy?' (legacy CSS)':''}`);
+ } finally { await page.close(); }
+}
 (async()=>{
  const browser=await chromium.launch(process.env.PLAYWRIGHT_EXECUTABLE_PATH?{executablePath:process.env.PLAYWRIGHT_EXECUTABLE_PATH,args:['--no-sandbox']}:{});
  try{
+  for(const [width,reduced,legacy] of [[320,false],[390,false],[820,false],[390,true],[390,false,true]]) await checkMobileDisclosures(browser,width,reduced,legacy);
+  if(process.env.TC_CHECK_WEBKIT==='1') {
+   const safari = await webkit.launch();
+   try { await checkMobileDisclosures(safari,390,false); } finally { await safari.close(); }
+  }
   for(const width of [320,390,768,820,1024,1025,1280,1440]){
    const page=await browser.newPage({viewport:{width,height:900}});
    await page.route('**/*',route=>route.abort());
