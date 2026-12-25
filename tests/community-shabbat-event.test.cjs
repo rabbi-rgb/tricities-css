@@ -166,3 +166,26 @@ test('native form design uses only the adjacent mounted invitation as its scope'
   assert.equal(d.defaultView.getComputedStyle(f).getPropertyValue('--tc-form-paper'), '#fbf8f1');
   assert.equal(f.outerHTML, before);
 });
+
+test('polished registration layout leaves conditional controls to the native page', () => {
+  const read = require('node:fs').readFileSync;
+  const css = read(require('node:path').join(__dirname, '../community-shabbat-event.css'), 'utf8');
+  const d = openPage();
+  const tag = d.createElement('style'); tag.textContent = css; d.head.append(tag);
+  const rules = [...tag.sheet.cssRules];
+  const polishStart = rules.findIndex(r => r.selectorText?.endsWith(' + form#RegisterSinglePage') && r.style?.getPropertyValue('min-height') === '0');
+  assert.ok(polishStart > 0);
+  const flatten = arr => arr.flatMap(r => r.cssRules ? flatten([...r.cssRules]) : [r]);
+  for (const rule of flatten(rules.slice(polishStart))) {
+    // Only legacy clearfix pseudo-elements may be hidden. Conditional native controls remain vendor-owned.
+    if (rule.style.getPropertyValue('display') === 'none') {
+      assert.ok(rule.selectorText.split(/,\s*/).every(x => x.trim().endsWith('::after')));
+    }
+    for (const forbidden of ['visibility', 'pointer-events', 'order']) {
+      assert.equal(rule.style.getPropertyValue(forbidden), '');
+    }
+  }
+  const scoped = rules.slice(polishStart).filter(r => r.selectorText);
+  assert.ok(scoped.some(r => r.selectorText.includes('#Totals > .clearfix') && r.style.getPropertyValue('display') === 'grid'));
+  assert.ok(scoped.some(r => r.selectorText.includes('#Payment.credit_card #CreditCard')));
+});
