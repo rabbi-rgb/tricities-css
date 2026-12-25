@@ -29,6 +29,18 @@
 #tc-community-shabbat-intro + form#RegisterSinglePage > #RegisterHeader > .column1:has(.event_name):has(.event_description):not(:has(a, button, input, select, textarea, summary, [tabindex], [contenteditable], [role="link"], [role="button"])){display:none}
 #tc-community-shabbat-intro .tc-community-shabbat-status{margin-top:16px;color:var(--tc-shabbat-accent);font-size:14px;font-weight:600}
 
+/* Keep the original photo and words. Give the title room to form two clean lines. */
+@media (min-width: 920px) {
+  #tc-community-shabbat-intro .tc-community-shabbat-copy {padding-inline: clamp(32px, 3.8vw, 50px);}
+  #tc-community-shabbat-intro h1 {font-size: clamp(48px, 4.7vw, 67px);}
+  #tc-community-shabbat-intro .tc-community-shabbat-intro {max-width: 770px;}
+  #tc-community-shabbat-intro .tc-community-shabbat-intro p {text-wrap: balance;}
+}
+@media (max-width: 700px) {
+  #tc-community-shabbat-intro {padding-top: 40px;}
+  .body_wrapper.no-hero-image:has(#tc-community-shabbat-intro + form#RegisterSinglePage)::before {top: 47px; right: 14px; color: #193d35; background: transparent;}
+}
+
 /* Carry the invitation's design into the intact native registration, only while the invitation is mounted. */
 #tc-community-shabbat-intro + form#RegisterSinglePage {
   --tc-form-paper: #fbf8f1;
@@ -128,12 +140,9 @@
 #tc-community-shabbat-intro + form#RegisterSinglePage #Performances > .regular {font-size: 14px; line-height: 1.45; margin: 0 0 14px;}
 #tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392 {margin: 0; padding: 0;}
 #tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392_additionalsToggle {border: 1px solid var(--tc-form-line); border-radius: 9px; background: var(--tc-form-white); color: var(--tc-form-ink);}
-#tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392_additionalsToggle .toggle_options {box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr) minmax(86px, .32fr) minmax(108px, .42fr) auto; align-items: end; gap: 10px 12px; padding: 14px;}
 #tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392_additionalsToggle .toggle_options > .inline_block {min-width: 0;}
 #tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392_additionalsToggle .toggle_options > .inline_block > div:has(+ select) {font-size: 13px; line-height: 1.25; font-weight: 650; margin-bottom: 6px !important;}
-#tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392_additionalsToggle .toggle_options > .large_left_padding {grid-column: 1 / -1; grid-row: 2; min-width: 0; padding: 0;}
 #tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392_additionalsToggle .toggle_options > .large_left_padding:not(:has(#performance_33392_priceInfo > *, #performance_33392_pricingNotices > *)) {font-size: 12px; line-height: 1.25;}
-#tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392_additionalsToggle .toggle_options > .float_right {grid-row: 1; grid-column: 4; float: none; margin: 0;}
 #tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392_additionalsToggle .toggle_message {padding: 11px 14px; line-height: 1.4;}
 #tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392_additionalsToggle .co_global_button:has(> button.add_attendee),
 #tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392_additionalsToggle button.add_attendee {width: 100%;}
@@ -255,10 +264,6 @@
   #tc-community-shabbat-intro + form#RegisterSinglePage > #RegisterHeader {margin-block-end: 18px;}
   #tc-community-shabbat-intro + form#RegisterSinglePage :is(#Summary, #ReserversInformation, #Payment, #Buttons) {margin-top: 18px;}
   #tc-community-shabbat-intro + form#RegisterSinglePage :is(#Summary, #ReserversInformation, #Payment) > .large_top_padding {padding-top: 15px;}
-  #tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392_additionalsToggle .toggle_options {grid-template-columns: minmax(0, 1fr) minmax(86px, .4fr); gap: 9px 10px; padding: 11px;}
-  #tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392_additionalsToggle .toggle_options > .inline_block:has(button.add_attendee) {grid-column: 1; grid-row: 2;}
-  #tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392_additionalsToggle .toggle_options > .large_left_padding {grid-row: auto;}
-  #tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392_additionalsToggle .toggle_options > .float_right {grid-column: 2; grid-row: 2; align-self: center; justify-self: end;}
 #tc-community-shabbat-intro + form#RegisterSinglePage #ReserversInformation > .large_top_padding > .clearfix:has(> div.small_vertical_padding),
   #tc-community-shabbat-intro + form#RegisterSinglePage #Payment.credit_card #CreditCard {grid-template-columns: minmax(0, 1fr);}
   #tc-community-shabbat-intro + form#RegisterSinglePage #Buttons > .large_top_padding {text-align: center;}
@@ -333,12 +338,12 @@
 }
 #tc-community-shabbat-intro + form#RegisterSinglePage #Performances > .regular {color: #735942;}
 #tc-community-shabbat-intro + form#RegisterSinglePage #Performances .reservation {background: #fbf5ea; border-color: #e8d9c4; border-radius: 14px;}
-#tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392 #performance_33392_additionalsToggle {background: #fbf5ea; border-color: #d6b898; border-style: dashed; color: #795135;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392 #performance_33392_additionalsToggle {background: transparent; border: 0; color: var(--tc-form-green);}
 #tc-community-shabbat-intro + form#RegisterSinglePage #RegisterBody .co_form_input {background-color: #fff; border-color: #d9c0a5; border-radius: 10px;}
 #tc-community-shabbat-intro + form#RegisterSinglePage #RegisterBody .co_form_input:disabled {background-color: #f0eee7;}
 #tc-community-shabbat-intro + form#RegisterSinglePage #RegisterBody button.add_attendee.button:not(:disabled):not([aria-disabled="true"]) {color: #fff !important; background-color: #87512d !important; border-color: #87512d; border-radius: 10px;}
 #tc-community-shabbat-intro + form#RegisterSinglePage #RegisterBody button.add_attendee.button:hover:not(:disabled):not([aria-disabled="true"]) {background-color: #6b3d20 !important;}
-#tc-community-shabbat-intro + form#RegisterSinglePage #RegisterBody button#SubmitButton {border-radius: 999px;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #RegisterBody button#SubmitButton {border-radius: 8px;}
 #tc-community-shabbat-intro + form#RegisterSinglePage #RegisterBody button#SubmitButton:not(:disabled):not([aria-disabled="true"]) {color: white !important; background-color: #193d35 !important; border-color: #193d35;}
 #tc-community-shabbat-intro + form#RegisterSinglePage #RegisterBody button#SubmitButton:hover:not(:disabled):not([aria-disabled="true"]) {background-color: #28564a !important;}
 #tc-community-shabbat-intro + form#RegisterSinglePage #RegisterBody #SubmitButton_wrapper.disabled > #SubmitButton {color: var(--tc-form-muted) !important; background-color: #eeebe2 !important; border-color: var(--tc-form-line);}
@@ -347,3 +352,103 @@
   #tc-community-shabbat-intro + form#RegisterSinglePage {padding: 2px;}
   #tc-community-shabbat-intro + form#RegisterSinglePage :is(#Performances, #Summary, #ReserversInformation, #Payment, #Buttons) {padding: 11px;}
 }
+
+/* January form finish: keep native toggles, fields, totals and handlers in place. */
+#tc-community-shabbat-intro + form#RegisterSinglePage {
+  background: #e9eee5; border-color: #d9dfd3; padding: clamp(14px, 2.3vw, 30px);
+}
+#tc-community-shabbat-intro + form#RegisterSinglePage > #RegisterHeader {
+  padding: 3px 3px 11px; margin-block: 0 10px; background: transparent; border-color: transparent;
+}
+#tc-community-shabbat-intro + form#RegisterSinglePage > #RegisterHeader > .column2 .label {font-weight: 650;}
+#tc-community-shabbat-intro + form#RegisterSinglePage a#ICalDownload[href] {text-decoration: underline; text-underline-offset: 3px;}
+#tc-community-shabbat-intro + form#RegisterSinglePage :is(#Performances, #Summary, #ReserversInformation, #Payment) {
+  padding: clamp(18px, 2.45vw, 31px); border: 1px solid #ece4d7; border-radius: 17px; box-shadow: none;
+}
+#tc-community-shabbat-intro + form#RegisterSinglePage :is(#Performances > .title, #Summary .title, #ReserversInformation .title, #Payment .title) {
+  text-align: start; color: var(--tc-form-green); margin-block: 0 17px; font-weight: 400;
+}
+#tc-community-shabbat-intro + form#RegisterSinglePage :is(#Performances > .title, #Summary .title, #ReserversInformation .title, #Payment .title)::after {content: none;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #Performances > .regular {font-size: 14px; color: var(--tc-form-muted); margin-bottom: 13px;}
+
+/* ChabadOne owns the animated panel’s display. Lay out its existing children without changing it. */
+#tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392_additionalsToggle {
+  border: 0; background: transparent; color: var(--tc-form-green); border-radius: 0;
+}
+#tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392_additionalsToggle .toggle_options {box-sizing: border-box; position: relative; width: min(100%, 652px); padding: 0; font-size: 0;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392_additionalsToggle .toggle_options > .inline_block {box-sizing: border-box; max-width: none; margin: 0; vertical-align: bottom;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392_additionalsToggle .toggle_options > .inline_block:has(> #performance_33392_priceCategory) {width: calc(100% - 280px); margin-inline-end: 12px;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392_additionalsToggle .toggle_options > .inline_block:has(> #performance_33392_quantityOfAttendees) {width: 112px; margin-inline-end: 12px;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392_additionalsToggle .toggle_options > .inline_block:has(button.add_attendee) {width: 112px;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392_additionalsToggle .toggle_options > .large_left_padding {width: 100%; padding: 0; font-size: 12px;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392_additionalsToggle .toggle_options > .float_right {position: absolute; inset-inline-end: 0; top: 22px; float: none; margin: 0;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392_additionalsToggle .toggle_options > .inline_block > div:has(+ select) {color: var(--tc-form-muted);}
+#tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392_additionalsToggle .toggle_message {
+  box-sizing: border-box; min-height: 44px; width: fit-content; max-width: 100%;
+  padding: 10px 5px; color: var(--tc-form-green); font-weight: 650;
+}
+#tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392_additionalsToggle .toggle_message .fa-plus:empty {margin-inline-end: 0;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392_additionalsToggle .toggle_message:hover {text-decoration: underline; text-underline-offset: 3px;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392_additionalsToggle :is(select, button) {min-height: 44px;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392_additionalsToggle button.cancel {min-width: 44px;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392_additionalsToggle :is(button.add_attendee, button.add_attendee > span)::after {content: none;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #RegisterBody button.add_attendee.button:not(:disabled):not([aria-disabled="true"]) {background: var(--tc-form-green) !important; border-color: var(--tc-form-green); border-radius: 8px;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #RegisterBody button.add_attendee.button:hover:not(:disabled):not([aria-disabled="true"]) {background: #28564a !important;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #RegisterBody button.add_attendee.button:disabled {background: #f2eee6 !important; opacity: 1; border-color: #e1dbce; color: #56635b !important;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #Performances .reservation {background: #f9f5eb; border-color: #e7dece;}
+#tc-community-shabbat-intro + form#RegisterSinglePage .tc-guest-field-label {position: absolute; width: 1px; height: 1px; overflow: clip; clip-path: inset(50%);}
+#tc-community-shabbat-intro + form#RegisterSinglePage .tc-guest-field-error {border-color: #9a5b37 !important;}
+#tc-community-shabbat-intro + form#RegisterSinglePage .tc-guest-error {display: block; color: #713a23; font-size: 13px; line-height: 1.4; margin-top: 5px;}
+/* Known duplicate diagnostics are still rendered by the vendor. Only suppress the legacy copy while an inline counterpart exists. */
+#tc-community-shabbat-intro + form#RegisterSinglePage #ValidationNotice.tc-known-empty-guest-notice {display: none !important;}
+
+#tc-community-shabbat-intro + form#RegisterSinglePage .tc-shabbat-contribution-controls button {background: #fcf9f2; border-color: #e9e1d3; color: var(--tc-form-ink); border-radius: 9px;}
+#tc-community-shabbat-intro + form#RegisterSinglePage .tc-shabbat-contribution-controls button[aria-pressed="true"] {background: #f6e9cf; border-color: #ad8b56;}
+#tc-community-shabbat-intro + form#RegisterSinglePage .tc-shabbat-contribution-controls button[aria-pressed="true"]::before {border-color: var(--tc-form-green);}
+#tc-community-shabbat-intro + form#RegisterSinglePage .tc-shabbat-contribution-controls small {color: var(--tc-form-muted);}
+#tc-community-shabbat-intro + form#RegisterSinglePage #Summary .tc-shabbat-contribution #TotalDonation + .left_padding:empty {padding: 0;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #Totals {background: #faf7ef; border-color: #e9dfcc; font-variant-numeric: tabular-nums;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #Totals > .clearfix > .float_right {text-align: end; white-space: nowrap;}
+
+#tc-community-shabbat-intro + form#RegisterSinglePage :is(#ReserversInformation, #Payment) .small_vertical_padding > .label {margin-bottom: 6px;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #ReserversInformation .small.small_top_margin {font-size: 12px; line-height: 1.4; color: var(--tc-form-muted);}
+#tc-community-shabbat-intro + form#RegisterSinglePage #ReserversInformation .small_vertical_padding:has(.optin_message_text) > .g400 > div {align-items: start;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #Payment #CreditCardIcon {filter: grayscale(1); opacity: .72;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #Payment #Comments textarea {min-height: 70px;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #Payment .small.small_top_margin:empty {margin: 0;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #Buttons {
+  border: 0; padding: 4px 0 0; background: transparent; box-shadow: none; border-radius: 0; margin-block: 16px 0;
+}
+#tc-community-shabbat-intro + form#RegisterSinglePage #Buttons > .large_top_padding {
+  padding: 16px 0 0; border-top: 1px solid #d3dcd0; text-align: start;
+}
+#tc-community-shabbat-intro + form#RegisterSinglePage #Buttons #SubmitButton_wrapper {min-width: min(100%, 215px);}
+#tc-community-shabbat-intro + form#RegisterSinglePage #Buttons #SubmitButton {min-height: 46px; width: 100%; border-radius: 8px;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #Buttons #SubmitButton_wrapper.disabled > #SubmitButton {border-color: #d6ddd1; background: #e5eae1 !important; color: #445b50 !important;}
+@media (min-width: 701px) {
+  #tc-community-shabbat-intro + form#RegisterSinglePage #ReserversInformation > .large_top_padding > .clearfix:has(> div.small_vertical_padding) {grid-template-columns: minmax(112px,.65fr) repeat(3,minmax(0,1fr)) minmax(0,.8fr) minmax(0,.65fr);}
+  #tc-community-shabbat-intro + form#RegisterSinglePage #ReserversInformation > .large_top_padding > .clearfix > .small_vertical_padding:has(#ReserversTitle) {grid-column: span 1;}
+  #tc-community-shabbat-intro + form#RegisterSinglePage #ReserversInformation > .large_top_padding > .clearfix > .small_vertical_padding:has(#ReserversLastName) {grid-column: span 3;}
+  #tc-community-shabbat-intro + form#RegisterSinglePage #ReserversInformation > .large_top_padding > .clearfix > .small_vertical_padding:has(#ReserversBillingCity) {grid-column: span 3;}
+  #tc-community-shabbat-intro + form#RegisterSinglePage #ReserversInformation > .large_top_padding > .clearfix > .small_vertical_padding:has(#ReserversBillingPostCode) {grid-column: span 1;}
+  #tc-community-shabbat-intro + form#RegisterSinglePage #Payment.credit_card #CreditCard > .small_vertical_padding:has(#PaymentCardExpirationMonth) {grid-template-columns: repeat(2,minmax(110px,185px)); gap: 0 12px;}
+}
+@media (max-width: 700px) {
+  #tc-community-shabbat-intro + form#RegisterSinglePage {padding: 0 12px 14px; background: transparent; border-color: transparent;}
+  #tc-community-shabbat-intro + form#RegisterSinglePage > #RegisterHeader {padding-inline: 2px; margin-bottom: 5px;}
+  #tc-community-shabbat-intro + form#RegisterSinglePage :is(#Performances, #Summary, #ReserversInformation, #Payment) {padding: 15px;}
+  #tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392_additionalsToggle .toggle_options > .inline_block:has(> #performance_33392_priceCategory) {width: calc(100% - 102px); margin-inline-end: 10px;}
+  #tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392_additionalsToggle .toggle_options > .inline_block:has(> #performance_33392_quantityOfAttendees) {width: 92px; margin-inline-end: 0;}
+  #tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392_additionalsToggle .toggle_options > .inline_block:has(button.add_attendee) {width: 100%; margin-top: 9px;}
+  #tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392:not([data-attendees-count="0"]) .toggle_options > .inline_block:has(button.add_attendee) {width: calc(100% - 54px);}
+  #tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392_additionalsToggle .toggle_options > .float_right {top: 75px;}
+  #tc-community-shabbat-intro + form#RegisterSinglePage .tc-guest-field-label {position: static; display: block; width: auto; height: auto; clip-path: none; color: var(--tc-form-muted); font-size: 13px; font-weight: 650; line-height: 1.35; margin: 0 0 4px;}
+  #tc-community-shabbat-intro + form#RegisterSinglePage .tc-guest-field-label + input::placeholder {color: transparent !important;}
+  #tc-community-shabbat-intro + form#RegisterSinglePage #Buttons #SubmitButton_wrapper {width: 100%;}
+}
+#tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392_additionalsToggle .co_global_button:has(> button.add_attendee) {margin: 0; padding: 0;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392_additionalsToggle button.add_attendee.button {margin: 0 !important;}
+
+#tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392[data-attendees-count="0"] #performance_33392_reservations > .clearfix.medium_top_margin:has(> .g120.bold, > .g140.bold):not(:has(input, select, textarea, button, a)) {display: none;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #performance_33392_additionalsToggle .toggle_message .fa-plus:empty::before {display: none;}
+#tc-community-shabbat-intro + form#RegisterSinglePage #Payment .inline_block:has(> #PaymentMethod[style*="display: none" i]) > .selected_value {display: inline-block; padding: 0; font-weight: 600;}
