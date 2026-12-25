@@ -288,7 +288,7 @@ test('only the exact dinner prefills the guest-based suggestion, and custom or z
   await n.start();
   const use = n.form.querySelector('.tc-shabbat-contribution-suggested');
   const custom = n.form.querySelector('.tc-shabbat-contribution-custom');
-  const none = n.form.querySelector('.tc-shabbat-contribution-zero');
+  assert.equal(n.form.querySelector('.tc-shabbat-contribution-zero'), null);
   assert.equal(use.disabled, true);
   assert.deepEqual(n.updates, []);
   n.book.innerHTML = n.categoryRow('Adults (12+)') + n.categoryRow('Children (3–11)', true) + n.categoryRow('Under 3', true);
@@ -311,8 +311,9 @@ test('only the exact dinner prefills the guest-based suggestion, and custom or z
   await Promise.resolve();
   assert.match(use.textContent, /\$63\.00/);
   assert.equal(n.amount.value, '10.75');
-  none.click();
-  assert.equal(n.amount.value, '0.00');
+  n.amount.value = '0.00';
+  n.amount.dispatchEvent(new n.w.Event('change', {bubbles:true}));
+  assert.equal(n.w.Order.TotalDonation, 0);
   n.book.innerHTML = n.categoryRow('Adults (12+)');
   await Promise.resolve();
   assert.equal(n.amount.value, '0.00', 'guest changes never undo opt-out');
@@ -332,6 +333,70 @@ test('only the exact dinner prefills the guest-based suggestion, and custom or z
   assert.match(use.textContent, /\$0\.00/);
   assert.equal(n.amount.value, '0.00');
   assert.equal(n.form.action, origin + '/native-registration');
+});
+
+test('sponsorships are opt-in, mutually exclusive, and state their full total before a native update', async () => {
+  const n = contributionFixture();
+  await n.start();
+  const suggested = n.form.querySelector('.tc-shabbat-contribution-suggested');
+  const guest = n.form.querySelector('.tc-shabbat-contribution-guest');
+  const evening = n.form.querySelector('.tc-shabbat-contribution-evening');
+  const custom = n.form.querySelector('.tc-shabbat-contribution-custom');
+  assert.equal(guest.type, 'button');
+  assert.equal(evening.type, 'button');
+  assert.ok(guest.disabled && evening.disabled);
+  assert.match(n.form.querySelector('.tc-shabbat-contribution-heading p').textContent, /made possible by donations/);
+  n.book.innerHTML = n.categoryRow('Adults (12+)', true) + n.categoryRow('Children (3–11)');
+  await Promise.resolve();
+  assert.equal(n.amount.value, '39.00');
+  assert.equal(guest.firstElementChild.textContent, 'Sponsor another guest: $63.00 total');
+  assert.equal(evening.firstElementChild.textContent, 'Help sponsor this evening: $75.00 total');
+  guest.click();
+  assert.equal(n.amount.value, '63.00');
+  assert.equal(n.w.Order.TotalDonation, 63);
+  assert.equal(guest.getAttribute('aria-pressed'), 'true');
+  evening.click();
+  assert.equal(n.amount.value, '75.00', 'replaces the prior choice, does not stack add-ons');
+  assert.equal(guest.getAttribute('aria-pressed'), 'false');
+  assert.equal(evening.getAttribute('aria-pressed'), 'true');
+  n.book.innerHTML += n.categoryRow('Adults (12+)');
+  await Promise.resolve();
+  assert.equal(n.amount.value, '75.00', 'never increase a confirmed total after a guest edit');
+  assert.equal(custom.getAttribute('aria-pressed'), 'true');
+  assert.equal(evening.firstElementChild.textContent, 'Help sponsor this evening: $99.00 total');
+  suggested.click();
+  assert.equal(n.amount.value, '63.00');
+  n.amount.value = '0.00';
+  n.amount.dispatchEvent(new n.w.Event('change', {bubbles:true}));
+  assert.equal(n.w.Order.TotalDonation, 0);
+  assert.deepEqual(n.updates, ['39.00', '63.00', '75.00', '63.00', '0.00']);
+  n.w.close();
+});
+
+test('sponsorship preserves a restored total, rejects stale quotes, and cancels a queued choice after a guest edit', async () => {
+  const n = contributionFixture(undefined, '48.00');
+  n.book.innerHTML = n.categoryRow('Adults (12+)', true);
+  await n.start();
+  const guest = n.form.querySelector('.tc-shabbat-contribution-guest');
+  const evening = n.form.querySelector('.tc-shabbat-contribution-evening');
+  const custom = n.form.querySelector('.tc-shabbat-contribution-custom');
+  assert.equal(n.amount.value, '48.00');
+  assert.equal(custom.getAttribute('aria-pressed'), 'true', 'restore the amount without guessing the visitor’s intent');
+  n.book.innerHTML += n.categoryRow('Children (3–11)', true);
+  guest.click(); // label still reflects one guest until the observer runs
+  assert.deepEqual(n.updates, [], 'never use a new amount against an old displayed quote');
+  await Promise.resolve();
+  delete n.w.Events;
+  evening.click();
+  assert.match(n.form.querySelector('.tc-shabbat-contribution-help').textContent, /has not updated/);
+  n.book.innerHTML = n.categoryRow('Adults (12+)', true);
+  await Promise.resolve();
+  assert.equal(custom.getAttribute('aria-pressed'), 'true');
+  n.w.Events = {updateDonation: n.handler};
+  await new Promise(resolve => n.w.setTimeout(resolve, 190));
+  assert.equal(n.amount.value, '48.00');
+  assert.deepEqual(n.updates, []);
+  n.w.close();
 });
 
 test('restored gifts remain untouched and the Babka reference, other events, and receipts never get the dinner card', async () => {
@@ -356,7 +421,7 @@ test('restored gifts remain untouched and the Babka reference, other events, and
 });
 
 
-test('late native handler attachment, a pre-init no-op, and an explicit queued zero are safe', async () => {
+test('late native handler attachment, a pre-init no-op, a restored manual zero, and a queued sponsorship are safe', async () => {
   const wait = (w, ms) => new Promise(resolve => w.setTimeout(resolve, ms));
   const late = contributionFixture();
   late.book.innerHTML = late.categoryRow('Adults (12+)');
@@ -383,29 +448,31 @@ test('late native handler attachment, a pre-init no-op, and an explicit queued z
   assert.equal(restored.amount.value, '17.25');
   assert.deepEqual(restored.updates, []);
 
-  const zero = contributionFixture(undefined, '17.00');
+  const zero = contributionFixture();
   zero.book.innerHTML = zero.categoryRow('Adults (12+)');
-  delete zero.w.Events;
+  // The vendor restores a stored zero as blank; the tab remembers manual zero.
+  zero.w.sessionStorage.setItem('tc-shabbat-24617-zero-until', String(Date.now() + 60_000));
   await zero.start();
-  zero.form.querySelector('.tc-shabbat-contribution-zero').click();
-  assert.equal(zero.amount.value, '17.00');
-  assert.deepEqual(zero.updates, []);
-  zero.w.Events = {updateDonation: zero.handler};
-  await wait(zero.w, 220);
-  assert.equal(zero.amount.value, '0.00');
-  assert.deepEqual(zero.updates, ['0.00']);
   assert.equal(zero.w.Order.TotalDonation, 0);
+  assert.deepEqual(zero.updates, []);
+  const custom = zero.form.querySelector('.tc-shabbat-contribution-custom');
+  assert.equal(custom.getAttribute('aria-pressed'), 'true');
+  custom.click();
+  assert.ok(zero.w.sessionStorage.getItem('tc-shabbat-24617-zero-until'));
+  zero.form.querySelector('.tc-shabbat-contribution-suggested').click();
+  assert.equal(zero.w.Order.TotalDonation, 24);
+  assert.equal(zero.w.sessionStorage.getItem('tc-shabbat-24617-zero-until'), null);
 
   const cancel = contributionFixture(undefined, '17.00');
   cancel.book.innerHTML = cancel.categoryRow('Adults (12+)');
   delete cancel.w.Events;
   await cancel.start();
-  cancel.form.querySelector('.tc-shabbat-contribution-zero').click();
+  cancel.form.querySelector('.tc-shabbat-contribution-evening').click();
   cancel.amount.value = '11.50';
   cancel.amount.dispatchEvent(new cancel.w.Event('input', {bubbles:true}));
   cancel.w.Events = {updateDonation: cancel.handler};
   await wait(cancel.w, 220);
-  assert.equal(cancel.amount.value, '11.50', 'manual entry cancels queued zero');
+  assert.equal(cancel.amount.value, '11.50', 'manual entry cancels a queued sponsorship');
   assert.deepEqual(cancel.updates, []);
 });
 

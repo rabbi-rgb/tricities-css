@@ -231,7 +231,7 @@
     const heading = nativeTitle?.textContent.trim() === 'Summary' ? nativeTitle : make(doc, 'h2', null, 'Your contribution');
     if (heading === nativeTitle) heading.textContent = 'Your contribution';
     heading.id = 'tc-shabbat-contribution-title';
-    const description = make(doc, 'p', null, 'The suggested contribution is included in your total. You can change it or give $0.');
+    const description = make(doc, 'p', null, 'This dinner is made possible by donations from our community. If you’re able, please consider giving the suggested amount or any amount that works for you. Everyone is welcome, with or without a contribution.');
     const controls = make(doc, 'div', 'tc-shabbat-contribution-controls');
     controls.setAttribute('role', 'group');
     controls.setAttribute('aria-label', 'Choose your contribution');
@@ -243,16 +243,19 @@
       return { button, title };
     }
     const suggested = option('tc-shabbat-contribution-suggested', 'Suggested contribution', 'Based on the guests joining you.');
-    const custom = option('tc-shabbat-contribution-custom', 'Choose your own amount', 'Give any amount that works for you.');
-    const noGift = option('tc-shabbat-contribution-zero', 'No contribution', 'You’re welcome to join us for $0.');
-    const guidance = make(doc, 'p', 'tc-shabbat-contribution-help', 'Amounts are in CAD. Everyone is welcome.');
+    const guest = option('tc-shabbat-contribution-guest', 'Sponsor another guest', 'Add $24 to your group’s suggested contribution.');
+    const evening = option('tc-shabbat-contribution-evening', 'Help sponsor this evening', 'Add $36 to your group’s suggested contribution.');
+    const sponsorships = new Map([['guest', { ...guest, label: 'Sponsor another guest', add: 24 }], ['evening', { ...evening, label: 'Help sponsor this evening', add: 36 }]]);
+    const custom = option('tc-shabbat-contribution-custom', 'Choose your own amount', 'Give whatever works for you.');
+    const readyMessage = 'Amounts are in CAD.';
+    const guidance = make(doc, 'p', 'tc-shabbat-contribution-help', readyMessage);
     guidance.id = 'tc-shabbat-contribution-help';
     guidance.setAttribute('aria-live', 'polite');
     header.append(optional);
     if (heading !== nativeTitle) header.append(heading);
     header.append(description);
     suggested.title.setAttribute('aria-live', 'polite');
-    controls.append(suggested.button, custom.button, noGift.button);
+    controls.append(suggested.button, guest.button, evening.button, custom.button);
     row.prepend(header, controls);
     row.append(guidance);
     row.classList.add('tc-shabbat-contribution');
@@ -277,14 +280,15 @@
     let ownedValue = null;
     let writing = false;
     let queuedChoice = false;
+    let sponsorshipBase = null;
     let pending = false;
     let attempts = 40;
     let retry = null;
     function displayMode() {
-      for (const [key, entry] of [['suggested', suggested], ['custom', custom], ['zero', noGift]]) {
-        entry.button.setAttribute('aria-pressed', String(mode === key && !pending));
+      for (const [key, entry] of [['suggested', suggested], ...sponsorships, ['custom', custom]]) {
+        entry.button.setAttribute('aria-pressed', String((mode === key || (mode === 'zero' && key === 'custom')) && !pending));
       }
-      const message = pending ? 'Your choice has not updated the total yet. Check the amount below before continuing.' : 'Amounts are in CAD. Everyone is welcome.';
+      const message = pending ? 'Your choice has not updated the total yet. Check the amount below before continuing.' : readyMessage;
       if (guidance.textContent !== message) guidance.textContent = message;
     }
     function tryNative(value, force) {
@@ -327,18 +331,30 @@
       const text = value === null ? 'Suggested contribution' : 'Suggested contribution: ' + money(value);
       if (suggested.title.textContent !== text) suggested.title.textContent = text;
       suggested.button.disabled = value === null;
+      for (const entry of sponsorships.values()) {
+        const caption = value === null ? entry.label : entry.label + ': ' + money(value + entry.add) + ' total';
+        if (entry.title.textContent !== caption) entry.title.textContent = caption;
+        entry.button.disabled = value === null;
+      }
+      // A sponsorship click is for the total that the visitor saw. Never raise it
+      // after a guest edit. Keep any applied amount as custom; cancel a queued click.
+      if (sponsorships.has(mode) && (value !== sponsorshipBase || (!queuedChoice && native.value !== ownedValue))) {
+        mode = 'custom';
+        queuedChoice = false;
+      }
       // A late native restore may supply an amount without dispatching an event.
       // Never replace it unless the visitor subsequently makes an explicit choice.
       if (!queuedChoice && (mode === 'suggested' || (rememberedZero && mode === 'zero')) && native.value.trim() !== '' && native.value !== ownedValue) {
         mode = Number(native.value) === 0 ? 'zero' : 'custom';
         if (mode === 'custom' && rememberedZero) { rememberedZero = false; rememberZero(false); }
       }
-      const wanted = mode === 'zero' && queuedChoice ? 0 : mode === 'suggested'
-        ? value ?? (ownedValue !== null && !list.querySelector(':scope > .reservation') ? 0 : null) : null;
+      const wanted = mode === 'suggested'
+        ? value ?? (ownedValue !== null && !list.querySelector(':scope > .reservation') ? 0 : null)
+        : queuedChoice && sponsorships.has(mode) ? sponsorshipBase + sponsorships.get(mode).add : null;
       pending = false;
       if (wanted !== null) {
         if (tryNative(wanted, queuedChoice)) {
-          if (queuedChoice) rememberZero(mode === 'zero');
+          if (queuedChoice) rememberZero(false);
           queuedChoice = false;
           stopRetry();
         } else {
@@ -350,17 +366,22 @@
       }
       displayMode();
     }
-    function requestMode(nextMode) {
+    function requestMode(nextMode, base = null) {
+      sponsorshipBase = base;
       mode = nextMode;
       rememberedZero = false;
-      if (mode === 'custom') rememberZero(false);
       queuedChoice = nextMode !== 'custom';
       attempts = 40;
       refresh();
     }
     suggested.button.addEventListener('click', () => { if (suggest() !== null) requestMode('suggested'); });
+    for (const [key, entry] of sponsorships) {
+      entry.button.addEventListener('click', () => {
+        const value = suggest();
+        if (value !== null && entry.title.textContent === entry.label + ': ' + money(value + entry.add) + ' total') requestMode(key, value);
+      });
+    }
     custom.button.addEventListener('click', () => { requestMode('custom'); native.focus(); native.select(); });
-    noGift.button.addEventListener('click', () => requestMode('zero'));
     function manualAmount() {
       if (writing) return;
       mode = 'custom';
