@@ -34,14 +34,14 @@
     const dialog=el('dialog'),bag=new Set();let returnFocus=null;
     const dialogSupported=typeof dialog.showModal==='function';
     const bagButton=button('Book bag (0)','tcl-action');
-    function updateBag(){bagButton.textContent='Book bag ('+bag.size+')';for(const r of records){if(!r.button)continue;const selected=bag.has(r);r.button.textContent=selected?'Remove from bag':'Add to bag';r.button.setAttribute('aria-pressed',String(selected));}}
+    function updateBag(){bagButton.textContent='Book bag ('+bag.size+')';for(const r of records){if(!r.button)continue;const selected=bag.has(r);r.button.textContent=selected?'Remove from bag':'Add to bag';r.button.setAttribute('aria-pressed',String(selected));r.button.setAttribute('aria-label',(selected?'Remove from bag: ':'Add to bag: ')+r.title);}}
     function renderBag(){
       dialog.replaceChildren();const heading=el('h2','Your book bag');heading.id='tcl-bag-title';heading.tabIndex=-1;
       const close=button('×','tcl-close');close.setAttribute('aria-label','Close book bag');close.addEventListener('click',()=>dialog.close());
       const header=el('div','','tcl-dialog-heading');header.append(heading,close);dialog.append(header);
       if(!bag.size){dialog.append(el('p','Your book bag is empty. Add titles from the lending collection.'));}
       else{
-        const ol=el('ol');for(const r of bag){const li=el('li',r.title),remove=button('Remove','tcl-add');remove.addEventListener('click',()=>{bag.delete(r);updateBag();renderBag();});li.append(remove);ol.append(li);}
+        const ol=el('ol');for(const r of bag){const li=el('li',r.title),remove=button('Remove','tcl-add');remove.setAttribute('aria-label','Remove from bag: '+r.title);remove.addEventListener('click',()=>{bag.delete(r);updateBag();renderBag();});li.append(remove);ol.append(li);}
         const msg=el('p','Copy your book list, then send it through our contact page. Please include your preferred pickup time. We will confirm availability before you collect the books.');
         const textarea=el('textarea');textarea.readOnly=true;textarea.setAttribute('aria-label','Book request list');textarea.value='Library book request:\n'+[...bag].map(r=>'- '+r.title).join('\n');
         const copy=button('Copy book list','tcl-add');copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(textarea.value);copy.textContent='Copied';}catch(_){textarea.focus();textarea.select();copy.textContent='Select and copy the list';}});
@@ -69,6 +69,9 @@
     }
     root.insertBefore(tools,lending);
     search.addEventListener('input',render);collection.addEventListener('change',render);category.addEventListener('change',render);
+    for(const [id,value] of [['tcl-lending','lending'],['tcl-reference','reference']]){
+      root.querySelector('a[href="#'+id+'"]')?.addEventListener('click',()=>{search.value='';category.value='';collection.value=value;render();});
+    }
     root.dataset.tclReady='true';render();
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
