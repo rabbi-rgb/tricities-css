@@ -99,9 +99,54 @@ async function checkMobileDisclosures(browser, width, reduced, legacy = false, d
   console.log(`Mobile disclosure fixture passed at ${width}px${reduced?' (reduced motion)':''}${legacy?' (legacy CSS)':''}${donation?' (Canada Donate vendor CSS)':''}`);
  } finally { await page.close(); }
 }
+async function checkLibraryPrograms(browser) {
+ const nativeLink='<a class="item empty" href="/7787414" id="menu_item5-16" data-menu-level="2" data-aid="7787414"><img alt="" class="arrow off" /><span>Jewish Library</span></a>';
+ for (const width of [390,1280]) for (const includeLibrary of [false,true]) {
+  const page=await browser.newPage({viewport:{width,height:900}});
+  page.setDefaultTimeout(4500);
+  try {
+   await page.route('**/*',r=>r.abort());
+   const navFixture=includeLibrary ? fixture.replace(/(<a\b[^>]*data-aid=["']7769703["'][\s\S]*?<\/a>)/i,'$1'+nativeLink) : fixture;
+   const hamburg='<button type="button" class="js-mobile-menu-open cs-mobile-menu-open" aria-label="Open menu">Menu</button>';
+   const utilities='<div class="mobile-menu-bottom-links"><a href="/5827405">About</a><a href="/search">Search</a><a href="/tools/feedback.htm">Contact</a></div>';
+   const donate='<td class="co_menu_item donate_link"><span class="parent"><a class="parent" href="/4970020">Donate</a></span></td>';
+   const adapted=markup.replace('</head>','<style>@media(max-width:1024px){#co_menu_container.site-nav-wrapper{display:none!important}}</style></head>').replace(fixture,navFixture+donate).replace('<div id="header">','<div id="header"><div class="header-wrapper">').replace('<div id="co_menu_container">',hamburg+'<div id="co_menu_container" class="site-nav-wrapper">').replace('</table></div></div><script>','</table>'+utilities+'</div></div></div><main><p>Programs navigation preview</p></main><script>');
+   await page.setContent(adapted);
+   const column=page.locator(sel+' .column_wrapper > .co_column');
+   assert.deepEqual(await column.locator(':scope > a.item').evaluateAll(as=>as.map(a=>a.dataset.aid)),includeLibrary?[...expected,'7787414']:expected);
+   if(width===390){
+    await page.getByRole('button',{name:'Open menu'}).click();
+    const drawer=page.locator('.tc-mobile-drawer');
+    await drawer.getByRole('button',{name:'Expand Programs submenu'}).click();
+    const living=drawer.getByRole('list',{name:'Jewish Living'});
+    assert.deepEqual(await living.getByRole('link').allTextContents(),includeLibrary?['Mezuzah','Tefillin','Keeping Kosher','Jewish Library']:['Mezuzah','Tefillin','Keeping Kosher']);
+    assert.equal(await drawer.getByRole('list',{name:'Lifecycle'}).getByRole('link').count(),5);
+    assert.equal(await drawer.getByRole('list',{name:'Community & Care'}).getByRole('link').count(),6);
+    assert.equal(await drawer.locator('.tc-drawer-programs-tail > li > .tc-drawer-row > a').textContent(),'Upcoming Events');
+   }else{
+    const parent=page.locator(sel+' span.parent a.parent');
+    await parent.hover();
+    await page.locator(sel+' .co_submenu_container').evaluate(e=>{e.style.display='block';e.style.clip='auto';e.style.opacity='1'});
+    assert.equal(await column.evaluate(e=>getComputedStyle(e).display),'grid');
+    assert.deepEqual(await column.evaluate(e=>[getComputedStyle(e,'::before').content,getComputedStyle(e,'::after').content,getComputedStyle(e.parentElement,'::before').content]),['"Jewish Living"','"Lifecycle"','"Community & Care"']);
+    if(includeLibrary){
+     const actual=column.getByRole('link',{name:'Jewish Library'});
+     assert.equal(await actual.getAttribute('href'),'/7787414');
+     assert.equal(await actual.evaluate(e=>getComputedStyle(e,'::after').display),'none','native leaf must not show a submenu chevron');
+     const library=await actual.boundingBox(), living=await column.getByRole('link',{name:'Keeping Kosher'}).boundingBox();
+     assert.ok(Math.abs(library.x-living.x)<1 && library.y>living.y,'Library must stay in the Jewish Living column');
+    }
+   }
+   if(process.env.TC_LIBRARY_EVIDENCE)await page.screenshot({path:process.env.TC_LIBRARY_EVIDENCE+'/programs-'+width+'-'+(includeLibrary?'after':'before')+'.png'});
+  } finally {await page.close();}
+ }
+ console.log('Native Programs fixtures preserve mobile and desktop groups with or without Jewish Library');
+}
 (async()=>{
  const browser=await chromium.launch(process.env.PLAYWRIGHT_EXECUTABLE_PATH?{executablePath:process.env.PLAYWRIGHT_EXECUTABLE_PATH,args:['--no-sandbox']}:{});
  try{
+  await checkLibraryPrograms(browser);
+  if(process.env.TC_LIBRARY_FIXTURE_ONLY==='1')return;
   for(const [width,reduced,legacy] of [[320,false],[390,false],[820,false],[390,true],[390,false,true]]) await checkMobileDisclosures(browser,width,reduced,legacy);
   for(const width of [320,390,768,820,1024]) await checkMobileDisclosures(browser,width,false,false,true);
   if(process.env.TC_CHECK_WEBKIT==='1') {
