@@ -49,6 +49,7 @@
       ['Community & Care', ['7769712','7769714','7769710','7769707','7769701','7769703']]
     ];
     const knownProgramOrder = programGroups.flatMap(([, aids]) => aids).join(' ');
+    const libraryProgramId = '7787414';
     function build() {
       const groups = [...native.querySelectorAll('#tabContentMain > td.co_menu_item')]
         .filter(group => !group.matches('.home,.donate_link'));
@@ -137,14 +138,20 @@
           children.append(list);
           return list;
         };
-        if (group.getAttribute('aid') === '7769683' && sources.map(a => a.dataset.aid).join(' ') === knownProgramOrder) {
+        const programIds = sources.map(a => a.dataset.aid);
+        const libraryIndex = programIds.indexOf(libraryProgramId);
+        const validLibrary = libraryIndex < 0 || (libraryIndex === programIds.length - 1 && programIds.lastIndexOf(libraryProgramId) === libraryIndex);
+        // Keep the existing groups for the reviewed native order plus, optionally,
+        // one new Jewish Library entry at the end of the native Programs list.
+        if (group.getAttribute('aid') === '7769683' && validLibrary && programIds.filter(id => id !== libraryProgramId).join(' ') === knownProgramOrder) {
           let offset = 0;
           for (const [heading, aids] of programGroups) {
-            const grouped = rows.slice(offset, offset + aids.length);
-            addList(heading, grouped.filter((_, i) => aids[i] !== '7425496'));
+            const grouped = rows.slice(offset, offset + aids.length).filter((_, i) => aids[i] !== '7425496');
+            if (heading === 'Jewish Living' && libraryIndex >= 0) grouped.push(rows[libraryIndex]);
+            addList(heading, grouped);
             offset += aids.length;
           }
-          const upcoming = rows[sources.findIndex(a => a.dataset.aid === '7425496')];
+          const upcoming = rows[programIds.indexOf('7425496')];
           addList(null, [upcoming]).classList.add('tc-drawer-programs-tail');
         } else {
           // A later CMS reorder/addition keeps every link in native order.
