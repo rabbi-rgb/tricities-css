@@ -41,17 +41,17 @@
   function init(){
     if(!isLibraryRoute())return;
     const root=document.getElementById('tc-library'), lending=document.getElementById('tcl-lending'), reference=document.getElementById('tcl-reference');
-    if(!root||!lending||!reference||lending.parentElement!==root||reference.parentElement!==root||root.dataset.tclReady==='true')return;
+    if(!root||!lending||reference||lending.parentElement!==root||root.dataset.tclReady==='true')return;
     const records=[], groups=[];
-    for(const [collection,section] of [['lending',lending],['reference',reference]]){
+    for(const section of [lending]){
       for(const list of section.querySelectorAll(':scope > ul')){
         const heading=list.previousElementSibling;
         if(!heading||heading.tagName!=='H3')continue;
-        const category=heading.textContent.trim(), group={list,heading,section,collection,category,records:[]};
+        const category=heading.textContent.trim(), group={list,heading,section,category,records:[]};
         for(const item of list.querySelectorAll(':scope > li')){
           const strong=item.querySelector('strong'),title=strong?.textContent.trim();
           if(!title)continue;
-          const record={item,title,category,collection,text:item.textContent,group};group.records.push(record);records.push(record);
+          const record={item,title,category,text:item.textContent,group};group.records.push(record);records.push(record);
         }
         if(group.records.length)groups.push(group);
       }
@@ -65,29 +65,24 @@
     status.setAttribute('role','status');status.setAttribute('aria-live','polite');
     const search=el('input');search.type='search';search.placeholder='Search title, author or topic';search.setAttribute('aria-label','Search catalogue');
     const searchWrap=el('div','','tcl-search');searchWrap.append(search);actions.append(searchWrap);
-    const collections=el('div','','tcl-chip-row'),categories=el('div','','tcl-chip-row'),summary=el('div','','tcl-summary');
-    for(const [node,label] of [[collections,'Collection'],[categories,'Category']]){node.setAttribute('role','group');node.setAttribute('aria-label',label);}
-    let selectedCollection='',selectedCategory='';
-    const collectionButtons=new Map(),categoryButtons=new Map();
-    const inCollection=r=>!selectedCollection||r.collection===selectedCollection;
+    const categories=el('div','','tcl-chip-row'),summary=el('div','','tcl-summary');
+    categories.setAttribute('role','group');categories.setAttribute('aria-label','Category');
+    let selectedCategory='';
+    const categoryButtons=new Map();
     function chip(label,count,onClick){
       const b=button(label,'tcl-chip');const total=el('span',String(count));total.setAttribute('aria-hidden','true');b.append(total);b.setAttribute('aria-label',label);b.setAttribute('aria-pressed','false');b.addEventListener('click',onClick);return b;
     }
-    for(const [id,label] of [['','All books'],['lending','Lending'],['reference','Reference']]){
-      const b=chip(label,records.filter(r=>!id||r.collection===id).length,()=>chooseCollection(id));collections.append(b);collectionButtons.set(id,b);
-    }
-    function chooseCollection(value){selectedCollection=value;selectedCategory='';updateCategories();render();}
     function updateCategories(){
-      const counts=new Map();for(const r of records.filter(inCollection)){counts.set(r.category,(counts.get(r.category)||0)+1);}
-      const entries=[['','All categories',records.filter(inCollection).length],...[...counts].map(([label,count])=>[label,label,count])];
+      const counts=new Map();for(const r of records){counts.set(r.category,(counts.get(r.category)||0)+1);}
+      const entries=[['','All categories',records.length],...[...counts].map(([label,count])=>[label,label,count])];
       categories.replaceChildren();categoryButtons.clear();
       for(const [id,label,count] of entries){
         const b=chip(label,count,()=>{selectedCategory=id;render();});categories.append(b);categoryButtons.set(id,b);
       }
     }
     updateCategories();
-    const reset=button('Clear filters','tcl-add');reset.addEventListener('click',()=>{search.value='';chooseCollection('');search.focus();});
-    summary.append(status,reset);filters.append(collections,categories);tools.append(toolsHeading,actions,filters,summary);
+    const reset=button('Clear filters','tcl-add');reset.addEventListener('click',()=>{search.value='';selectedCategory='';render();search.focus();});
+    summary.append(status,reset);filters.append(categories);tools.append(toolsHeading,actions,filters,summary);
     const dialog=el('dialog'),bag=new Set();
     const dialogSupported=typeof dialog.showModal==='function';
     const bagButton=button('Book bag','tcl-action'),bagCount=el('span','0','tcl-bag-count');bagCount.setAttribute('aria-hidden','true');bagButton.append(bagCount);
@@ -99,7 +94,7 @@
       dialog.replaceChildren();const heading=el('h2','Your book bag');heading.id='tcl-bag-title';heading.tabIndex=-1;
       const close=button('×','tcl-close');close.setAttribute('aria-label','Close book bag');close.addEventListener('click',()=>dialog.close());
       const header=el('div','','tcl-dialog-heading');header.append(heading,close);dialog.append(header);
-      if(!bag.size){dialog.append(el('p','Your book bag is empty. Add titles from the lending collection.'));}
+      if(!bag.size){dialog.append(el('p','Your book bag is empty. Add titles from the catalogue.'));}
       else{
         const ol=el('ol');
         for(const r of bag){
@@ -117,6 +112,7 @@
         const notice=el('p','','tcl-status');notice.setAttribute('role','status');
         checkout.addEventListener('click',()=>{
           const titles=[...bag].map(r=>r.title);
+          if(titles.length>179){notice.textContent='Please split requests with more than 179 titles into two requests.';return;}
           try{
             const payload=JSON.stringify({v:1,created:Date.now(),titles});
             sessionStorage.setItem(requestKey,payload);
@@ -132,7 +128,7 @@
       const author=r.text.trim().slice(r.title.length).replace(/^\s*[–—-]\s*/,'').trim();
       const cover=r.item.querySelector('.tcl-cover');
       r.item.replaceChildren(...(cover?[cover,title]:[title]));
-      r.item.append(el('span',r.collection==='lending'?'Lending':'Reference · on-site','tcl-card-kind'));
+      r.item.append(el('span','Lending','tcl-card-kind'));
       if(author){const byline=el('span',author,'tcl-card-author');byline.dir='auto';r.item.append(byline);}
     }
     for(const img of root.querySelectorAll('img.tcl-cover, .tcl-spines img')){
@@ -144,7 +140,7 @@
       bagButton.addEventListener('click',()=>{renderBag();dialog.showModal();dialog.querySelector('h2')?.focus();});
       dialog.addEventListener('close',()=>{if(bagButton.isConnected)bagButton.focus();});
       actions.append(bagButton);
-      for(const r of records.filter(r=>r.collection==='lending')){
+      for(const r of records){
         r.button=button('Add to bag','tcl-add');r.button.setAttribute('aria-label','Add to bag: '+r.title);r.button.addEventListener('click',()=>{if(bag.has(r))bag.delete(r);else bag.add(r);updateBag();});r.item.append(r.button);
       }
       updateBag();
@@ -160,13 +156,12 @@
     }
     function render(){
       const q=norm(search.value).trim().split(/\s+/).filter(Boolean);
-      for(const [id,b] of collectionButtons)b.setAttribute('aria-pressed',String(id===selectedCollection));
       for(const [id,b] of categoryButtons)b.setAttribute('aria-pressed',String(id===selectedCategory));
       let count=0;
       for(const g of groups){
         const open=!!(q.length||selectedCategory||g.expanded);let shown=0;
         for(const r of g.records){
-          const matches=inCollection(r)&&(!selectedCategory||selectedCategory===r.category)&&q.every(word=>norm(r.text+' '+r.category).includes(word));
+          const matches=(!selectedCategory||selectedCategory===r.category)&&q.every(word=>norm(r.text+' '+r.category).includes(word));
           if(matches){shown++;count++;}r.item.hidden=!matches||(!open&&shown>shelfLimit);
         }
         g.list.hidden=g.shelf.hidden=shown===0;
@@ -177,16 +172,16 @@
           g.more.setAttribute('aria-expanded',String(open));
         }
       }
-      lending.hidden=!groups.some(g=>g.section===lending&&!g.list.hidden);reference.hidden=!groups.some(g=>g.section===reference&&!g.list.hidden);
+      lending.hidden=!groups.some(g=>!g.list.hidden);
       status.textContent=count?count+' catalogue '+(count===1?'entry':'entries'):'No matching books. Try another search.';
-      reset.hidden=!q.length&&!selectedCollection&&!selectedCategory;
+      reset.hidden=!q.length&&!selectedCategory;
     }
     root.insertBefore(tools,lending);
     search.addEventListener('input',render);
     const browseLink=root.querySelector('.tcl-intro-links a[href="#tcl-lending"]');
     browseLink?.addEventListener('click',event=>{
       if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
-      event.preventDefault();search.value='';chooseCollection('');search.focus();
+      event.preventDefault();search.value='';selectedCategory='';render();search.focus();
     });
     const fallbackLinks=root.querySelector('.tcl-fallback-links');if(fallbackLinks)fallbackLinks.hidden=true;
     root.dataset.tclReady='true';render();
