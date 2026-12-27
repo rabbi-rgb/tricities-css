@@ -36,7 +36,7 @@
     if(scope.indexOf("aid:")===0)return !home&&aid(scope.slice(4).split(","));
     if(scope==="chai")return !home&&(aid(["5995797"])||/^\/chai(?:\/|$)/i.test(path)||!!document.querySelector('form[id="5995797"]'));
     if(scope==="donation")return !home&&(aid(["4970020"])||/^\/donate(?:\/|$)/i.test(path)||!!document.querySelector("#js-donate-form"));
-    if(scope==="library-request"){var u=new URL(location.href), entries=Array.from(u.searchParams), ids=entries.filter(function(x){return x[0].toLowerCase()==="aid";});return !home && ((path==="/templates/articlecco_cdo/aid/7787465/jewish/Library-Book-Request.htm" && !search)||(["/article.asp","/net/templates/articlecco.asp","/templates/articlecco.asp"].indexOf(path)!==-1 && ids.length===1 && ids[0][1]==="7787465" && entries.every(function(x){return x[0].toLowerCase()==="aid"||(x[0]==="preview" && x[1]==="sitecontrol");})));}
+    if(scope==="library-request")return !home && ((path==="/templates/articlecco_cdo/aid/7787465/jewish/Library-Book-Request.htm" && !search)||(["/article.asp","/net/templates/articlecco.asp","/templates/articlecco.asp"].indexOf(path)!==-1 && /^(?:\?aid=7787465(?:&preview=sitecontrol)?|\?preview=sitecontrol&aid=7787465)$/i.test(search)));
     if(scope==="forms")return !home&&(aid(["6736121"])||/^\/tools\/(?:feedback|subscribe|asktherabbi)/i.test(path)||!!document.querySelector('#co_content_container form[name="subscribe"],#co_content_container form[name="feedback"]'));
     return false;
   }
