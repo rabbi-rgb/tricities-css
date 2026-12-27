@@ -1,6 +1,13 @@
 (function () {
   'use strict';
+  function isLibraryRoute(){
+    const url=new URL(window.location.href), path=url.pathname.toLowerCase();
+    if(/^\/(?:7787414|library)\/?$/.test(path) || /^\/templates\/[^/]+\/aid\/7787414(?:\/|$)/.test(path))return true;
+    const articleIds=[...url.searchParams].filter(([key])=>key.toLowerCase()==='aid').map(([,value])=>value);
+    return /^\/(?:article\.asp|net\/templates\/articlecco\.asp)$/.test(path) && articleIds.length===1 && articleIds[0]==='7787414';
+  }
   function init(){
+    if(!isLibraryRoute())return;
     const root=document.getElementById('tc-library'), lending=document.getElementById('tcl-lending'), reference=document.getElementById('tcl-reference');
     if(!root||!lending||!reference||lending.parentElement!==root||reference.parentElement!==root||root.dataset.tclReady==='true')return;
     const records=[], groups=[];
@@ -21,34 +28,64 @@
     const el=(tag,text,cls)=>{const node=document.createElement(tag);if(text)node.textContent=text;if(cls)node.className=cls;return node;};
     const button=(text,cls)=>{const b=el('button',text,cls);b.type='button';return b;};
     const norm=s=>String(s||'').normalize('NFKD').toLocaleLowerCase().replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,'');
-    const tools=el('div','','tcl-tools'),filters=el('div','','tcl-filters'), actions=el('div','','tcl-actions'),status=el('p','','tcl-status');
+    const tools=el('div','','tcl-tools'), toolsHeading=el('h2','Browse the catalogue'), filters=el('div','','tcl-filters'), actions=el('div','','tcl-actions'),status=el('p','','tcl-status');
     status.setAttribute('role','status');status.setAttribute('aria-live','polite');
     const search=el('input');search.type='search';search.placeholder='Search title, author or topic';
     const collection=el('select'),category=el('select');
     function addOption(select,value,label){const opt=el('option',label);opt.value=value;select.append(opt);}
     addOption(collection,'','All books');addOption(collection,'lending','Lending library');addOption(collection,'reference','Reference library');
-    addOption(category,'','All categories');[...new Set(records.map(r=>r.category))].sort().forEach(c=>addOption(category,c,c));
+    function updateCategories(){
+      const previous=category.value;
+      const labels=[...new Set(records.filter(r=>!collection.value||r.collection===collection.value).map(r=>r.category))].sort((a,b)=>a.localeCompare(b));
+      category.replaceChildren();addOption(category,'','All categories');labels.forEach(c=>addOption(category,c,c));
+      category.value=labels.includes(previous)?previous:'';
+    }
+    updateCategories();
     for(const [label,input] of [['Search catalogue',search],['Collection',collection],['Category',category]]){const l=el('label',label);l.append(input);filters.append(l);}
-    const reset=button('Clear filters','tcl-add');reset.addEventListener('click',()=>{search.value='';collection.value='';category.value='';render();search.focus();});
-    actions.append(reset,status);tools.append(filters,actions);
+    const reset=button('Clear filters','tcl-add');reset.addEventListener('click',()=>{search.value='';collection.value='';updateCategories();category.value='';render();search.focus();});
+    actions.append(reset,status);tools.append(toolsHeading,filters,actions);
     const dialog=el('dialog'),bag=new Set();let returnFocus=null;
     const dialogSupported=typeof dialog.showModal==='function';
     const bagButton=button('Book bag (0)','tcl-action');
-    function updateBag(){bagButton.textContent='Book bag ('+bag.size+')';for(const r of records){if(!r.button)continue;const selected=bag.has(r);r.button.textContent=selected?'Remove from bag':'Add to bag';r.button.setAttribute('aria-pressed',String(selected));r.button.setAttribute('aria-label',(selected?'Remove from bag: ':'Add to bag: ')+r.title);}}
+    function updateBag(){
+      bagButton.textContent='Book bag ('+bag.size+')';
+      for(const r of records){if(r.button)r.button.setAttribute('aria-pressed',String(bag.has(r)));}
+    }
     function renderBag(){
       dialog.replaceChildren();const heading=el('h2','Your book bag');heading.id='tcl-bag-title';heading.tabIndex=-1;
       const close=button('×','tcl-close');close.setAttribute('aria-label','Close book bag');close.addEventListener('click',()=>dialog.close());
       const header=el('div','','tcl-dialog-heading');header.append(heading,close);dialog.append(header);
       if(!bag.size){dialog.append(el('p','Your book bag is empty. Add titles from the lending collection.'));}
       else{
-        const ol=el('ol');for(const r of bag){const li=el('li',r.title),remove=button('Remove','tcl-add');remove.setAttribute('aria-label','Remove from bag: '+r.title);remove.addEventListener('click',()=>{bag.delete(r);updateBag();renderBag();});li.append(remove);ol.append(li);}
-        const msg=el('p','Copy your book list, then send it through our contact page. Please include your preferred pickup time. We will confirm availability before you collect the books.');
+        const ol=el('ol');
+        for(const r of bag){
+          const li=el('li',r.title),remove=button('Remove','tcl-add');
+          remove.setAttribute('aria-label','Remove from bag: '+r.title);
+          remove.addEventListener('click',()=>{
+            const index=[...bag].indexOf(r);bag.delete(r);updateBag();renderBag();
+            const remaining=dialog.querySelectorAll('ol button');
+            (remaining[Math.min(index,remaining.length-1)]||dialog.querySelector('h2'))?.focus();
+          });
+          li.append(remove);ol.append(li);
+        }
+        const msg=el('p','Copy your list, open the contact form, and paste it into the Message field. We will confirm availability and arrange pickup. Your books are not reserved until we confirm.');
         const textarea=el('textarea');textarea.readOnly=true;textarea.setAttribute('aria-label','Book request list');textarea.value='Library book request:\n'+[...bag].map(r=>'- '+r.title).join('\n');
-        const copy=button('Copy book list','tcl-add');copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(textarea.value);copy.textContent='Copied';}catch(_){textarea.focus();textarea.select();copy.textContent='Select and copy the list';}});
-        const contact=el('a','Contact Chabad to request books','tcl-action');contact.href='/tools/feedback.asp';
-        dialog.append(ol,msg,textarea,copy,el('p',''),contact);
+        const actions=el('div','','tcl-bag-actions'), notice=el('p','','tcl-status');
+        notice.setAttribute('role','status');
+        const copy=button('Copy book list','tcl-add');copy.addEventListener('click',async()=>{
+          try{await navigator.clipboard.writeText(textarea.value);notice.textContent='Book list copied.';}
+          catch(_){textarea.focus();textarea.select();notice.textContent='Copy the highlighted list to continue.';}
+        });
+        const contact=el('a','Open contact form','tcl-action');contact.href='/tools/feedback.asp';
+        actions.append(copy,contact);dialog.append(ol,msg,textarea,actions,notice);
       }
-      heading.focus();
+    }
+    for(const r of records){
+      const title=r.item.querySelector('strong');title.dir='auto';
+      const author=r.text.trim().slice(r.title.length).replace(/^\s*[–—-]\s*/,'').trim();
+      r.item.replaceChildren(title);
+      r.item.append(el('span',r.collection==='lending'?'Lending':'Reference · on-site','tcl-card-kind'));
+      if(author){const byline=el('span',author,'tcl-card-author');byline.dir='auto';r.item.append(byline);}
     }
     if(dialogSupported){
       dialog.setAttribute('aria-labelledby','tcl-bag-title');root.append(dialog);
@@ -56,7 +93,7 @@
       dialog.addEventListener('close',()=>{if(returnFocus?.isConnected)returnFocus.focus();returnFocus=null;});
       actions.prepend(bagButton);
       for(const r of records.filter(r=>r.collection==='lending')){
-        r.button=button('Add to bag','tcl-add');r.button.addEventListener('click',()=>{if(bag.has(r))bag.delete(r);else bag.add(r);updateBag();});r.item.append(r.button);
+        r.button=button('Add to bag','tcl-add');r.button.setAttribute('aria-label','Add to bag: '+r.title);r.button.addEventListener('click',()=>{if(bag.has(r))bag.delete(r);else bag.add(r);updateBag();});r.item.append(r.button);
       }
       updateBag();
     }
@@ -68,9 +105,9 @@
       status.textContent=count?count+' catalogue '+(count===1?'entry':'entries'):'No matching books. Try another search.';
     }
     root.insertBefore(tools,lending);
-    search.addEventListener('input',render);collection.addEventListener('change',render);category.addEventListener('change',render);
+    search.addEventListener('input',render);collection.addEventListener('change',()=>{updateCategories();render();});category.addEventListener('change',render);
     for(const [id,value] of [['tcl-lending','lending'],['tcl-reference','reference']]){
-      root.querySelector('a[href="#'+id+'"]')?.addEventListener('click',()=>{search.value='';category.value='';collection.value=value;render();});
+      root.querySelector('a[href="#'+id+'"]')?.addEventListener('click',()=>{search.value='';collection.value=value;updateCategories();category.value='';render();});
     }
     root.dataset.tclReady='true';render();
   }
