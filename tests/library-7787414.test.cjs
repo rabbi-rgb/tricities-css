@@ -188,3 +188,21 @@ test('cover failure leaves the title and bag action available',()=>{
   assert.ok(img.parentElement.querySelector('button'));
   dom.window.close();
 });
+
+
+test('editorial shelf fallback targets exactly missing or failed covers, without hiding titles',()=>{
+  const css=fs.readFileSync(path.join(root,'library-7787414.css'),'utf8');
+  const dom=fixture(), d=dom.window.document;
+  const selector='#tc-library[data-tcl-ready=true] :is(#tcl-lending,#tcl-reference)>ul>li:not(:has(>img.tcl-cover:not([hidden])))';
+  assert.ok(css.includes(selector+'::before'));
+  assert.match(css,/content:"Cover unavailable"/);
+  const without=[...d.querySelectorAll('#tcl-lending li')].find(x=>!x.querySelector('img'));
+  const withCover=d.querySelector('#tcl-lending img.tcl-cover').parentElement;
+  assert.ok(without.matches(selector));
+  assert.ok(!withCover.matches(selector));
+  withCover.querySelector('img').dispatchEvent(new dom.window.Event('error'));
+  assert.ok(withCover.matches(selector));
+  assert.ok(withCover.querySelector('strong').textContent);
+  assert.ok(withCover.querySelector('button'));
+  dom.window.close();
+});
