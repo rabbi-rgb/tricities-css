@@ -29,6 +29,7 @@
     const button=(text,cls)=>{const b=el('button',text,cls);b.type='button';return b;};
     const norm=s=>String(s||'').normalize('NFKD').toLocaleLowerCase().replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,'');
     const tools=el('div','','tcl-tools'), toolsHeading=el('h2','Browse the catalogue'), filters=el('div','','tcl-filters'), actions=el('div','','tcl-actions'),status=el('p','','tcl-status');
+    toolsHeading.tabIndex=-1;
     status.setAttribute('role','status');status.setAttribute('aria-live','polite');
     const search=el('input');search.type='search';search.placeholder='Search title, author or topic';
     const collection=el('select'),category=el('select');
@@ -107,7 +108,12 @@
     root.insertBefore(tools,lending);
     search.addEventListener('input',render);collection.addEventListener('change',()=>{updateCategories();render();});category.addEventListener('change',render);
     for(const [id,value] of [['tcl-lending','lending'],['tcl-reference','reference']]){
-      root.querySelector('a[href="#'+id+'"]')?.addEventListener('click',()=>{search.value='';collection.value=value;updateCategories();category.value='';render();});
+      const browseLink=[...root.querySelectorAll('.tcl-intro-links a')].find(link=>link.hash==='#'+id);
+      browseLink?.addEventListener('click',event=>{
+        if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+        event.preventDefault();search.value='';collection.value=value;updateCategories();category.value='';render();
+        toolsHeading.focus();
+      });
     }
     root.dataset.tclReady='true';render();
   }
