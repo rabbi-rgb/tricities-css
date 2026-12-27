@@ -92,8 +92,8 @@
  #tc-library .tcl-how li{grid-template-columns:30px minmax(0,1fr);grid-template-rows:auto auto;min-height:58px;padding:10px 2px;gap:2px 10px;border:0;border-bottom:1px solid var(--tcl-line)}
  #tc-library .tcl-how li::before{grid-row:span 2;width:30px;height:30px}
  #tc-library .tcl-how li span{font-size:13px}
- #tc-library .tcl-chip-row:nth-child(2){flex-wrap:nowrap;overflow-x:auto;padding:4px 3px 8px;margin-inline:-3px;scroll-padding-inline:3px}
- #tc-library .tcl-chip-row:nth-child(2) .tcl-chip{white-space:nowrap;max-width:none;flex:none}
+ #tc-library .tcl-chip-row[aria-label="Category"]{flex-wrap:nowrap;overflow-x:auto;padding:4px 3px 8px;margin-inline:-3px;scroll-padding-inline:3px}
+ #tc-library .tcl-chip-row[aria-label="Category"] .tcl-chip{white-space:nowrap;max-width:none;flex:none}
  #tc-library .tcl-actions .tcl-action{padding-inline:10px;font-size:11px}
  #tc-library .tcl-search input{font-size:14px;padding-left:36px}
  #tc-library .tcl-search::before{left:13px}
@@ -106,8 +106,6 @@
  #tc-library .tcl-actions{flex-wrap:wrap}
  #tc-library .tcl-search{flex-basis:100%}
  #tc-library .tcl-actions .tcl-action{margin-left:auto}
- #tc-library .tcl-chip-row:first-child{gap:4px}
- #tc-library .tcl-chip-row:first-child .tcl-chip{padding-inline:8px;font-size:11px}
  #tc-library :is(#tcl-lending,#tcl-reference)>ul>li>strong{font-size:18px}
 }
 
