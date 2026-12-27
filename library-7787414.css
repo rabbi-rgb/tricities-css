@@ -127,7 +127,7 @@
 
 /* Compact reading details and accessible narrow-screen category selection. */
 #tc-library .tcl-category-select{display:none;width:100%;min-height:44px;max-width:100%;border:1px solid #a7b9ad;background:#fff;color:var(--tcl-green);border-radius:9px;padding:7px 10px;font:600 14px/1.4 var(--tcl-sans)}
-#tc-library .tcl-book-details{order:3;width:100%;font:400 13px/1.5 var(--tcl-sans);color:var(--tcl-muted)}
+#tc-library .tcl-book-details{width:100%;font:400 13px/1.5 var(--tcl-sans);color:var(--tcl-muted)}
 #tc-library .tcl-book-details summary{cursor:pointer;color:var(--tcl-teal);padding:7px 0;min-height:38px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 #tc-library .tcl-book-details summary:focus-visible{outline:2px solid var(--tcl-teal);outline-offset:2px}
 #tc-library .tcl-description{font:400 13px/1.5 var(--tcl-sans);color:var(--tcl-muted);margin:3px 0 8px}
@@ -142,16 +142,3 @@
  #tc-library .tcl-book-details summary{min-height:44px}
 }
 
-/* Scoped native request form, article 7787465 only. */
-#co_content_container form#form1[action="/templates/articlecco.asp?aid=7787465"]{max-width:760px;margin:0 auto;color:#263e34;font:400 16px/1.6 Inter,Arial,sans-serif}
-.tcl-request{border:1px solid #dce7df;border-radius:18px;background:#f7faf6;padding:clamp(18px,4vw,36px);margin:14px 0 18px;color:#263e34}
-.tcl-request .tcl-request-back{display:inline-block;font-size:14px;color:#28685f;margin-bottom:12px}
-.tcl-request h2{font:500 clamp(24px,4vw,32px)/1.2 Georgia,serif;color:#244f41;margin:0 0 10px}
-.tcl-request p{margin:0 0 18px}
-.tcl-request label{display:block;font:600 14px/1.4 Inter,Arial,sans-serif;color:#244f41;margin:14px 0 6px}
-.tcl-request input,.tcl-request textarea{box-sizing:border-box;width:100%;max-width:100%;min-height:46px;padding:10px 12px;color:#263e34;background:#fff;border:1px solid #aebeb3;border-radius:8px;font:400 16px/1.5 Inter,Arial,sans-serif}
-.tcl-request textarea{min-height:145px;resize:vertical}
-.tcl-request input:focus,.tcl-request textarea:focus{outline:2px solid #317b69;outline-offset:2px}
-.tcl-request .tcl-request-hint{font-size:13px;color:#465e52;margin:5px 0 0}
-#co_content_container form#form1[action="/templates/articlecco.asp?aid=7787465"] :is(input[type=submit],button[type=submit]){background:#245e51!important;color:#fff!important;border:1px solid #245e51!important;border-radius:8px!important;padding:11px 24px!important;min-height:44px;font-weight:600;cursor:pointer}
-#co_content_container form#form1[action="/templates/articlecco.asp?aid=7787465"] :is(input[type=reset],button[type=reset]){border-radius:8px!important;min-height:44px;padding:9px 16px!important}
