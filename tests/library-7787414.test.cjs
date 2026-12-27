@@ -80,3 +80,16 @@ test('searches by author and subject and canonical inventory data stays visible'
   assert.ok(d.querySelectorAll('#tcl-reference li:not([hidden])').length<27);
   dom.window.close();
 });
+
+test('both hero links select their collection, expose controls and preserve no-script anchors',()=>{
+  const dom=fixture(), d=dom.window.document;
+  for(const [name,count] of [['reference',27],['lending',179]]){
+    const link=d.querySelector('a[href="#tcl-'+name+'"]');
+    assert.ok(link);
+    link.click();
+    assert.equal(d.querySelector('select').value,name);
+    assert.equal(d.querySelector('.tcl-status').textContent,count+' catalogue entries');
+    assert.equal(d.activeElement.textContent,'Browse the catalogue');
+  }
+  dom.window.close();
+});
