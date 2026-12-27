@@ -166,7 +166,7 @@ test('shared loader fetches the handoff only for the exact dedicated form URI an
 test('verified real covers are decorative, lazy on cards, and not fabricated for conflicting records',()=>{
   const dom=new JSDOM(source), d=dom.window.document;
   const cards=[...d.querySelectorAll('img.tcl-cover')];
-  assert.equal(cards.length,158);
+  assert.equal(cards.length,166);
   for(const img of cards){
     assert.match(img.getAttribute('src'),/^https:\/\//);
     assert.equal(img.getAttribute('loading'),'lazy');
