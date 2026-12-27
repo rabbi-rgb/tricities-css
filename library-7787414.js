@@ -27,6 +27,7 @@
   function saveBag(records){try{localStorage.setItem(BAG,JSON.stringify(validBag(records)));}catch(_){}}
   function exactRoute(id){
     const u=new URL(location.href);const p=u.pathname;
+    if(u.hostname==='www.chabadone.org'&&p==='/net/templates/articlecco.asp'&&u.search===`?AID=${id}&submitted=true&preview=sitecontrol&lang=&RefreshSessions=true`)return true;
     if(id==='7787414'&&/^\/(?:7787414|library)\/?$/i.test(p))return !u.search;
     if(p===('/templates/articlecco_cdo/aid/'+id+'/jewish/'+(id==='7787414'?'Jewish-Library.htm':'Library-Book-Request.htm')))return !u.search;
     if(id==='7787414'&&/^\/templates\/articlecco_cdo\/aid\/7787414\/jewish\/[\w-]+\.htm$/.test(p))return !u.search;
