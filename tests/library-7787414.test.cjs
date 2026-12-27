@@ -167,7 +167,7 @@ test('shared loader fetches the handoff only for the exact dedicated form URI an
 test('verified real covers are decorative, lazy on cards, and not fabricated for conflicting records',()=>{
   const dom=new JSDOM(source), d=dom.window.document;
   const cards=[...d.querySelectorAll('img.tcl-cover')];
-  assert.equal(cards.length,166);
+  assert.equal(cards.length,182);
   for(const img of cards){
     assert.match(img.getAttribute('src'),/^https:\/\//);
     assert.equal(img.getAttribute('loading'),'lazy');
@@ -213,5 +213,20 @@ test('previous on-site reference markup is not enhanced by the new script',()=>{
   const dom=new JSDOM(source.replace('<p class="tcl-catalogue-note">','<div id="tcl-reference"><h3>Reference</h3><ul><li><strong>Old book</strong></li></ul></div><p class="tcl-catalogue-note">'),{url:'https://www.jewishtricities.com/7787414',runScripts:'outside-only'});
   dom.window.eval(script);dom.window.document.dispatchEvent(new dom.window.Event('DOMContentLoaded'));
   assert.equal(dom.window.document.querySelector('.tcl-tools'),null);
+  dom.window.close();
+});
+
+test('reading details remain separate from bylines and mobile filter syncs with chips',()=>{
+  const dom=fixture(),d=dom.window.document;
+  assert.equal(d.querySelectorAll('#tcl-lending .tcl-book-details').length,192);
+  assert.match(d.querySelector('#tcl-lending .tcl-book-details').textContent,/About this book/);
+  const select=d.querySelector('.tcl-category-select');
+  assert.ok(select);
+  select.value=[...select.options].find(o=>o.textContent.includes('Halacha')).value;
+  select.dispatchEvent(new dom.window.Event('change'));
+  assert.equal(status(d),'12 catalogue entries');
+  click(d,'Clear filters');
+  assert.equal(select.selectedIndex,0);
+  assert.equal(status(d),'197 catalogue entries');
   dom.window.close();
 });
