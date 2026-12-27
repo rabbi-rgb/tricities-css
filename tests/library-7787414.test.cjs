@@ -1,190 +1,32 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
-const fs=require('node:fs');
-const path=require('node:path');
+const fs=require('node:fs'),path=require('node:path');
 const {JSDOM}=require('jsdom');
 const root=path.resolve(__dirname,'..');
 const source=fs.readFileSync(path.join(root,'deployment/library-7787414-native.html'),'utf8');
 const script=fs.readFileSync(path.join(root,'library-7787414.js'),'utf8');
-function fixture(url='https://www.jewishtricities.com/7787414'){
-  const dom=new JSDOM(source,{url,runScripts:'outside-only'});
-  const dialog=dom.window.HTMLDialogElement.prototype;
-  dialog.showModal=function(){this.open=true};
-  dialog.close=function(){this.open=false;this.dispatchEvent(new dom.window.Event('close'))};
-  dom.window.eval(script);
-  dom.window.document.dispatchEvent(new dom.window.Event('DOMContentLoaded'));
-  return dom;
-}
-const click=(d,name)=>[...d.querySelectorAll('button')].find(b=>(b.getAttribute('aria-label')||b.textContent)===name).click();
-const inventory=(d,suffix='')=>d.querySelectorAll(`#tcl-lending li${suffix},#tcl-reference li${suffix}`);
+const base='https://www.jewishtricities.com';
+const bagKey='tc.library.bag.v2',handoffKey='tc.library.request.v1';
+const request='/article.asp?aid=7787465',pretty='/templates/articlecco_cdo/aid/7787465/jewish/Library-Book-Request.htm';
+function create(html=source,url='/7787414',bag){const dom=new JSDOM(html,{url:base+url,runScripts:'outside-only'});const d=dom.window;d.HTMLDialogElement.prototype.showModal=function(){this.open=true};d.HTMLDialogElement.prototype.close=function(){this.open=false;this.dispatchEvent(new d.Event('close'))};if(bag)d.localStorage.setItem(bagKey,JSON.stringify(bag));return dom;}
+function run(dom){dom.window.eval(script);dom.window.document.dispatchEvent(new dom.window.Event('DOMContentLoaded'));return dom.window.document;}
+function search(dom,q){const x=dom.window.document.querySelector('input[type=search]');x.value=q;x.dispatchEvent(new dom.window.Event('input'));}
+const cards=d=>[...d.querySelectorAll('#tcl-lending>ul>li')];
+const click=(d,name)=>[...d.querySelectorAll('button')].find(b=>b.getAttribute('aria-label')===name||b.textContent===name).click();
 const status=d=>d.querySelector('.tcl-status').textContent;
-const visible=(d,id)=>d.querySelectorAll(`#${id} li:not([hidden])`).length;
-const runSearch=(dom,q)=>{const search=dom.window.document.querySelector('input[type=search]');search.value=q;search.dispatchEvent(new dom.window.Event('input'));};
-test('native fallback has a single title, both complete collections, direct jumps and contact link',()=>{
-  const dom=new JSDOM(source),d=dom.window.document;
-  assert.equal(d.querySelectorAll('h1').length,1);
-  assert.equal(d.querySelector('h1').textContent,'Tri-Cities Jewish Library');
-  assert.equal(visible(d,'tcl-lending'),179);
-  assert.equal(visible(d,'tcl-reference'),27);
-  for(const id of ['lending','reference'])assert.ok(d.querySelector(`.tcl-fallback-links a[href="#tcl-${id}"]`));
-  assert.ok(d.querySelector('a[href="/tools/feedback.asp"]'));
-  assert.equal(d.querySelectorAll('form,input,script,.tcl-shelf-photo').length,0);
-  dom.window.close();
-});
-test('filters, clears and does not duplicate controls',()=>{
-  const dom=fixture(),d=dom.window.document;
-  assert.ok(d.querySelector('[aria-label="Search catalogue"]'));
-  runSearch(dom,'zzzznotabook');
-  assert.equal(inventory(d,':not([hidden])').length,0);
-  assert.match(status(d),/No matching books/);
-  runSearch(dom,'');click(d,'Reference');
-  assert.equal(status(d),'27 catalogue entries');
-  assert.ok(d.getElementById('tcl-lending').hidden);
-  assert.equal(d.querySelector('[aria-label="Reference"]').getAttribute('aria-pressed'),'true');
-  click(d,'Clear filters');
-  assert.equal(status(d),'206 catalogue entries');
-  assert.equal(d.querySelector('[aria-label="All books"]').getAttribute('aria-pressed'),'true');
-  assert.equal(d.activeElement.getAttribute('aria-label'),'Search catalogue');
-  dom.window.eval(script);
-  assert.equal(d.querySelectorAll('.tcl-tools').length,1);
-  dom.window.close();
-});
-test('only lending books can enter the bag; removal and contact route are intact',()=>{
-  const dom=fixture(),d=dom.window.document;
-  assert.equal(d.querySelectorAll('#tcl-lending li button').length,179);
-  assert.equal(d.querySelectorAll('#tcl-reference li button').length,0);
-  const [first,second]=d.querySelectorAll('#tcl-lending li');
-  first.querySelector('button').click();second.querySelector('button').click();
-  assert.equal(first.querySelector('button').getAttribute('aria-pressed'),'true');
-  click(d,'Book bag (2)');
-  assert.ok(d.querySelector('dialog').open);
-  assert.match(d.querySelector('dialog ol').textContent,/A Little Boy Named Avram/);
-  click(d,'Remove from bag: '+first.querySelector('strong').textContent);
-  assert.equal(first.querySelector('button').getAttribute('aria-pressed'),'false');
-  assert.equal(d.querySelector('dialog ol').children.length,1);
-  assert.equal(d.querySelector('dialog .tcl-action').textContent,'Continue to request form');
-  assert.equal(d.querySelectorAll('form').length,0);
-  click(d,'Close book bag');assert.equal(d.activeElement.getAttribute('aria-label'),'Book bag (1)');
-  dom.window.close();
-});
-test('initializes only on known public and editor article routes',()=>{
-  for(const [path,expected] of [['/library',true],['/templates/articlecco_cdo/aid/7787414/jewish/Library.htm',true],['/net/templates/articlecco.asp?AID=7787414&preview=sitecontrol',true],['/article.asp?aid=7787414',true],['/article.asp?aid=7787414&AID=123',false],['/tools/feedback.htm?aid=7787414',false],['/templates/articlecco_cdo/aid/77874141/jewish/Other.htm',false]]){
-    const d=fixture('https://www.jewishtricities.com'+path);
-    assert.equal(!!d.window.document.querySelector('.tcl-tools'),expected,path);
-    d.window.close();
-  }
-});
-test('search and category mode show every matching book, rather than being capped by shelf previews',()=>{
-  const dom=fixture(),d=dom.window.document;
-  runSearch(dom,'steinsaltz');
-  assert.equal(inventory(d,':not([hidden])').length,8);
-  assert.equal(status(d),'8 catalogue entries');
-  click(d,'Clear filters');click(d,"Children's books");
-  assert.equal(visible(d,'tcl-lending'),30);
-  assert.equal(visible(d,'tcl-reference'),0);
-  click(d,'Reference');
-  assert.equal(d.querySelector('[aria-label="Children\'s books"]'),null);
-  click(d,'Torah, Tanach & commentary');
-  assert.equal(visible(d,'tcl-reference'),1);
-  dom.window.close();
-});
-test('shelf expansion reveals the full shelf and collapses without changing the catalogue count',()=>{
-  const dom=fixture(),d=dom.window.document;
-  const b=d.querySelector('.tcl-see-all'),shelf=d.getElementById(b.getAttribute('aria-controls'));
-  assert.equal(shelf.querySelectorAll('li:not([hidden])').length,5);
-  assert.equal(b.getAttribute('aria-expanded'),'false');
-  b.click();assert.equal(b.getAttribute('aria-expanded'),'true');
-  assert.equal(shelf.querySelectorAll('li:not([hidden])').length,30);
-  assert.equal(status(d),'206 catalogue entries');
-  b.click();assert.equal(shelf.querySelectorAll('li:not([hidden])').length,5);
-  dom.window.close();
-});
-test('browse shows both libraries, focuses search and preserves the no-script anchors',()=>{
-  const dom=fixture(),d=dom.window.document;
-  click(d,'Reference');
-  d.querySelector('.tcl-intro a[href="#tcl-lending"]').click();
-  assert.equal(status(d),'206 catalogue entries');
-  assert.equal(d.activeElement.getAttribute('aria-label'),'Search catalogue');
-  assert.ok(d.querySelector('.tcl-fallback-links').hidden);
-  assert.deepEqual([...d.querySelectorAll('.tcl-intro-links a')].map(a=>a.textContent.replace(/\s+/g,' ')),['Browse the shelves','How borrowing works']);
-  dom.window.close();
-});
+const record=(title,author='')=>({title,author,image:''});
+const formSource=(action='/templates/articlecco.asp?aid=7787465')=>`<header class="article-header"><h1 class="article-header__title">Library Book Request</h1></header><div id="co_content_container"><form id="form1" method="post" action="${action}" onsubmit="return Co.Forms.Validation.Validate(this);" novalidate><div id="formBody"><p>Tell us which books you would like to borrow.</p><p>Your name: <input type="text" name="Name" tabindex="1" required="true"></p><p>Email: <input type="text" name="Email" tabindex="1" required="true"></p><p>Books:</p><p><textarea name="Books" rows="6" cols="32" tabindex="3" required="true"></textarea></p></div><input name="cdo-captcha-response" type="hidden"><div class="ccoFormFooter"><input type="submit" name="SubmitCCO" value="Submit"><input type="reset" name="reset1"></div><input type="hidden" name="FormCCOSubmited"></form></div>`;
+test('native 197 lending titles, no exclusions, real cover data and accessible fallbacks',()=>{const dom=create(),d=dom.window.document;assert.equal(cards(d).length,197);assert.equal(new Set(cards(d).map(x=>x.querySelector('strong').textContent)).size,197);assert.equal(d.querySelectorAll('h1').length,1);assert.ok(d.querySelector('.tcl-fallback-links a'));assert.ok(d.querySelector('.tcl-faq a[href="/article.asp?aid=7787465"]'));for(const t of ["Sefer HaMitzvos","אגרות מלך","קובץ חיבורים נושאים בחסידות","מנחת חינוך","לקוטי שיחות","ביאור תניא","ששה סדרי משנה – באר מרים"])assert.ok(!cards(d).some(x=>x.querySelector('strong').textContent===t));assert.ok(!d.body.textContent.includes('Schottenstein Edition Talmud Bavli'));assert.equal(d.querySelectorAll('#tcl-lending img').length,182);assert.ok([...d.querySelectorAll('#tcl-lending img')].every(i=>i.loading==='lazy'||i.getAttribute('loading')==='lazy'));assert.ok(d.querySelector('.tcl-how').textContent.includes('Up to 3 books for 2 weeks'));assert.equal(d.querySelectorAll('.tcl-faq details').length,4);dom.window.close();});
+test('search, filters, category move, sort, no-results and repeat init',()=>{const dom=create(),d=run(dom);assert.equal(cards(d).length,197);assert.equal(status(d),'197 books');assert.equal(d.querySelectorAll('.tcl-picks-grid li').length,5);search(dom,'zzzznotabook');assert.match(status(d),/No results/);assert.equal(cards(d).filter(x=>!x.hidden).length,0);click(d,'Clear filters');click(d,"Children's books");assert.equal(status(d),'31 books');assert.ok(cards(d).find(x=>x.querySelector('strong').textContent==='The Shabbat Queen').hidden===false);click(d,'Clear filters');search(dom,'shabbos');assert.ok(cards(d).some(x=>!x.hidden&&/shabbat/i.test(x.textContent)));click(d,'Clear filters');search(dom,'chasidic');assert.ok(cards(d).some(x=>!x.hidden));click(d,'Clear filters');const sort=d.querySelector('.tcl-sort');sort.value='title';sort.dispatchEvent(new dom.window.Event('change'));assert.ok(d.querySelector('.tcl-picks').hidden);assert.equal(cards(d).filter(x=>!x.hidden).length,197);dom.window.eval(script);assert.equal(d.querySelectorAll('.tcl-tools').length,1);dom.window.close();});
+test('book details open separately and fallback cover frame remains same on failure',()=>{const dom=create(),d=run(dom);const first=cards(d)[0],cover=first.querySelector('img');const missing=cards(d).find(x=>x.querySelector('strong').textContent==='All About Me');assert.ok(missing.querySelector('.tcl-cover-placeholder:not([hidden])'));cover.dispatchEvent(new dom.window.Event('error'));assert.ok(cover.hidden);assert.ok(first.querySelector('.tcl-cover-placeholder:not([hidden])'));click(d,'About this book: '+first.querySelector('strong.tcl-card-title').textContent);assert.ok(d.querySelector('dialog[open]'));assert.ok(d.querySelector('dialog[open] .tcl-description'));click(d,'Close book details');assert.equal(d.querySelectorAll('dialog[open]').length,0);dom.window.close();});
+test('all 197 books can be added, but bag stops at three, saves and restores, and syncs duplicates',()=>{const dom=create(),d=run(dom);assert.equal(cards(d).filter(x=>x.querySelector('.tcl-add')).length,197);const [a,b,c,e]=cards(d);for(const x of [a,b,c,e])x.querySelector('.tcl-add').click();assert.equal(JSON.parse(dom.window.localStorage.getItem(bagKey)).length,3);assert.equal(e.querySelector('.tcl-add').getAttribute('aria-pressed'),'false');assert.match(d.querySelector('.tcl-bag-notice').textContent,/up to 3 books/);assert.equal(a.querySelector('.tcl-add').textContent,'Added ✓');const saved=JSON.parse(dom.window.localStorage.getItem(bagKey));const other=create(source,'/7787414',saved),dd=run(other);assert.equal(dd.querySelector('.tcl-bag-count').textContent,'3');click(dd,'Book bag (3)');assert.equal(dd.querySelector('dialog[open] .tcl-request-books').children.length,3);click(dd,'Remove from book bag: '+saved[0].title);assert.equal(JSON.parse(other.window.localStorage.getItem(bagKey)).length,2);assert.equal(dd.querySelector('dialog[open] .tcl-request-books').children.length,2);assert.match(dd.querySelector('.tcl-mobile-bag').textContent,/2 of 3 books/);dom.window.close();other.window.close();});
+test('shelf expansion stays within category and preserves count',()=>{const dom=create(),d=run(dom),more=d.querySelector('.tcl-see-all'),list=d.getElementById(more.getAttribute('aria-controls'));assert.equal(list.querySelectorAll('li:not([hidden])').length,5);more.click();assert.equal(list.querySelectorAll('li:not([hidden])').length,31);assert.equal(status(d),'197 books');more.click();assert.equal(list.querySelectorAll('li:not([hidden])').length,5);dom.window.close();});
+test('strict library and request routes do not affect other pages',()=>{for(const route of ['/tools/feedback.htm','/article.asp?aid=7787414&AID=123','/templates/articlecco_cdo/aid/77874141/jewish/Other.htm','/article.asp?aid=7787464','/article.asp?aid=7787465&foo=1','/article.asp?aid=7787465&aid=7787465']){const dom=create(formSource()+source,route),d=run(dom);assert.equal(d.querySelector('.tcl-tools'),null,route);assert.equal(d.querySelector('.tcl-request-card'),null,route);dom.window.close();}});
+test('request enhancement preserves native form and every field identity, action, validation and hidden submission inputs',()=>{for(const route of [request,pretty,request+'#library-request']){const dom=create(formSource(),route,[record('One','Author'),record('Two')]);const d=dom.window.document,form=d.forms[0],nodes=[...form.elements],val=form.getAttribute('onsubmit'),action=form.getAttribute('action');run(dom);assert.equal(d.forms[0],form);for(const n of nodes)assert.ok([...form.elements].includes(n));assert.equal(form.getAttribute('onsubmit'),val);assert.equal(form.getAttribute('action'),action);assert.equal(form.method,'post');assert.equal(form.elements.Books.value,'One\nTwo');assert.ok(form.elements.Books.closest('[hidden]'));assert.equal(form.querySelector('.tcl-request-books').children.length,2);assert.equal(form.elements.SubmitCCO.value,'Request My Books');assert.ok(form.elements.reset1.hidden);assert.equal(d.querySelector('h1').textContent,'Your Book Bag');click(d,'Remove One');assert.equal(form.elements.Books.value,'Two');click(d,'Remove Two');assert.equal(form.elements.Books.value,'');assert.ok(!form.elements.Books.closest('[hidden]'));assert.equal(form.querySelectorAll('.tcl-request-card').length,1);dom.window.eval(script);assert.equal(form.querySelectorAll('.tcl-request-card').length,1);dom.window.close();}});
+test('manual entry validates missing and invalid fields and 3-line limit without submitting',()=>{const dom=create(formSource(),pretty),d=run(dom),form=d.forms[0];let downstream=0;form.addEventListener('submit',e=>{e.preventDefault();downstream++;});const attempt=()=>form.dispatchEvent(new dom.window.Event('submit',{bubbles:true,cancelable:true}));attempt();assert.match(d.querySelector('.tcl-request-error').textContent,/Please enter your name/);assert.equal(downstream,0);form.elements.Name.value='Reader';form.elements.Email.value='bad';form.elements.Books.value='one\ntwo\nthree\nfour';attempt();assert.match(d.querySelector('.tcl-request-error').textContent,/valid email/);assert.match(d.querySelector('.tcl-request-error').textContent,/up to 3 books/);assert.equal(downstream,0);form.elements.Email.value='reader@example.com';form.elements.Books.value='one\ntwo\nthree';attempt();assert.equal(downstream,1);dom.window.close();});
+test('legacy handoff carries only valid capped titles into intact form, clears marker, handles expired payload',()=>{const dom=create(formSource(),request+'#library-request');dom.window.sessionStorage.setItem(handoffKey,JSON.stringify({v:1,created:Date.now(),titles:['A book','Second book']}));const d=run(dom);assert.equal(d.forms[0].elements.Books.value,'A book\nSecond book');assert.equal(dom.window.location.hash,'');assert.equal(dom.window.sessionStorage.getItem(handoffKey),null);dom.window.close();const expired=create(formSource(),request+'#library-request');expired.window.sessionStorage.setItem(handoffKey,JSON.stringify({v:1,created:Date.now()-3600000,titles:['Expired']}));assert.equal(run(expired).forms[0].elements.Books.value,'');expired.window.close();});
+test('unrecognized request form never changes even on correct route',()=>{for(const markup of [formSource().replace('name="Books"','name="Comment"'),formSource('/templates/articlecco.asp?aid=7787464'),formSource('/templates/articlecco.asp?aid=7787465&foo=1')]){const dom=create(markup,request),d=run(dom);assert.equal(d.querySelector('.tcl-request-card'),null);dom.window.close();}});
+test('existing native reference markup fails open',()=>{const dom=create(source.replace('<p class="tcl-catalogue-note">','<div id="tcl-reference"></div><p class="tcl-catalogue-note">'));assert.equal(run(dom).querySelector('.tcl-tools'),null);dom.window.close();});
+test('request router loads CSS and JS only for exact native form routes',()=>{const html=fs.readFileSync(path.join(root,'deployment/chabadone-header.html'),'utf8'),d=new JSDOM(html).window.document;const router=d.querySelector('#tc-page-asset-router').outerHTML;const loaders=[...d.scripts].filter(x=>x.text.includes('"library-request",')).map(x=>x.outerHTML).join('');for(const [route,yes] of [[request,true],[pretty,true],[request+'#library-request',true],['/net/templates/articlecco.asp?aid=7787465&preview=sitecontrol',true],['/',false],['/7787414',false],['/tools/feedback.asp?aid=7787465',false],['/article.asp?aid=7787465&aid=7787465',false],['/article.asp?aid=7787465&foo=1',false]]){const dom=new JSDOM(router+loaders,{url:base+route,runScripts:'dangerously'});assert.equal(!!dom.window.document.querySelector('#tc-library-request'),yes,route);assert.equal(!!dom.window.document.querySelector('#tc-library-request-css'),yes,route);dom.window.close();}});
 
-const actionPath='/templates/articlecco.asp?aid=7787465';
-const formMarkup=(action=actionPath)=>`<div id="co_content_container"><div><form id="form1" method="post" action="${action}"><input name="Name" required><input name="Email" required><textarea name="Books" cols="32" rows="6" required></textarea><input type="hidden" name="FormCCOSubmited" value="true"><input type="submit" name="SubmitCCO" value="Submit"><input type="reset" id="reset1"></form></div></div>`;
-const requestKey='tc.library.request.v1',requestRoute='/article.asp?aid=7787465#library-request';
-const prettyRoute='/templates/articlecco_cdo/aid/7787465/jewish/Library-Book-Request.htm';
-const negatives=['/tools/feedback.htm','/tools/feedback.htm#library-request','/Article.asp?aid=7787465#library-request','/article.asp?aid=7787465&foo=1#library-request','/article.asp?aid=7787465&aid=7787465#library-request','/article.asp?aid=7787464#library-request','/article.asp?aid=7787465',prettyRoute+'?#library-request',prettyRoute.toLowerCase()+'#library-request','/7787414#library-request'];
-function requestFixture(path,markup=formMarkup(),payload={v:1,created:Date.now(),titles:['A Little Boy Named Avram','A to Z Meant to Be','לקוטי שיחות']}){
-  const dom=new JSDOM(markup,{url:'https://www.jewishtricities.com'+path,runScripts:'outside-only'});
-  dom.window.sessionStorage.setItem(requestKey,JSON.stringify(payload));
-  return dom;
-}
-test('library handoff populates the dedicated POST form once without changing HTML or submitting',()=>{
-  for(const route of [requestRoute,prettyRoute+'#library-request']){
-    const dom=requestFixture(route),w=dom.window,d=w.document;
-    const form=d.forms[0], field=form.elements.Books, children=[...form.children], markup=form.outerHTML;
-    const values=[...form.elements].filter(e=>e!==field).map(e=>[e.value,e.checked]);
-    let submitted=0;form.addEventListener('submit',e=>{e.preventDefault();submitted++;});
-    form.submit=()=>{submitted++;};form.requestSubmit=()=>{submitted++;};
-    field.value='My own note';
-    w.eval(script);d.dispatchEvent(new w.Event('DOMContentLoaded'));
-    assert.equal(d.forms[0],form);assert.deepEqual([...form.children],children);assert.equal(form.outerHTML,markup);
-    assert.equal(form.elements.Books,field);assert.equal(form.getAttribute('method'),'post');assert.equal(form.getAttribute('action'),actionPath);
-    assert.equal(field.value,'A Little Boy Named Avram\nA to Z Meant to Be\nלקוטי שיחות\nMy own note');
-    assert.deepEqual([...form.elements].filter(e=>e!==field).map(e=>[e.value,e.checked]),values);
-    assert.equal(submitted,0);assert.equal(w.sessionStorage.getItem(requestKey),null);
-    assert.equal(w.location.hash,'');assert.match(form.nextElementSibling.textContent,/3 selected books/);
-    w.eval(script);d.dispatchEvent(new w.Event('DOMContentLoaded'));assert.equal(d.querySelectorAll('#tcl-request-summary').length,1);
-    dom.window.close();
-  }
-});
-test('normal Contact Us, bare and duplicate query markers, case variants, and unrecognized forms are untouched',()=>{
-  for(const [target,markup] of [...negatives.map(x=>[x,formMarkup()]),[requestRoute,formMarkup(actionPath+'&foo=1')],[requestRoute,formMarkup('/templates/articlecco.asp?aid=7787464')],[requestRoute,formMarkup().replace('name="Books"','name="Comment"')]]){
-    const dom=requestFixture(target,markup),w=dom.window,d=w.document;const before=d.body.innerHTML;
-    w.eval(script);d.dispatchEvent(new w.Event('DOMContentLoaded'));
-    assert.equal(d.body.innerHTML,before,target);assert.equal(d.querySelector('textarea').value,'',target);dom.window.close();
-  }
-});
-test('expired request handoff gives a truthful recovery message without filling the form',()=>{
-  const dom=requestFixture(requestRoute,formMarkup(),{v:1,created:Date.now()-60*60*1000,titles:['A book']});
-  const w=dom.window,d=w.document;w.eval(script);d.dispatchEvent(new w.Event('DOMContentLoaded'));
-  assert.equal(d.forms[0].elements.Books.value,'');assert.match(d.forms[0].nextElementSibling.textContent,/not transferred/);dom.window.close();
-});
-test('shared loader fetches the handoff only for the exact dedicated form URI and marker',()=>{
-  const header=fs.readFileSync(path.join(root,'deployment/chabadone-header.html'),'utf8');
-  const template=new JSDOM(header).window.document;
-  const router=template.querySelector('#tc-page-asset-router').outerHTML;
-  const loader=[...template.scripts].find(x=>x.text.includes('"library-request","script"')).outerHTML;
-  for(const [route,shouldLoad] of [[requestRoute,true],[prettyRoute+'#library-request',true],...negatives.map(x=>[x,false])]){
-    const dom=new JSDOM(router+loader,{url:'https://www.jewishtricities.com'+route,runScripts:'dangerously'});
-    assert.equal(!!dom.window.document.getElementById('tc-library-request'),shouldLoad,route);dom.window.close();
-  }
-});
-
-test('verified real covers are decorative, lazy on cards, and not fabricated for conflicting records',()=>{
-  const dom=new JSDOM(source), d=dom.window.document;
-  const cards=[...d.querySelectorAll('img.tcl-cover')];
-  assert.ok(cards.length>=120);
-  for(const img of cards){
-    assert.match(img.getAttribute('src'),/^https:\/\//);
-    assert.equal(img.getAttribute('loading'),'lazy');
-    assert.equal(img.getAttribute('alt'),'');
-    assert.equal(img.getAttribute('referrerpolicy'),'no-referrer');
-    assert.ok(img.parentElement.querySelector('strong').textContent.trim());
-  }
-  const coverURLs=new Set(cards.map(x=>x.getAttribute('src')));
-  const heroes=[...d.querySelectorAll('.tcl-real-covers img')];
-  assert.equal(heroes.length,3);
-  assert.ok(heroes.every(x=>coverURLs.has(x.getAttribute('src'))));
-  assert.ok([...d.querySelectorAll('#tcl-lending li')].filter(x=>['All About Me','Yes, I Can!'].includes(x.querySelector('strong').textContent)).every(x=>!x.querySelector('img')));
-  dom.window.close();
-});
-test('cover failure leaves the title and bag action available',()=>{
-  const dom=fixture(),d=dom.window.document;
-  const img=d.querySelector('#tcl-lending img.tcl-cover');
-  img.dispatchEvent(new dom.window.Event('error'));
-  assert.ok(img.hidden);assert.ok(img.parentElement.querySelector('strong').textContent);
-  assert.ok(img.parentElement.querySelector('button'));
-  dom.window.close();
-});
+test('restored manually typed titles do not clear a separate saved book bag',()=>{const dom=create(formSource(),pretty,[record('Saved')]);dom.window.document.forms[0].elements.Books.value='Typed';const d=run(dom);assert.equal(d.forms[0].elements.Books.value,'Typed');assert.equal(JSON.parse(dom.window.localStorage.getItem(bagKey))[0].title,'Saved');dom.window.close();});
