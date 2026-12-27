@@ -36,7 +36,7 @@
     if(scope.indexOf("aid:")===0)return !home&&aid(scope.slice(4).split(","));
     if(scope==="chai")return !home&&(aid(["5995797"])||/^\/chai(?:\/|$)/i.test(path)||!!document.querySelector('form[id="5995797"]'));
     if(scope==="donation")return !home&&(aid(["4970020"])||/^\/donate(?:\/|$)/i.test(path)||!!document.querySelector("#js-donate-form"));
-    if(scope==="library-request")return !home && ["/article.asp?aid=7787465","/templates/articlecco_cdo/aid/7787465/jewish/Library-Book-Request.htm"].some(function(route){return location.href===location.origin+route+"#library-request";});
+    if(scope==="library-request"){var u=new URL(location.href), entries=Array.from(u.searchParams), ids=entries.filter(function(x){return x[0].toLowerCase()==="aid";});return !home && ((path==="/templates/articlecco_cdo/aid/7787465/jewish/Library-Book-Request.htm" && !search)||(["/article.asp","/net/templates/articlecco.asp","/templates/articlecco.asp"].indexOf(path)!==-1 && ids.length===1 && ids[0][1]==="7787465" && entries.every(function(x){return x[0].toLowerCase()==="aid"||(x[0]==="preview" && x[1]==="sitecontrol");})));}
     if(scope==="forms")return !home&&(aid(["6736121"])||/^\/tools\/(?:feedback|subscribe|asktherabbi)/i.test(path)||!!document.querySelector('#co_content_container form[name="subscribe"],#co_content_container form[name="feedback"]'));
     return false;
   }
@@ -186,5 +186,7 @@ html body.cco_body.sites-article .co_section_branding.hide_for_print{display:non
 <script>window.tcLoadPageAsset("home","link",{"rel":"stylesheet","blocking":"render","id":"tc-home-native-design","href":"https://cdn.jsdelivr.net/gh/rabbi-rgb/tricities-css@047d6a529d9cbc8940971dcdf623436fa9c785df/homepage-v3.css"});</script><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rabbi-rgb/tricities-css@047d6a529d9cbc8940971dcdf623436fa9c785df/homepage-v3.css"></noscript>
 <script>window.tcLoadPageAsset("home","script",{"id":"tc-homepage-v3","src":"https://cdn.jsdelivr.net/gh/rabbi-rgb/tricities-css@047d6a529d9cbc8940971dcdf623436fa9c785df/homepage-v3.js","defer":""});</script>
 
-<!-- Tri-Cities Jewish Library: request handoff only on native form 7787465 with #library-request. -->
-<script>window.tcLoadPageAsset("library-request","script",{"id":"tc-library-request","src":"https://cdn.jsdelivr.net/gh/rabbi-rgb/tricities-css@57361da265930496792d1770ad95851eed8736ce/library-7787414.js","defer":""});</script>
+<!-- Tri-Cities Jewish Library: route-scoped native request design and bag handoff. -->
+<script>window.tcLoadPageAsset("library-request","link",{"id":"tc-library-request-css","rel":"stylesheet","href":"https://cdn.jsdelivr.net/gh/rabbi-rgb/tricities-css@0bef111ddccf3ad4e6619e192fc5c65d57587a66/library-7787414.css"});</script>
+<script>window.tcLoadPageAsset("library-request","script",{"id":"tc-library-request","src":"https://cdn.jsdelivr.net/gh/rabbi-rgb/tricities-css@0bef111ddccf3ad4e6619e192fc5c65d57587a66/library-7787414.js","defer":""});</script>
+
