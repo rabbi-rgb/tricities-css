@@ -59,14 +59,18 @@ async function checkMotion(browser,width){
   assert.match(await photo.evaluate(e=>getComputedStyle(e).animationName),/tc-v3-photo-drift/);
   assert.equal(await photo.evaluate(e=>getComputedStyle(e).animationIterationCount),'infinite');
   assert.equal(await photo.evaluate(e=>getComputedStyle(e).animationDirection),'alternate');
+  assert.equal(await photo.evaluate(e=>getComputedStyle(e).animationDuration),width<768?'22s':'20s');
   await page.waitForTimeout(700);
   assert.notEqual(await photo.evaluate(e=>getComputedStyle(e).transform),'none');
   await layout(page,width);
   const final=await page.locator('h1').boundingBox();
   assert.ok(Math.abs(initial.x-final.x)<1&&Math.abs(initial.y-final.y)<1,'hero text moved');
   const button=page.getByRole('button',{name:'Pause background motion'});
+  assert.equal(await page.locator('.hero .tc-v3-motion-toggle').count(),0,'pause control must not appear on hero');
+  assert.equal(await page.locator('#tc-home-v3 > .tc-v3-motion-settings .tc-v3-motion-toggle').count(),1);
   const bounds=await button.boundingBox();assert.ok(bounds.width>=44&&bounds.height>=44&&bounds.x>=0&&bounds.x+bounds.width<=width,'pause control size/overflow');
   await button.click();
+  await page.evaluate(()=>window.scrollTo(0,0));
   assert.equal(await photo.evaluate(e=>getComputedStyle(e).animationPlayState),'paused');
   // CSS animation pause is committed on the next animation frame. Wait for the actual
   // Animation.ready promise before measuring the frozen time, rather than loosening tolerance.
@@ -80,6 +84,8 @@ async function checkMotion(browser,width){
   assert.equal(await nextPhoto.evaluate(e=>getComputedStyle(e).animationPlayState),'paused','pause lost on slide change');
   await page.locator('[data-go="0"]').click();
   await page.getByRole('button',{name:'Resume background motion'}).click();
+  await page.evaluate(()=>window.scrollTo(0,0));
+  await page.waitForSelector('#tc-home-v3.tc-v3-hero-running');
   assert.equal(await photo.evaluate(e=>getComputedStyle(e).animationPlayState),'running');
   const groups=page.locator('#programs > .wrap');
   const card=page.locator('#programs .program').first();
@@ -100,6 +106,7 @@ async function checkMotion(browser,width){
   });
   await page.waitForFunction(()=>window.revealStarts===1);
   await page.waitForFunction(()=>window.cardStarts>=2);
+  assert.equal(await card.evaluate(e=>getComputedStyle(e).animationDuration),width<768?'0.7s':'0.85s');
   await page.waitForFunction(()=>!document.querySelector('#tc-home-v3').classList.contains('tc-v3-hero-running'));
   assert.equal(await photo.evaluate(e=>getComputedStyle(e).animationPlayState),'paused','off-screen hero is still animating');
   await card.focus();
@@ -109,7 +116,7 @@ async function checkMotion(browser,width){
   await page.waitForSelector('#tc-home-v3.tc-v3-hero-running');
   assert.equal(await photo.evaluate(e=>getComputedStyle(e).animationPlayState),'running','hero failed to resume');
   await page.evaluate(()=>document.querySelector('#programs .program').scrollIntoView({block:'center',behavior:'instant'}));
-  await page.waitForTimeout(850);
+  await page.waitForTimeout(1150);
   assert.equal(await page.evaluate(()=>window.revealStarts),1,'section animation repeated');
   assert.equal(await page.locator('.subscribe > .wrap').evaluate(e=>getComputedStyle(e).animationName),'none');
   await page.locator('[data-go="1"]').click();
@@ -133,13 +140,14 @@ async function checkEventReveal(browser){
   await page.evaluate(()=>{
    window.eventReveals=[];
    document.querySelector('#event-track').addEventListener('animationstart',e=>{
-    if(e.animationName==='tc-v3-event-reveal')window.eventReveals.push(getComputedStyle(e.target).animationDelay);
+    if(e.animationName==='tc-v3-event-reveal')window.eventReveals.push({delay:getComputedStyle(e.target).animationDelay,duration:getComputedStyle(e.target).animationDuration});
    });
    document.querySelector('#event-track').scrollIntoView({block:'center',behavior:'instant'});
   });
   await page.waitForFunction(()=>window.eventReveals.length>=2);
   const delays=await page.evaluate(()=>window.eventReveals);
-  assert.ok(delays.includes('0s')&&delays.some(d=>parseFloat(d)>0),'event cards did not stagger '+delays);
+  assert.ok(delays.some(d=>d.delay==='0s')&&delays.some(d=>parseFloat(d.delay)>0),'event cards did not stagger '+JSON.stringify(delays));
+  assert.ok(delays.every(d=>d.duration==='0.85s'),'event timing');
   await layout(page,1280);
   assert.equal(requests.length,1);assert.deepEqual(errors,[]);
   console.log('PASS event-card stagger from below the fold');
