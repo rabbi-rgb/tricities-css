@@ -677,11 +677,13 @@
 
         // Individual cards reveal when they actually enter the viewport, including later mobile rows.
         const seen = new WeakSet();
-        const revealThreshold = group => group.matches('.program, .event-card') ? .20 : .08;
+        // Start later, while a meaningful portion is in view; tall wraps use a lower threshold.
+        const revealThreshold = (group, height) => group.matches('.program, .event-card') ? .28 :
+          height > window.innerHeight * 2 ? .10 : .18;
         const observer = new IntersectionObserver(entries => {
           let stagger = 0;
           entries.forEach(entry => {
-            if (!entry.isIntersecting || entry.intersectionRatio < revealThreshold(entry.target)) return;
+            if (!entry.isIntersecting || entry.intersectionRatio < revealThreshold(entry.target, entry.boundingClientRect.height)) return;
             const group = entry.target;
             observer.unobserve(group);
             if (group.matches(':focus-within') || motionPreference.matches) return;
@@ -694,16 +696,16 @@
               group.removeEventListener('focusin', finish);
             };
             group.addEventListener('focusin', finish, {once:true});
-            window.setTimeout(finish, 1100);
+            window.setTimeout(finish, 1350);
           });
-        }, {threshold: [.08, .20]});
+        }, {threshold: [.10, .18, .28]});
         const observe = group => {
           if (seen.has(group)) return;
           seen.add(group);
           // Skip content already meaningfully visible, but reveal cards peeking below the fold
           // once the visitor scrolls enough of them into view.
           const rect = group.getBoundingClientRect();
-          if (rect.top > 0 && rect.top >= window.innerHeight - rect.height * revealThreshold(group)) observer.observe(group);
+          if (rect.top > 0 && rect.top >= window.innerHeight - rect.height * revealThreshold(group, rect.height)) observer.observe(group);
         };
         page.querySelectorAll(':scope > .section:not(.subscribe, #events, #programs) > .wrap, #events .section-head, #programs .section-head, #programs .program-grid > .program').forEach(observe);
         observeNewEventCards = () => track.querySelectorAll(':scope > .event-card').forEach(observe);
