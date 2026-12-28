@@ -68,6 +68,10 @@ async function checkMotion(browser,width){
   const bounds=await button.boundingBox();assert.ok(bounds.width>=44&&bounds.height>=44&&bounds.x>=0&&bounds.x+bounds.width<=width,'pause control size/overflow');
   await button.click();
   assert.equal(await photo.evaluate(e=>getComputedStyle(e).animationPlayState),'paused');
+  // CSS animation pause is committed on the next animation frame. Wait for the actual
+  // Animation.ready promise before measuring the frozen time, rather than loosening tolerance.
+  await photo.evaluate(async e=>{await e.getAnimations()[0].ready;});
+  await page.waitForFunction(()=>{const a=document.querySelector('.hero-slide img').getAnimations()[0];return a&&!a.pending&&a.playState==='paused';});
   const pausedTime=await photo.evaluate(e=>e.getAnimations()[0].currentTime);
   await page.waitForTimeout(350);
   assert.ok(Math.abs(await photo.evaluate(e=>e.getAnimations()[0].currentTime)-pausedTime)<2,'hero continued after pause');
