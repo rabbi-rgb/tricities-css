@@ -19,16 +19,22 @@ const heroGuard=header.match(/<style id="tc-home-first-paint">([\s\S]*?)<\/style
 const guard=header.match(/<script id="tc-home-first-paint-runtime">([\s\S]*?)<\/script>/)?.[1];
 assert.ok(heroGuard && guard,'legacy first paint guard required');
 const html=(script)=>'<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;} .hp_subscribe input{box-sizing:border-box;} </style>'+css+'<style>'+heroGuard+'</style><script>'+guard+'</script></head><body class="cco_body home"><div id="BodyContainer"><div class="body_wrapper"><div class="hp-table"><div class="hp-row"><div class="hp_content_wrapper"><div class="widget_content">'+markup+'</div></div></div>'+nativeSource+'</div></div></div>'+ (script?'<script>window.originalRoot=document.querySelector("#tc-home-v3");window.originalForm=document.querySelector("form");window.originalForm.querySelector("input").value="Fixture";</script><script src="/homepage-v3.js" defer></script>':'')+'</body></html>';
-async function fixture(browser,width,{js=true,fail=false,reducedMotion='reduce',noObserver=false}={}){
- const context=await browser.newContext({viewport:{width,height:900},javaScriptEnabled:js,reducedMotion});
+async function fixture(browser,width,{js=true,fail=false,reducedMotion='reduce',noObserver=false,saveData=false,events=false,height=900}={}){
+ const context=await browser.newContext({viewport:{width,height},javaScriptEnabled:js,reducedMotion});
  if(noObserver) await context.addInitScript(()=>{delete window.IntersectionObserver;});
+ if(saveData) await context.addInitScript(()=>Object.defineProperty(navigator,'connection',{value:{saveData:true}}));
  const page=await context.newPage(), errors=[], requests=[];
  page.on('pageerror',e=>errors.push(e.message));
  await page.route('**/*', async route=>{
   const url=new URL(route.request().url());
   if(url.origin==='https://fixture.invalid'&&url.pathname==='/')return route.fulfill({contentType:'text/html',body:html(js)});
   if(url.origin==='https://fixture.invalid'&&url.pathname==='/homepage-v3.js')return route.fulfill({contentType:'application/javascript',body:source});
-  if(url.pathname==='/templates/events.asp'){requests.push(url.href); return route.fulfill({status:fail?503:200,contentType:'text/html',body:''});}
+  if(url.pathname==='/templates/events.asp'){
+   requests.push(url.href);
+   const date=new Intl.DateTimeFormat('en-US',{timeZone:'America/Vancouver',weekday:'long',month:'long',day:'numeric',year:'numeric'}).format(new Date());
+   const body=events?'<div id="calendar"><div class="list_item"><div class="date">'+date+'</div>'+['Event one','Event two','Event three','Event four'].map(t=>'<div class="category_item"><div class="event_name">'+t+'</div></div>').join('')+'</div></div>':'';
+   return route.fulfill({status:fail?503:200,contentType:'text/html',body});
+  }
   if(route.request().resourceType()==='image')return route.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="720" height="405"><rect width="720" height="405" fill="#d9e4e5"/></svg>'});
   return route.abort();
  });
@@ -45,44 +51,98 @@ async function layout(page,width){
  assert.ok(result.heroHeight>100&&result.heroHeight<1300,'unexpected hero height '+JSON.stringify(result));
 }
 async function checkMotion(browser,width){
- const {context,page,errors,requests}=await fixture(browser,width,{reducedMotion:'no-preference'});
+ const {context,page,errors,requests}=await fixture(browser,width,{reducedMotion:'no-preference',events:true});
  try{
-  await page.waitForSelector('#tc-home-v3.tc-v3-motion');
+  await page.waitForSelector('#tc-home-v3.tc-v3-hero-running');
   const photo=page.locator('.hero-slide').first().locator('img');
   const initial=await page.locator('h1').boundingBox();
   assert.match(await photo.evaluate(e=>getComputedStyle(e).animationName),/tc-v3-photo-drift/);
+  assert.equal(await photo.evaluate(e=>getComputedStyle(e).animationIterationCount),'infinite');
+  assert.equal(await photo.evaluate(e=>getComputedStyle(e).animationDirection),'alternate');
   await page.waitForTimeout(700);
   assert.notEqual(await photo.evaluate(e=>getComputedStyle(e).transform),'none');
   await layout(page,width);
   const final=await page.locator('h1').boundingBox();
   assert.ok(Math.abs(initial.x-final.x)<1&&Math.abs(initial.y-final.y)<1,'hero text moved');
+  const button=page.getByRole('button',{name:'Pause background motion'});
+  const bounds=await button.boundingBox();assert.ok(bounds.width>=44&&bounds.height>=44&&bounds.x>=0&&bounds.x+bounds.width<=width,'pause control size/overflow');
+  await button.click();
+  assert.equal(await photo.evaluate(e=>getComputedStyle(e).animationPlayState),'paused');
+  // CSS animation pause is committed on the next animation frame. Wait for the actual
+  // Animation.ready promise before measuring the frozen time, rather than loosening tolerance.
+  await photo.evaluate(async e=>{await e.getAnimations()[0].ready;});
+  await page.waitForFunction(()=>{const a=document.querySelector('.hero-slide img').getAnimations()[0];return a&&!a.pending&&a.playState==='paused';});
+  const pausedTime=await photo.evaluate(e=>e.getAnimations()[0].currentTime);
+  await page.waitForTimeout(350);
+  assert.ok(Math.abs(await photo.evaluate(e=>e.getAnimations()[0].currentTime)-pausedTime)<2,'hero continued after pause');
+  await page.locator('[data-go="2"]').click();
+  const nextPhoto=page.locator('.hero-slide').nth(2).locator('img');
+  assert.equal(await nextPhoto.evaluate(e=>getComputedStyle(e).animationPlayState),'paused','pause lost on slide change');
+  await page.locator('[data-go="0"]').click();
+  await page.getByRole('button',{name:'Resume background motion'}).click();
+  assert.equal(await photo.evaluate(e=>getComputedStyle(e).animationPlayState),'running');
   const groups=page.locator('#programs > .wrap');
+  const card=page.locator('#programs .program').first();
   assert.equal(await groups.evaluate(e=>getComputedStyle(e).opacity),'1','content hidden before scroll');
+  assert.equal(await card.evaluate(e=>getComputedStyle(e).opacity),'1','card hidden before scroll');
+  await page.waitForFunction(()=>document.querySelector('#event-track')?.getAttribute('aria-busy')!=='true');
+  assert.equal(await page.locator('.event-card').count(),5);
   await page.evaluate(()=>{
    window.revealStarts=0;
-   document.querySelector('#programs > .wrap').addEventListener('animationstart',e=>{
-    if(e.target===e.currentTarget&&e.animationName.startsWith('tc-v3-section-reveal'))window.revealStarts++;
+   window.cardStarts=0;
+   document.querySelector('#programs').addEventListener('animationstart',e=>{
+    if(e.animationName.startsWith('tc-v3-section-reveal')){
+     if(e.target.matches('.program'))window.cardStarts++;
+     if(e.target===document.querySelector('#programs .program'))window.revealStarts++;
+    }
    });
-   document.querySelector('#programs').scrollIntoView({block:'center',behavior:'instant'});
+   document.querySelector('#programs .program').scrollIntoView({block:'center',behavior:'instant'});
   });
   await page.waitForFunction(()=>window.revealStarts===1);
-  await page.waitForFunction(()=>!document.querySelector('#programs > .wrap').classList.contains('tc-v3-revealing'));
+  await page.waitForFunction(()=>window.cardStarts>=2);
+  await page.waitForFunction(()=>!document.querySelector('#tc-home-v3').classList.contains('tc-v3-hero-running'));
+  assert.equal(await photo.evaluate(e=>getComputedStyle(e).animationPlayState),'paused','off-screen hero is still animating');
+  await card.focus();
+  assert.equal(await card.evaluate(e=>getComputedStyle(e).opacity),'1','keyboard focus cannot be dimmed');
+  await page.waitForFunction(()=>!document.querySelector('#programs .program').classList.contains('tc-v3-revealing'));
   await page.evaluate(()=>window.scrollTo(0,0));
-  await page.waitForTimeout(100);
-  await page.evaluate(()=>document.querySelector('#programs').scrollIntoView({block:'center',behavior:'instant'}));
-  await page.waitForTimeout(650);
+  await page.waitForSelector('#tc-home-v3.tc-v3-hero-running');
+  assert.equal(await photo.evaluate(e=>getComputedStyle(e).animationPlayState),'running','hero failed to resume');
+  await page.evaluate(()=>document.querySelector('#programs .program').scrollIntoView({block:'center',behavior:'instant'}));
+  await page.waitForTimeout(850);
   assert.equal(await page.evaluate(()=>window.revealStarts),1,'section animation repeated');
   assert.equal(await page.locator('.subscribe > .wrap').evaluate(e=>getComputedStyle(e).animationName),'none');
   await page.locator('[data-go="1"]').click();
   assert.equal(await page.locator('.tc-jli-winter-slide img').evaluate(e=>getComputedStyle(e).animationName),'none','course graphic must remain still');
   await page.locator('[data-go="2"]').click();
-  assert.match(await page.locator('.hero-slide').nth(2).locator('img').evaluate(e=>getComputedStyle(e).animationName),/tc-v3-photo-drift/);
+  assert.match(await nextPhoto.evaluate(e=>getComputedStyle(e).animationName),/tc-v3-photo-drift/);
   await page.emulateMedia({reducedMotion:'reduce'});
-  assert.equal(await page.locator('.hero-slide').nth(2).locator('img').evaluate(e=>getComputedStyle(e).animationName),'none');
+  assert.equal(await nextPhoto.evaluate(e=>getComputedStyle(e).animationName),'none');
+  assert.equal(await page.locator('.tc-v3-motion-toggle').isVisible(),false);
   assert.equal(await groups.evaluate(e=>getComputedStyle(e).opacity),'1');
   assert.equal(requests.length,1);
   assert.deepEqual(errors,[]);
-  console.log('PASS subtle motion, reduced motion, one-time entrances '+width+'px');
+  console.log('PASS continuous hero, pause/resume, section/card reveal, reduced motion '+width+'px');
+ }finally{await context.close();}
+}
+async function checkEventReveal(browser){
+ const {context,page,errors,requests}=await fixture(browser,1280,{reducedMotion:'no-preference',events:true,height:650});
+ try{
+  await page.waitForSelector('#tc-home-v3.tc-v3-hero-running');
+  await page.waitForFunction(()=>document.querySelector('#event-track')?.getAttribute('aria-busy')!=='true');
+  await page.evaluate(()=>{
+   window.eventReveals=[];
+   document.querySelector('#event-track').addEventListener('animationstart',e=>{
+    if(e.animationName==='tc-v3-event-reveal')window.eventReveals.push(getComputedStyle(e.target).animationDelay);
+   });
+   document.querySelector('#event-track').scrollIntoView({block:'center',behavior:'instant'});
+  });
+  await page.waitForFunction(()=>window.eventReveals.length>=2);
+  const delays=await page.evaluate(()=>window.eventReveals);
+  assert.ok(delays.includes('0s')&&delays.some(d=>parseFloat(d)>0),'event cards did not stagger '+delays);
+  await layout(page,1280);
+  assert.equal(requests.length,1);assert.deepEqual(errors,[]);
+  console.log('PASS event-card stagger from below the fold');
  }finally{await context.close();}
 }
 async function footerLayout(browser,width){
@@ -149,9 +209,12 @@ async function footerLayout(browser,width){
     console.log('PASS hydrated homepage '+width+'px');
    }finally{await context.close();}
   }
-  for(const width of [390,1280]) await checkMotion(browser,width);
+  for(const width of [320,390,1280]) await checkMotion(browser,width);
+  await checkEventReveal(browser);
   const missing=await fixture(browser,390,{reducedMotion:'no-preference',noObserver:true});
-  try{await missing.page.waitForSelector('#tc-home-v3.tc-v3-motion'); assert.equal(await missing.page.locator('#programs > .wrap').evaluate(e=>getComputedStyle(e).opacity),'1'); assert.deepEqual(missing.errors,[]); console.log('PASS unsupported IntersectionObserver stays visible');}finally{await missing.context.close();}
+  try{await missing.page.waitForSelector('#tc-home-v3.tc-home-hydrated'); assert.equal(await missing.page.locator('.tc-v3-motion-toggle').count(),0); assert.equal(await missing.page.locator('#programs > .wrap').evaluate(e=>getComputedStyle(e).opacity),'1'); assert.deepEqual(missing.errors,[]); console.log('PASS unsupported IntersectionObserver stays visible');}finally{await missing.context.close();}
+  const saver=await fixture(browser,390,{reducedMotion:'no-preference',saveData:true});
+  try{await saver.page.waitForSelector('#tc-home-v3.tc-home-hydrated');assert.equal(await saver.page.locator('.tc-v3-motion-toggle').count(),0);assert.equal(await saver.page.locator('.hero-slide img').first().evaluate(e=>getComputedStyle(e).animationName),'none');assert.deepEqual(saver.errors,[]);console.log('PASS data saver stays static');}finally{await saver.context.close();}
   for(const width of widths) await footerLayout(browser,width);
   const nojs=await fixture(browser,390,{js:false});
   try{await layout(nojs.page,390);assert.equal(await nojs.page.locator('#tc-home-v3 h1').isVisible(),true);assert.equal(await nojs.page.locator('.hp_subscribe form').isVisible(),true);assert.equal(nojs.requests.length,0);console.log('PASS JavaScript disabled: native hero and signup visible');}finally{await nojs.context.close();}
