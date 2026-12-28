@@ -19,8 +19,9 @@ const heroGuard=header.match(/<style id="tc-home-first-paint">([\s\S]*?)<\/style
 const guard=header.match(/<script id="tc-home-first-paint-runtime">([\s\S]*?)<\/script>/)?.[1];
 assert.ok(heroGuard && guard,'legacy first paint guard required');
 const html=(script)=>'<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;} .hp_subscribe input{box-sizing:border-box;} </style>'+css+'<style>'+heroGuard+'</style><script>'+guard+'</script></head><body class="cco_body home"><div id="BodyContainer"><div class="body_wrapper"><div class="hp-table"><div class="hp-row"><div class="hp_content_wrapper"><div class="widget_content">'+markup+'</div></div></div>'+nativeSource+'</div></div></div>'+ (script?'<script>window.originalRoot=document.querySelector("#tc-home-v3");window.originalForm=document.querySelector("form");window.originalForm.querySelector("input").value="Fixture";</script><script src="/homepage-v3.js" defer></script>':'')+'</body></html>';
-async function fixture(browser,width,{js=true,fail=false}={}){
- const context=await browser.newContext({viewport:{width,height:900},javaScriptEnabled:js,reducedMotion:'reduce'});
+async function fixture(browser,width,{js=true,fail=false,reducedMotion='reduce',noObserver=false}={}){
+ const context=await browser.newContext({viewport:{width,height:900},javaScriptEnabled:js,reducedMotion});
+ if(noObserver) await context.addInitScript(()=>{delete window.IntersectionObserver;});
  const page=await context.newPage(), errors=[], requests=[];
  page.on('pageerror',e=>errors.push(e.message));
  await page.route('**/*', async route=>{
@@ -42,6 +43,47 @@ async function layout(page,width){
  assert.equal(result.visible,'visible');
  assert.ok(result.heading.height>0&&result.heading.left>=-1&&result.heading.right<=width+1,'hero heading clips '+JSON.stringify(result));
  assert.ok(result.heroHeight>100&&result.heroHeight<1300,'unexpected hero height '+JSON.stringify(result));
+}
+async function checkMotion(browser,width){
+ const {context,page,errors,requests}=await fixture(browser,width,{reducedMotion:'no-preference'});
+ try{
+  await page.waitForSelector('#tc-home-v3.tc-v3-motion');
+  const photo=page.locator('.hero-slide').first().locator('img');
+  const initial=await page.locator('h1').boundingBox();
+  assert.match(await photo.evaluate(e=>getComputedStyle(e).animationName),/tc-v3-photo-drift/);
+  await page.waitForTimeout(700);
+  assert.notEqual(await photo.evaluate(e=>getComputedStyle(e).transform),'none');
+  await layout(page,width);
+  const final=await page.locator('h1').boundingBox();
+  assert.ok(Math.abs(initial.x-final.x)<1&&Math.abs(initial.y-final.y)<1,'hero text moved');
+  const groups=page.locator('#programs > .wrap');
+  assert.equal(await groups.evaluate(e=>getComputedStyle(e).opacity),'1','content hidden before scroll');
+  await page.evaluate(()=>{
+   window.revealStarts=0;
+   document.querySelector('#programs > .wrap').addEventListener('animationstart',e=>{
+    if(e.target===e.currentTarget&&e.animationName.startsWith('tc-v3-section-reveal'))window.revealStarts++;
+   });
+   document.querySelector('#programs').scrollIntoView({block:'center',behavior:'instant'});
+  });
+  await page.waitForFunction(()=>window.revealStarts===1);
+  await page.waitForFunction(()=>!document.querySelector('#programs > .wrap').classList.contains('tc-v3-revealing'));
+  await page.evaluate(()=>window.scrollTo(0,0));
+  await page.waitForTimeout(100);
+  await page.evaluate(()=>document.querySelector('#programs').scrollIntoView({block:'center',behavior:'instant'}));
+  await page.waitForTimeout(650);
+  assert.equal(await page.evaluate(()=>window.revealStarts),1,'section animation repeated');
+  assert.equal(await page.locator('.subscribe > .wrap').evaluate(e=>getComputedStyle(e).animationName),'none');
+  await page.locator('[data-go="1"]').click();
+  assert.equal(await page.locator('.tc-jli-winter-slide img').evaluate(e=>getComputedStyle(e).animationName),'none','course graphic must remain still');
+  await page.locator('[data-go="2"]').click();
+  assert.match(await page.locator('.hero-slide').nth(2).locator('img').evaluate(e=>getComputedStyle(e).animationName),/tc-v3-photo-drift/);
+  await page.emulateMedia({reducedMotion:'reduce'});
+  assert.equal(await page.locator('.hero-slide').nth(2).locator('img').evaluate(e=>getComputedStyle(e).animationName),'none');
+  assert.equal(await groups.evaluate(e=>getComputedStyle(e).opacity),'1');
+  assert.equal(requests.length,1);
+  assert.deepEqual(errors,[]);
+  console.log('PASS subtle motion, reduced motion, one-time entrances '+width+'px');
+ }finally{await context.close();}
 }
 async function footerLayout(browser,width){
  const context=await browser.newContext({viewport:{width,height:900}});
@@ -107,6 +149,9 @@ async function footerLayout(browser,width){
     console.log('PASS hydrated homepage '+width+'px');
    }finally{await context.close();}
   }
+  for(const width of [390,1280]) await checkMotion(browser,width);
+  const missing=await fixture(browser,390,{reducedMotion:'no-preference',noObserver:true});
+  try{await missing.page.waitForSelector('#tc-home-v3.tc-v3-motion'); assert.equal(await missing.page.locator('#programs > .wrap').evaluate(e=>getComputedStyle(e).opacity),'1'); assert.deepEqual(missing.errors,[]); console.log('PASS unsupported IntersectionObserver stays visible');}finally{await missing.context.close();}
   for(const width of widths) await footerLayout(browser,width);
   const nojs=await fixture(browser,390,{js:false});
   try{await layout(nojs.page,390);assert.equal(await nojs.page.locator('#tc-home-v3 h1').isVisible(),true);assert.equal(await nojs.page.locator('.hp_subscribe form').isVisible(),true);assert.equal(nojs.requests.length,0);console.log('PASS JavaScript disabled: native hero and signup visible');}finally{await nojs.context.close();}

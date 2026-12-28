@@ -628,6 +628,38 @@
       document.body.classList.add('tc-home-native-ready','tc-home-v3-active');
     }
     page.dataset.tcHydration = 'ready';
+    // Progressive enhancement only: never hide the native content before it enters view.
+    // Wait until the initial rendering work has completed; no scroll handler or extra requests.
+    if (native && !navigator.connection?.saveData &&
+        !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const installMotion = () => {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !page.isConnected) return;
+        page.classList.add('tc-v3-motion');
+        if (!('IntersectionObserver' in window)) return;
+        const observer = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            const group = entry.target;
+            observer.unobserve(group);
+            if (group.matches(':focus-within') ||
+                window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            group.classList.add('tc-v3-revealing');
+            const finish = () => {
+              group.classList.remove('tc-v3-revealing');
+              group.removeEventListener('focusin', finish);
+            };
+            group.addEventListener('focusin', finish, {once:true});
+            window.setTimeout(finish, 550);
+          });
+        }, {threshold: 0});
+        page.querySelectorAll(':scope > .section:not(.subscribe) > .wrap').forEach(group => {
+          // Skip anything already visible, including restored scroll/anchor positions.
+          if (group.getBoundingClientRect().top >= window.innerHeight) observer.observe(group);
+        });
+      };
+      // A double rAF waits for a paint without blocking the eager first hero image.
+      window.requestAnimationFrame(() => window.requestAnimationFrame(installMotion));
+    }
     fetch(calendarPath, { signal: AbortSignal.timeout?.(6500) }).then((response) => {
       if (!response.ok) return '';
       return response.text();
