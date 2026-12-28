@@ -638,26 +638,26 @@
       const installMotion = () => {
         if (motionPreference.matches || !page.isConnected) return;
         const hero = page.querySelector(':scope > .hero');
-        const controls = hero?.querySelector('.hero-controls > .wrap');
-        if (!hero || !controls) return;
+        if (!hero) return;
         page.classList.add('tc-v3-motion');
 
         // Only the current photo can animate. Stop compositor work off-screen or in a background tab.
         const motionButton = document.createElement('button');
         motionButton.type = 'button';
         motionButton.className = 'tc-v3-motion-toggle';
+        const motionSettings = document.createElement('div');
+        motionSettings.className = 'tc-v3-motion-settings';
+        motionSettings.append(motionButton);
         let heroVisible = false;
         let userPaused = false;
         const updateHero = () => {
-          motionButton.hidden = motionPreference.matches;
+          motionSettings.hidden = motionPreference.matches;
           page.classList.toggle('tc-v3-hero-running',
             heroVisible && !document.hidden && !userPaused && !motionPreference.matches);
         };
         const updateButton = () => {
           const label = userPaused ? 'Resume background motion' : 'Pause background motion';
-          motionButton.setAttribute('aria-label', label);
-          motionButton.title = label;
-          motionButton.dataset.paused = String(userPaused);
+          motionButton.textContent = label;
         };
         updateButton();
         motionButton.addEventListener('click', () => {
@@ -665,7 +665,7 @@
           updateButton();
           updateHero();
         });
-        controls.append(motionButton);
+        page.append(motionSettings);
         const heroObserver = new IntersectionObserver(entries => {
           heroVisible = entries[entries.length - 1].isIntersecting;
           updateHero();
@@ -694,7 +694,7 @@
               group.removeEventListener('focusin', finish);
             };
             group.addEventListener('focusin', finish, {once:true});
-            window.setTimeout(finish, 800);
+            window.setTimeout(finish, 1100);
           });
         }, {threshold: [.08, .20]});
         const observe = group => {
