@@ -708,40 +708,70 @@ html body.cco_body #tc-home-v3[data-tc-design] .tc-jli-winter-slide .hero-copy {
 #tc-home-v3 .tc-jli-winter-slide .hero-actions .pill { min-height:44px; }
 
 
-/* Homepage-only motion: visible content by default, short one-shot entrances,
-   and a bounded, photo-only hero zoom. No layout properties are animated. */
+/* Homepage-only motion. First paint and unvisited sections always remain visible.
+   The hero animation is paused unless the photo is on-screen and the visitor permits motion. */
+#tc-home-v3 .tc-v3-motion-toggle {
+  flex: 0 0 44px; display: inline-grid; place-items: center; width: 44px; height: 44px;
+  padding: 0; border-radius: 50%; border: 1px solid rgba(255,255,255,.52);
+  background: rgba(9,36,45,.32); color: white; cursor: pointer;
+}
+#tc-home-v3 .tc-v3-motion-toggle::before {
+  content: ''; width: 11px; height: 13px; border-inline: 3px solid currentColor; box-sizing: border-box;
+}
+#tc-home-v3 .tc-v3-motion-toggle[data-paused="true"]::before {
+  width: 0; height: 0; border: solid transparent; border-width: 7px 0 7px 11px; border-left-color: currentColor;
+}
+#tc-home-v3 .tc-v3-motion-toggle:hover {background:rgba(9,36,45,.66)}
+#tc-home-v3 .tc-v3-motion-toggle[hidden] {display:none!important}
 @media (prefers-reduced-motion: no-preference) {
   #tc-home-v3.tc-v3-motion > .hero { overflow: hidden; overflow: clip; }
   #tc-home-v3.tc-v3-motion > .hero > .hero-slide:not([hidden]):not(.tc-jli-winter-slide) > img {
-    animation: tc-v3-photo-drift 4.2s ease-out both;
+    animation: tc-v3-photo-drift 16s ease-in-out infinite alternate both paused;
   }
-  #tc-home-v3.tc-v3-motion > .section > .wrap.tc-v3-revealing:not(:focus-within) {
-    animation: tc-v3-section-reveal 480ms cubic-bezier(.2,.65,.3,1);
+  #tc-home-v3.tc-v3-motion.tc-v3-hero-running > .hero > .hero-slide:not([hidden]):not(.tc-jli-winter-slide):not(.tc-v3-slide-leaving) > img {
+    animation-play-state: running;
+  }
+  #tc-home-v3.tc-v3-motion .tc-v3-revealing:not(:focus-within) {
+    animation: tc-v3-section-reveal 640ms cubic-bezier(.22,.64,.32,1) var(--tc-reveal-delay,0ms) backwards;
+  }
+  /* The horizontally scrolling event track has only 16px vertical padding. */
+  #tc-home-v3.tc-v3-motion .event-card.tc-v3-revealing:not(:focus-within) {
+    animation-name: tc-v3-event-reveal;
   }
   @keyframes tc-v3-photo-drift {
     from { transform: scale(1); }
-    to { transform: scale(1.055); }
+    to { transform: scale(1.08); }
   }
   @keyframes tc-v3-section-reveal {
-    from { opacity: .86; transform: translateY(10px); }
+    from { opacity: .52; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes tc-v3-event-reveal {
+    from { opacity: .52; transform: translateY(10px); }
     to { opacity: 1; transform: translateY(0); }
   }
   @media (max-width: 767px) {
     #tc-home-v3.tc-v3-motion > .hero > .hero-slide:not([hidden]):not(.tc-jli-winter-slide) > img {
       animation-name: tc-v3-photo-drift-mobile;
-      animation-duration: 3.6s;
+      animation-duration: 18s;
     }
-    #tc-home-v3.tc-v3-motion > .section > .wrap.tc-v3-revealing:not(:focus-within) {
+    #tc-home-v3.tc-v3-motion .tc-v3-revealing:not(:focus-within) {
       animation-name: tc-v3-section-reveal-mobile;
-      animation-duration: 360ms;
+      animation-duration: 550ms;
+    }
+    #tc-home-v3.tc-v3-motion .event-card.tc-v3-revealing:not(:focus-within) {
+      animation-name: tc-v3-event-reveal;
     }
     @keyframes tc-v3-photo-drift-mobile {
       from { transform: scale(1); }
-      to { transform: scale(1.03); }
+      to { transform: scale(1.04); }
     }
     @keyframes tc-v3-section-reveal-mobile {
-      from { opacity: .9; transform: translateY(6px); }
+      from { opacity: .62; transform: translateY(12px); }
       to { opacity: 1; transform: translateY(0); }
     }
   }
+}
+@media (prefers-reduced-motion: reduce) {
+  #tc-home-v3 .tc-v3-motion-toggle {display:none!important}
 }

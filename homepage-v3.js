@@ -558,6 +558,7 @@
       image.alt = crop[1];
       image.src = source;
     }
+    let observeNewEventCards = () => {};
     function renderEvents(events) {
       const cards = events.map((event) => {
         const card = document.createElement('article');
@@ -592,6 +593,7 @@
         return card;
       });
       track.replaceChildren(...cards, allEventsCard.cloneNode(true));
+      observeNewEventCards();
       track.scrollTo({ left: 0, behavior: 'instant' });
       track.setAttribute('aria-busy', 'false');
       eventStatus.hidden = cards.length > 0;
@@ -628,36 +630,86 @@
       document.body.classList.add('tc-home-native-ready','tc-home-v3-active');
     }
     page.dataset.tcHydration = 'ready';
-    // Progressive enhancement only: never hide the native content before it enters view.
-    // Wait until the initial rendering work has completed; no scroll handler or extra requests.
-    if (native && !navigator.connection?.saveData &&
-        !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    // No hidden pending state, no scroll handler, and no extra requests.
+    // Motion is optional; unsupported browsers and data-saving visitors retain static content.
+    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (native && !navigator.connection?.saveData && !motionPreference.matches &&
+        'IntersectionObserver' in window) {
       const installMotion = () => {
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !page.isConnected) return;
+        if (motionPreference.matches || !page.isConnected) return;
+        const hero = page.querySelector(':scope > .hero');
+        const controls = hero?.querySelector('.hero-controls > .wrap');
+        if (!hero || !controls) return;
         page.classList.add('tc-v3-motion');
-        if (!('IntersectionObserver' in window)) return;
+
+        // Only the current photo can animate. Stop compositor work off-screen or in a background tab.
+        const motionButton = document.createElement('button');
+        motionButton.type = 'button';
+        motionButton.className = 'tc-v3-motion-toggle';
+        let heroVisible = false;
+        let userPaused = false;
+        const updateHero = () => {
+          motionButton.hidden = motionPreference.matches;
+          page.classList.toggle('tc-v3-hero-running',
+            heroVisible && !document.hidden && !userPaused && !motionPreference.matches);
+        };
+        const updateButton = () => {
+          const label = userPaused ? 'Resume background motion' : 'Pause background motion';
+          motionButton.setAttribute('aria-label', label);
+          motionButton.title = label;
+          motionButton.dataset.paused = String(userPaused);
+        };
+        updateButton();
+        motionButton.addEventListener('click', () => {
+          userPaused = !userPaused;
+          updateButton();
+          updateHero();
+        });
+        controls.append(motionButton);
+        const heroObserver = new IntersectionObserver(entries => {
+          heroVisible = entries[entries.length - 1].isIntersecting;
+          updateHero();
+        });
+        heroObserver.observe(hero);
+        document.addEventListener('visibilitychange', updateHero);
+        motionPreference.addEventListener?.('change', updateHero);
+        updateHero();
+
+        // Individual cards reveal when they actually enter the viewport, including later mobile rows.
+        const seen = new WeakSet();
+        const revealThreshold = group => group.matches('.program, .event-card') ? .20 : .08;
         const observer = new IntersectionObserver(entries => {
+          let stagger = 0;
           entries.forEach(entry => {
-            if (!entry.isIntersecting) return;
+            if (!entry.isIntersecting || entry.intersectionRatio < revealThreshold(entry.target)) return;
             const group = entry.target;
             observer.unobserve(group);
-            if (group.matches(':focus-within') ||
-                window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            if (group.matches(':focus-within') || motionPreference.matches) return;
+            const delay = group.matches('.program, .event-card') ? Math.min(stagger++, 3) * 45 : 0;
+            group.style.setProperty('--tc-reveal-delay', delay + 'ms');
             group.classList.add('tc-v3-revealing');
             const finish = () => {
               group.classList.remove('tc-v3-revealing');
+              group.style.removeProperty('--tc-reveal-delay');
               group.removeEventListener('focusin', finish);
             };
             group.addEventListener('focusin', finish, {once:true});
-            window.setTimeout(finish, 550);
+            window.setTimeout(finish, 800);
           });
-        }, {threshold: 0});
-        page.querySelectorAll(':scope > .section:not(.subscribe) > .wrap').forEach(group => {
-          // Skip anything already visible, including restored scroll/anchor positions.
-          if (group.getBoundingClientRect().top >= window.innerHeight) observer.observe(group);
-        });
+        }, {threshold: [.08, .20]});
+        const observe = group => {
+          if (seen.has(group)) return;
+          seen.add(group);
+          // Skip content already meaningfully visible, but reveal cards peeking below the fold
+          // once the visitor scrolls enough of them into view.
+          const rect = group.getBoundingClientRect();
+          if (rect.top > 0 && rect.top >= window.innerHeight - rect.height * revealThreshold(group)) observer.observe(group);
+        };
+        page.querySelectorAll(':scope > .section:not(.subscribe, #events, #programs) > .wrap, #events .section-head, #programs .section-head, #programs .program-grid > .program').forEach(observe);
+        observeNewEventCards = () => track.querySelectorAll(':scope > .event-card').forEach(observe);
+        observeNewEventCards();
       };
-      // A double rAF waits for a paint without blocking the eager first hero image.
+      // Delay setup until after the initial paint; the eager first hero remains visible throughout.
       window.requestAnimationFrame(() => window.requestAnimationFrame(installMotion));
     }
     fetch(calendarPath, { signal: AbortSignal.timeout?.(6500) }).then((response) => {
