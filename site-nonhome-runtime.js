@@ -503,7 +503,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   }
   function install(){
     const canonical=document.querySelector('link[rel="canonical"]');
-    const id=idOf(location.pathname)||new URLSearchParams(location.search).get('aid')||idOf(canonical?.href||'');
+    const queryId=/^\/(?:templates\/)?article\.asp$/i.test(location.pathname)
+      ? (location.search.match(/[?&]aid=(\d+)(?:&|$)/i)||[])[1] : null;
+    const id=idOf(location.pathname)||queryId||idOf(canonical?.href||'');
     if(id==='7769249'||id==='7769591'){location.replace('/7769613');return;}
     for (const a of document.querySelectorAll('a[href]')) {
       const target=idOf(a.getAttribute('href'));

@@ -46,3 +46,13 @@ test('Welcome design is independent of runtime class changes and emoji fonts',()
  assert.match(css,/master-content-wrapper.*clip-path:inset/);
  assert.doesNotMatch(source,/welcomeStyle\(/);
 });
+
+test('Only article queries can select a Welcome section',()=>{
+ for(const [path,expected] of [['/article.asp?aid=5827405',1],['/donate?aid=5827405',0],['/7769683?aid=5827405',0]]){
+  const dom=new JSDOM('<article class="content"><div class="tw-page tw-welcome"></div></article>',{url:'https://www.jewishtricities.com'+path,runScripts:'outside-only'});
+  dom.window.eval(source);
+  dom.window.document.dispatchEvent(new dom.window.Event('DOMContentLoaded'));
+  assert.equal(dom.window.document.querySelectorAll('.tc-welcome-section-nav').length,expected);
+  dom.window.close();
+ }
+});
