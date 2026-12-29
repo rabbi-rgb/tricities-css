@@ -116,7 +116,7 @@ async function checkMotion(browser,width){
   await page.evaluate(()=>document.querySelector('#programs > .wrap').scrollIntoView({block:'center',behavior:'instant'}));
   await page.waitForFunction(()=>window.revealStarts===1);
   assert.equal(await page.evaluate(()=>window.cardStarts),0);
-  assert.equal(await groups.evaluate(e=>getComputedStyle(e).animationDuration),'0.56s');
+  assert.equal(await groups.evaluate(e=>getComputedStyle(e).animationDuration),'0.62s');
   await page.waitForFunction(()=>window.visibleFade!==null);
   const fade=await page.evaluate(()=>window.visibleFade);
   assert.ok(fade.opacity>.25&&fade.opacity<.85&&fade.y>2&&fade.y<10,'fade already finished before visitor sees it '+JSON.stringify(fade));
@@ -125,6 +125,17 @@ async function checkMotion(browser,width){
   await card.focus();
   assert.equal(await card.evaluate(e=>getComputedStyle(e).opacity),'1','keyboard focus cannot be dimmed');
   await page.waitForFunction(()=>!document.querySelector('#programs > .wrap').classList.contains('tc-v3-revealing'));
+  if(width===1280){
+   await page.waitForFunction(()=>!document.querySelector('#programs > .wrap').classList.contains('tc-v3-revealing'));
+   for(const selector of ['.program','.gallery a']){
+    const tile=page.locator('#tc-home-v3 '+selector).first();
+    await tile.hover();
+    const img=tile.locator('img');
+    assert.equal(await img.evaluate(e=>getComputedStyle(e).transitionDuration),'0.46s');
+    await img.evaluate(e=>Promise.all(e.getAnimations().map(a=>a.finished)));
+    assert.equal(await img.evaluate(e=>new DOMMatrix(getComputedStyle(e).transform).a),1.025);
+   }
+  }
   await page.evaluate(()=>window.scrollTo(0,0));
   await page.waitForSelector('#tc-home-v3.tc-v3-hero-running');
   assert.equal(await photo.evaluate(e=>getComputedStyle(e).animationPlayState),'running','hero failed to resume');
@@ -159,7 +170,7 @@ async function checkEventReveal(browser){
   });
   await page.waitForFunction(()=>window.eventReveals.length===1);
   const delays=await page.evaluate(()=>window.eventReveals);
-  assert.deepEqual(delays,[{delay:'0s',duration:'0.56s'}]);
+  assert.deepEqual(delays,[{delay:'0s',duration:'0.62s'}]);
   assert.ok(await page.locator('#events .event-card').evaluateAll(cards=>cards.every(c=>getComputedStyle(c).animationName==='none')));
   await layout(page,1280);
   assert.equal(requests.length,1);assert.deepEqual(errors,[]);
