@@ -1,0 +1,100 @@
+/* Loaded only on the Welcome articles, newcomer form and photo index. */
+html:root body.cco_body #BodyContainer #co_content_container .master-content-wrapper.g960:has(.article-header h1),html:root body.cco_body #BodyContainer #co_content_container > .clearfix > .bh.mobile-only{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;overflow:hidden!important;clip-path:inset(50%)!important;padding:0!important;margin:0!important;background:none!important}
+html:root body.cco_body #BodyContainer #co_content_container.content.g960,html:root body.cco_body #BodyContainer #co_content_container article.content,html:root body.cco_body #BodyContainer #co_content_container article.content .article-body,html:root body.cco_body #BodyContainer #co_content_container article.content .tw-page{
+ width:100%!important;max-width:1160px!important;margin:0 auto!important;padding:0!important;box-sizing:border-box!important;float:none!important}
+html:root body.cco_body #BodyContainer #co_content_container article.content{padding:0 24px 64px!important}
+html:root body.cco_body #BodyContainer #co_content_container article.content:has(.tw-albums) .tc-welcome-section-nav{padding-top:46px!important}
+html:root body.cco_body #BodyContainer #co_content_container .tc-welcome-section-nav{display:flex!important;flex-wrap:wrap!important;justify-content:flex-start!important;gap:0 clamp(18px,3vw,46px)!important;max-width:none!important;width:100%!important;padding:0!important;margin:0 auto 52px!important;border-bottom:1px solid #dce4de!important}
+html:root body.cco_body #BodyContainer #co_content_container .tc-welcome-section-nav a{display:flex!important;align-items:center;justify-content:center;min-height:48px!important;font:500 14px/1.35 Inter,Arial,sans-serif!important;white-space:normal!important;text-align:center!important;padding:10px 0!important;margin:0!important;box-sizing:border-box;border-bottom:2px solid transparent!important}
+html:root body.cco_body #BodyContainer #co_content_container .tc-welcome-section-nav a:is([aria-current],:hover,:focus-visible){border-bottom-color:#547c3a!important;color:#345e34!important;-webkit-text-fill-color:#345e34!important}
+html:root body.cco_body #BodyContainer #co_content_container article.content :is(a,summary):focus-visible{outline:3px solid #527a38!important;outline-offset:3px}
+html:root body.cco_body #BodyContainer #co_content_container .tw-page *,html:root body.cco_body #BodyContainer #co_content_container .article_index *{box-sizing:border-box}
+html:root body.cco_body #BodyContainer #co_content_container .tw-page,html:root body.cco_body #BodyContainer #co_content_container .tw-page div,html:root body.cco_body #BodyContainer #co_content_container .tw-page p{color:#384d4c!important;text-align:left!important;font:400 16px/1.72 Inter,Arial,sans-serif!important;letter-spacing:normal!important}
+html:root body.cco_body #BodyContainer #co_content_container .tw-page p{margin:16px 0!important;padding:0!important;max-width:58ch;text-wrap:pretty}
+html:root body.cco_body #BodyContainer #co_content_container .tw-page :is(h2,summary),html:root body.cco_body #BodyContainer #co_content_container .tw-albums,html:root body.cco_body #BodyContainer #co_content_container article.content:not(:has(.tw-albums)) .article_index_container::before{font:600 clamp(32px,3vw,44px)/1.1 'Cormorant Garamond',Georgia,serif!important;letter-spacing:-.03em!important;text-transform:none!important;margin:0 0 14px!important;padding:0!important;text-align:left!important;color:#204e50!important;-webkit-text-fill-color:#204e50!important;border:0!important}
+html:root body.cco_body #BodyContainer #co_content_container .tw-page h2.tw-title,html:root body.cco_body #BodyContainer #co_content_container h2.tw-albums,html:root body.cco_body #BodyContainer #co_content_container article.content:not(:has(.tw-albums)) .article_index_container::before{font-size:clamp(44px,4.8vw,66px)!important;line-height:1.02!important;margin:0 0 24px!important}
+html:root body.cco_body #BodyContainer #co_content_container .tw-page .tw-split,html:root body.cco_body #BodyContainer #co_content_container .tw-page .tw-feature,html:root body.cco_body #BodyContainer #co_content_container .tw-page .tw-columns{display:grid!important;grid-template-columns:minmax(0,41fr) minmax(0,53fr);gap:40px 6%;align-items:center}
+html:root body.cco_body #BodyContainer #co_content_container .tw-page .tw-figure img,html:root body.cco_body #BodyContainer #co_content_container .tw-page .tw-feature img{display:block!important;width:100%!important;height:auto!important;aspect-ratio:1.22;object-fit:cover;border-radius:5px!important;margin:0!important;float:none!important}
+html:root body.cco_body #BodyContainer #co_content_container .tw-page .tw-signature{font-weight:600!important;margin-top:22px!important;color:#204e50!important;font-size:15px!important}
+html:root body.cco_body #BodyContainer #co_content_container .tw-page .tw-actions{display:flex!important;flex-wrap:wrap;align-items:center;gap:16px 24px;margin-top:26px!important}
+html:root body.cco_body #BodyContainer #co_content_container .tw-page a{font:550 14px/1.45 Inter,Arial,sans-serif!important;text-decoration:none!important;color:#204e50!important;-webkit-text-fill-color:currentColor!important}
+html:root body.cco_body #BodyContainer #co_content_container .tw-page a.tw-btn{background:#204e50!important;border-radius:6px!important;color:white!important;padding:14px 22px!important;display:inline-block!important}
+html:root body.cco_body #BodyContainer #co_content_container .tw-page .tw-arr{display:none!important}
+html:root body.cco_body #BodyContainer #co_content_container .tw-page a.tw-text{border-bottom:1px solid #79977f!important;padding:6px 0!important}
+html:root body.cco_body #BodyContainer #co_content_container .tw-page a:hover{color:#476d32!important}
+html:root body.cco_body #BodyContainer #co_content_container .tw-page a.tw-btn:hover{color:white!important;background:#316866!important}
+html:root body.cco_body #BodyContainer #co_content_container .tw-page .tw-aside{background:#eaf0e9;padding:42px 5%!important;margin:68px 0!important}
+html:root body.cco_body #BodyContainer #co_content_container .tw-page .tw-invitation{display:flex!important;justify-content:space-between;align-items:center;gap:22px;flex-wrap:wrap}
+html:root body.cco_body #BodyContainer #co_content_container .tw-page .tw-invitation p{margin:0!important;max-width:none}
+html:root body.cco_body #BodyContainer #co_content_container .tw-page .tw-feature,html:root body.cco_body #BodyContainer #co_content_container .tw-page.tw-meet .tw-split{grid-template-columns:minmax(0,49fr) minmax(0,44fr)}
+html:root body.cco_body #BodyContainer #co_content_container .tw-page .tw-feature img,html:root body.cco_body #BodyContainer #co_content_container .tw-meet .tw-figure img{aspect-ratio:1.36}
+html:root body.cco_body #BodyContainer #co_content_container .tw-meet .tw-figure{grid-area:1/1}
+html:root body.cco_body #BodyContainer #co_content_container .tw-page .tw-columns{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;margin-top:48px!important}
+html:root body.cco_body #BodyContainer #co_content_container .tw-meet .tw-columns{padding-top:42px!important;border-top:1px solid #dce4de}
+html:root body.cco_body #BodyContainer #co_content_container .tw-page .tw-columns h2{font-size:34px!important}
+html:root body.cco_body #BodyContainer #co_content_container .tw-page a.tw-row{display:flex!important;justify-content:space-between;gap:10px;font-size:16px!important;font-weight:450!important;padding:14px 0!important;border-bottom:1px solid #dce4de!important}
+html:root body.cco_body #BodyContainer #co_content_container .tw-page a.tw-row{align-items:center}
+html:root body.cco_body #BodyContainer #co_content_container .tw-page a.tw-row::after,html:root body.cco_body #BodyContainer #co_content_container .tw-page a.tw-btn::after{
+ content:""!important;display:inline-block!important;width:15px!important;height:15px!important;flex:none;
+ background:currentColor!important;clip-path:polygon(0 45%,80% 45%,44% 9%,52% 1%,100% 50%,52% 99%,44% 91%,80% 55%,0 55%)}
+html:root body.cco_body #BodyContainer #co_content_container .tw-page a.tw-row::after{color:#476d32;transform:rotate(-45deg)}
+html:root body.cco_body #BodyContainer #co_content_container .tw-page a.tw-btn::after{margin-left:12px;vertical-align:-2px}
+html:root body.cco_body #BodyContainer #co_content_container .tw-chabad summary::-webkit-details-marker{display:none}
+html:root body.cco_body #BodyContainer #co_content_container .tw-page .tw-title{overflow-wrap:anywhere;text-wrap:balance}
+html:root body.cco_body #BodyContainer #co_content_container .tw-page .tw-figure img{border-radius:6px}
+html:root body.cco_body #BodyContainer #co_content_container .tw-columns>div{scroll-margin-top:130px}
+html:root body.cco_body #BodyContainer #co_content_container article.content .tw-page.tw-chabad{max-width:760px!important}
+html:root body.cco_body #BodyContainer #co_content_container .tw-chabad details{border-bottom:1px solid #dce4de;padding:22px 0}
+html:root body.cco_body #BodyContainer #co_content_container .tw-chabad details summary{cursor:pointer;font-size:30px!important;display:flex!important;justify-content:space-between;gap:12px;margin:0!important}
+html:root body.cco_body #BodyContainer #co_content_container .tw-chabad summary:after{content:'+'}
+html:root body.cco_body #BodyContainer #co_content_container .tw-chabad details[open] summary:after{content:'−'}
+html:root body.cco_body #BodyContainer #co_content_container #formContainer form[id="7769613"] .form-all{max-width:100%!important;width:100%!important;padding:0!important;margin:0!important;background:transparent!important;box-shadow:none!important}
+html:root body.cco_body #BodyContainer #co_content_container #formContainer form[id="7769613"] .form-section{display:grid!important;grid-template-columns:minmax(0,44fr) minmax(0,49fr);gap:0 7%;background:#edf2eb!important;padding:4%!important;align-items:start}
+html:root body.cco_body #BodyContainer #co_content_container #formContainer form[id="7769613"] .form-section>li.form-line{grid-column:2;min-width:0!important;width:100%!important;box-sizing:border-box!important}
+html:root body.cco_body #BodyContainer #co_content_container #formContainer form[id="7769613"] #id_9.form-line{grid-column:1;grid-row:1/span 9;background:none!important;padding-left:0!important}
+html:root body.cco_body #BodyContainer #co_content_container #formContainer form[id="7769613"] #id_9 :is(.form-input-wide,.form-html){width:100%!important;max-width:none!important;margin:0!important}
+html:root body.cco_body #BodyContainer #co_content_container .article_index_container .article_index.with_icons{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:38px 26px;margin:22px 0!important}
+html:root body.cco_body #BodyContainer #co_content_container .article_index_container .article_index.with_icons:before,html:root body.cco_body #BodyContainer #co_content_container .article_index_container .article_index.with_icons:after{display:none!important}
+html:root body.cco_body #BodyContainer #co_content_container .article_index.with_icons :is(.row,.item,.item_contents,.synopsis_icon,.inner){display:block!important;float:none!important;width:100%!important;height:auto!important;min-width:0!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;background:none!important}
+html:root body.cco_body #BodyContainer #co_content_container .article_index.with_icons img.synopsis_icon{aspect-ratio:1.12;object-fit:cover;border-radius:5px}
+html:root body.cco_body #BodyContainer #co_content_container #formContainer form[id="7769613"] #id_2 .form-buttons-wrapper{text-indent:0!important;margin-left:0!important;padding-left:0!important}
+html:root body.cco_body #BodyContainer #co_content_container #formContainer form[id="7769613"] .form-section{list-style:none!important;margin:0!important;box-sizing:border-box!important}
+html:root body.cco_body #BodyContainer #co_content_container #formContainer form[id="7769613"] li.form-line{list-style:none!important;padding:10px 0!important;font:400 15px/1.5 Inter,Arial,sans-serif!important}
+html:root body.cco_body #BodyContainer #co_content_container #formContainer form[id="7769613"] :is(.form-label-left,.form-input,.form-sub-label-container,.form-input-wide){float:none!important;display:block!important;box-sizing:border-box!important;min-width:0!important;max-width:100%!important;width:100%!important;margin:0!important}
+html:root body.cco_body #BodyContainer #co_content_container #formContainer form[id="7769613"] .form-label-left{font-weight:600!important;margin-bottom:6px!important}
+html:root body.cco_body #BodyContainer #co_content_container #formContainer form[id="7769613"] #cid_1{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+html:root body.cco_body #BodyContainer #co_content_container #formContainer form[id="7769613"] .form-address-table{table-layout:fixed!important;width:100%!important;max-width:100%!important}
+html:root body.cco_body #BodyContainer #co_content_container #formContainer form[id="7769613"] .form-address-table td{padding:0 3px 6px!important}
+html:root body.cco_body #BodyContainer #co_content_container #formContainer form[id="7769613"] :is(input.form-textbox,textarea){box-sizing:border-box!important;width:100%!important;max-width:100%!important;min-width:0!important;min-height:44px!important;border:1px solid #8caaa1!important;border-radius:5px!important;padding:9px!important;font:400 16px/1.45 Inter,Arial,sans-serif!important;background:white!important;color:#163f41!important}
+html:root body.cco_body #BodyContainer #co_content_container #formContainer form[id="7769613"] .form-sub-label{display:block!important;font-size:13px!important;color:#425956!important}
+html:root body.cco_body #BodyContainer #co_content_container #formContainer form[id="7769613"] #input_2[type="submit"]{border-radius:6px!important;padding:13px 30px!important;min-height:46px!important}
+html:root body.cco_body #BodyContainer #co_content_container #formContainer form[id="7769613"] #input_2[type="submit"]{background:#4d6e35!important;border-color:#4d6e35!important;color:white!important;-webkit-text-fill-color:white!important}
+html:root body.cco_body #BodyContainer #co_content_container .article_index.with_icons :is(.title,.title a,.subtitle){position:static!important;min-height:0!important;height:auto!important;padding:0!important;text-shadow:none!important;background:transparent!important;overflow-wrap:anywhere!important;white-space:normal!important;-webkit-text-fill-color:currentColor!important}
+html:root body.cco_body #BodyContainer #co_content_container .article_index.with_icons .title a{font:600 27px/1.12 'Cormorant Garamond',Georgia,serif!important;color:#204e50!important;text-decoration:none!important}
+html:root body.cco_body #BodyContainer #co_content_container .article_index.with_icons .title{margin:16px 0 7px!important}
+html:root body.cco_body #BodyContainer #co_content_container .article_index.with_icons .subtitle{font:500 14px/1.45 Inter,Arial,sans-serif!important;color:#476d32!important}
+html:root body.cco_body #BodyContainer #co_content_container .article_index.with_icons .synopsis{display:none!important}
+html:root body.cco_body #BodyContainer #co_content_container article.content:not(:has(.tw-albums)) .article_index_container::before{content:"Community photos";display:block}
+/* Keep the article in place while the existing navigation initializes. */
+html:root body.cco_body #BodyContainer #co_content_container article.content:not(:has(.tc-welcome-section-nav))::before{
+ content:"";display:block;height:101px}
+html:root body.cco_body #BodyContainer #co_content_container article.content:has(.article_index_container):not(:has(.tc-welcome-section-nav))::before{height:147px}
+@media(max-width:990px){
+html:root body.cco_body #BodyContainer #co_content_container #formContainer form[id="7769613"] .form-section{display:block!important}
+html:root body.cco_body #BodyContainer #co_content_container .article_index_container .article_index.with_icons{grid-template-columns:repeat(2,minmax(0,1fr))}
+html:root body.cco_body #BodyContainer #co_content_container .tc-welcome-section-nav{gap:0 18px!important}
+}
+@media(max-width:760px){
+html:root body.cco_body #BodyContainer #co_content_container article.content:not(:has(.tc-welcome-section-nav))::before{height:125px}
+html:root body.cco_body #BodyContainer #co_content_container article.content:has(.article_index_container):not(:has(.tc-welcome-section-nav))::before{height:171px}
+html:root body.cco_body #BodyContainer #co_content_container article.content{padding:0 18px 42px!important}
+html:root body.cco_body #BodyContainer #co_content_container .tc-welcome-section-nav{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 6px!important;margin-bottom:32px!important}
+html:root body.cco_body #BodyContainer #co_content_container .tc-welcome-section-nav a{font-size:12px!important;min-width:0!important;min-height:46px!important;padding:6px 0!important}
+html:root body.cco_body #BodyContainer #co_content_container .tw-page .tw-split,html:root body.cco_body #BodyContainer #co_content_container .tw-page .tw-columns,html:root body.cco_body #BodyContainer #co_content_container .tw-page .tw-feature,html:root body.cco_body #BodyContainer #co_content_container .tw-page.tw-meet .tw-split{grid-template-columns:minmax(0,1fr);gap:30px}
+html:root body.cco_body #BodyContainer #co_content_container .tw-meet .tw-figure{grid-area:auto}
+html:root body.cco_body #BodyContainer #co_content_container .tw-page .tw-figure img{aspect-ratio:1.4}
+html:root body.cco_body #BodyContainer #co_content_container .tw-page .tw-aside{padding:28px 20px!important;margin:38px 0!important}
+html:root body.cco_body #BodyContainer #co_content_container .tw-page h2.tw-title,html:root body.cco_body #BodyContainer #co_content_container h2.tw-albums,html:root body.cco_body #BodyContainer #co_content_container article.content:not(:has(.tw-albums)) .article_index_container::before{font-size:clamp(38px,11vw,54px)!important}
+html:root body.cco_body #BodyContainer #co_content_container .article_index_container .article_index.with_icons{gap:24px 14px}
+html:root body.cco_body #BodyContainer #co_content_container .article_index.with_icons .title a{font-size:22px!important}
+}

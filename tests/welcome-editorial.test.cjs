@@ -27,7 +27,7 @@ test('Welcome editorial layout requires the corresponding native content and kee
   assert.equal(d.querySelectorAll('.tc-welcome-section-nav a').length,6);
   assert.equal(d.querySelectorAll('.tc-welcome-section-nav [aria-current]').length,1);
   assert.equal(d.querySelectorAll('.tw-albums').length,kind==='photos'?1:0);
-  assert.match(d.querySelector('#tc-welcome-compact-css').textContent,/html.tw-editorial/);
+  assert.equal(d.querySelector('#tc-welcome-compact-css'),null);
   dom.window.close();
  }
  for(const id of ['5995797','5827405','7769586','7769683','7769613']){
@@ -35,4 +35,14 @@ test('Welcome editorial layout requires the corresponding native content and kee
   assert.ok(!dom.window.document.documentElement.classList.contains('tw-editorial'));
   dom.window.close();
  }
+});
+
+test('Welcome design is independent of runtime class changes and emoji fonts',()=>{
+ const css=fs.readFileSync('welcome-editorial.css','utf8');
+ assert.doesNotMatch(css,/tw-editorial|tw-view-|[↗→]/);
+ assert.match(css,/a\.tw-row::after/);
+ assert.match(css,/clip-path:polygon/);
+ assert.match(css,/\.tw-split.*display:grid/);
+ assert.match(css,/master-content-wrapper.*clip-path:inset/);
+ assert.doesNotMatch(source,/welcomeStyle\(/);
 });

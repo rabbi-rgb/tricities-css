@@ -459,7 +459,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 ;
 /* Shared Welcome navigation and plain-language community contact links. */
 (function () {
-  const pages=[['5827405','Welcome'],['6319373','Meet Us'],['7769248','What We Offer'],['7769613','New to the Tri-Cities?'],['5918232','About Chabad'],['7769253','Photos']];
+  const pages=[['5827405','Welcome'],['6319373','Meet Us'],['7769248','What We Offer'],['7769613','New here?'],['5918232','About Chabad'],['7769253','Photos']];
   const related={'7769586':'7769248','6736431':'7769253'};
   const initializedOptins = new WeakSet();
   // Use the native article, form or album index only after its marker is present.
@@ -480,117 +480,13 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     return true;
   }
 
-  function welcomeStyle() {
-    // Match the template's nested content containers without styling other routes.
-    const scope='html.tw-editorial body.cco_body #BodyContainer #co_content_container';
-    return `
-@ .master-content-wrapper.g960:has(.article-header h1),@ > .clearfix > .bh.mobile-only{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;overflow:hidden!important;clip-path:inset(50%)!important;padding:0!important;margin:0!important;background:none!important}
-@.content.g960,@ article.content,@ article.content .article-body,@ article.content .tw-page{
- width:100%!important;max-width:1160px!important;margin:0 auto!important;padding:0!important;box-sizing:border-box!important;float:none!important}
-@ article.content{padding:0 24px 64px!important}
-@ article.content:has(.tw-albums) .tc-welcome-section-nav{padding-top:46px!important}
-@ .tc-welcome-section-nav{display:flex!important;flex-wrap:wrap!important;justify-content:flex-start!important;gap:0 clamp(18px,3vw,46px)!important;max-width:none!important;width:100%!important;padding:0!important;margin:0 auto 52px!important;border-bottom:1px solid #dce4de!important}
-@ .tc-welcome-section-nav a{display:flex!important;align-items:center;justify-content:center;min-height:48px!important;font:500 14px/1.35 Inter,Arial,sans-serif!important;white-space:normal!important;text-align:center!important;padding:10px 0!important;margin:0!important;box-sizing:border-box;border-bottom:2px solid transparent!important}
-@ .tc-welcome-section-nav a:is([aria-current],:hover,:focus-visible){border-bottom-color:#547c3a!important;color:#345e34!important;-webkit-text-fill-color:#345e34!important}
-@ article.content :is(a,summary):focus-visible{outline:3px solid #527a38!important;outline-offset:3px}
-@ .tw-page *,@ .article_index *{box-sizing:border-box}
-@ .tw-page,@ .tw-page div,@ .tw-page p{color:#384d4c!important;text-align:left!important;font:400 16px/1.72 Inter,Arial,sans-serif!important;letter-spacing:normal!important}
-@ .tw-page p{margin:16px 0!important;padding:0!important;max-width:58ch;text-wrap:pretty}
-@ .tw-page :is(h2,summary),@ .tw-albums{font:600 clamp(32px,3vw,44px)/1.1 'Cormorant Garamond',Georgia,serif!important;letter-spacing:-.03em!important;text-transform:none!important;margin:0 0 14px!important;padding:0!important;text-align:left!important;color:#204e50!important;-webkit-text-fill-color:#204e50!important;border:0!important}
-@ .tw-page h2.tw-title,@ h2.tw-albums{font-size:clamp(44px,4.8vw,66px)!important;line-height:1.02!important;margin:0 0 24px!important}
-@ .tw-page .tw-split,@ .tw-page .tw-feature,@ .tw-page .tw-columns{display:grid!important;grid-template-columns:minmax(0,41fr) minmax(0,53fr);gap:40px 6%;align-items:center}
-@ .tw-page .tw-figure img,@ .tw-page .tw-feature img{display:block!important;width:100%!important;height:auto!important;aspect-ratio:1.22;object-fit:cover;border-radius:5px!important;margin:0!important;float:none!important}
-@ .tw-page .tw-signature{font-weight:600!important;margin-top:22px!important;color:#204e50!important;font-size:15px!important}
-@ .tw-page .tw-actions{display:flex!important;flex-wrap:wrap;align-items:center;gap:16px 24px;margin-top:26px!important}
-@ .tw-page a{font:550 14px/1.45 Inter,Arial,sans-serif!important;text-decoration:none!important;color:#204e50!important;-webkit-text-fill-color:currentColor!important}
-@ .tw-page a.tw-btn{background:#204e50!important;border-radius:6px!important;color:white!important;padding:14px 22px!important;display:inline-block!important}
-@ .tw-btn .tw-arr{margin-left:12px;color:inherit!important}
-@ .tw-page a.tw-text{border-bottom:1px solid #79977f!important;padding:6px 0!important}
-@ .tw-page a:hover{color:#476d32!important}
-@ .tw-page a.tw-btn:hover{color:white!important;background:#316866!important}
-@ .tw-page .tw-aside{background:#eaf0e9;padding:42px 5%!important;margin:68px 0!important}
-@ .tw-page .tw-invitation{display:flex!important;justify-content:space-between;align-items:center;gap:22px;flex-wrap:wrap}
-@ .tw-page .tw-invitation p{margin:0!important;max-width:none}
-@ .tw-page .tw-feature,@ .tw-page.tw-meet .tw-split{grid-template-columns:minmax(0,49fr) minmax(0,44fr)}
-@ .tw-page .tw-feature img,@ .tw-meet .tw-figure img{aspect-ratio:1.36}
-@ .tw-meet .tw-figure{grid-area:1/1}
-@ .tw-page .tw-columns{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;margin-top:48px!important}
-@ .tw-meet .tw-columns{padding-top:42px!important;border-top:1px solid #dce4de}
-@ .tw-page .tw-columns h2{font-size:34px!important}
-@ .tw-page a.tw-row{display:flex!important;justify-content:space-between;gap:10px;font-size:16px!important;font-weight:450!important;padding:14px 0!important;border-bottom:1px solid #dce4de!important}
-@ .tw-row:after{content:'↗';color:#507939}
-@ .tw-columns>div{scroll-margin-top:130px}
-@ article.content .tw-page.tw-chabad{max-width:760px!important}
-@ .tw-chabad details{border-bottom:1px solid #dce4de;padding:22px 0}
-@ .tw-chabad details summary{cursor:pointer;font-size:30px!important;display:flex!important;justify-content:space-between;gap:12px;margin:0!important}
-@ .tw-chabad summary:after{content:'+'}
-@ .tw-chabad details[open] summary:after{content:'−'}
-@ #formContainer form[id="7769613"] .form-all{max-width:100%!important;width:100%!important;padding:0!important;margin:0!important;background:transparent!important;box-shadow:none!important}
-@ #formContainer form[id="7769613"] .form-section{display:grid!important;grid-template-columns:minmax(0,44fr) minmax(0,49fr);gap:0 7%;background:#edf2eb!important;padding:4%!important;align-items:start}
-@ #formContainer form[id="7769613"] .form-section>li.form-line{grid-column:2;min-width:0!important;width:100%!important;box-sizing:border-box!important}
-@ #formContainer form[id="7769613"] #id_9.form-line{grid-column:1;grid-row:1/span 9;background:none!important;padding-left:0!important}
-@ #formContainer form[id="7769613"] #id_9 :is(.form-input-wide,.form-html){width:100%!important;max-width:none!important;margin:0!important}
-@ .article_index_container .article_index.with_icons{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:38px 26px;margin:22px 0!important}
-@ .article_index_container .article_index.with_icons:before,@ .article_index_container .article_index.with_icons:after{display:none!important}
-@ .article_index.with_icons :is(.row,.item,.item_contents,.synopsis_icon,.inner){display:block!important;float:none!important;width:100%!important;height:auto!important;min-width:0!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;background:none!important}
-@ .article_index.with_icons img.synopsis_icon{aspect-ratio:1.12;object-fit:cover;border-radius:5px}
-@ #formContainer form[id="7769613"] #id_2 .form-buttons-wrapper{text-indent:0!important;margin-left:0!important;padding-left:0!important}
-@ #formContainer form[id="7769613"] .form-section{list-style:none!important;margin:0!important;box-sizing:border-box!important}
-@ #formContainer form[id="7769613"] li.form-line{list-style:none!important;padding:10px 0!important;font:400 15px/1.5 Inter,Arial,sans-serif!important}
-@ #formContainer form[id="7769613"] :is(.form-label-left,.form-input,.form-sub-label-container,.form-input-wide){float:none!important;display:block!important;box-sizing:border-box!important;min-width:0!important;max-width:100%!important;width:100%!important;margin:0!important}
-@ #formContainer form[id="7769613"] .form-label-left{font-weight:600!important;margin-bottom:6px!important}
-@ #formContainer form[id="7769613"] #cid_1{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-@ #formContainer form[id="7769613"] .form-address-table{table-layout:fixed!important;width:100%!important;max-width:100%!important}
-@ #formContainer form[id="7769613"] .form-address-table td{padding:0 3px 6px!important}
-@ #formContainer form[id="7769613"] :is(input.form-textbox,textarea){box-sizing:border-box!important;width:100%!important;max-width:100%!important;min-width:0!important;min-height:44px!important;border:1px solid #8caaa1!important;border-radius:5px!important;padding:9px!important;font:400 16px/1.45 Inter,Arial,sans-serif!important;background:white!important;color:#163f41!important}
-@ #formContainer form[id="7769613"] .form-sub-label{display:block!important;font-size:13px!important;color:#425956!important}
-@ #formContainer form[id="7769613"] #input_2[type="submit"]{border-radius:6px!important;padding:13px 30px!important;min-height:46px!important}
-@ #formContainer form[id="7769613"] #input_2[type="submit"]{background:#4d6e35!important;border-color:#4d6e35!important;color:white!important;-webkit-text-fill-color:white!important}
-@ .article_index.with_icons :is(.title,.title a,.subtitle){position:static!important;min-height:0!important;height:auto!important;padding:0!important;text-shadow:none!important;background:transparent!important;overflow-wrap:anywhere!important;white-space:normal!important;-webkit-text-fill-color:currentColor!important}
-@ .article_index.with_icons .title a{font:600 27px/1.12 'Cormorant Garamond',Georgia,serif!important;color:#204e50!important;text-decoration:none!important}
-@ .article_index.with_icons .title{margin:16px 0 7px!important}
-@ .article_index.with_icons .subtitle{font:500 14px/1.45 Inter,Arial,sans-serif!important;color:#476d32!important}
-@ .article_index.with_icons .synopsis{display:none!important}
-@media(max-width:990px){
-@ #formContainer form[id="7769613"] .form-section{display:block!important}
-@ .article_index_container .article_index.with_icons{grid-template-columns:repeat(2,minmax(0,1fr))}
-@ .tc-welcome-section-nav{gap:0 18px!important}
-}
-@media(max-width:760px){
-@ article.content{padding:0 18px 42px!important}
-@ .tc-welcome-section-nav{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 6px!important;margin-bottom:32px!important}
-@ .tc-welcome-section-nav a{font-size:12px!important;min-width:0!important;min-height:46px!important;padding:6px 0!important}
-@ .tw-page .tw-split,@ .tw-page .tw-columns,@ .tw-page .tw-feature,@ .tw-page.tw-meet .tw-split{grid-template-columns:minmax(0,1fr);gap:30px}
-@ .tw-meet .tw-figure{grid-area:auto}
-@ .tw-page .tw-figure img{aspect-ratio:1.4}
-@ .tw-page .tw-aside{padding:28px 20px!important;margin:38px 0!important}
-@ .tw-page h2.tw-title,@ h2.tw-albums{font-size:clamp(38px,11vw,54px)!important}
-@ .article_index_container .article_index.with_icons{gap:24px 14px}
-@ #formContainer form[id="7769613"] #id_2 .form-buttons-wrapper{text-indent:0!important;margin-left:0!important;padding-left:0!important}
-@ #formContainer form[id="7769613"] .form-section{list-style:none!important;margin:0!important;box-sizing:border-box!important}
-@ #formContainer form[id="7769613"] li.form-line{list-style:none!important;padding:10px 0!important;font:400 15px/1.5 Inter,Arial,sans-serif!important}
-@ #formContainer form[id="7769613"] :is(.form-label-left,.form-input,.form-sub-label-container,.form-input-wide){float:none!important;display:block!important;box-sizing:border-box!important;min-width:0!important;max-width:100%!important;width:100%!important;margin:0!important}
-@ #formContainer form[id="7769613"] .form-label-left{font-weight:600!important;margin-bottom:6px!important}
-@ #formContainer form[id="7769613"] #cid_1{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-@ #formContainer form[id="7769613"] .form-address-table{table-layout:fixed!important;width:100%!important;max-width:100%!important}
-@ #formContainer form[id="7769613"] .form-address-table td{padding:0 3px 6px!important}
-@ #formContainer form[id="7769613"] :is(input.form-textbox,textarea){box-sizing:border-box!important;width:100%!important;max-width:100%!important;min-width:0!important;min-height:44px!important;border:1px solid #8caaa1!important;border-radius:5px!important;padding:9px!important;font:400 16px/1.45 Inter,Arial,sans-serif!important;background:white!important;color:#163f41!important}
-@ #formContainer form[id="7769613"] .form-sub-label{display:block!important;font-size:13px!important;color:#425956!important}
-@ #formContainer form[id="7769613"] #input_2[type="submit"]{border-radius:6px!important;padding:13px 30px!important;min-height:46px!important}
-@ #formContainer form[id="7769613"] #input_2[type="submit"]{background:#4d6e35!important;border-color:#4d6e35!important;color:white!important;-webkit-text-fill-color:white!important}
-@ .article_index.with_icons :is(.title,.title a,.subtitle){position:static!important;min-height:0!important;height:auto!important;padding:0!important;text-shadow:none!important;background:transparent!important;overflow-wrap:anywhere!important;white-space:normal!important;-webkit-text-fill-color:currentColor!important}
-@ .article_index.with_icons .title a{font-size:22px!important}
-}
-`.replace(/@(?!media)/g,scope);
-  }
-
   function refineWelcome(id) {
     if (!pages.some(p => p[0] === id) && id !== '6736431') return;
     document.documentElement.classList.add('tc-welcome-layout');
-    if (!document.getElementById('tc-welcome-compact-css')) {
+    if (!editorial(id) && !document.getElementById('tc-welcome-compact-css')) {
       const style = document.createElement('style');
       style.id = 'tc-welcome-compact-css';
-      style.textContent = editorial(id) ? welcomeStyle() : "\nhtml.tc-welcome-layout body.cco_body:has(td.co_menu_item.selected[aid=\"5827405\"]) #co_content_container .master-content-wrapper.g960[style*=\"background-image\"] {\n  min-height: clamp(285px, 26vw, 380px) !important;\n  padding: 38px 65px !important;\n  align-items: center !important;\n  background-image: linear-gradient(90deg, rgba(13,36,39,.94) 0%, rgba(16,43,46,.87) 35%, rgba(20,48,50,.70) 70%, rgba(20,48,50,.57) 100%), url(\"https://rabbi-rgb.github.io/tricities-css/images/welcome-community-group.webp\") !important;\n  background-position: center, center 42% !important;\n}\nhtml.tc-welcome-layout body.cco_body:has(td.co_menu_item.selected[aid=\"5827405\"]) #co_content_container .master-content-wrapper.g960[style*=\"background-image\"] .article-header {\n  max-width: 860px !important;\n  width: 100% !important;\n  text-align: center !important;\n}\nhtml.tc-welcome-layout body.cco_body:has(td.co_menu_item.selected[aid=\"5827405\"]) #co_content_container .master-content-wrapper.g960[style*=\"background-image\"] h1.article-header__title {\n  color: #fff !important;\n  -webkit-text-fill-color: #fff !important;\n  text-align: center !important;\n  font-family: \"Cormorant Garamond\", Georgia, serif !important;\n  font-weight: 500 !important;\n  font-size: clamp(54px, 5.2vw, 80px) !important;\n  letter-spacing: -.025em !important;\n  max-width: 100% !important;\n  text-wrap: balance;\n  white-space: normal !important;\n  overflow-wrap: break-word;\n  line-height: 1.03 !important;\n  text-shadow: 0 2px 14px rgba(0,0,0,.22) !important;\n}\nhtml.tc-welcome-layout body.cco_body:has(td.co_menu_item.selected[aid=\"5827405\"]) #co_content_container #co_body_container {\n  padding-top: 8px !important;\n}\n@media (min-width: 900px) {\n  html.tc-welcome-layout body.cco_body:has(td.co_menu_item.selected[aid=\"5827405\"]) #co_content_container .tc-welcome-section-nav {\n    justify-content: space-between !important;\n    gap: 4px 12px !important;\n  }\n}\nhtml.tc-welcome-layout body.cco_body #co_content_container article.content {\n  width: 100% !important;\n  max-width: 860px !important;\n  margin-inline: auto !important;\n  box-sizing: border-box !important;\n}\nhtml.tc-welcome-layout body.cco_body #co_content_container article.content .tc-welcome-page,\nhtml.tc-welcome-layout body.cco_body #co_content_container article.content .tc-welcome-section-nav,\nhtml.tc-welcome-layout body.cco_body #co_content_container article.content .tc-welcome-letter,\nhtml.tc-welcome-layout body.cco_body #co_content_container article.content .form-all {\n  width: 100% !important;\n  max-width: 100% !important;\n  margin-inline: 0 !important;\n  padding-inline: 0 !important;\n  box-sizing: border-box !important;\n}\nhtml.tc-welcome-layout body.cco_body #co_content_container .tc-welcome-page > p,\nhtml.tc-welcome-layout body.cco_body #co_content_container .tc-offers .tc-intro,\nhtml.tc-welcome-layout body.cco_body #co_content_container .tc-offers .tc-section-intro {\n  max-width: none !important;\n}\nhtml.tc-welcome-layout body.cco_body #co_content_container form.userform-form[id=\"7769613\"] #id_9.form-line {\n  padding-inline: 0 !important;\n}\nhtml.tc-welcome-layout body.cco_body #co_content_container form.userform-form[id=\"7769613\"] button#input_2[type=\"submit\"] {\n  background: #4d6e35 !important;\n  border-color: #4d6e35 !important;\n  color: #fff !important;\n  -webkit-text-fill-color: #fff !important;\n  text-transform: none !important;\n}\n@media (max-width: 767px) {\n  html.tc-welcome-layout body.cco_body:has(td.co_menu_item.selected[aid=\"5827405\"]) #co_content_container .master-content-wrapper.g960[style*=\"background-image\"] {\n    min-height: clamp(210px, 58vw, 265px) !important;\n    padding: 24px 20px !important;\n    background-image: linear-gradient(90deg, rgba(13,36,39,.94), rgba(16,43,46,.86) 48%, rgba(20,48,50,.70)), url(\"https://rabbi-rgb.github.io/tricities-css/images/welcome-community-group.webp\") !important;\n    background-position: center, center 36% !important;\n  }\n  html.tc-welcome-layout body.cco_body:has(td.co_menu_item.selected[aid=\"5827405\"]) #co_content_container .master-content-wrapper.g960[style*=\"background-image\"] h1.article-header__title {\n    font-size: clamp(40px, 10vw, 52px) !important;\n    max-width: 100% !important;\n    white-space: normal !important;\n    overflow-wrap: break-word;\n  }\n}\n";
+      style.textContent = "\nhtml.tc-welcome-layout body.cco_body:has(td.co_menu_item.selected[aid=\"5827405\"]) #co_content_container .master-content-wrapper.g960[style*=\"background-image\"] {\n  min-height: clamp(285px, 26vw, 380px) !important;\n  padding: 38px 65px !important;\n  align-items: center !important;\n  background-image: linear-gradient(90deg, rgba(13,36,39,.94) 0%, rgba(16,43,46,.87) 35%, rgba(20,48,50,.70) 70%, rgba(20,48,50,.57) 100%), url(\"https://rabbi-rgb.github.io/tricities-css/images/welcome-community-group.webp\") !important;\n  background-position: center, center 42% !important;\n}\nhtml.tc-welcome-layout body.cco_body:has(td.co_menu_item.selected[aid=\"5827405\"]) #co_content_container .master-content-wrapper.g960[style*=\"background-image\"] .article-header {\n  max-width: 860px !important;\n  width: 100% !important;\n  text-align: center !important;\n}\nhtml.tc-welcome-layout body.cco_body:has(td.co_menu_item.selected[aid=\"5827405\"]) #co_content_container .master-content-wrapper.g960[style*=\"background-image\"] h1.article-header__title {\n  color: #fff !important;\n  -webkit-text-fill-color: #fff !important;\n  text-align: center !important;\n  font-family: \"Cormorant Garamond\", Georgia, serif !important;\n  font-weight: 500 !important;\n  font-size: clamp(54px, 5.2vw, 80px) !important;\n  letter-spacing: -.025em !important;\n  max-width: 100% !important;\n  text-wrap: balance;\n  white-space: normal !important;\n  overflow-wrap: break-word;\n  line-height: 1.03 !important;\n  text-shadow: 0 2px 14px rgba(0,0,0,.22) !important;\n}\nhtml.tc-welcome-layout body.cco_body:has(td.co_menu_item.selected[aid=\"5827405\"]) #co_content_container #co_body_container {\n  padding-top: 8px !important;\n}\n@media (min-width: 900px) {\n  html.tc-welcome-layout body.cco_body:has(td.co_menu_item.selected[aid=\"5827405\"]) #co_content_container .tc-welcome-section-nav {\n    justify-content: space-between !important;\n    gap: 4px 12px !important;\n  }\n}\nhtml.tc-welcome-layout body.cco_body #co_content_container article.content {\n  width: 100% !important;\n  max-width: 860px !important;\n  margin-inline: auto !important;\n  box-sizing: border-box !important;\n}\nhtml.tc-welcome-layout body.cco_body #co_content_container article.content .tc-welcome-page,\nhtml.tc-welcome-layout body.cco_body #co_content_container article.content .tc-welcome-section-nav,\nhtml.tc-welcome-layout body.cco_body #co_content_container article.content .tc-welcome-letter,\nhtml.tc-welcome-layout body.cco_body #co_content_container article.content .form-all {\n  width: 100% !important;\n  max-width: 100% !important;\n  margin-inline: 0 !important;\n  padding-inline: 0 !important;\n  box-sizing: border-box !important;\n}\nhtml.tc-welcome-layout body.cco_body #co_content_container .tc-welcome-page > p,\nhtml.tc-welcome-layout body.cco_body #co_content_container .tc-offers .tc-intro,\nhtml.tc-welcome-layout body.cco_body #co_content_container .tc-offers .tc-section-intro {\n  max-width: none !important;\n}\nhtml.tc-welcome-layout body.cco_body #co_content_container form.userform-form[id=\"7769613\"] #id_9.form-line {\n  padding-inline: 0 !important;\n}\nhtml.tc-welcome-layout body.cco_body #co_content_container form.userform-form[id=\"7769613\"] button#input_2[type=\"submit\"] {\n  background: #4d6e35 !important;\n  border-color: #4d6e35 !important;\n  color: #fff !important;\n  -webkit-text-fill-color: #fff !important;\n  text-transform: none !important;\n}\n@media (max-width: 767px) {\n  html.tc-welcome-layout body.cco_body:has(td.co_menu_item.selected[aid=\"5827405\"]) #co_content_container .master-content-wrapper.g960[style*=\"background-image\"] {\n    min-height: clamp(210px, 58vw, 265px) !important;\n    padding: 24px 20px !important;\n    background-image: linear-gradient(90deg, rgba(13,36,39,.94), rgba(16,43,46,.86) 48%, rgba(20,48,50,.70)), url(\"https://rabbi-rgb.github.io/tricities-css/images/welcome-community-group.webp\") !important;\n    background-position: center, center 36% !important;\n  }\n  html.tc-welcome-layout body.cco_body:has(td.co_menu_item.selected[aid=\"5827405\"]) #co_content_container .master-content-wrapper.g960[style*=\"background-image\"] h1.article-header__title {\n    font-size: clamp(40px, 10vw, 52px) !important;\n    max-width: 100% !important;\n    white-space: normal !important;\n    overflow-wrap: break-word;\n  }\n}\n";
       document.head.append(style);
     }
     if (id === '7769613') {
@@ -606,7 +502,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     return (h.match(/\/aid\/(\d+)/i)||h.match(/^(?:https?:\/\/(?:www\.)?jewishtricities\.com)?\/(\d+)(?:\/|$|[?#])/i)||[])[1];
   }
   function install(){
-    const id=idOf(location.pathname);
+    const canonical=document.querySelector('link[rel="canonical"]');
+    const id=idOf(location.pathname)||new URLSearchParams(location.search).get('aid')||idOf(canonical?.href||'');
     if(id==='7769249'||id==='7769591'){location.replace('/7769613');return;}
     for (const a of document.querySelectorAll('a[href]')) {
       const target=idOf(a.getAttribute('href'));
@@ -624,6 +521,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       nav=document.createElement('nav');nav.className='tc-welcome-section-nav';nav.setAttribute('aria-label','Welcome section');
       const old=root.querySelector('.tc-welcome-nav');if(old)old.replaceWith(nav);else root.prepend(nav);
     }
+    if(nav.dataset.welcomeActive===active)return;
+    nav.dataset.welcomeActive=active;
     nav.replaceChildren();
     for(const [pid,label] of pages){const a=document.createElement('a');a.href='/'+pid;a.textContent=label;if(pid===active)a.setAttribute('aria-current','page');nav.append(a);}
     if(id==='7769248'){
