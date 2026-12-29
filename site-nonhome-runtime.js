@@ -488,6 +488,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 @.content.g960,@ article.content,@ article.content .article-body,@ article.content .tw-page{
  width:100%!important;max-width:1160px!important;margin:0 auto!important;padding:0!important;box-sizing:border-box!important;float:none!important}
 @ article.content{padding:0 24px 64px!important}
+@ article.content:has(.tw-albums) .tc-welcome-section-nav{padding-top:46px!important}
 @ .tc-welcome-section-nav{display:flex!important;flex-wrap:wrap!important;justify-content:flex-start!important;gap:0 clamp(18px,3vw,46px)!important;max-width:none!important;width:100%!important;padding:0!important;margin:0 auto 52px!important;border-bottom:1px solid #dce4de!important}
 @ .tc-welcome-section-nav a{display:flex!important;align-items:center;justify-content:center;min-height:48px!important;font:500 14px/1.35 Inter,Arial,sans-serif!important;white-space:normal!important;text-align:center!important;padding:10px 0!important;margin:0!important;box-sizing:border-box;border-bottom:2px solid transparent!important}
 @ .tc-welcome-section-nav a:is([aria-current],:hover,:focus-visible){border-bottom-color:#547c3a!important;color:#345e34!important;-webkit-text-fill-color:#345e34!important}
