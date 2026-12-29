@@ -273,7 +273,16 @@
         link.append(image);
         return link;
       });
-      page.querySelector('.gallery').replaceChildren(...cards);
+      // A short native feed must not leave a half-empty four-column row.
+      const gallery = page.querySelector('.gallery');
+      for (const fallback of gallery.querySelectorAll('a')) {
+        if (cards.length >= 4) break;
+        const src = fallback.querySelector('img')?.dataset.gallerySrc;
+        if (!src || cards.some(card => card.href === fallback.href ||
+          card.querySelector('img').dataset.gallerySrc === src)) continue;
+        cards.push(fallback);
+      }
+      gallery.replaceChildren(...cards);
     }
     for (const image of [...page.querySelectorAll('.gallery img')].slice(0,4)) if(image.dataset.gallerySrc && !image.hasAttribute('src')) image.src = image.dataset.gallerySrc;
 
@@ -674,7 +683,7 @@
         updateHero();
 
         // One reveal per section, including its heading and all cards.
-        const threshold = height => height > window.innerHeight * 2 ? .05 : .10;
+        const threshold = height => height > window.innerHeight * 2 ? .015 : .03;
         const observer = new IntersectionObserver(entries => {
           entries.forEach(entry => {
             if (!entry.isIntersecting || entry.intersectionRatio < threshold(entry.boundingClientRect.height)) return;
@@ -687,9 +696,9 @@
               group.removeEventListener('focusin', finish);
             };
             group.addEventListener('focusin', finish, {once:true});
-            window.setTimeout(finish, 900);
+            window.setTimeout(finish, 650);
           });
-        }, {threshold: [.05, .10]});
+        }, {threshold: [.015, .03]});
         page.querySelectorAll(':scope > .section:not(.subscribe) > .wrap').forEach(group => {
           const rect = group.getBoundingClientRect();
           if (rect.top > 0 && rect.top >= window.innerHeight - rect.height * threshold(rect.height)) observer.observe(group);
