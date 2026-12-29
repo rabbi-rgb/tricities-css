@@ -83,3 +83,6 @@ User authorized a controlled publication after the CMS preview served old code p
 
 ## Grouped homepage fades
 - Each eligible section wrapper eases from 15% opacity and 14px down over 800ms. No heading or card stagger. Hero and preferences unchanged. Rollback by restoring the four home pins to 44aae9bbe9d0c925be888f6d5f3f042557786d13.
+
+## Short photo feeds and quicker reveals
+Keep native recent photos first, then fill a short first row with distinct linked homepage photos. Section groups ease 8px over 560ms. Restore the four homepage references to 23e0b7aee09bce93b567fa97c9f79fa7874e8f02 for rollback.

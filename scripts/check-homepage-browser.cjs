@@ -19,7 +19,7 @@ const heroGuard=header.match(/<style id="tc-home-first-paint">([\s\S]*?)<\/style
 const guard=header.match(/<script id="tc-home-first-paint-runtime">([\s\S]*?)<\/script>/)?.[1];
 assert.ok(heroGuard && guard,'legacy first paint guard required');
 const html=(script)=>'<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;} .hp_subscribe input{box-sizing:border-box;} </style>'+css+'<style>'+heroGuard+'</style><script>'+guard+'</script></head><body class="cco_body home"><div id="BodyContainer"><div class="body_wrapper"><div class="hp-table"><div class="hp-row"><div class="hp_content_wrapper"><div class="widget_content">'+markup+'</div></div></div>'+nativeSource+'</div></div></div>'+ (script?'<script>window.originalRoot=document.querySelector("#tc-home-v3");window.originalForm=document.querySelector("form");window.originalForm.querySelector("input").value="Fixture";</script><script src="/homepage-v3.js" defer></script>':'')+'</body></html>';
-async function fixture(browser,width,{js=true,fail=false,reducedMotion='reduce',noObserver=false,saveData=false,events=false,height=900}={}){
+async function fixture(browser,width,{js=true,fail=false,reducedMotion='reduce',noObserver=false,saveData=false,events=false,height=900,shortFeed=false}={}){
  const context=await browser.newContext({viewport:{width,height},javaScriptEnabled:js,reducedMotion});
  if(noObserver) await context.addInitScript(()=>{delete window.IntersectionObserver;});
  if(saveData) await context.addInitScript(()=>Object.defineProperty(navigator,'connection',{value:{saveData:true}}));
@@ -27,7 +27,7 @@ async function fixture(browser,width,{js=true,fail=false,reducedMotion='reduce',
  page.on('pageerror',e=>errors.push(e.message));
  await page.route('**/*', async route=>{
   const url=new URL(route.request().url());
-  if(url.origin==='https://fixture.invalid'&&url.pathname==='/')return route.fulfill({contentType:'text/html',body:html(js)});
+  if(url.origin==='https://fixture.invalid'&&url.pathname==='/')return route.fulfill({contentType:'text/html',body:shortFeed?html(js).replace('<div class="hp-row hp-row-first">','<ul class="latest_photos"><li><a href="/new1"><img src="/new1.jpg"></a></li><li><a href="/new2"><img src="/new2.jpg"></a></li></ul><div class="hp-row hp-row-first">'):html(js)});
   if(url.origin==='https://fixture.invalid'&&url.pathname==='/homepage-v3.js')return route.fulfill({contentType:'application/javascript',body:source});
   if(url.pathname==='/templates/events.asp'){
    requests.push(url.href);
@@ -104,11 +104,11 @@ async function checkMotion(browser,width){
    document.querySelector('#programs').addEventListener('animationstart',e=>{
     if(e.animationName.startsWith('tc-v3-section-reveal')){
      if(e.target.matches('.program'))window.cardStarts++;
-     if(e.target===document.querySelector('#programs > .wrap')){window.revealStarts++;setTimeout(()=>{const cs=getComputedStyle(e.target);window.visibleFade={opacity:Number(cs.opacity),y:new DOMMatrix(cs.transform).f};},280);}
+     if(e.target===document.querySelector('#programs > .wrap')){window.revealStarts++;setTimeout(()=>{const cs=getComputedStyle(e.target);window.visibleFade={opacity:Number(cs.opacity),y:new DOMMatrix(cs.transform).f};},105);}
     }
    });
    const card=document.querySelector('#programs > .wrap'),r=card.getBoundingClientRect();
-   window.scrollTo({top:window.scrollY+r.top-window.innerHeight+r.height*.025,behavior:'instant'});
+   window.scrollTo({top:window.scrollY+r.top-window.innerHeight+r.height*.005,behavior:'instant'});
   });
   await page.waitForTimeout(230);
   assert.equal(await page.evaluate(()=>window.revealStarts),0,'card revealed too early');
@@ -116,7 +116,7 @@ async function checkMotion(browser,width){
   await page.evaluate(()=>document.querySelector('#programs > .wrap').scrollIntoView({block:'center',behavior:'instant'}));
   await page.waitForFunction(()=>window.revealStarts===1);
   assert.equal(await page.evaluate(()=>window.cardStarts),0);
-  assert.equal(await groups.evaluate(e=>getComputedStyle(e).animationDuration),'0.8s');
+  assert.equal(await groups.evaluate(e=>getComputedStyle(e).animationDuration),'0.56s');
   await page.waitForFunction(()=>window.visibleFade!==null);
   const fade=await page.evaluate(()=>window.visibleFade);
   assert.ok(fade.opacity>.25&&fade.opacity<.85&&fade.y>2&&fade.y<10,'fade already finished before visitor sees it '+JSON.stringify(fade));
@@ -159,7 +159,7 @@ async function checkEventReveal(browser){
   });
   await page.waitForFunction(()=>window.eventReveals.length===1);
   const delays=await page.evaluate(()=>window.eventReveals);
-  assert.deepEqual(delays,[{delay:'0s',duration:'0.8s'}]);
+  assert.deepEqual(delays,[{delay:'0s',duration:'0.56s'}]);
   assert.ok(await page.locator('#events .event-card').evaluateAll(cards=>cards.every(c=>getComputedStyle(c).animationName==='none')));
   await layout(page,1280);
   assert.equal(requests.length,1);assert.deepEqual(errors,[]);
@@ -232,6 +232,20 @@ async function footerLayout(browser,width){
   }
   for(const width of [320,390,1280]) await checkMotion(browser,width);
   await checkEventReveal(browser);
+  for(const width of [390,1280]){
+   const {page,context}=await fixture(browser,width,{shortFeed:true});
+   await page.waitForSelector('#tc-home-v3.tc-home-hydrated');
+   const photos=await page.locator('.gallery > a:visible img').evaluateAll(imgs=>imgs.map(i=>i.src));
+   assert.equal(photos.length,4);
+   assert.equal(new Set(photos).size,4);
+   assert.deepEqual(photos.slice(0,2).map(x=>new URL(x).pathname),['/new1.jpg','/new2.jpg']);
+   assert.equal(await page.locator('.gallery img[src]').count(),4);
+   await page.evaluate(()=>document.querySelector('.latest_photos').insertAdjacentHTML('beforeend','<li><a href="/late3"><img src="/late3.jpg"></a></li><li><a href="/late4"><img src="/late4.jpg"></a></li>'));
+   await page.waitForSelector('.gallery a[href$="/late4"] img[src="/late4.jpg"]');
+   assert.equal(await page.locator('.gallery img[src]').count(),4);
+   await context.close();
+   console.log('PASS short photo feed '+width);
+  }
   const missing=await fixture(browser,390,{reducedMotion:'no-preference',noObserver:true});
   try{await missing.page.waitForSelector('#tc-home-v3.tc-home-hydrated'); assert.equal(await missing.page.locator('.tc-v3-motion-toggle').count(),0); assert.equal(await missing.page.locator('#programs > .wrap').evaluate(e=>getComputedStyle(e).opacity),'1'); assert.deepEqual(missing.errors,[]); console.log('PASS unsupported IntersectionObserver stays visible');}finally{await missing.context.close();}
   const saver=await fixture(browser,390,{reducedMotion:'no-preference',saveData:true});

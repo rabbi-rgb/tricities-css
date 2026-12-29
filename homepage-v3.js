@@ -260,7 +260,8 @@
       return background?.[1] || image?.getAttribute('src');
     }
 
-    const photos = [...table.querySelectorAll('.latest_photos li a')].filter(source => { const url = imageURL(source.querySelector('img')); return url && !/spacer\.gif/i.test(url); }).slice(0, 8);
+    const readPhotos = () => [...table.querySelectorAll('.latest_photos li a')].filter(source => { const url = imageURL(source.querySelector('img')); return url && !/spacer\.gif/i.test(url); }).slice(0, 8);
+    const photos = readPhotos();
     if (photos.length) {
       const cards = photos.map((source, index) => {
         const link = document.createElement('a');
@@ -273,9 +274,42 @@
         link.append(image);
         return link;
       });
-      page.querySelector('.gallery').replaceChildren(...cards);
+      // A short native feed must not leave a half-empty four-column row.
+      const gallery = page.querySelector('.gallery');
+      for (const fallback of gallery.querySelectorAll('a')) {
+        if (cards.length >= 4) break;
+        const src = fallback.querySelector('img')?.dataset.gallerySrc;
+        if (!src || cards.some(card => card.href === fallback.href ||
+          card.querySelector('img').dataset.gallerySrc === src)) continue;
+        cards.push(fallback);
+      }
+      gallery.replaceChildren(...cards);
     }
     for (const image of [...page.querySelectorAll('.gallery img')].slice(0,4)) if(image.dataset.gallerySrc && !image.hasAttribute('src')) image.src = image.dataset.gallerySrc;
+
+    // ChabadOne can populate its widget after hydration. Update existing slots
+    // in place so a late photo never restarts a fade or moves keyboard focus.
+    const feed = table.querySelector('.latest_photos');
+    if (feed && photos.length < 4) {
+      const slots = [...page.querySelectorAll('.gallery a')].slice(0,4);
+      const refreshPhotos = new MutationObserver(() => {
+        const latest = readPhotos();
+        if (latest.length <= photos.length) return;
+        latest.slice(0, slots.length).forEach((source, index) => {
+          const link = slots[index];
+          const image = link.querySelector('img');
+          const src = imageURL(source.querySelector('img'));
+          if (link.href === source.href && image.dataset.gallerySrc === src) return;
+          link.href = source.href;
+          image.alt = source.title.trim() || 'View community gallery photo ' + (index + 1);
+          image.dataset.gallerySrc = src;
+          image.src = src;
+        });
+        if (latest.length >= 4) refreshPhotos.disconnect();
+      });
+      refreshPhotos.observe(feed, {childList:true, subtree:true, attributes:true, attributeFilter:['src','style']});
+      window.setTimeout(() => refreshPhotos.disconnect(), 10000);
+    }
 
     const shabbat = page.querySelector('.feeds .feed');
     const nativeShabbat = table.querySelector('.candlelighting');
@@ -674,7 +708,7 @@
         updateHero();
 
         // One reveal per section, including its heading and all cards.
-        const threshold = height => height > window.innerHeight * 2 ? .05 : .10;
+        const threshold = height => height > window.innerHeight * 2 ? .015 : .03;
         const observer = new IntersectionObserver(entries => {
           entries.forEach(entry => {
             if (!entry.isIntersecting || entry.intersectionRatio < threshold(entry.boundingClientRect.height)) return;
@@ -687,9 +721,9 @@
               group.removeEventListener('focusin', finish);
             };
             group.addEventListener('focusin', finish, {once:true});
-            window.setTimeout(finish, 900);
+            window.setTimeout(finish, 650);
           });
-        }, {threshold: [.05, .10]});
+        }, {threshold: [.015, .03]});
         page.querySelectorAll(':scope > .section:not(.subscribe) > .wrap').forEach(group => {
           const rect = group.getBoundingClientRect();
           if (rect.top > 0 && rect.top >= window.innerHeight - rect.height * threshold(rect.height)) observer.observe(group);
