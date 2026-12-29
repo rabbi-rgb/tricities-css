@@ -39,7 +39,7 @@ test('native homepage uses one scoped stylesheet and excludes the obsolete Netli
  const inner=route('/templates/articlecco_cdo/aid/5827405/jewish/About.htm');
  assert.ok(!inner.some(u=>/homepage-v3\.(js|css)/.test(u)));
  assert.equal(inner.filter(u=>u.includes('netlify.app/script.js')).length,0);
- assert.equal(route('/7769683').filter(u=>u.includes('netlify.app/script.js')).length,1);
+ assert.equal(route('/7769683').filter(u=>u.includes('netlify.app/script.js')).length,0);
  assert.match(header,/\.hp-table:not\(:has\(#tc-home-v3\.tc-home-native\)\)/);
 });
 
@@ -63,4 +63,21 @@ test('Welcome gets one early render-blocking stylesheet without extra JS',()=>{
   for(const urls of [route('/'+id),route('/templates/articlecco_cdo/aid/'+id+'/jewish/About.htm'),route('/article.asp','?aid='+id),route('/alias','','https://www.jewishtricities.com/aid/'+id+'/')])assert.equal(count(urls),1);
  }
  for(const path of ['/','/chai','/5995797','/7769683','/donate','/58274050','/donate?aid=5827405','/7769683?aid=5827405','/tools/events/register_cdo/eventid/24229?aid=5827405','/tools/events/register_cdo/code/example'])assert.equal(count(route(path)),0);
+});
+
+test('Native Programs directory loads early CSS instead of the calendar and article rebuild scripts',()=>{
+ assert.match(header,/"link",\{"rel":"stylesheet","blocking":"render","id":"tc-programs-design"/);
+ const css=fs.readFileSync('programs-directory.css','utf8');
+ assert.match(css,/\.tcp-directory/);
+ assert.doesNotMatch(css,/[↗→↓]|\.tc-programs-layout/);
+ for(const urls of [route('/7769683'),route('/templates/articlecco_cdo/aid/7769683/jewish/Programs.htm'),route('/article.asp','?aid=7769683'),route('/Programs','','https://www.jewishtricities.com/aid/7769683/')]){
+  assert.equal(urls.filter(u=>u.endsWith('/programs-directory.css')).length,1);
+  assert.ok(!urls.some(u=>/site-nonhome-runtime|netlify.app\/script.js|welcome-editorial/.test(u)));
+  assert.equal(urls.filter(u=>u.includes('forms-alignment.js')).length,1);
+ }
+ for(const path of ['/7769685','/77696830','/donate?aid=7769683','/tools/events/register_cdo/eventid/24229?aid=7769683','/5995797']){
+  const urls=route(path);
+  assert.equal(urls.filter(u=>u.includes('programs-directory.css')).length,0);
+  for(const part of ['site-nonhome-runtime.js','netlify.app/script.js'])assert.equal(urls.filter(u=>u.includes(part)).length,1);
+ }
 });
