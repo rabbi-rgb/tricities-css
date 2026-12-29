@@ -81,3 +81,11 @@ test('Native Programs directory loads early CSS instead of the calendar and arti
   for(const part of ['site-nonhome-runtime.js','netlify.app/script.js'])assert.equal(urls.filter(u=>u.includes(part)).length,1);
  }
 });
+
+test('A return URL cannot opt a payment page into an article layout',()=>{
+ for(const id of ['7769683','5827405']){
+  const urls=route('/donate','?return=/aid/'+id+'/');
+  assert.ok(!urls.some(u=>/programs-directory|welcome-editorial/.test(u)));
+  assert.equal(urls.filter(u=>u.includes('site-nonhome-runtime.js')).length,1);
+ }
+});

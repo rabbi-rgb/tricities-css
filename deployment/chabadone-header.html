@@ -31,7 +31,7 @@
     if(scope==="welcome"||scope==="nonhome-outside-welcome"||scope==="programs"||scope==="nonhome-outside-programs"){
       function articleId(url){
         var local=url.replace(/^https?:\/\/[^/]+/i,"");
-        var match=local.match(/(?:^\/|\/aid\/)(\d+)(?:\/|[?#]|$)/i);
+        var match=local.split(/[?#]/)[0].match(/(?:^\/|\/aid\/)(\d+)(?:\/|[?#]|$)/i);
         if(!match && /^\/(?:templates\/)?article\.asp\?/i.test(local))match=local.match(/[?&]aid=(\d+)(?:[&#]|$)/i);
         return match?match[1]:"";
       }
