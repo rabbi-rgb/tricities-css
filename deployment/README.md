@@ -98,3 +98,6 @@ The six Welcome destinations (including both Photos IDs) omit the former home ca
 
 ### Welcome first render
 Load welcome-editorial.css in the head with blocking="render" only for the seven IDs above. This replaces the stylesheet formerly assembled by the nonhome runtime after parsing. One page-specific CSS request is offset by the two removed scripts. No extra homepage asset. Keep the stylesheet independent of late JS classes. When updating navigation or the photo heading, check the title and first album positions before and after hydration at all six widths. The old compact fallback only runs when a native marker is absent.
+
+### Native Programs directory
+SiteControl article 7769683 owns the .tcp-directory markup, four existing fragment targets and all destinations. Load programs-directory.css in the header only on the directory. Keep shared navigation and the signup helper. Skip the home-only Netlify script and the nonhome runtime on this route because the editor now supplies the final layout and direct contact links. Dedicated service articles still use the runtime. Restore the previous header and article together if rolling back.
