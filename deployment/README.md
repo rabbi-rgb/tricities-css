@@ -95,3 +95,6 @@ The Welcome block in site-nonhome-runtime.js selects the native .tw-page article
 
 ### Welcome script routing
 The six Welcome destinations (including both Photos IDs) omit the former home calendar script after separate source and DOM checks. The Canadian donation helper footer-13 uses the existing donation scope. Keep forms-alignment on these pages because it supplies header newsletter fields with labels and autocomplete. Preserve the vendor form gate and its load order. The native photo index lacks the article spacer, so its section navigation reserves header clearance. Verify with the route and editorial suites, the public header popup, donation, form and album pages. Roll back only these two scope changes and the non-home runtime pin if needed.
+
+### Welcome first render
+Load welcome-editorial.css in the head with blocking="render" only for the seven IDs above. This replaces the stylesheet formerly assembled by the nonhome runtime after parsing. One page-specific CSS request is offset by the two removed scripts. No extra homepage asset. Keep the stylesheet independent of late JS classes. When updating navigation or the photo heading, check the title and first album positions before and after hydration at all six widths. The old compact fallback only runs when a native marker is absent.
