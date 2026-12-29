@@ -89,3 +89,6 @@ Keep native recent photos first, then fill a short first row with distinct linke
 
 ## Homepage CSS motion refinement
 620ms grouped fades from 38% opacity and 6px with 2.5% pointer hover on programs and photos. Only the two stylesheet links change. Hero, JS, preload and footer unchanged. Restore the CSS pin to 4b3ec9c0437320a01b4d672136bb6fe0cf16a85c for rollback.
+
+### Welcome editorial layout, December 29, 2026
+The Welcome block in site-nonhome-runtime.js selects the native .tw-page article variants welcome (5827405), meet (6319373), offer (7769248) and chabad (5918232). Edit the text in SiteControl. The newcomer form 7769613 and photo index 6736431 (linked by 7769253) remain native. Keep form controls, pagination, the article markers and the shared section links intact. No new network loader. Test with node --test tests/welcome-editorial.test.cjs and check mobile form width and album navigation. Rollback restores the four saved article sources and the previous nonhome runtime pin 83f9329503017a0dab5dbbfb1581bd4f49169c25, leaving other assets alone.
