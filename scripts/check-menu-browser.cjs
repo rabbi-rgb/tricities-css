@@ -142,9 +142,45 @@ async function checkLibraryPrograms(browser) {
  }
  console.log('Native Programs fixtures preserve mobile and desktop groups with or without Jewish Library');
 }
+// Reproduce the 18px overlap between native article origin and fixed header on mobile.
+async function checkProgramsClearance(browser) {
+ const directoryCSS=read('programs-directory.css');
+ const ids=['tc-community-learning','tc-jewish-home','tc-life-cycle','tc-community-care'];
+ const names=['Community &amp; learning','The Jewish home','Jewish life cycle','Community care'];
+ const page=await browser.newPage({hasTouch:true});
+ try {
+  await page.route('**/*',r=>r.abort());
+  await page.setContent(`<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1">
+   ${css}<style>${directoryCSS}
+    body{margin:0} #header{position:fixed!important;top:0!important;height:64px!important;width:100%;background:white;z-index:100}
+    #BodyContainer{padding-top:46px!important} .tcp-group{min-height:950px}
+   </style><body class="cco_body"><div id="header">Tri-Cities Chabad</div>
+   <div id="BodyContainer"><div id="co_content_container"><article class="content"><div class="tcp-directory">
+   <div class="tcp-nav">${ids.map((id,i)=>'<a href="#'+id+'">'+names[i]+'</a>').join('')}</div>
+   ${ids.map((id,i)=>'<div id="'+id+'" class="tcp-group"><h2>'+names[i]+'</h2></div>').join('')}
+   </div></article></div></div>`);
+  for(const width of [320,390,402,430,760,768,820,1024]){
+   await page.setViewportSize({width,height:844});
+   const links=page.locator('.tcp-nav a');
+   const bottom=await page.locator('#header').evaluate(el=>el.getBoundingClientRect().bottom);
+   for(const a of await links.all()){
+    const box=await a.boundingBox();
+    assert.ok(box.y>=bottom+10 && box.height>=44 && box.x+box.width<=width+1,'category clear of masthead at '+width);
+   }
+  }
+  await page.setViewportSize({width:402,height:844});
+  for(const id of ids){
+   await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+   await page.locator('.tcp-nav a[href="#'+id+'"]').tap();
+   await page.waitForFunction(key=>{const y=document.getElementById(key).getBoundingClientRect().top;return y>=64 && y<210;},id,{timeout:3000});
+  }
+ }finally{await page.close()}
+}
+
 (async()=>{
  const browser=await chromium.launch(process.env.PLAYWRIGHT_EXECUTABLE_PATH?{executablePath:process.env.PLAYWRIGHT_EXECUTABLE_PATH,args:['--no-sandbox']}:{});
  try{
+  await checkProgramsClearance(browser);
   await checkLibraryPrograms(browser);
   if(process.env.TC_LIBRARY_FIXTURE_ONLY==='1')return;
   for(const [width,reduced,legacy] of [[320,false],[390,false],[820,false],[390,true],[390,false,true]]) await checkMobileDisclosures(browser,width,reduced,legacy);
