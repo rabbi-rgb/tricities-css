@@ -38,6 +38,19 @@ test('native homepage uses one scoped stylesheet and excludes the obsolete Netli
  }
  const inner=route('/templates/articlecco_cdo/aid/5827405/jewish/About.htm');
  assert.ok(!inner.some(u=>/homepage-v3\.(js|css)/.test(u)));
- assert.equal(inner.filter(u=>u.includes('netlify.app/script.js')).length,1);
+ assert.equal(inner.filter(u=>u.includes('netlify.app/script.js')).length,0);
+ assert.equal(route('/7769683').filter(u=>u.includes('netlify.app/script.js')).length,1);
  assert.match(header,/\.hp-table:not\(:has\(#tc-home-v3\.tc-home-native\)\)/);
+});
+
+test('Welcome routes omit irrelevant calendar and donation scripts and keep shared behaviour',()=>{
+ for(const id of ['5827405','6319373','7769248','7769613','5918232','7769253','6736431']){
+  for(const urls of [route('/'+id),route('/templates/articlecco_cdo/aid/'+id+'/jewish/About.htm'),route('/article.asp','?aid='+id)]){
+   assert.equal(urls.filter(u=>/netlify.app\/script.js|footer-13-/.test(u)).length,0);
+   for(const part of ['site-nonhome-runtime.js','forms-alignment.js'])assert.equal(urls.filter(u=>u.includes(part)).length,1);
+  }
+ }
+ for(const path of ['/4970020','/templates/donate_cdo/aid/4970020/jewish/Donate.htm','/donate'])
+  assert.equal(route(path).filter(u=>u.includes('footer-13-')).length,1);
+ assert.equal(route('/5995797').filter(u=>u.includes('footer-13-')).length,0);
 });
