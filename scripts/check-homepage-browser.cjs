@@ -59,9 +59,13 @@ async function checkMotion(browser,width){
   assert.match(await photo.evaluate(e=>getComputedStyle(e).animationName),/tc-v3-photo-drift/);
   assert.equal(await photo.evaluate(e=>getComputedStyle(e).animationIterationCount),'infinite');
   assert.equal(await photo.evaluate(e=>getComputedStyle(e).animationDirection),'alternate');
-  assert.equal(await photo.evaluate(e=>getComputedStyle(e).animationDuration),width<768?'22s':'20s');
-  await page.waitForTimeout(700);
-  assert.notEqual(await photo.evaluate(e=>getComputedStyle(e).transform),'none');
+  assert.equal(await photo.evaluate(e=>getComputedStyle(e).animationDuration),width<768?'13s':'11s');
+  const sample = () => photo.evaluate(e=>{const m=new DOMMatrix(getComputedStyle(e).transform),b=e.getBoundingClientRect(),h=e.closest('.hero').getBoundingClientRect();return {scale:m.a,x:m.e,covered:b.left<=h.left+1&&b.right>=h.right-1&&b.top<=h.top+1&&b.bottom>=h.bottom-1};});
+  const first=await sample();
+  await page.waitForTimeout(1800);
+  const second=await sample();
+  assert.ok(second.scale-first.scale>(width<768?.004:.008)&&second.x-first.x>(width<768?.4:2), 'hero motion too subtle after 1.8s '+JSON.stringify({first,second}));
+  assert.ok(first.covered&&second.covered,'hero crop exposed an edge');
   await layout(page,width);
   const final=await page.locator('h1').boundingBox();
   assert.ok(Math.abs(initial.x-final.x)<1&&Math.abs(initial.y-final.y)<1,'hero text moved');
@@ -95,18 +99,27 @@ async function checkMotion(browser,width){
   assert.equal(await page.locator('.event-card').count(),5);
   await page.evaluate(()=>{
    window.revealStarts=0;
+   window.visibleFade=null;
    window.cardStarts=0;
    document.querySelector('#programs').addEventListener('animationstart',e=>{
     if(e.animationName.startsWith('tc-v3-section-reveal')){
      if(e.target.matches('.program'))window.cardStarts++;
-     if(e.target===document.querySelector('#programs .program'))window.revealStarts++;
+     if(e.target===document.querySelector('#programs .program')){window.revealStarts++;setTimeout(()=>{const cs=getComputedStyle(e.target);window.visibleFade={opacity:Number(cs.opacity),y:new DOMMatrix(cs.transform).f};},280);}
     }
    });
-   document.querySelector('#programs .program').scrollIntoView({block:'center',behavior:'instant'});
+   const card=document.querySelector('#programs .program'),r=card.getBoundingClientRect();
+   window.scrollTo({top:window.scrollY+r.top-window.innerHeight+r.height*.12,behavior:'instant'});
   });
+  await page.waitForTimeout(230);
+  assert.equal(await page.evaluate(()=>window.revealStarts),0,'card revealed too early');
+  assert.equal(await card.evaluate(e=>getComputedStyle(e).opacity),'1','peeking card hidden');
+  await page.evaluate(()=>document.querySelector('#programs .program').scrollIntoView({block:'center',behavior:'instant'}));
   await page.waitForFunction(()=>window.revealStarts===1);
   await page.waitForFunction(()=>window.cardStarts>=2);
-  assert.equal(await card.evaluate(e=>getComputedStyle(e).animationDuration),width<768?'0.7s':'0.85s');
+  assert.equal(await card.evaluate(e=>getComputedStyle(e).animationDuration),width<768?'0.9s':'1.05s');
+  await page.waitForFunction(()=>window.visibleFade!==null);
+  const fade=await page.evaluate(()=>window.visibleFade);
+  assert.ok(fade.opacity>.25&&fade.opacity<.85&&fade.y>=7,'fade already finished before visitor sees it '+JSON.stringify(fade));
   await page.waitForFunction(()=>!document.querySelector('#tc-home-v3').classList.contains('tc-v3-hero-running'));
   assert.equal(await photo.evaluate(e=>getComputedStyle(e).animationPlayState),'paused','off-screen hero is still animating');
   await card.focus();
@@ -116,7 +129,7 @@ async function checkMotion(browser,width){
   await page.waitForSelector('#tc-home-v3.tc-v3-hero-running');
   assert.equal(await photo.evaluate(e=>getComputedStyle(e).animationPlayState),'running','hero failed to resume');
   await page.evaluate(()=>document.querySelector('#programs .program').scrollIntoView({block:'center',behavior:'instant'}));
-  await page.waitForTimeout(1150);
+  await page.waitForTimeout(1400);
   assert.equal(await page.evaluate(()=>window.revealStarts),1,'section animation repeated');
   assert.equal(await page.locator('.subscribe > .wrap').evaluate(e=>getComputedStyle(e).animationName),'none');
   await page.locator('[data-go="1"]').click();
@@ -147,7 +160,7 @@ async function checkEventReveal(browser){
   await page.waitForFunction(()=>window.eventReveals.length>=2);
   const delays=await page.evaluate(()=>window.eventReveals);
   assert.ok(delays.some(d=>d.delay==='0s')&&delays.some(d=>parseFloat(d.delay)>0),'event cards did not stagger '+JSON.stringify(delays));
-  assert.ok(delays.every(d=>d.duration==='0.85s'),'event timing');
+  assert.ok(delays.every(d=>d.duration==='1.05s'),'event timing');
   await layout(page,1280);
   assert.equal(requests.length,1);assert.deepEqual(errors,[]);
   console.log('PASS event-card stagger from below the fold');
