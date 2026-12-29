@@ -534,6 +534,16 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 @ .article_index.with_icons :is(.row,.item,.item_contents,.synopsis_icon,.inner){display:block!important;float:none!important;width:100%!important;height:auto!important;min-width:0!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;background:none!important}
 @ .article_index.with_icons img.synopsis_icon{aspect-ratio:1.12;object-fit:cover;border-radius:5px}
 @ #formContainer form[id="7769613"] #id_2 .form-buttons-wrapper{text-indent:0!important;margin-left:0!important;padding-left:0!important}
+@ #formContainer form[id="7769613"] .form-section{list-style:none!important;margin:0!important;box-sizing:border-box!important}
+@ #formContainer form[id="7769613"] li.form-line{list-style:none!important;padding:10px 0!important;font:400 15px/1.5 Inter,Arial,sans-serif!important}
+@ #formContainer form[id="7769613"] :is(.form-label-left,.form-input,.form-sub-label-container,.form-input-wide){float:none!important;display:block!important;box-sizing:border-box!important;min-width:0!important;max-width:100%!important;width:100%!important;margin:0!important}
+@ #formContainer form[id="7769613"] .form-label-left{font-weight:600!important;margin-bottom:6px!important}
+@ #formContainer form[id="7769613"] #cid_1{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@ #formContainer form[id="7769613"] .form-address-table{table-layout:fixed!important;width:100%!important;max-width:100%!important}
+@ #formContainer form[id="7769613"] .form-address-table td{padding:0 3px 6px!important}
+@ #formContainer form[id="7769613"] :is(input.form-textbox,textarea){box-sizing:border-box!important;width:100%!important;max-width:100%!important;min-width:0!important;min-height:44px!important;border:1px solid #8caaa1!important;border-radius:5px!important;padding:9px!important;font:400 16px/1.45 Inter,Arial,sans-serif!important;background:white!important;color:#163f41!important}
+@ #formContainer form[id="7769613"] .form-sub-label{display:block!important;font-size:13px!important;color:#425956!important}
+@ #formContainer form[id="7769613"] #input_2[type="submit"]{border-radius:6px!important;padding:13px 30px!important;min-height:46px!important}
 @ #formContainer form[id="7769613"] #input_2[type="submit"]{background:#4d6e35!important;border-color:#4d6e35!important;color:white!important;-webkit-text-fill-color:white!important}
 @ .article_index.with_icons :is(.title,.title a,.subtitle){position:static!important;min-height:0!important;height:auto!important;padding:0!important;text-shadow:none!important;background:transparent!important;overflow-wrap:anywhere!important;white-space:normal!important;-webkit-text-fill-color:currentColor!important}
 @ .article_index.with_icons .title a{font:600 27px/1.12 'Cormorant Garamond',Georgia,serif!important;color:#204e50!important;text-decoration:none!important}
@@ -556,6 +566,16 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 @ .tw-page h2.tw-title,@ h2.tw-albums{font-size:clamp(38px,11vw,54px)!important}
 @ .article_index_container .article_index.with_icons{gap:24px 14px}
 @ #formContainer form[id="7769613"] #id_2 .form-buttons-wrapper{text-indent:0!important;margin-left:0!important;padding-left:0!important}
+@ #formContainer form[id="7769613"] .form-section{list-style:none!important;margin:0!important;box-sizing:border-box!important}
+@ #formContainer form[id="7769613"] li.form-line{list-style:none!important;padding:10px 0!important;font:400 15px/1.5 Inter,Arial,sans-serif!important}
+@ #formContainer form[id="7769613"] :is(.form-label-left,.form-input,.form-sub-label-container,.form-input-wide){float:none!important;display:block!important;box-sizing:border-box!important;min-width:0!important;max-width:100%!important;width:100%!important;margin:0!important}
+@ #formContainer form[id="7769613"] .form-label-left{font-weight:600!important;margin-bottom:6px!important}
+@ #formContainer form[id="7769613"] #cid_1{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@ #formContainer form[id="7769613"] .form-address-table{table-layout:fixed!important;width:100%!important;max-width:100%!important}
+@ #formContainer form[id="7769613"] .form-address-table td{padding:0 3px 6px!important}
+@ #formContainer form[id="7769613"] :is(input.form-textbox,textarea){box-sizing:border-box!important;width:100%!important;max-width:100%!important;min-width:0!important;min-height:44px!important;border:1px solid #8caaa1!important;border-radius:5px!important;padding:9px!important;font:400 16px/1.45 Inter,Arial,sans-serif!important;background:white!important;color:#163f41!important}
+@ #formContainer form[id="7769613"] .form-sub-label{display:block!important;font-size:13px!important;color:#425956!important}
+@ #formContainer form[id="7769613"] #input_2[type="submit"]{border-radius:6px!important;padding:13px 30px!important;min-height:46px!important}
 @ #formContainer form[id="7769613"] #input_2[type="submit"]{background:#4d6e35!important;border-color:#4d6e35!important;color:white!important;-webkit-text-fill-color:white!important}
 @ .article_index.with_icons :is(.title,.title a,.subtitle){position:static!important;min-height:0!important;height:auto!important;padding:0!important;text-shadow:none!important;background:transparent!important;overflow-wrap:anywhere!important;white-space:normal!important;-webkit-text-fill-color:currentColor!important}
 @ .article_index.with_icons .title a{font-size:22px!important}
