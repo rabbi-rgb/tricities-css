@@ -62,5 +62,5 @@ test('Welcome gets one early render-blocking stylesheet without extra JS',()=>{
  for(const id of ['5827405','6319373','7769248','7769613','5918232','7769253','6736431']){
   for(const urls of [route('/'+id),route('/templates/articlecco_cdo/aid/'+id+'/jewish/About.htm'),route('/article.asp','?aid='+id),route('/alias','','https://www.jewishtricities.com/aid/'+id+'/')])assert.equal(count(urls),1);
  }
- for(const path of ['/','/chai','/5995797','/7769683','/donate','/58274050','/tools/events/register_cdo/code/example'])assert.equal(count(route(path)),0);
+ for(const path of ['/','/chai','/5995797','/7769683','/donate','/58274050','/donate?aid=5827405','/7769683?aid=5827405','/tools/events/register_cdo/eventid/24229?aid=5827405','/tools/events/register_cdo/code/example'])assert.equal(count(route(path)),0);
 });
