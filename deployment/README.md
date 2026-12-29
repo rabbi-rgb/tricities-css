@@ -101,3 +101,5 @@ Load welcome-editorial.css in the head with blocking="render" only for the seven
 
 ### Native Programs directory
 SiteControl article 7769683 owns the .tcp-directory markup, four existing fragment targets and all destinations. Load programs-directory.css in the header only on the directory. Keep shared navigation and the signup helper. Skip the home-only Netlify script and the nonhome runtime on this route because the editor now supplies the final layout and direct contact links. Dedicated service articles still use the runtime. Restore the previous header and article together if rolling back.
+
+The Programs directory reserves space below the fixed masthead through 1024px. The menu browser check models the observed overlap and exercises all four jump links. Keep the article’s festival and Chanukah photos in SiteControl.
