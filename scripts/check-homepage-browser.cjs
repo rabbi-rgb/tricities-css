@@ -240,6 +240,9 @@ async function footerLayout(browser,width){
    assert.equal(new Set(photos).size,4);
    assert.deepEqual(photos.slice(0,2).map(x=>new URL(x).pathname),['/new1.jpg','/new2.jpg']);
    assert.equal(await page.locator('.gallery img[src]').count(),4);
+   await page.evaluate(()=>document.querySelector('.latest_photos').insertAdjacentHTML('beforeend','<li><a href="/late3"><img src="/late3.jpg"></a></li><li><a href="/late4"><img src="/late4.jpg"></a></li>'));
+   await page.waitForSelector('.gallery a[href$="/late4"] img[src="/late4.jpg"]');
+   assert.equal(await page.locator('.gallery img[src]').count(),4);
    await context.close();
    console.log('PASS short photo feed '+width);
   }

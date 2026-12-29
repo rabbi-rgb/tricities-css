@@ -260,7 +260,8 @@
       return background?.[1] || image?.getAttribute('src');
     }
 
-    const photos = [...table.querySelectorAll('.latest_photos li a')].filter(source => { const url = imageURL(source.querySelector('img')); return url && !/spacer\.gif/i.test(url); }).slice(0, 8);
+    const readPhotos = () => [...table.querySelectorAll('.latest_photos li a')].filter(source => { const url = imageURL(source.querySelector('img')); return url && !/spacer\.gif/i.test(url); }).slice(0, 8);
+    const photos = readPhotos();
     if (photos.length) {
       const cards = photos.map((source, index) => {
         const link = document.createElement('a');
@@ -285,6 +286,30 @@
       gallery.replaceChildren(...cards);
     }
     for (const image of [...page.querySelectorAll('.gallery img')].slice(0,4)) if(image.dataset.gallerySrc && !image.hasAttribute('src')) image.src = image.dataset.gallerySrc;
+
+    // ChabadOne can populate its widget after hydration. Update existing slots
+    // in place so a late photo never restarts a fade or moves keyboard focus.
+    const feed = table.querySelector('.latest_photos');
+    if (feed && photos.length < 4) {
+      const slots = [...page.querySelectorAll('.gallery a')].slice(0,4);
+      const refreshPhotos = new MutationObserver(() => {
+        const latest = readPhotos();
+        if (latest.length <= photos.length) return;
+        latest.slice(0, slots.length).forEach((source, index) => {
+          const link = slots[index];
+          const image = link.querySelector('img');
+          const src = imageURL(source.querySelector('img'));
+          if (link.href === source.href && image.dataset.gallerySrc === src) return;
+          link.href = source.href;
+          image.alt = source.title.trim() || 'View community gallery photo ' + (index + 1);
+          image.dataset.gallerySrc = src;
+          image.src = src;
+        });
+        if (latest.length >= 4) refreshPhotos.disconnect();
+      });
+      refreshPhotos.observe(feed, {childList:true, subtree:true, attributes:true, attributeFilter:['src','style']});
+      window.setTimeout(() => refreshPhotos.disconnect(), 10000);
+    }
 
     const shabbat = page.querySelector('.feeds .feed');
     const nativeShabbat = table.querySelector('.candlelighting');
