@@ -558,7 +558,6 @@
       image.alt = crop[1];
       image.src = source;
     }
-    let observeNewEventCards = () => {};
     function renderEvents(events) {
       const cards = events.map((event) => {
         const card = document.createElement('article');
@@ -593,7 +592,6 @@
         return card;
       });
       track.replaceChildren(...cards, allEventsCard.cloneNode(true));
-      observeNewEventCards();
       track.scrollTo({ left: 0, behavior: 'instant' });
       track.setAttribute('aria-busy', 'false');
       eventStatus.hidden = cards.length > 0;
@@ -675,41 +673,27 @@
         motionPreference.addEventListener?.('change', updateHero);
         updateHero();
 
-        // Individual cards reveal when they actually enter the viewport, including later mobile rows.
-        const seen = new WeakSet();
-        // Start later, while a meaningful portion is in view; tall wraps use a lower threshold.
-        const revealThreshold = (group, height) => group.matches('.program, .event-card') ? .28 :
-          height > window.innerHeight * 2 ? .10 : .18;
+        // One reveal per section, including its heading and all cards.
+        const threshold = height => height > window.innerHeight * 2 ? .05 : .10;
         const observer = new IntersectionObserver(entries => {
-          let stagger = 0;
           entries.forEach(entry => {
-            if (!entry.isIntersecting || entry.intersectionRatio < revealThreshold(entry.target, entry.boundingClientRect.height)) return;
+            if (!entry.isIntersecting || entry.intersectionRatio < threshold(entry.boundingClientRect.height)) return;
             const group = entry.target;
             observer.unobserve(group);
             if (group.matches(':focus-within') || motionPreference.matches) return;
-            const delay = group.matches('.program, .event-card') ? Math.min(stagger++, 3) * 45 : 0;
-            group.style.setProperty('--tc-reveal-delay', delay + 'ms');
             group.classList.add('tc-v3-revealing');
             const finish = () => {
               group.classList.remove('tc-v3-revealing');
-              group.style.removeProperty('--tc-reveal-delay');
               group.removeEventListener('focusin', finish);
             };
             group.addEventListener('focusin', finish, {once:true});
-            window.setTimeout(finish, 1350);
+            window.setTimeout(finish, 900);
           });
-        }, {threshold: [.10, .18, .28]});
-        const observe = group => {
-          if (seen.has(group)) return;
-          seen.add(group);
-          // Skip content already meaningfully visible, but reveal cards peeking below the fold
-          // once the visitor scrolls enough of them into view.
+        }, {threshold: [.05, .10]});
+        page.querySelectorAll(':scope > .section:not(.subscribe) > .wrap').forEach(group => {
           const rect = group.getBoundingClientRect();
-          if (rect.top > 0 && rect.top >= window.innerHeight - rect.height * revealThreshold(group, rect.height)) observer.observe(group);
-        };
-        page.querySelectorAll(':scope > .section:not(.subscribe, #events, #programs) > .wrap, #events .section-head, #programs .section-head, #programs .program-grid > .program').forEach(observe);
-        observeNewEventCards = () => track.querySelectorAll(':scope > .event-card').forEach(observe);
-        observeNewEventCards();
+          if (rect.top > 0 && rect.top >= window.innerHeight - rect.height * threshold(rect.height)) observer.observe(group);
+        });
       };
       // Delay setup until after the initial paint; the eager first hero remains visible throughout.
       window.requestAnimationFrame(() => window.requestAnimationFrame(installMotion));

@@ -80,3 +80,6 @@ User authorized a controlled publication after the CMS preview served old code p
 ## Noticeable homepage motion (2026-12-28)
 - Photo-only alternating drift is more perceptible: 11s desktop (4–14% zoom, −1.5% to +2.5% horizontal pan), 13s mobile (2.5–8.5% zoom, −0.8% to +1.4% pan). Transforms retain image coverage, stationary text, static course artwork, and pause on offscreen/background/reduced motion. No hero pause icon; the page-end accessibility text option remains.
 - Section/card entrances trigger later (18% normal wraps/headings, 28% cards, 10% tall wraps), 1050ms desktop and 900ms mobile with an ease-in-out curve, opacity .35/.42 and 32px/22px vertical movement; event-card movement remains 10px inside track padding. One-shot, no hidden pending state or extra resources; bounded stagger and 1350ms cleanup. Real-browser tests measure early photo translation/scale, coverage, peeking cards, and opacity/position during entrance rather than merely checking animation names. Rollback to matching pin ca2fb702bcbe941fd62a4029898b80f925dc5171.
+
+## Grouped homepage fades
+- Each eligible section wrapper eases from 15% opacity and 14px down over 800ms. No heading or card stagger. Hero and preferences unchanged. Rollback by restoring the four home pins to 44aae9bbe9d0c925be888f6d5f3f042557786d13.
