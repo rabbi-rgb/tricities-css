@@ -86,3 +86,6 @@ User authorized a controlled publication after the CMS preview served old code p
 
 ## Short photo feeds and quicker reveals
 Keep native recent photos first, then fill a short first row with distinct linked homepage photos. Section groups ease 8px over 560ms. Restore the four homepage references to 23e0b7aee09bce93b567fa97c9f79fa7874e8f02 for rollback.
+
+## Homepage CSS motion refinement
+620ms grouped fades from 38% opacity and 6px with 2.5% pointer hover on programs and photos. Only the two stylesheet links change. Hero, JS, preload and footer unchanged. Restore the CSS pin to 4b3ec9c0437320a01b4d672136bb6fe0cf16a85c for rollback.
