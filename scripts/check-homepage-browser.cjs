@@ -122,6 +122,9 @@ async function checkMotion(browser,width){
   assert.ok(fade.opacity>.25&&fade.opacity<.85&&fade.y>2&&fade.y<10,'fade already finished before visitor sees it '+JSON.stringify(fade));
   await page.waitForFunction(()=>!document.querySelector('#tc-home-v3').classList.contains('tc-v3-hero-running'));
   assert.equal(await photo.evaluate(e=>getComputedStyle(e).animationPlayState),'paused','off-screen hero is still animating');
+  await card.focus();
+  assert.equal(await card.evaluate(e=>getComputedStyle(e).opacity),'1','keyboard focus cannot be dimmed');
+  await page.waitForFunction(()=>!document.querySelector('#programs > .wrap').classList.contains('tc-v3-revealing'));
   if(width===1280){
    await page.waitForFunction(()=>!document.querySelector('#programs > .wrap').classList.contains('tc-v3-revealing'));
    for(const selector of ['.program','.gallery a']){
@@ -133,9 +136,6 @@ async function checkMotion(browser,width){
     assert.equal(await img.evaluate(e=>new DOMMatrix(getComputedStyle(e).transform).a),1.025);
    }
   }
-  await card.focus();
-  assert.equal(await card.evaluate(e=>getComputedStyle(e).opacity),'1','keyboard focus cannot be dimmed');
-  await page.waitForFunction(()=>!document.querySelector('#programs > .wrap').classList.contains('tc-v3-revealing'));
   await page.evaluate(()=>window.scrollTo(0,0));
   await page.waitForSelector('#tc-home-v3.tc-v3-hero-running');
   assert.equal(await photo.evaluate(e=>getComputedStyle(e).animationPlayState),'running','hero failed to resume');
