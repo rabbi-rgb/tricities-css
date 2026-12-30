@@ -143,6 +143,36 @@ async function checkLibraryPrograms(browser) {
  console.log('Native Programs fixtures preserve mobile and desktop groups with or without Jewish Library');
 }
 // Reproduce the 18px overlap between native article origin and fixed header on mobile.
+async function checkWelcomeAlignment(browser) {
+ const page=await browser.newPage();
+ try {
+  await page.route('**/*',r=>r.abort());
+  const tabs=['Welcome','Meet Us','What We Offer','New here?','About Chabad','Photos'];
+  await page.setContent(`<!doctype html>${css}<style>${read('welcome-editorial.css')}body{margin:0}</style>
+   <body class="cco_body"><div id="BodyContainer"><div id="co_content_container"><article class="content">
+    <div class="tw-page tw-welcome"><div class="tw-split"><div>
+    <h2 class="tw-title">Welcome to Tri‑Cities Chabad.</h2><p style="min-height:580px">Welcome</p></div>
+    <div class="tw-figure"><img alt=""></div></div></div>
+   </article></div></div>`);
+  for(const width of [320,390,768,820,1024,1280,1680]){
+   await page.setViewportSize({width,height:900});
+   const box=await page.evaluate(labels=>{
+    const q=s=>document.querySelector(s),rect=s=>q(s).getBoundingClientRect();
+    q('nav')?.remove();
+    const before=rect('h2').top;
+    const nav=document.createElement('nav');nav.className='tc-welcome-section-nav';
+    for(const label of labels){const a=document.createElement('a');a.textContent=label;nav.append(a)}
+    q('.tw-page').prepend(nav);
+    return {shift:rect('h2').top-before,offset:rect('.tw-figure').top-rect('h2').top,
+     centre:rect('nav a').left+rect('nav a:last-child').right-2*rect('nav').left-rect('nav').width,
+     lines:rect('h2').height/parseFloat(getComputedStyle(q('h2')).lineHeight)};
+   },tabs);
+   assert.ok(Math.abs(box.shift)<1 && Math.abs(box.centre)<1,'stable centred tabs at '+width+JSON.stringify(box));
+   if(width>760)assert.ok(Math.abs(box.offset)<1 && box.lines<=2.1,'title and photo at '+width+JSON.stringify(box));
+  }
+ } finally {await page.close()}
+}
+
 async function checkProgramsClearance(browser) {
  const directoryCSS=read('programs-directory.css');
  const ids=['tc-community-learning','tc-jewish-home','tc-life-cycle','tc-community-care'];
@@ -180,6 +210,7 @@ async function checkProgramsClearance(browser) {
 (async()=>{
  const browser=await chromium.launch(process.env.PLAYWRIGHT_EXECUTABLE_PATH?{executablePath:process.env.PLAYWRIGHT_EXECUTABLE_PATH,args:['--no-sandbox']}:{});
  try{
+  await checkWelcomeAlignment(browser);
   await checkProgramsClearance(browser);
   await checkLibraryPrograms(browser);
   if(process.env.TC_LIBRARY_FIXTURE_ONLY==='1')return;
