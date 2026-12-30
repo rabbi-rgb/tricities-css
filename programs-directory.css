@@ -10,7 +10,7 @@ html:root body.cco_body #BodyContainer #co_content_container article.content .ar
   width:100%!important; max-width:1160px!important; margin:0 auto!important; padding:0!important; float:none!important;
 }
 #BodyContainer #co_content_container article.content .tcp-directory {
-  --ink:#204e50; --green:#476d32; --line:#d4e1da;
+  --ink:#204e50; --green:#476d32; --line:#e5ded2;
   padding:0 24px 64px!important; margin:auto!important; width:100%!important;
   box-sizing:border-box; text-align:left!important;
 }
@@ -18,12 +18,12 @@ html:root body.cco_body #BodyContainer #co_content_container article.content .ar
   box-sizing:border-box; min-width:0; text-align:left!important; text-transform:none!important;
 }
 #BodyContainer #co_content_container .tcp-directory :is(p,span) {
-  display:block; font:400 16px/1.6 Inter,Arial,sans-serif!important; color:#384d4c!important;
+  display:block; font:400 16px/1.7 Inter,Arial,sans-serif!important; color:#384d4c!important;
   margin:0!important; padding:0!important; text-wrap:pretty; -webkit-text-fill-color:currentColor!important;
 }
 #BodyContainer #co_content_container .tcp-directory h2 {
   font:600 clamp(31px,3vw,39px)/1.1 "Cormorant Garamond",Georgia,serif!important; letter-spacing:-.025em!important;
-  color:var(--ink)!important; margin:0 0 20px!important; padding:0!important; border:0!important; text-wrap:balance;
+  color:var(--ink)!important; margin:0 0 24px!important; padding:0!important; border:0!important; text-wrap:balance;
   -webkit-text-fill-color:currentColor!important;
 }
 #BodyContainer #co_content_container .tcp-directory a {
@@ -33,15 +33,15 @@ html:root body.cco_body #BodyContainer #co_content_container article.content .ar
 #BodyContainer #co_content_container .tcp-directory a:focus-visible {outline:3px solid var(--green)!important;outline-offset:4px}
 #BodyContainer #co_content_container .tcp-directory a:hover {color:var(--green)!important}
 #BodyContainer #co_content_container .tcp-nav {
-  display:flex; gap:0 clamp(16px,3vw,46px); border-bottom:1px solid var(--line);
+  display:flex; gap:0 clamp(28px,5vw,72px); border-bottom:1px solid var(--line);
 }
-#BodyContainer #co_content_container .tcp-nav a {display:flex; align-items:center; min-height:50px; border-bottom:2px solid transparent}
-#BodyContainer #co_content_container .tcp-nav a:hover {border-bottom-color:var(--green)}
+#BodyContainer #co_content_container .tcp-nav a {display:flex; align-items:center; min-height:56px;font-size:16px!important; border:none}
+#BodyContainer #co_content_container .tcp-nav a:hover {text-decoration:underline!important;text-underline-offset:6px}
 #BodyContainer #co_content_container .tcp-directory :is(.tcp-intro,.tcp-contact) {
-  display:flex; justify-content:space-between; align-items:center; gap:24px; padding:52px 0 60px;
+  display:flex; justify-content:space-between; align-items:center; gap:24px; padding:76px 0 96px;
 }
-#BodyContainer #co_content_container .tcp-intro h2 {font-size:clamp(44px,4.65vw,62px)!important; line-height:1.02!important}
-#BodyContainer #co_content_container .tcp-intro p {max-width:65ch}
+#BodyContainer #co_content_container .tcp-intro h2 {font-size:clamp(46px,5.2vw,68px)!important; line-height:1.02!important}
+#BodyContainer #co_content_container .tcp-intro p {max-width:72ch}
 #BodyContainer #co_content_container .tcp-directory a.tcp-button {
   display:inline-flex; align-items:center; gap:16px; background:var(--ink)!important; color:white!important;
   padding:15px 21px!important; border-radius:6px; flex:none; font-weight:600!important;
@@ -53,39 +53,45 @@ html:root body.cco_body #BodyContainer #co_content_container article.content .ar
 }
 #BodyContainer #co_content_container .tcp-directory strong::after {color:var(--green); transform:rotate(-45deg)}
 #BodyContainer #co_content_container .tcp-directory :is(.tcp-grid,.tcp-services) {
-  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:32px;
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:48px 32px;
 }
 #BodyContainer #co_content_container .tcp-group {scroll-margin-top:140px}
 #BodyContainer #co_content_container .tcp-entry {display:block; padding:18px 0; border-top:1px solid var(--line)}
-#BodyContainer #co_content_container .tcp-grid .tcp-entry:has(img) {padding:0; border:none}
+#BodyContainer #co_content_container .tcp-grid .tcp-entry:has(img) {padding:0; border:none; border-radius:6px}
 #BodyContainer #co_content_container .tcp-entry img {
-  display:block!important; width:100%!important; height:auto!important; aspect-ratio:16/9; object-fit:cover; border-radius:7px; margin:0 0 18px!important;
+  display:block!important; width:100%!important; height:auto!important; aspect-ratio:4/3; object-fit:cover; border-radius:6px; margin:0 0 18px!important;
 }
 #BodyContainer #co_content_container .tcp-entry strong {
   display:flex; align-items:center; gap:12px; justify-content:space-between; color:inherit!important;
-  font:600 18px/1.35 Inter,Arial,sans-serif!important; margin-bottom:5px;
+  font:600 18px/1.35 Inter,Arial,sans-serif!important; margin-bottom:5px;padding-right:4px;
 }
-#BodyContainer #co_content_container .tcp-services {margin:52px 0}
-#BodyContainer #co_content_container .tcp-directory .tcp-contact {padding:36px 4%; background:#edf3ec}
-#BodyContainer #co_content_container .tcp-contact h2 {margin-bottom:10px!important}
-#BodyContainer #co_content_container .tcp-contact p a {font:inherit!important; text-decoration:underline!important; text-underline-offset:3px}
-/* The fixed mobile masthead overlaps the first 18px of the native article. */
-@media(min-width:761px) and (max-width:1024px){
+#BodyContainer #co_content_container .tcp-services {margin:96px 0}
+#BodyContainer #co_content_container .tcp-directory .tcp-contact {position:relative;isolation:isolate;padding:44px 4%; background:var(--ink);border-radius:6px}
+#BodyContainer #co_content_container .tcp-directory .tcp-contact :is(h2,p,p a){color:#faf9f6!important}
+#BodyContainer #co_content_container .tcp-contact p a {position:relative;z-index:2;font:inherit!important; text-decoration:underline!important; text-underline-offset:3px}
+
+#BodyContainer #co_content_container .tcp-directory .tcp-intro{flex-direction:column;align-items:flex-start}
+#BodyContainer #co_content_container .tcp-directory .tcp-contact a.tcp-button{color:var(--ink)!important;background:#faf9f6!important;position:static}
+#BodyContainer #co_content_container .tcp-contact a.tcp-button::before{content:"";position:absolute;inset:0;z-index:1;border-radius:6px}
+#BodyContainer #co_content_container .tcp-directory .tcp-contact a:focus-visible{outline-color:#faf9f6!important}
+#BodyContainer #co_content_container .tcp-directory .tcp-contact a.tcp-button:hover{background:#f0ebdf!important}
+@media (hover:hover) and (pointer:fine) and (min-width:761px){
+  #BodyContainer #co_content_container .tcp-directory .tcp-entry:not(:hover,:focus-visible) strong::after{opacity:0}
+}
+@media(max-width:1024px){
   #BodyContainer #co_content_container article.content .tcp-directory{padding-top:36px!important}
-}
-@media(max-width:960px){
-  #BodyContainer #co_content_container .tcp-directory :is(.tcp-grid,.tcp-services){gap:22px}
-  #BodyContainer #co_content_container .tcp-directory .tcp-intro{align-items:flex-start;flex-direction:column}
+  #BodyContainer #co_content_container .tcp-directory :is(.tcp-grid,.tcp-services){column-gap:22px}
+  #BodyContainer #co_content_container .tcp-nav{justify-content:space-between;gap:12px}
+  #BodyContainer #co_content_container .tcp-nav a{font-size:15px!important}
 }
 @media(max-width:760px){
-  #BodyContainer #co_content_container article.content .tcp-directory{padding:36px 18px 40px!important}
-  #BodyContainer #co_content_container .tcp-nav{display:grid;grid-template-columns:1.15fr 1fr;gap:0 8px}
-  #BodyContainer #co_content_container .tcp-nav a{min-height:46px;font-size:13px!important}
-  #BodyContainer #co_content_container .tcp-directory :is(.tcp-grid,.tcp-services){display:block}
-  #BodyContainer #co_content_container .tcp-directory .tcp-intro{padding:34px 0 42px}
-  #BodyContainer #co_content_container .tcp-intro h2{font-size:clamp(38px,11vw,50px)!important}
-  #BodyContainer #co_content_container .tcp-grid .tcp-entry:has(img){margin-bottom:30px}
-  #BodyContainer #co_content_container .tcp-services{margin:0}
-  #BodyContainer #co_content_container .tcp-services .tcp-group{margin:32px 0}
-  #BodyContainer #co_content_container .tcp-directory .tcp-contact{flex-direction:column;align-items:flex-start;padding:26px 18px}
+  #BodyContainer #co_content_container article.content .tcp-directory{padding:36px 18px 48px!important}
+  #BodyContainer #co_content_container .tcp-nav{display:grid;grid-template-columns:1.15fr 1fr;gap:4px 12px}
+  #BodyContainer #co_content_container .tcp-nav a{min-height:48px;font-size:clamp(13px,3.65vw,15px)!important}
+  #BodyContainer #co_content_container .tcp-directory :is(.tcp-grid,.tcp-services){grid-template-columns:1fr}
+  #BodyContainer #co_content_container .tcp-directory .tcp-intro{padding:52px 0 80px}
+  #BodyContainer #co_content_container .tcp-intro h2{font-size:clamp(40px,11.6vw,54px)!important}
+  #BodyContainer #co_content_container .tcp-services{margin:80px 0;row-gap:62px}
+  #BodyContainer #co_content_container .tcp-directory .tcp-contact{flex-direction:column;align-items:flex-start;padding:32px 22px}
+  #BodyContainer #co_content_container .tcp-entry img{max-height:none!important}
 }
