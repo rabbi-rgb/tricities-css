@@ -187,10 +187,15 @@ async function checkProgramsClearance(browser) {
    </style><body class="cco_body"><div id="header">Tri-Cities Chabad</div>
    <div id="BodyContainer"><div id="co_content_container"><article class="content"><div class="tcp-directory">
    <div class="tcp-nav">${ids.map((id,i)=>'<a href="#'+id+'">'+names[i]+'</a>').join('')}</div>
+   <div class="tcp-grid">${Array.from({length:6},()=>'<a class="tcp-entry" href="#tc-community-care"><img alt="" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="><strong>Adult learning</strong></a>').join('')}</div>
    ${ids.map((id,i)=>'<div id="'+id+'" class="tcp-group"><h2>'+names[i]+'</h2></div>').join('')}
    </div></article></div></div>`);
   for(const width of [320,390,402,430,760,768,820,1024]){
    await page.setViewportSize({width,height:844});
+   const cards=await page.locator('.tcp-grid img').evaluateAll(nodes=>nodes.map(n=>n.getBoundingClientRect().toJSON()));
+   assert.equal(cards.length,6);
+   assert.equal(new Set(cards.map(c=>c.left)).size,width<=760?1:3);
+   assert.ok(cards.every(c=>Math.abs(c.width/c.height-4/3)<0.01 && c.right<=width+1));
    const links=page.locator('.tcp-nav a');
    const bottom=await page.locator('#header').evaluate(el=>el.getBoundingClientRect().bottom);
    for(const a of await links.all()){
