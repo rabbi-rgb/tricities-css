@@ -97,7 +97,11 @@ test('mobile school homepage lets the title and subtitle flow inside the hero', 
 
 
 test('school navigation wraps and registration stays in the normal flow on narrow screens', () => {
-  const rule = css.slice(css.indexOf('/* The native school menu has a fixed'));
+  const start = css.indexOf('/* The native school menu has a fixed');
+  const end = css.indexOf('/* Light Up 2026 survey', start);
+  assert.ok(start >= 0 && end > start);
+  const rule = css.slice(start, end);
+  assert.match(rule, /@media screen and \(max-width: 1024px\)/);
   const body = rule.slice(rule.indexOf('{') + 1, rule.lastIndexOf('}'));
   const dom = new JSDOM(`<!doctype html><html><head><link rel="stylesheet" href="/themes/hebrew_school/new-styles.css"><style>${body}</style></head><body><div id="chabad_head"><div class="navLogo"><div class="NavButton"><a href="/6458566">Register Here</a></div></div><div id="navigation"><div class="chabad_menu_content"><ul id="menu"><li>Home</li><li>Curriculum</li></ul></div></div></div></body></html>`);
   assert.equal(dom.window.getComputedStyle(dom.window.document.querySelector('#menu')).flexWrap, 'wrap');
