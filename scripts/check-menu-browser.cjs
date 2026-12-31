@@ -10,6 +10,34 @@ const fixture=read('tests/fixtures/programs-nav.html').replace(/ onmouse(?:over|
 const expected=['7769685','7769691','7769692','7425496','7769693','7769694','7769695','7769696','7769698','7769712','7769714','7769710','7769707','7769701','7769703'];
 const markup='<!doctype html><html><head><base href="https://www.jewishtricities.com/"><style>body{margin:0}#header{position:relative;width:100%;height:80px} #co_menu_container{position:relative;margin-left:auto;margin-right:164px;width:max-content} #tabContentMain td.co_menu_item{position:relative;height:56px;width:120px} .co_menu_content{position:absolute;top:100%;left:0}.co_submenu_container{position:relative}.menu_child{display:none}.menu_child table{position:absolute}.menu_child.selected:not(.empty){display:block;position:absolute}.co_column a.item{display:block}.menu_child.empty{display:none!important}</style>'+css+'</head><body class="cco_body sites-article"><div id="header"><div id="co_menu_container"><table><tbody><tr id="tabContentMain">'+fixture+'</tr></tbody></table></div></div><script>'+read('site-shared-navigation.js')+'</script></body></html>';
 const sel='td.co_menu_item[aid="7769683"]';
+async function checkHebrewSchool(browser) {
+ const page = await browser.newPage();
+ try {
+  const links = ['Home','About','Hebrew Reading Program','Curriculum','Calendar','Photos'];
+  await page.route('**/*',route=>route.abort());
+  await page.setContent(`<!doctype html><link rel="canonical" href="https://www.jewishtricities.com/templates/section_cdo/aid/6326564/jewish/Hebrew-School.htm">
+   <style>body{margin:0;font-family:Arial}#navigation,.NavButton{position:absolute;width:680px}#menu{margin-right:188px}#menu li{list-style:none}</style>
+   <style>${read('hebrew-school.css')}</style><body class="section_root"><div id="chabad_body_page"><div id="chabad_head"><div>
+   <div><div class="chabad_content_head">School</div></div>
+   <div class="navLogo"><br><div class="NavButton"><a href="/Article.asp?AID=6458566">Register Here</a></div></div>
+   <div id="navigation"><div class="chabad_menu_content"><ul id="menu">${links.map(label=>'<li><a href="#">'+label+'</a></li>').join('')}</ul></div></div>
+   </div></div></div>`);
+  for(const width of [320,390,768,820,941,1024,1280,1976]){
+   await page.setViewportSize({width,height:850});
+   const valid = await page.evaluate(()=>{
+    const bar=document.querySelector('#navigation').getBoundingClientRect();
+    const anchors=[...document.querySelectorAll('#chabad_head a')];
+    const boxes=anchors.map(a=>a.getBoundingClientRect());
+    return document.documentElement.scrollWidth<=innerWidth && boxes.every((r,i)=>
+      r.left>=bar.left && r.right<=bar.right && r.top>=bar.top && r.bottom<=bar.bottom &&
+      anchors[i].contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)) &&
+      (innerWidth<=940 || Math.abs(r.y-boxes[0].y)<2));
+   });
+   assert.ok(valid,'Check school links and registration at '+width);
+  }
+ } finally {await page.close();}
+}
+
 async function checkDonationFooter(browser) {
  const page = await browser.newPage();
  try {
@@ -234,6 +262,7 @@ async function checkProgramsClearance(browser) {
 (async()=>{
  const browser=await chromium.launch(process.env.PLAYWRIGHT_EXECUTABLE_PATH?{executablePath:process.env.PLAYWRIGHT_EXECUTABLE_PATH,args:['--no-sandbox']}:{});
  try{
+  await checkHebrewSchool(browser);
   await checkDonationFooter(browser);
   await checkWelcomeAlignment(browser);
   await checkProgramsClearance(browser);
