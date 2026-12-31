@@ -1,6 +1,6 @@
 
 /* Tri-Cities Canadian donation page 4970020. */
-html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper {background:#fbfaf6!important;color:#293633}
+html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper {background:#f5f9f8!important;color:#293633}
 html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper::after {background-color:transparent!important}
 html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate #js-donate-form :is(.disclaimer,.dedication-note,#tc-us-donate-note,.custom-amount,.field-wrapper label) {color:#293633!important}
 html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate #js-donate-form :is(a,.currency-insert) {color:#095963!important}
@@ -30,7 +30,7 @@ html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #don
 html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate #js-donate-form[action="/templates/donate.asp"] .field-wrapper:not(.checkbox-wrapper,.show-error) :is(input:not([type=hidden],[type=checkbox],[type=radio]),select,textarea) {box-shadow:inset 0 0 0 1.5px #667c73!important;border-radius:10px!important}
 html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate #js-donate-form[action="/templates/donate.asp"] .custom-amount-wrapper {box-shadow:inset 0 0 0 1px #72877e!important;border-radius:10px!important}
 html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate #js-donate-form[action="/templates/donate.asp"] .custom-amount::placeholder {color:#43594f!important;opacity:1!important}
-html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate #js-donate-form[action="/templates/donate.asp"] #tc-us-donate-note {font-style:normal!important;font-size:14px!important;line-height:1.5!important;text-wrap:balance}
+html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate #js-donate-form[action="/templates/donate.asp"] #tc-us-donate-note {font-style:normal!important;font-size:15px!important;line-height:1.55!important;text-wrap:balance}
 html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate #js-donate-form[action="/templates/donate.asp"] .phone-number {color:#095963!important}
 html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate #js-donate-form[action="/templates/donate.asp"] .error {background:#941e37!important;color:white!important;font-size:11px!important}
 html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate #js-donate-form[action="/templates/donate.asp"] :is(button,input,select,textarea,a):focus-visible, html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate #js-donate-form[action="/templates/donate.asp"] .custom-amount-wrapper:focus-within {outline:3px solid #086876!important;outline-offset:2px!important}
@@ -54,20 +54,30 @@ html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #don
 
 /* Native ChabadOne giving panel */
 html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate.js-donate-section.screen-1 {max-width:1080px!important;background:#f5f8f5!important;border:0!important;border-radius:0!important;box-shadow:0 5px 24px #193c321c!important}
-html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate.js-donate-section #js-donate-form h1 {font:700 26px/1.2 Inter,Arial,sans-serif!important;color:#115966!important;letter-spacing:-.02em!important;text-wrap:balance;margin:8px auto 18px!important}
+html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate.js-donate-section #js-donate-form h1 {font:600 34px/1.12 var(--tc-nav-serif, Georgia, serif)!important;color:#115966!important;letter-spacing:-.02em!important;text-wrap:balance;margin:8px auto 18px!important}
 html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate.js-donate-section #js-donate-form .description {font-size:15px!important;line-height:1.45!important}
-html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate.js-donate-section #js-donate-form .monthly-note {color:#233d35!important}
+html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate.js-donate-section #js-donate-form .monthly-note {
+  color:#365950!important;
+  font:500 15px/1.5 var(--tc-nav-sans, Inter, sans-serif)!important;
+  height:auto!important;
+  padding:14px 0 20px!important;
+  text-align:center!important;
+  transform:none!important;
+  background:none!important;
+}
+html:has(link[rel="canonical"][href*="/aid/4970020/"]) #js-donate-form .monthly-note::before,
+html:has(link[rel="canonical"][href*="/aid/4970020/"]) #js-donate-form .monthly-note::after {content:none!important}
 html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate.js-donate-section #js-donate-form .amounts button:not(:hover,:focus-visible,.selected) {background:#0e6e7b!important;color:white!important;box-shadow:none!important;border:none!important;border-radius:40px!important}
-html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate.js-donate-section #js-donate-form .frequency-toggle {box-shadow:0 1px 5px #193c3233!important;background:#e6e3db!important}
+html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate.js-donate-section #js-donate-form .frequency-toggle {box-shadow:0 1px 5px #193c3233!important;background:#e3efec!important}
 html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate.js-donate-section #js-donate-form .frequency-toggle:before {background:#fff!important;box-shadow:0 1px 8px #183a3240!important}
 html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate.js-donate-section #js-donate-form .frequency-toggle label:has(input:checked) {color:#115966!important;font-weight:700!important}
-html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate.js-donate-section #js-donate-form .frequency-toggle label:not(:has(input:checked)) {color:#405750!important;font-style:italic!important}
+html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate.js-donate-section #js-donate-form .frequency-toggle label:not(:has(input:checked)) {color:#405750!important;font-style:normal!important}
 @media(min-width:960px){
  html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate.js-donate-section.screen-1 {padding-left:min(41%,464px)!important;position:relative!important;margin:32px auto!important}
  html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate.js-donate-section.screen-1:before {content:"";position:absolute;inset:0 auto 0 0;width:min(41vw,464px);max-width:43%;background:url("https://w2.chabad.org/media/images/1324/sOqZ13243323.jpg") center center / cover no-repeat;pointer-events:none}
  html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate.js-donate-section.screen-1 .donate-content {width:100%!important;box-sizing:border-box!important;padding:36px 30px!important}
 }
-@media(max-width:959px){html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate.js-donate-section.screen-1 {max-width:660px!important;margin:20px auto!important} html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate.js-donate-section #js-donate-form h1{font-size:23px!important}}
+@media(max-width:959px){html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate.js-donate-section.screen-1 {max-width:660px!important;margin:20px auto!important} html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate.js-donate-section #js-donate-form h1{font-size:clamp(26px,7vw,32px)!important}}
 
 /* Keep the frequency control beside the gift and the receipt note below both. */
 @media (min-width: 768px) {
@@ -170,9 +180,9 @@ html:has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate.j
   html:has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate.js-donate-section.screen-2 #js-donate-form > .screen-2 { animation: none !important; }
 }
 
-/* Use the warm stone panel to separate borderless controls from their surroundings. */
+/* Keep a light teal surface behind white fields on both steps. */
 html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate.js-donate-section:is(.screen-1,.screen-2) {
-  background: #e3dcd0 !important;
+  background: #edf6f4 !important;
 }
 html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate.js-donate-section #js-donate-form[action="/templates/donate.asp"] .amounts button,
 html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #donate-wrapper #donate.js-donate-section #js-donate-form[action="/templates/donate.asp"] .payment-options .icon-wrapper {
@@ -185,4 +195,14 @@ html:has(#js-donate-form):has(link[rel="canonical"][href*="/aid/4970020/"]) #don
   background: white !important;
   border: 0 !important;
   box-shadow: 0 2px 5px rgb(36 43 47 / 16%) !important;
+}
+
+/* The native donation template positions nav elements over the contact block. */
+html:has(link[rel="canonical"][href*="/aid/4970020/"]) body.cco_body #footer .tc-footer-grid > nav.tc-footer-nav {
+  position: static !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  width: auto !important;
+  height: auto !important;
+  font-family: var(--tc-nav-sans, Inter, sans-serif) !important;
 }

@@ -215,6 +215,7 @@ async function footerLayout(browser,width){
     await page.waitForFunction(()=>document.querySelector('#event-track')?.getAttribute('aria-busy')!=='true');
     await layout(page,width);
     assert.equal(await page.locator('#tc-home-v3').count(),1);
+    assert.equal(await page.getByText('Get weekly events and community news in your inbox.', {exact:true}).count(),1);
     assert.equal(await page.evaluate(()=>window.originalRoot===document.querySelector('#tc-home-v3')&&window.originalForm===document.querySelector('#tc-home-v3 form')&&window.originalForm.querySelector('input').value==='Fixture'),true,'root or native form replaced');
     assert.equal(requests.length,1,'calendar request budget');
     const range=new URL(requests[0]).searchParams;
