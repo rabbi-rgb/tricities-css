@@ -89,3 +89,10 @@ test('A return URL cannot opt a payment page into an article layout',()=>{
   assert.equal(urls.filter(u=>u.includes('site-nonhome-runtime.js')).length,1);
  }
 });
+
+test('Hebrew School design loads once on its landing page only',()=>{
+ const count=path=>route(path).filter(url=>url.endsWith('/hebrew-school.css')).length;
+ assert.equal(count('/templates/section_cdo/aid/6326564/jewish/Hebrew-School.htm'),1);
+ assert.equal(count('/6326564'),1);
+ for(const path of ['/','/6458566','/7425496','/5995797','/donate'])assert.equal(count(path),0);
+});

@@ -109,3 +109,7 @@ Welcome navigation is centred within the article. Keep the reserved space in syn
 ### Donation footer and weekly signup candidate
 
 Preview the two donation-form.css references and both homepage-v3.js references from 2094fdfc alongside the signup sentence in the native New Home Page Design section. Preserve the native signup form and all other homepage sections. Check that the two footer navigation columns clear the contact block on phones and that the Monthly selection survives the transition to the details step. Stop before submission. Restore the previous four references and signup sentence from 67f4f93d if needed, after comparing against the private pre-release CMS backup.
+
+### Hebrew School landing page
+
+The tc-hebrew-school link is specific to 6326564. Check that the original Register Here link to 6458566 shares the desktop menu bar and stays accessible under the native compact Menu on phones. Check Photos with keyboard and pointer. For rollback remove only the tc-hebrew-school loader. Keep the original school theme and registration form intact.
