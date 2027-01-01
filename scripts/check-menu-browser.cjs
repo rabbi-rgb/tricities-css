@@ -28,7 +28,8 @@ async function checkHebrewSchool(browser) {
     const bar=document.querySelector('#navigation').getBoundingClientRect();
     const anchors=[...document.querySelectorAll('#chabad_head a')];
     const boxes=anchors.map(a=>a.getBoundingClientRect());
-    return document.documentElement.scrollWidth<=innerWidth && boxes.every((r,i)=>
+    return getComputedStyle(document.querySelector('.chabad_content_head')).boxShadow==='none' &&
+      document.documentElement.scrollWidth<=innerWidth && boxes.every((r,i)=>
       r.left>=bar.left && r.right<=bar.right && r.top>=bar.top && r.bottom<=bar.bottom &&
       anchors[i].contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)) &&
       (innerWidth<=940 || Math.abs(r.y-boxes[0].y)<2));
