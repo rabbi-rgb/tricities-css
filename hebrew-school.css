@@ -3,7 +3,6 @@ html:not(.tc-chai):not(.tc-high-holidays-minisite):has(link[rel="canonical"][hre
   height:auto!important; min-height:0!important; padding-bottom:24px!important;
   & .chabad_content_head {
     height:auto!important; min-height:0!important; padding:clamp(58px,6vw,88px) 12px 44px!important;
-    box-shadow:inset 0 0 0 100vmax rgb(0 46 79 / 38%);
   }
   & .chabad_text_head {padding:0!important; margin:0 auto!important}
   & .HeaderDescription {
