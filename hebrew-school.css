@@ -1,0 +1,74 @@
+/* Native Hebrew School landing page. Keep the original links and Photos submenu. */
+html:not(.tc-chai):not(.tc-high-holidays-minisite):has(link[rel="canonical"][href*="/aid/6326564/"]) body.section_root #chabad_body_page #chabad_head:has(.navLogo + #navigation) {
+  height:auto!important; min-height:0!important; padding-bottom:24px!important;
+  & .chabad_content_head {
+    height:auto!important; min-height:0!important; padding:clamp(58px,6vw,88px) 12px 44px!important;
+    box-shadow:inset 0 0 0 100vmax rgb(0 46 79 / 38%);
+  }
+  & .chabad_text_head {padding:0!important; margin:0 auto!important}
+  & .HeaderDescription {
+    color:white!important; font:500 clamp(16px,1.6vw,20px)/1.45 var(--tc-nav-sans,Arial,sans-serif)!important;
+    margin:14px auto 0!important; text-wrap:balance;
+  }
+  & .chabad_content_head .chabad_titles .HeaderTitle {
+    font-size:clamp(28px,4vw,50px)!important; line-height:1.16!important;
+    padding:0!important; margin:auto!important; max-width:18ch!important; text-wrap:balance;
+  }
+  & div:has(> .navLogo + #navigation) {
+    display:grid!important; grid-template-columns:1fr min(940px,100% - 32px) 1fr;
+    width:100%!important; margin:auto!important; align-items:center;
+  }
+  & div:has(> .navLogo + #navigation) > div:first-child {grid-column:1/-1;margin-bottom:-24px}
+  & .navLogo, & .NavButton, & .NavButton a, & #navigation, & .chabad_menu_content, & #menu {
+    position:relative!important; inset:auto!important; transform:none!important; float:none!important;
+    margin:0!important; padding:0!important; width:auto!important; height:auto!important;
+    max-width:none!important; min-height:0!important; box-sizing:border-box!important;
+  }
+  & .navLogo {grid-area:2/2;z-index:4;justify-self:end;padding:8px!important}
+  & .navLogo br {display:none!important}
+  & .NavButton a {
+    display:flex!important; align-items:center; justify-content:center;
+    padding:0 22px!important; min-height:44px!important; white-space:nowrap;
+    background:#ffdf21!important; border-radius:24px!important; color:#182949!important;
+  }
+  & #navigation {
+    grid-area:2/2/3/3; background:white!important; border-radius:14px!important;
+    padding:8px 184px 8px 12px!important; overflow:visible!important; z-index:auto!important;
+  }
+  & #menu {
+    display:flex!important; align-items:center; flex-wrap:wrap!important;
+    justify-content:space-evenly!important; z-index:5!important;
+  }
+  & #menu > li {float:none!important; font-size:0!important; width:auto!important; margin:0!important}
+  & #menu > li > a {
+    display:inline-flex!important; align-items:center; justify-content:center;
+    font-size:16px!important; padding:0 9px!important; min-height:44px; line-height:1.3!important;
+  }
+  & #menu > li > a.arrow {padding-right:24px!important}
+  & #menu > li.arrow:focus-within .sub_menu {display:block!important; visibility:visible!important;opacity:1!important}
+  & #menu > li > a.selected {background:#e5f5fa!important; border-radius:9px}
+  @media (max-width:940px) {
+    & {box-shadow:inset 0 -68px #f8fbfc}
+    & .navLogo {grid-area:3/2/4/3;justify-self:center}
+    & #navigation {grid-area:2/2/4/3;padding:8px 8px 64px!important}
+    & #menu > li.arrow .sub_menu {left:auto!important; right:0!important; max-width:calc(100vw - 48px)!important}
+    & #menu > li > a {font-size:14px!important}
+  }
+}
+
+/* ChabadOne sends phones a separate collapsible Menu. */
+@media (max-width: 940px) {
+  html:has(link[rel="canonical"][href*="/aid/6326564/"]) body.mobile.section_root #chabad_body_page #chabad_head:has(.navLogo + #navigation) {
+    & #menu > li.heading {flex:0 0 100%; width:100%!important; height:44px!important; min-height:0!important; padding:0!important}
+    & #menu > li.heading > a {height:44px!important; padding:0!important; margin:0!important}
+    & #navigation:has(li.heading) {
+      box-shadow:none!important;
+      grid-area:2/2/3/3; padding:4px 10px!important;
+      border-radius:14px 14px 0 0!important;
+    }
+    & .navLogo:has(+ #navigation li.heading) {
+      width:100%!important; text-align:center; background:white;
+      border-radius:0 0 14px 14px; padding:4px 8px 12px!important;
+    }
+  }
+}

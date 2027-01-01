@@ -13,7 +13,10 @@ function refinementRules() {
   virtualConsole.on('jsdomError', error => errors.push(error.message));
   const dom = new JSDOM('<!doctype html><style></style>', { virtualConsole });
   const style = dom.window.document.querySelector('style');
-  style.textContent = css.slice(start);
+  const end = css.indexOf('/* ====',start);
+  assert.ok(end > start);
+  assert.match(css.slice(end, end + 120), /WELCOME SECTION/);
+  style.textContent = css.slice(start, end);
   assert.ok(style.sheet, 'the refinement stylesheet parses');
   assert.deepEqual(errors, []);
   return { dom, rules: Array.from(style.sheet.cssRules) };
